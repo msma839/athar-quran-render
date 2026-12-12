@@ -191,10 +191,12 @@ def audio_onsets(path, windows, thr=0.02, hop=0.02, rel=0.15):
     return onsets
 
 
-def build_chunk(args, size, chunk, entries, fps, work, idx, bg, threads=None, plate=None):
+def build_chunk(args, size, chunk, entries, fps, work, idx, bg, threads=None, plate=None, t0=None):
     """entries: [(card path, start, end), ...] in playing order."""
     w, h = size
-    start = entries[0][1]
+    # the video always runs on the audio's own clock: a card that waits for its
+    # voice must not shift the whole timeline, or every later card slides with it
+    start = entries[0][1] if t0 is None else t0
     end = entries[-1][2]
     dur = end - start
     plate_seek = None
@@ -424,7 +426,8 @@ def main():
     def work(item):
         idx, part = item
         path = build_chunk(args, size, args.chunk, part, args.fps, args.work,
-                           idx, bgs[idx % len(bgs)], threads, plates[idx % len(bgs)])
+                           idx, bgs[idx % len(bgs)], threads, plates[idx % len(bgs)],
+                           0.0 if idx == 0 else None)
         print('compose: chunk %02d done — %d cards, %.2f-%.2fs (%.0fs elapsed)'
               % (idx, len(part), part[0][1], part[-1][2], _time.time() - t0))
         return idx, path
