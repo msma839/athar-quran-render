@@ -1,12 +1,96 @@
 {
+ "schema": "athar-surah/1",
  "surah": 108,
- "ayahCount": 3,
- "translation": "pickthall",
- "basmala": {
-  "text": "ﲪﲫﲮﲴ",
-  "fontFamily": "mushaf-surah-names-v4",
-  "fontFile": "surah_names.woff2"
+ "name": {
+  "ar": "الكوثر",
+  "en": "Al-Kawthar"
  },
+ "ayah_count": 3,
+ "audio": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/91/Chapter_108%2C_Al-Kawthar_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "duration": 26.645,
+  "source": "Wikimedia Commons",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "reciter": {
+  "slug": "aaqib-azeez",
+  "label": "عاقب عزيز",
+  "label_en": "Aaqib Azeez",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "Wikimedia Commons"
+ },
+ "text": {
+  "mushaf": "KFGQPC QPC-V4 (1441H) — printed line glyphs, QUL",
+  "translation": {
+   "edition": "en.pickthall",
+   "name": "pickthall",
+   "source": "https://api.alquran.cloud/v1/surah/108/en.pickthall"
+  }
+ },
+ "basmala": {
+  "start": 0.0,
+  "end": 7.48,
+  "type": "pause",
+  "method": "first pause after the opening (silence 6.59-8.37)"
+ },
+ "ayahs": [
+  {
+   "number": 1,
+   "start": 7.48,
+   "end": 15.71,
+   "duration": 8.23,
+   "start_type": "pause",
+   "start_pause": 1.78,
+   "end_type": "pause",
+   "end_pause": 1.04,
+   "arabic": "إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ",
+   "translation": "Lo! We have given thee Abundance;",
+   "mushaf": [
+    {
+     "page": 602,
+     "line": 14
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "start": 15.71,
+   "end": 20.61,
+   "duration": 4.9,
+   "start_type": "pause",
+   "start_pause": 1.04,
+   "end_type": "pause",
+   "end_pause": 0.84,
+   "arabic": "فَصَلِّ لِرَبِّكَ وَٱنْحَرْ",
+   "translation": "So pray unto thy Lord, and sacrifice.",
+   "mushaf": [
+    {
+     "page": 602,
+     "line": 14
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "start": 20.61,
+   "end": 26.645,
+   "duration": 6.035,
+   "start_type": "pause",
+   "start_pause": 0.84,
+   "end_type": "pause",
+   "end_pause": 0.7,
+   "arabic": "إِنَّ شَانِئَكَ هُوَ ٱلْأَبْتَرُ",
+   "translation": "Lo! it is thy insulter (and not thou) who is without posterity.",
+   "mushaf": [
+    {
+     "page": 602,
+     "line": 15
+    }
+   ]
+  }
+ ],
  "lines": [
   {
    "page": 602,
@@ -88,36 +172,16 @@
    ]
   }
  ],
- "ayahs": [
-  {
-   "ayah": 1,
-   "translation": "Lo! We have given thee Abundance;",
-   "fragments": [
-    {
-     "page": 602,
-     "line": 14
-    }
-   ]
-  },
-  {
-   "ayah": 2,
-   "translation": "So pray unto thy Lord, and sacrifice.",
-   "fragments": [
-    {
-     "page": 602,
-     "line": 14
-    }
-   ]
-  },
-  {
-   "ayah": 3,
-   "translation": "Lo! it is thy insulter (and not thou) who is without posterity.",
-   "fragments": [
-    {
-     "page": 602,
-     "line": 15
-    }
-   ]
-  }
+ "timing": {
+  "method": "exhaustive pause selection vs text-share fit",
+  "total": 26.645,
+  "pause_threshold_db": -30,
+  "pause_min_seconds": 0.2
+ },
+ "generated_at": "2026-12-12T17:32:15+02:00",
+ "sources": [
+  "التلاوة: عاقب عزيز — CC0، ويكيميديا كومنز",
+  "النص والترجمة: alquran.cloud (quran-uthmani + en.pickthall)",
+  "خط المصحف: KFGQPC QPC-V4 عبر @tlawat/mushaf-fonts-qpc-v4"
  ]
 }

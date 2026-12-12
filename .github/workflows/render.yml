@@ -196,6 +196,10 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           path: artifacts
+      # NOTE: never write surahs/NNN.json here. That file is the surah's source
+      # definition (audio URL, timings, text, schema) that athar-render reads
+      # instead of fetching; the render's own work/…/data.json has a different
+      # schema and overwriting it breaks the next render of that surah.
       - name: refresh surahs/ from this run
         continue-on-error: true
         run: |
@@ -209,7 +213,6 @@ jobs:
             cp -f "$d/out/surah-$n-card-timings.csv" "surahs/$n-card-timings.csv" 2>/dev/null || true
             cp -f "$d/out/surah-$n-card-timings.md" "surahs/$n-card-timings.md" 2>/dev/null || true
             cp -f "$d/out/surah-$n-timing-check.json" "surahs/$n-timing-check.json" 2>/dev/null || true
-            cp -f "$d/work/surah-$n/data.json" "surahs/$n.json" 2>/dev/null || true
           done
           git config user.name "athar-render bot"
           git config user.email "bot@users.noreply.github.com"
