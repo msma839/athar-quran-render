@@ -1,0 +1,184 @@
+{
+ "surah": 106,
+ "ayahCount": 4,
+ "translation": "pickthall",
+ "basmala": {
+  "text": "ﲪﲫﲮﲴ",
+  "fontFamily": "mushaf-surah-names-v4",
+  "fontFile": "surah_names.woff2"
+ },
+ "lines": [
+  {
+   "page": 602,
+   "line": 3,
+   "fontFamily": "mushaf-qpc-v4-p602",
+   "words": [
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱁ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱂ"
+    },
+    {
+     "ayah": 1,
+     "kind": "end",
+     "text": "ﱃ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱄ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱅ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱆ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱇ"
+    },
+    {
+     "ayah": 2,
+     "kind": "end",
+     "text": "ﱈ"
+    }
+   ]
+  },
+  {
+   "page": 602,
+   "line": 4,
+   "fontFamily": "mushaf-qpc-v4-p602",
+   "words": [
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱉ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱊ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱋ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱌ"
+    },
+    {
+     "ayah": 3,
+     "kind": "end",
+     "text": "ﱍ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱎ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱏ"
+    }
+   ]
+  },
+  {
+   "page": 602,
+   "line": 5,
+   "fontFamily": "mushaf-qpc-v4-p602",
+   "words": [
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱐ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱑ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱒ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱓ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱔ"
+    },
+    {
+     "ayah": 4,
+     "kind": "end",
+     "text": "ﱕ"
+    }
+   ]
+  }
+ ],
+ "ayahs": [
+  {
+   "ayah": 1,
+   "translation": "For the taming of Qureysh.",
+   "fragments": [
+    {
+     "page": 602,
+     "line": 3
+    }
+   ]
+  },
+  {
+   "ayah": 2,
+   "translation": "For their taming (We cause) the caravans to set forth in winter and summer.",
+   "fragments": [
+    {
+     "page": 602,
+     "line": 3
+    }
+   ]
+  },
+  {
+   "ayah": 3,
+   "translation": "So let them worship the Lord of this House,",
+   "fragments": [
+    {
+     "page": 602,
+     "line": 4
+    }
+   ]
+  },
+  {
+   "ayah": 4,
+   "translation": "Who hath fed them against hunger and hath made them safe from fear.",
+   "fragments": [
+    {
+     "page": 602,
+     "line": 4
+    },
+    {
+     "page": 602,
+     "line": 5
+    }
+   ]
+  }
+ ]
+}

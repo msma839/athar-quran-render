@@ -1,0 +1,225 @@
+{
+ "surah": 111,
+ "ayahCount": 5,
+ "translation": "pickthall",
+ "basmala": {
+  "text": "ﲪﲫﲮﲴ",
+  "fontFamily": "mushaf-surah-names-v4",
+  "fontFile": "surah_names.woff2"
+ },
+ "lines": [
+  {
+   "page": 603,
+   "line": 13,
+   "fontFamily": "mushaf-qpc-v4-p603",
+   "words": [
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱸ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱹ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱺ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱻ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱼ"
+    },
+    {
+     "ayah": 1,
+     "kind": "end",
+     "text": "ﱽ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱾ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱿ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲀ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲁ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲂ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲃ"
+    },
+    {
+     "ayah": 2,
+     "kind": "end",
+     "text": "ﲄ"
+    }
+   ]
+  },
+  {
+   "page": 603,
+   "line": 14,
+   "fontFamily": "mushaf-qpc-v4-p603",
+   "words": [
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲅ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲆ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲇ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲈ"
+    },
+    {
+     "ayah": 3,
+     "kind": "end",
+     "text": "ﲉ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲊ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲋ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲌ"
+    },
+    {
+     "ayah": 4,
+     "kind": "end",
+     "text": "ﲍ"
+    }
+   ]
+  },
+  {
+   "page": 603,
+   "line": 15,
+   "fontFamily": "mushaf-qpc-v4-p603",
+   "words": [
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲎ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲏ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲐ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲑ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲒ"
+    },
+    {
+     "ayah": 5,
+     "kind": "end",
+     "text": "ﲓ"
+    }
+   ]
+  }
+ ],
+ "ayahs": [
+  {
+   "ayah": 1,
+   "translation": "The power of Abu Lahab will perish, and he will perish.",
+   "fragments": [
+    {
+     "page": 603,
+     "line": 13
+    }
+   ]
+  },
+  {
+   "ayah": 2,
+   "translation": "His wealth and gains will not exempt him.",
+   "fragments": [
+    {
+     "page": 603,
+     "line": 13
+    }
+   ]
+  },
+  {
+   "ayah": 3,
+   "translation": "He will be plunged in flaming Fire,",
+   "fragments": [
+    {
+     "page": 603,
+     "line": 14
+    }
+   ]
+  },
+  {
+   "ayah": 4,
+   "translation": "And his wife, the wood-carrier,",
+   "fragments": [
+    {
+     "page": 603,
+     "line": 14
+    }
+   ]
+  },
+  {
+   "ayah": 5,
+   "translation": "Will have upon her neck a halter of palm-fibre.",
+   "fragments": [
+    {
+     "page": 603,
+     "line": 15
+    }
+   ]
+  }
+ ]
+}

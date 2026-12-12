@@ -1,0 +1,96 @@
+{
+ "video": "surah-93-16x9.mp4",
+ "cards": 12,
+ "offset_min": -0.1,
+ "offset_max": -0.01,
+ "median": -0.06,
+ "opening_card_at": 0.2,
+ "problems": [],
+ "passed": true,
+ "rows": [
+  {
+   "card": "basmala",
+   "card_start": 0.2,
+   "audio_onset": 0.24,
+   "offset": -0.04,
+   "duration": 7.46
+  },
+  {
+   "card": "ayah 1",
+   "card_start": 7.66,
+   "audio_onset": 7.72,
+   "offset": -0.06,
+   "duration": 2.76
+  },
+  {
+   "card": "ayah 2",
+   "card_start": 10.42,
+   "audio_onset": 10.48,
+   "offset": -0.06,
+   "duration": 4.96
+  },
+  {
+   "card": "ayah 3",
+   "card_start": 15.38,
+   "audio_onset": 15.46,
+   "offset": -0.08,
+   "duration": 6.4
+  },
+  {
+   "card": "ayah 4",
+   "card_start": 21.78,
+   "audio_onset": 21.86,
+   "offset": -0.08,
+   "duration": 7.35
+  },
+  {
+   "card": "ayah 5",
+   "card_start": 29.13,
+   "audio_onset": 29.16,
+   "offset": -0.03,
+   "duration": 7.13
+  },
+  {
+   "card": "ayah 6",
+   "card_start": 36.26,
+   "audio_onset": 36.36,
+   "offset": -0.1,
+   "duration": 7.16
+  },
+  {
+   "card": "ayah 7",
+   "card_start": 43.42,
+   "audio_onset": 43.49,
+   "offset": -0.07,
+   "duration": 8.77
+  },
+  {
+   "card": "ayah 8",
+   "card_start": 52.19,
+   "audio_onset": 52.2,
+   "offset": -0.01,
+   "duration": 7.61
+  },
+  {
+   "card": "ayah 9",
+   "card_start": 59.8,
+   "audio_onset": 59.84,
+   "offset": -0.04,
+   "duration": 6.14
+  },
+  {
+   "card": "ayah 10",
+   "card_start": 65.94,
+   "audio_onset": 65.99,
+   "offset": -0.05,
+   "duration": 8.83
+  },
+  {
+   "card": "ayah 11",
+   "card_start": 74.77,
+   "audio_onset": 74.85,
+   "offset": -0.08,
+   "duration": 7.65
+  }
+ ]
+}

@@ -1,0 +1,418 @@
+{
+ "surah": 93,
+ "ayahCount": 11,
+ "translation": "pickthall",
+ "basmala": {
+  "text": "ﲪﲫﲮﲴ",
+  "fontFamily": "mushaf-surah-names-v4",
+  "fontFile": "surah_names.woff2"
+ },
+ "lines": [
+  {
+   "page": 596,
+   "line": 8,
+   "fontFamily": "mushaf-qpc-v4-p596",
+   "words": [
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱹ"
+    },
+    {
+     "ayah": 1,
+     "kind": "end",
+     "text": "ﱺ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱻ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱼ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱽ"
+    },
+    {
+     "ayah": 2,
+     "kind": "end",
+     "text": "ﱾ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱿ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲀ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲁ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲂ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲃ"
+    },
+    {
+     "ayah": 3,
+     "kind": "end",
+     "text": "ﲄ"
+    }
+   ]
+  },
+  {
+   "page": 596,
+   "line": 9,
+   "fontFamily": "mushaf-qpc-v4-p596",
+   "words": [
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲅ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲆ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲇ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲈ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲉ"
+    },
+    {
+     "ayah": 4,
+     "kind": "end",
+     "text": "ﲊ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲋ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲌ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲍ"
+    }
+   ]
+  },
+  {
+   "page": 596,
+   "line": 10,
+   "fontFamily": "mushaf-qpc-v4-p596",
+   "words": [
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲎ"
+    },
+    {
+     "ayah": 5,
+     "kind": "end",
+     "text": "ﲏ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﲐ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﲑ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﲒ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﲓ"
+    },
+    {
+     "ayah": 6,
+     "kind": "end",
+     "text": "ﲔ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﲕ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﲖ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﲗ"
+    },
+    {
+     "ayah": 7,
+     "kind": "end",
+     "text": "ﲘ"
+    }
+   ]
+  },
+  {
+   "page": 596,
+   "line": 11,
+   "fontFamily": "mushaf-qpc-v4-p596",
+   "words": [
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲙ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲚ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲛ"
+    },
+    {
+     "ayah": 8,
+     "kind": "end",
+     "text": "ﲜ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲝ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲞ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲟ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲠ"
+    },
+    {
+     "ayah": 9,
+     "kind": "end",
+     "text": "ﲡ"
+    }
+   ]
+  },
+  {
+   "page": 596,
+   "line": 12,
+   "fontFamily": "mushaf-qpc-v4-p596",
+   "words": [
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲢ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲣ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲤ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲥ"
+    },
+    {
+     "ayah": 10,
+     "kind": "end",
+     "text": "ﲦ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﲧ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﲨ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﲩ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﲪ"
+    },
+    {
+     "ayah": 11,
+     "kind": "end",
+     "text": "ﲫ"
+    }
+   ]
+  }
+ ],
+ "ayahs": [
+  {
+   "ayah": 1,
+   "translation": "By the morning hours",
+   "fragments": [
+    {
+     "page": 596,
+     "line": 8
+    }
+   ]
+  },
+  {
+   "ayah": 2,
+   "translation": "And by the night when it is stillest,",
+   "fragments": [
+    {
+     "page": 596,
+     "line": 8
+    }
+   ]
+  },
+  {
+   "ayah": 3,
+   "translation": "Thy Lord hath not forsaken thee nor doth He hate thee,",
+   "fragments": [
+    {
+     "page": 596,
+     "line": 8
+    }
+   ]
+  },
+  {
+   "ayah": 4,
+   "translation": "And verily the latter portion will be better for thee than the former,",
+   "fragments": [
+    {
+     "page": 596,
+     "line": 9
+    }
+   ]
+  },
+  {
+   "ayah": 5,
+   "translation": "And verily thy Lord will give unto thee so that thou wilt be content.",
+   "fragments": [
+    {
+     "page": 596,
+     "line": 9
+    },
+    {
+     "page": 596,
+     "line": 10
+    }
+   ]
+  },
+  {
+   "ayah": 6,
+   "translation": "Did He not find thee an orphan and protect (thee)?",
+   "fragments": [
+    {
+     "page": 596,
+     "line": 10
+    }
+   ]
+  },
+  {
+   "ayah": 7,
+   "translation": "Did He not find thee wandering and direct (thee)?",
+   "fragments": [
+    {
+     "page": 596,
+     "line": 10
+    }
+   ]
+  },
+  {
+   "ayah": 8,
+   "translation": "Did He not find thee destitute and enrich (thee)?",
+   "fragments": [
+    {
+     "page": 596,
+     "line": 11
+    }
+   ]
+  },
+  {
+   "ayah": 9,
+   "translation": "Therefor the orphan oppress not,",
+   "fragments": [
+    {
+     "page": 596,
+     "line": 11
+    }
+   ]
+  },
+  {
+   "ayah": 10,
+   "translation": "Therefor the beggar drive not away,",
+   "fragments": [
+    {
+     "page": 596,
+     "line": 12
+    }
+   ]
+  },
+  {
+   "ayah": 11,
+   "translation": "Therefor of the bounty of thy Lord be thy discourse.",
+   "fragments": [
+    {
+     "page": 596,
+     "line": 12
+    }
+   ]
+  }
+ ]
+}

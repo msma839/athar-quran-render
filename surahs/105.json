@@ -1,0 +1,229 @@
+{
+ "surah": 105,
+ "ayahCount": 5,
+ "translation": "pickthall",
+ "basmala": {
+  "text": "ﲪﲫﲮﲴ",
+  "fontFamily": "mushaf-surah-names-v4",
+  "fontFile": "surah_names.woff2"
+ },
+ "lines": [
+  {
+   "page": 601,
+   "line": 13,
+   "fontFamily": "mushaf-qpc-v4-p601",
+   "words": [
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱽ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱾ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱿ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲀ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲁ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲂ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲃ"
+    },
+    {
+     "ayah": 1,
+     "kind": "end",
+     "text": "ﲄ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲅ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲆ"
+    }
+   ]
+  },
+  {
+   "page": 601,
+   "line": 14,
+   "fontFamily": "mushaf-qpc-v4-p601",
+   "words": [
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲇ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲈ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲉ"
+    },
+    {
+     "ayah": 2,
+     "kind": "end",
+     "text": "ﲊ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲋ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲌ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲍ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲎ"
+    },
+    {
+     "ayah": 3,
+     "kind": "end",
+     "text": "ﲏ"
+    }
+   ]
+  },
+  {
+   "page": 601,
+   "line": 15,
+   "fontFamily": "mushaf-qpc-v4-p601",
+   "words": [
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲐ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲑ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲒ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲓ"
+    },
+    {
+     "ayah": 4,
+     "kind": "end",
+     "text": "ﲔ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲕ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲖ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲗ"
+    },
+    {
+     "ayah": 5,
+     "kind": "end",
+     "text": "ﲘ"
+    }
+   ]
+  }
+ ],
+ "ayahs": [
+  {
+   "ayah": 1,
+   "translation": "Hast thou not seen how thy Lord dealt with the owners of the Elephant?",
+   "fragments": [
+    {
+     "page": 601,
+     "line": 13
+    }
+   ]
+  },
+  {
+   "ayah": 2,
+   "translation": "Did He not bring their stratagem to naught,",
+   "fragments": [
+    {
+     "page": 601,
+     "line": 13
+    },
+    {
+     "page": 601,
+     "line": 14
+    }
+   ]
+  },
+  {
+   "ayah": 3,
+   "translation": "And send against them swarms of flying creatures,",
+   "fragments": [
+    {
+     "page": 601,
+     "line": 14
+    }
+   ]
+  },
+  {
+   "ayah": 4,
+   "translation": "Which pelted them with stones of baked clay,",
+   "fragments": [
+    {
+     "page": 601,
+     "line": 15
+    }
+   ]
+  },
+  {
+   "ayah": 5,
+   "translation": "And made them like green crops devoured (by cattle)?",
+   "fragments": [
+    {
+     "page": 601,
+     "line": 15
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,264 @@
+{
+ "surah": 97,
+ "ayahCount": 5,
+ "translation": "pickthall",
+ "basmala": {
+  "text": "ﲪﲫﲮﲴ",
+  "fontFamily": "mushaf-surah-names-v4",
+  "fontFile": "surah_names.woff2"
+ },
+ "lines": [
+  {
+   "page": 598,
+   "line": 6,
+   "fontFamily": "mushaf-qpc-v4-p598",
+   "words": [
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱥ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱦ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱧ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱨ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱩ"
+    },
+    {
+     "ayah": 1,
+     "kind": "end",
+     "text": "ﱪ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱫ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱬ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱭ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱮ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱯ"
+    },
+    {
+     "ayah": 2,
+     "kind": "end",
+     "text": "ﱰ"
+    }
+   ]
+  },
+  {
+   "page": 598,
+   "line": 7,
+   "fontFamily": "mushaf-qpc-v4-p598",
+   "words": [
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱱ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱲ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱳ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱴ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱵ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱶ"
+    },
+    {
+     "ayah": 3,
+     "kind": "end",
+     "text": "ﱷ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱸ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱹ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱺ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱻ"
+    }
+   ]
+  },
+  {
+   "page": 598,
+   "line": 8,
+   "fontFamily": "mushaf-qpc-v4-p598",
+   "words": [
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱼ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱽ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱾ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱿ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲀ"
+    },
+    {
+     "ayah": 4,
+     "kind": "end",
+     "text": "ﲁ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲂ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲃ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲄ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲅ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲆ"
+    },
+    {
+     "ayah": 5,
+     "kind": "end",
+     "text": "ﲇ"
+    }
+   ]
+  }
+ ],
+ "ayahs": [
+  {
+   "ayah": 1,
+   "translation": "Lo! We revealed it on the Night of Predestination.",
+   "fragments": [
+    {
+     "page": 598,
+     "line": 6
+    }
+   ]
+  },
+  {
+   "ayah": 2,
+   "translation": "Ah, what will convey unto thee what the Night of Power is!",
+   "fragments": [
+    {
+     "page": 598,
+     "line": 6
+    }
+   ]
+  },
+  {
+   "ayah": 3,
+   "translation": "The Night of Power is better than a thousand months.",
+   "fragments": [
+    {
+     "page": 598,
+     "line": 7
+    }
+   ]
+  },
+  {
+   "ayah": 4,
+   "translation": "The angels and the Spirit descend therein, by the permission of their Lord, with all decrees.",
+   "fragments": [
+    {
+     "page": 598,
+     "line": 7
+    },
+    {
+     "page": 598,
+     "line": 8
+    }
+   ]
+  },
+  {
+   "ayah": 5,
+   "translation": "(The night is) Peace until the rising of the dawn.",
+   "fragments": [
+    {
+     "page": 598,
+     "line": 8
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,229 @@
+{
+ "surah": 113,
+ "ayahCount": 5,
+ "translation": "pickthall",
+ "basmala": {
+  "text": "ﲪﲫﲮﲴ",
+  "fontFamily": "mushaf-surah-names-v4",
+  "fontFile": "surah_names.woff2"
+ },
+ "lines": [
+  {
+   "page": 604,
+   "line": 7,
+   "fontFamily": "mushaf-qpc-v4-p604",
+   "words": [
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱔ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱕ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱖ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱗ"
+    },
+    {
+     "ayah": 1,
+     "kind": "end",
+     "text": "ﱘ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱙ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱚ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱛ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱜ"
+    },
+    {
+     "ayah": 2,
+     "kind": "end",
+     "text": "ﱝ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱞ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱟ"
+    }
+   ]
+  },
+  {
+   "page": 604,
+   "line": 8,
+   "fontFamily": "mushaf-qpc-v4-p604",
+   "words": [
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱠ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱡ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱢ"
+    },
+    {
+     "ayah": 3,
+     "kind": "end",
+     "text": "ﱣ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱤ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱥ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱦ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱧ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱨ"
+    },
+    {
+     "ayah": 4,
+     "kind": "end",
+     "text": "ﱩ"
+    }
+   ]
+  },
+  {
+   "page": 604,
+   "line": 9,
+   "fontFamily": "mushaf-qpc-v4-p604",
+   "words": [
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱪ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱫ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱬ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱭ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱮ"
+    },
+    {
+     "ayah": 5,
+     "kind": "end",
+     "text": "ﱯ"
+    }
+   ]
+  }
+ ],
+ "ayahs": [
+  {
+   "ayah": 1,
+   "translation": "Say: I seek refuge in the Lord of the Daybreak",
+   "fragments": [
+    {
+     "page": 604,
+     "line": 7
+    }
+   ]
+  },
+  {
+   "ayah": 2,
+   "translation": "From the evil of that which He created;",
+   "fragments": [
+    {
+     "page": 604,
+     "line": 7
+    }
+   ]
+  },
+  {
+   "ayah": 3,
+   "translation": "From the evil of the darkness when it is intense,",
+   "fragments": [
+    {
+     "page": 604,
+     "line": 7
+    },
+    {
+     "page": 604,
+     "line": 8
+    }
+   ]
+  },
+  {
+   "ayah": 4,
+   "translation": "And from the evil of malignant witchcraft,",
+   "fragments": [
+    {
+     "page": 604,
+     "line": 8
+    }
+   ]
+  },
+  {
+   "ayah": 5,
+   "translation": "And from the evil of the envier when he envieth.",
+   "fragments": [
+    {
+     "page": 604,
+     "line": 9
+    }
+   ]
+  }
+ ]
+}

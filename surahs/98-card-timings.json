@@ -1,0 +1,89 @@
+{
+ "surah": 98,
+ "fps": 30,
+ "size": "16x9",
+ "lead": 0.1,
+ "cards": [
+  {
+   "order": 1,
+   "card": "basmala",
+   "card_start": 0.16,
+   "card_end": 7.326,
+   "card_duration": 7.166,
+   "audio_onset": 0.26,
+   "offset": -0.1
+  },
+  {
+   "order": 2,
+   "card": "ayah 1",
+   "card_start": 7.326,
+   "card_end": 23.696,
+   "card_duration": 16.37,
+   "audio_onset": 7.426,
+   "offset": -0.1
+  },
+  {
+   "order": 3,
+   "card": "ayah 2",
+   "card_start": 23.696,
+   "card_end": 32.429,
+   "card_duration": 8.733,
+   "audio_onset": 23.796,
+   "offset": -0.1
+  },
+  {
+   "order": 4,
+   "card": "ayah 3",
+   "card_start": 32.429,
+   "card_end": 38.178,
+   "card_duration": 5.749,
+   "audio_onset": 32.529,
+   "offset": -0.1
+  },
+  {
+   "order": 5,
+   "card": "ayah 4",
+   "card_start": 38.178,
+   "card_end": 53.643,
+   "card_duration": 15.465,
+   "audio_onset": 38.278,
+   "offset": -0.1
+  },
+  {
+   "order": 6,
+   "card": "ayah 5",
+   "card_start": 53.643,
+   "card_end": 80.193,
+   "card_duration": 26.55,
+   "audio_onset": 53.743,
+   "offset": -0.1
+  },
+  {
+   "order": 7,
+   "card": "ayah 6",
+   "card_start": 80.193,
+   "card_end": 103.046,
+   "card_duration": 22.853,
+   "audio_onset": 80.293,
+   "offset": -0.1
+  },
+  {
+   "order": 8,
+   "card": "ayah 7",
+   "card_start": 103.046,
+   "card_end": 117.635,
+   "card_duration": 14.589,
+   "audio_onset": 103.146,
+   "offset": -0.1
+  },
+  {
+   "order": 9,
+   "card": "ayah 8",
+   "card_start": 117.635,
+   "card_end": 148.193,
+   "card_duration": 30.558,
+   "audio_onset": 117.735,
+   "offset": -0.1
+  }
+ ]
+}

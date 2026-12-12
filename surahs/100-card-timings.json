@@ -1,0 +1,116 @@
+{
+ "surah": 100,
+ "fps": 30,
+ "size": "16x9",
+ "lead": 0.1,
+ "cards": [
+  {
+   "order": 1,
+   "card": "basmala",
+   "card_start": 0.36,
+   "card_end": 7.82,
+   "card_duration": 7.46,
+   "audio_onset": 0.46,
+   "offset": -0.1
+  },
+  {
+   "order": 2,
+   "card": "ayah 1",
+   "card_start": 7.82,
+   "card_end": 12.196,
+   "card_duration": 4.376,
+   "audio_onset": 7.92,
+   "offset": -0.1
+  },
+  {
+   "order": 3,
+   "card": "ayah 2",
+   "card_start": 12.196,
+   "card_end": 16.892,
+   "card_duration": 4.696,
+   "audio_onset": 12.296,
+   "offset": -0.1
+  },
+  {
+   "order": 4,
+   "card": "ayah 3",
+   "card_start": 16.892,
+   "card_end": 21.291,
+   "card_duration": 4.399,
+   "audio_onset": 16.992,
+   "offset": -0.1
+  },
+  {
+   "order": 5,
+   "card": "ayah 4",
+   "card_start": 21.291,
+   "card_end": 25.614,
+   "card_duration": 4.323,
+   "audio_onset": 21.391,
+   "offset": -0.1
+  },
+  {
+   "order": 6,
+   "card": "ayah 5",
+   "card_start": 25.614,
+   "card_end": 30.249,
+   "card_duration": 4.635,
+   "audio_onset": 25.714,
+   "offset": -0.1
+  },
+  {
+   "order": 7,
+   "card": "ayah 6",
+   "card_start": 30.249,
+   "card_end": 39.893,
+   "card_duration": 9.644,
+   "audio_onset": 30.349,
+   "offset": -0.1
+  },
+  {
+   "order": 8,
+   "card": "ayah 7",
+   "card_start": 39.893,
+   "card_end": 47.053,
+   "card_duration": 7.16,
+   "audio_onset": 39.993,
+   "offset": -0.1
+  },
+  {
+   "order": 9,
+   "card": "ayah 8",
+   "card_start": 47.053,
+   "card_end": 54.343,
+   "card_duration": 7.29,
+   "audio_onset": 47.153,
+   "offset": -0.1
+  },
+  {
+   "order": 10,
+   "card": "ayah 9",
+   "card_start": 54.343,
+   "card_end": 63.384,
+   "card_duration": 9.041,
+   "audio_onset": 54.443,
+   "offset": -0.1
+  },
+  {
+   "order": 11,
+   "card": "ayah 10",
+   "card_start": 63.384,
+   "card_end": 68.874,
+   "card_duration": 5.49,
+   "audio_onset": 63.484,
+   "offset": -0.1
+  },
+  {
+   "order": 12,
+   "card": "ayah 11",
+   "card_start": 68.874,
+   "card_end": 78.994,
+   "card_duration": 10.12,
+   "audio_onset": 68.974,
+   "offset": -0.1
+  }
+ ]
+}

@@ -1,0 +1,183 @@
+{
+ "surah": 110,
+ "ayahCount": 3,
+ "translation": "pickthall",
+ "basmala": {
+  "text": "ﲪﲫﲮﲴ",
+  "fontFamily": "mushaf-surah-names-v4",
+  "fontFile": "surah_names.woff2"
+ },
+ "lines": [
+  {
+   "page": 603,
+   "line": 8,
+   "fontFamily": "mushaf-qpc-v4-p603",
+   "words": [
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱡ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱢ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱣ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱤ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱥ"
+    },
+    {
+     "ayah": 1,
+     "kind": "end",
+     "text": "ﱦ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱧ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱨ"
+    }
+   ]
+  },
+  {
+   "page": 603,
+   "line": 9,
+   "fontFamily": "mushaf-qpc-v4-p603",
+   "words": [
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱩ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱪ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱫ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱬ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱭ"
+    },
+    {
+     "ayah": 2,
+     "kind": "end",
+     "text": "ﱮ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱯ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱰ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱱ"
+    }
+   ]
+  },
+  {
+   "page": 603,
+   "line": 10,
+   "fontFamily": "mushaf-qpc-v4-p603",
+   "words": [
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱲﱳ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱴ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱵ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱶ"
+    },
+    {
+     "ayah": 3,
+     "kind": "end",
+     "text": "ﱷ"
+    }
+   ]
+  }
+ ],
+ "ayahs": [
+  {
+   "ayah": 1,
+   "translation": "When Allah's succour and the triumph cometh",
+   "fragments": [
+    {
+     "page": 603,
+     "line": 8
+    }
+   ]
+  },
+  {
+   "ayah": 2,
+   "translation": "And thou seest mankind entering the religion of Allah in troops,",
+   "fragments": [
+    {
+     "page": 603,
+     "line": 8
+    },
+    {
+     "page": 603,
+     "line": 9
+    }
+   ]
+  },
+  {
+   "ayah": 3,
+   "translation": "Then hymn the praises of thy Lord, and seek forgiveness of Him. Lo! He is ever ready to show mercy.",
+   "fragments": [
+    {
+     "page": 603,
+     "line": 9
+    },
+    {
+     "page": 603,
+     "line": 10
+    }
+   ]
+  }
+ ]
+}

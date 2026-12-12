@@ -1,0 +1,163 @@
+{
+ "surah": 112,
+ "ayahCount": 4,
+ "translation": "pickthall",
+ "basmala": {
+  "text": "ﲪﲫﲮﲴ",
+  "fontFamily": "mushaf-surah-names-v4",
+  "fontFile": "surah_names.woff2"
+ },
+ "lines": [
+  {
+   "page": 604,
+   "line": 3,
+   "fontFamily": "mushaf-qpc-v4-p604",
+   "words": [
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱁ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱂ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱃ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱄ"
+    },
+    {
+     "ayah": 1,
+     "kind": "end",
+     "text": "ﱅ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱆ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱇ"
+    },
+    {
+     "ayah": 2,
+     "kind": "end",
+     "text": "ﱈ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱉ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱊ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱋ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱌ"
+    },
+    {
+     "ayah": 3,
+     "kind": "end",
+     "text": "ﱍ"
+    }
+   ]
+  },
+  {
+   "page": 604,
+   "line": 4,
+   "fontFamily": "mushaf-qpc-v4-p604",
+   "words": [
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱎ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱏ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱐ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱑ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱒ"
+    },
+    {
+     "ayah": 4,
+     "kind": "end",
+     "text": "ﱓ"
+    }
+   ]
+  }
+ ],
+ "ayahs": [
+  {
+   "ayah": 1,
+   "translation": "Say: He is Allah, the One!",
+   "fragments": [
+    {
+     "page": 604,
+     "line": 3
+    }
+   ]
+  },
+  {
+   "ayah": 2,
+   "translation": "Allah, the eternally Besought of all!",
+   "fragments": [
+    {
+     "page": 604,
+     "line": 3
+    }
+   ]
+  },
+  {
+   "ayah": 3,
+   "translation": "He begetteth not nor was begotten.",
+   "fragments": [
+    {
+     "page": 604,
+     "line": 3
+    }
+   ]
+  },
+  {
+   "ayah": 4,
+   "translation": "And there is none comparable unto Him.",
+   "fragments": [
+    {
+     "page": 604,
+     "line": 4
+    }
+   ]
+  }
+ ]
+}

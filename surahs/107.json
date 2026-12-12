@@ -1,0 +1,280 @@
+{
+ "surah": 107,
+ "ayahCount": 7,
+ "translation": "pickthall",
+ "basmala": {
+  "text": "ﲪﲫﲮﲴ",
+  "fontFamily": "mushaf-surah-names-v4",
+  "fontFile": "surah_names.woff2"
+ },
+ "lines": [
+  {
+   "page": 602,
+   "line": 8,
+   "fontFamily": "mushaf-qpc-v4-p602",
+   "words": [
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱖ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱗ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱘ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱙ"
+    },
+    {
+     "ayah": 1,
+     "kind": "end",
+     "text": "ﱚ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱛ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱜ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱝ"
+    }
+   ]
+  },
+  {
+   "page": 602,
+   "line": 9,
+   "fontFamily": "mushaf-qpc-v4-p602",
+   "words": [
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱞ"
+    },
+    {
+     "ayah": 2,
+     "kind": "end",
+     "text": "ﱟ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱠ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱡ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱢ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱣ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱤ"
+    },
+    {
+     "ayah": 3,
+     "kind": "end",
+     "text": "ﱥ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱦ"
+    }
+   ]
+  },
+  {
+   "page": 602,
+   "line": 10,
+   "fontFamily": "mushaf-qpc-v4-p602",
+   "words": [
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱧ"
+    },
+    {
+     "ayah": 4,
+     "kind": "end",
+     "text": "ﱨ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱩ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱪ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱫ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱬ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱭ"
+    },
+    {
+     "ayah": 5,
+     "kind": "end",
+     "text": "ﱮ"
+    }
+   ]
+  },
+  {
+   "page": 602,
+   "line": 11,
+   "fontFamily": "mushaf-qpc-v4-p602",
+   "words": [
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱯ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱰ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱱ"
+    },
+    {
+     "ayah": 6,
+     "kind": "end",
+     "text": "ﱲ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱳ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱴ"
+    },
+    {
+     "ayah": 7,
+     "kind": "end",
+     "text": "ﱵ"
+    }
+   ]
+  }
+ ],
+ "ayahs": [
+  {
+   "ayah": 1,
+   "translation": "Hast thou observed him who belieth religion?",
+   "fragments": [
+    {
+     "page": 602,
+     "line": 8
+    }
+   ]
+  },
+  {
+   "ayah": 2,
+   "translation": "That is he who repelleth the orphan,",
+   "fragments": [
+    {
+     "page": 602,
+     "line": 8
+    },
+    {
+     "page": 602,
+     "line": 9
+    }
+   ]
+  },
+  {
+   "ayah": 3,
+   "translation": "And urgeth not the feeding of the needy.",
+   "fragments": [
+    {
+     "page": 602,
+     "line": 9
+    }
+   ]
+  },
+  {
+   "ayah": 4,
+   "translation": "Ah, woe unto worshippers",
+   "fragments": [
+    {
+     "page": 602,
+     "line": 9
+    },
+    {
+     "page": 602,
+     "line": 10
+    }
+   ]
+  },
+  {
+   "ayah": 5,
+   "translation": "Who are heedless of their prayer;",
+   "fragments": [
+    {
+     "page": 602,
+     "line": 10
+    }
+   ]
+  },
+  {
+   "ayah": 6,
+   "translation": "Who would be seen (at worship)",
+   "fragments": [
+    {
+     "page": 602,
+     "line": 11
+    }
+   ]
+  },
+  {
+   "ayah": 7,
+   "translation": "Yet refuse small kindnesses!",
+   "fragments": [
+    {
+     "page": 602,
+     "line": 11
+    }
+   ]
+  }
+ ]
+}

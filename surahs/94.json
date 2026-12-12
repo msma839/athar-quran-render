@@ -1,0 +1,290 @@
+{
+ "surah": 94,
+ "ayahCount": 8,
+ "translation": "pickthall",
+ "basmala": {
+  "text": "ﲪﲫﲮﲴ",
+  "fontFamily": "mushaf-surah-names-v4",
+  "fontFile": "surah_names.woff2"
+ },
+ "lines": [
+  {
+   "page": 596,
+   "line": 15,
+   "fontFamily": "mushaf-qpc-v4-p596",
+   "words": [
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲬ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲭ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲮ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲯ"
+    },
+    {
+     "ayah": 1,
+     "kind": "end",
+     "text": "ﲰ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲱ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲲ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲳ"
+    },
+    {
+     "ayah": 2,
+     "kind": "end",
+     "text": "ﲴ"
+    }
+   ]
+  },
+  {
+   "page": 597,
+   "line": 1,
+   "fontFamily": "mushaf-qpc-v4-p597",
+   "words": [
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱁ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱂ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱃ"
+    },
+    {
+     "ayah": 3,
+     "kind": "end",
+     "text": "ﱄ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱅ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱆ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱇ"
+    },
+    {
+     "ayah": 4,
+     "kind": "end",
+     "text": "ﱈ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱉ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱊ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱋ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱌ"
+    },
+    {
+     "ayah": 5,
+     "kind": "end",
+     "text": "ﱍ"
+    }
+   ]
+  },
+  {
+   "page": 597,
+   "line": 2,
+   "fontFamily": "mushaf-qpc-v4-p597",
+   "words": [
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱎ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱏ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱐ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱑ"
+    },
+    {
+     "ayah": 6,
+     "kind": "end",
+     "text": "ﱒ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱓ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱔ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱕ"
+    },
+    {
+     "ayah": 7,
+     "kind": "end",
+     "text": "ﱖ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﱗ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﱘ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﱙ"
+    },
+    {
+     "ayah": 8,
+     "kind": "end",
+     "text": "ﱚ"
+    }
+   ]
+  }
+ ],
+ "ayahs": [
+  {
+   "ayah": 1,
+   "translation": "Have We not caused thy bosom to dilate,",
+   "fragments": [
+    {
+     "page": 596,
+     "line": 15
+    }
+   ]
+  },
+  {
+   "ayah": 2,
+   "translation": "And eased thee of the burden",
+   "fragments": [
+    {
+     "page": 596,
+     "line": 15
+    }
+   ]
+  },
+  {
+   "ayah": 3,
+   "translation": "Which weighed down thy back;",
+   "fragments": [
+    {
+     "page": 597,
+     "line": 1
+    }
+   ]
+  },
+  {
+   "ayah": 4,
+   "translation": "And exalted thy fame?",
+   "fragments": [
+    {
+     "page": 597,
+     "line": 1
+    }
+   ]
+  },
+  {
+   "ayah": 5,
+   "translation": "But lo! with hardship goeth ease,",
+   "fragments": [
+    {
+     "page": 597,
+     "line": 1
+    }
+   ]
+  },
+  {
+   "ayah": 6,
+   "translation": "Lo! with hardship goeth ease;",
+   "fragments": [
+    {
+     "page": 597,
+     "line": 2
+    }
+   ]
+  },
+  {
+   "ayah": 7,
+   "translation": "So when thou art relieved, still toil",
+   "fragments": [
+    {
+     "page": 597,
+     "line": 2
+    }
+   ]
+  },
+  {
+   "ayah": 8,
+   "translation": "And strive to please thy Lord.",
+   "fragments": [
+    {
+     "page": 597,
+     "line": 2
+    }
+   ]
+  }
+ ]
+}

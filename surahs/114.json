@@ -1,0 +1,240 @@
+{
+ "surah": 114,
+ "ayahCount": 6,
+ "translation": "pickthall",
+ "basmala": {
+  "text": "ﲪﲫﲮﲴ",
+  "fontFamily": "mushaf-surah-names-v4",
+  "fontFile": "surah_names.woff2"
+ },
+ "lines": [
+  {
+   "page": 604,
+   "line": 12,
+   "fontFamily": "mushaf-qpc-v4-p604",
+   "words": [
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱰ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱱ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱲ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱳ"
+    },
+    {
+     "ayah": 1,
+     "kind": "end",
+     "text": "ﱴ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱵ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱶ"
+    },
+    {
+     "ayah": 2,
+     "kind": "end",
+     "text": "ﱷ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱸ"
+    }
+   ]
+  },
+  {
+   "page": 604,
+   "line": 13,
+   "fontFamily": "mushaf-qpc-v4-p604",
+   "words": [
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱹ"
+    },
+    {
+     "ayah": 3,
+     "kind": "end",
+     "text": "ﱺ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱻ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱼ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱽ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱾ"
+    },
+    {
+     "ayah": 4,
+     "kind": "end",
+     "text": "ﱿ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲀ"
+    }
+   ]
+  },
+  {
+   "page": 604,
+   "line": 14,
+   "fontFamily": "mushaf-qpc-v4-p604",
+   "words": [
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲁ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲂ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲃ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲄ"
+    },
+    {
+     "ayah": 5,
+     "kind": "end",
+     "text": "ﲅ"
+    }
+   ]
+  },
+  {
+   "page": 604,
+   "line": 15,
+   "fontFamily": "mushaf-qpc-v4-p604",
+   "words": [
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﲆ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﲇ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﲈ"
+    },
+    {
+     "ayah": 6,
+     "kind": "end",
+     "text": "ﲉ"
+    }
+   ]
+  }
+ ],
+ "ayahs": [
+  {
+   "ayah": 1,
+   "translation": "Say: I seek refuge in the Lord of mankind,",
+   "fragments": [
+    {
+     "page": 604,
+     "line": 12
+    }
+   ]
+  },
+  {
+   "ayah": 2,
+   "translation": "The King of mankind,",
+   "fragments": [
+    {
+     "page": 604,
+     "line": 12
+    }
+   ]
+  },
+  {
+   "ayah": 3,
+   "translation": "The god of mankind,",
+   "fragments": [
+    {
+     "page": 604,
+     "line": 12
+    },
+    {
+     "page": 604,
+     "line": 13
+    }
+   ]
+  },
+  {
+   "ayah": 4,
+   "translation": "From the evil of the sneaking whisperer,",
+   "fragments": [
+    {
+     "page": 604,
+     "line": 13
+    }
+   ]
+  },
+  {
+   "ayah": 5,
+   "translation": "Who whispereth in the hearts of mankind,",
+   "fragments": [
+    {
+     "page": 604,
+     "line": 13
+    },
+    {
+     "page": 604,
+     "line": 14
+    }
+   ]
+  },
+  {
+   "ayah": 6,
+   "translation": "Of the jinn and of mankind.",
+   "fragments": [
+    {
+     "page": 604,
+     "line": 15
+    }
+   ]
+  }
+ ]
+}

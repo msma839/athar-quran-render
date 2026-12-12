@@ -1,0 +1,255 @@
+{
+ "surah": 109,
+ "ayahCount": 6,
+ "translation": "pickthall",
+ "basmala": {
+  "text": "ﲪﲫﲮﲴ",
+  "fontFamily": "mushaf-surah-names-v4",
+  "fontFile": "surah_names.woff2"
+ },
+ "lines": [
+  {
+   "page": 603,
+   "line": 3,
+   "fontFamily": "mushaf-qpc-v4-p603",
+   "words": [
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱁ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱂ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱃ"
+    },
+    {
+     "ayah": 1,
+     "kind": "end",
+     "text": "ﱄ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱅ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱆ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱇ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱈ"
+    },
+    {
+     "ayah": 2,
+     "kind": "end",
+     "text": "ﱉ"
+    }
+   ]
+  },
+  {
+   "page": 603,
+   "line": 4,
+   "fontFamily": "mushaf-qpc-v4-p603",
+   "words": [
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱊ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱋ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱌ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱍ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱎ"
+    },
+    {
+     "ayah": 3,
+     "kind": "end",
+     "text": "ﱏ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱐ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱑ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱒ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱓ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱔ"
+    },
+    {
+     "ayah": 4,
+     "kind": "end",
+     "text": "ﱕ"
+    }
+   ]
+  },
+  {
+   "page": 603,
+   "line": 5,
+   "fontFamily": "mushaf-qpc-v4-p603",
+   "words": [
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱖ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱗ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱘ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱙ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱚ"
+    },
+    {
+     "ayah": 5,
+     "kind": "end",
+     "text": "ﱛ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱜ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱝ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱞ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱟ"
+    },
+    {
+     "ayah": 6,
+     "kind": "end",
+     "text": "ﱠ"
+    }
+   ]
+  }
+ ],
+ "ayahs": [
+  {
+   "ayah": 1,
+   "translation": "Say: O disbelievers!",
+   "fragments": [
+    {
+     "page": 603,
+     "line": 3
+    }
+   ]
+  },
+  {
+   "ayah": 2,
+   "translation": "I worship not that which ye worship;",
+   "fragments": [
+    {
+     "page": 603,
+     "line": 3
+    }
+   ]
+  },
+  {
+   "ayah": 3,
+   "translation": "Nor worship ye that which I worship.",
+   "fragments": [
+    {
+     "page": 603,
+     "line": 4
+    }
+   ]
+  },
+  {
+   "ayah": 4,
+   "translation": "And I shall not worship that which ye worship.",
+   "fragments": [
+    {
+     "page": 603,
+     "line": 4
+    }
+   ]
+  },
+  {
+   "ayah": 5,
+   "translation": "Nor will ye worship that which I worship.",
+   "fragments": [
+    {
+     "page": 603,
+     "line": 5
+    }
+   ]
+  },
+  {
+   "ayah": 6,
+   "translation": "Unto you your religion, and unto me my religion.",
+   "fragments": [
+    {
+     "page": 603,
+     "line": 5
+    }
+   ]
+  }
+ ]
+}

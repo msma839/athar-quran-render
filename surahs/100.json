@@ -1,0 +1,422 @@
+{
+ "surah": 100,
+ "ayahCount": 11,
+ "translation": "pickthall",
+ "basmala": {
+  "text": "ﲪﲫﲮﲴ",
+  "fontFamily": "mushaf-surah-names-v4",
+  "fontFile": "surah_names.woff2"
+ },
+ "lines": [
+  {
+   "page": 599,
+   "line": 14,
+   "fontFamily": "mushaf-qpc-v4-p599",
+   "words": [
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲡ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲢ"
+    },
+    {
+     "ayah": 1,
+     "kind": "end",
+     "text": "ﲣ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲤ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲥ"
+    },
+    {
+     "ayah": 2,
+     "kind": "end",
+     "text": "ﲦ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲧ"
+    }
+   ]
+  },
+  {
+   "page": 599,
+   "line": 15,
+   "fontFamily": "mushaf-qpc-v4-p599",
+   "words": [
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲨ"
+    },
+    {
+     "ayah": 3,
+     "kind": "end",
+     "text": "ﲩ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲪ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲫ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲬ"
+    },
+    {
+     "ayah": 4,
+     "kind": "end",
+     "text": "ﲭ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲮ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲯ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲰ"
+    },
+    {
+     "ayah": 5,
+     "kind": "end",
+     "text": "ﲱ"
+    }
+   ]
+  },
+  {
+   "page": 600,
+   "line": 1,
+   "fontFamily": "mushaf-qpc-v4-p600",
+   "words": [
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱁ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱂ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱃ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱄ"
+    },
+    {
+     "ayah": 6,
+     "kind": "end",
+     "text": "ﱅ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱆ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱇ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱈ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱉ"
+    },
+    {
+     "ayah": 7,
+     "kind": "end",
+     "text": "ﱊ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﱋ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﱌ"
+    }
+   ]
+  },
+  {
+   "page": 600,
+   "line": 2,
+   "fontFamily": "mushaf-qpc-v4-p600",
+   "words": [
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﱍ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﱎ"
+    },
+    {
+     "ayah": 8,
+     "kind": "end",
+     "text": "ﱏ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﱐﱑ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﱒ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﱓ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﱔ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﱕ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﱖ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﱗ"
+    },
+    {
+     "ayah": 9,
+     "kind": "end",
+     "text": "ﱘ"
+    }
+   ]
+  },
+  {
+   "page": 600,
+   "line": 3,
+   "fontFamily": "mushaf-qpc-v4-p600",
+   "words": [
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﱙ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﱚ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﱛ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﱜ"
+    },
+    {
+     "ayah": 10,
+     "kind": "end",
+     "text": "ﱝ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﱞ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﱟ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﱠ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﱡ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﱢ"
+    },
+    {
+     "ayah": 11,
+     "kind": "end",
+     "text": "ﱣ"
+    }
+   ]
+  }
+ ],
+ "ayahs": [
+  {
+   "ayah": 1,
+   "translation": "By the snorting courses,",
+   "fragments": [
+    {
+     "page": 599,
+     "line": 14
+    }
+   ]
+  },
+  {
+   "ayah": 2,
+   "translation": "Striking sparks of fire",
+   "fragments": [
+    {
+     "page": 599,
+     "line": 14
+    }
+   ]
+  },
+  {
+   "ayah": 3,
+   "translation": "And scouring to the raid at dawn,",
+   "fragments": [
+    {
+     "page": 599,
+     "line": 14
+    },
+    {
+     "page": 599,
+     "line": 15
+    }
+   ]
+  },
+  {
+   "ayah": 4,
+   "translation": "Then, therewith, with their trail of dust,",
+   "fragments": [
+    {
+     "page": 599,
+     "line": 15
+    }
+   ]
+  },
+  {
+   "ayah": 5,
+   "translation": "Cleaving, as one, the centre (of the foe),",
+   "fragments": [
+    {
+     "page": 599,
+     "line": 15
+    }
+   ]
+  },
+  {
+   "ayah": 6,
+   "translation": "Lo! man is an ingrate unto his Lord",
+   "fragments": [
+    {
+     "page": 600,
+     "line": 1
+    }
+   ]
+  },
+  {
+   "ayah": 7,
+   "translation": "And lo! he is a witness unto that;",
+   "fragments": [
+    {
+     "page": 600,
+     "line": 1
+    }
+   ]
+  },
+  {
+   "ayah": 8,
+   "translation": "And lo! in the love of wealth he is violent.",
+   "fragments": [
+    {
+     "page": 600,
+     "line": 1
+    },
+    {
+     "page": 600,
+     "line": 2
+    }
+   ]
+  },
+  {
+   "ayah": 9,
+   "translation": "Knoweth he not that, when the contents of the graves are poured forth",
+   "fragments": [
+    {
+     "page": 600,
+     "line": 2
+    }
+   ]
+  },
+  {
+   "ayah": 10,
+   "translation": "And the secrets of the breasts are made known,",
+   "fragments": [
+    {
+     "page": 600,
+     "line": 3
+    }
+   ]
+  },
+  {
+   "ayah": 11,
+   "translation": "On that day will their Lord be perfectly informed concerning them.",
+   "fragments": [
+    {
+     "page": 600,
+     "line": 3
+    }
+   ]
+  }
+ ]
+}

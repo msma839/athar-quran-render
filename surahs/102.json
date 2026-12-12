@@ -1,0 +1,299 @@
+{
+ "surah": 102,
+ "ayahCount": 8,
+ "translation": "pickthall",
+ "basmala": {
+  "text": "ﲪﲫﲮﲴ",
+  "fontFamily": "mushaf-surah-names-v4",
+  "fontFile": "surah_names.woff2"
+ },
+ "lines": [
+  {
+   "page": 600,
+   "line": 13,
+   "fontFamily": "mushaf-qpc-v4-p600",
+   "words": [
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲓ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲔ"
+    },
+    {
+     "ayah": 1,
+     "kind": "end",
+     "text": "ﲕ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲖ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲗ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲘ"
+    },
+    {
+     "ayah": 2,
+     "kind": "end",
+     "text": "ﲙ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲚ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲛ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲜ"
+    },
+    {
+     "ayah": 3,
+     "kind": "end",
+     "text": "ﲝ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲞ"
+    }
+   ]
+  },
+  {
+   "page": 600,
+   "line": 14,
+   "fontFamily": "mushaf-qpc-v4-p600",
+   "words": [
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲟ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲠ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲡ"
+    },
+    {
+     "ayah": 4,
+     "kind": "end",
+     "text": "ﲢ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲣ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲤ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲥ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲦ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﲧ"
+    },
+    {
+     "ayah": 5,
+     "kind": "end",
+     "text": "ﲨ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﲩ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﲪ"
+    },
+    {
+     "ayah": 6,
+     "kind": "end",
+     "text": "ﲫ"
+    }
+   ]
+  },
+  {
+   "page": 600,
+   "line": 15,
+   "fontFamily": "mushaf-qpc-v4-p600",
+   "words": [
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﲬ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﲭ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﲮ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﲯ"
+    },
+    {
+     "ayah": 7,
+     "kind": "end",
+     "text": "ﲰ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲱ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲲ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲳ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲴ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲵ"
+    },
+    {
+     "ayah": 8,
+     "kind": "end",
+     "text": "ﲶ"
+    }
+   ]
+  }
+ ],
+ "ayahs": [
+  {
+   "ayah": 1,
+   "translation": "Rivalry in worldly increase distracteth you",
+   "fragments": [
+    {
+     "page": 600,
+     "line": 13
+    }
+   ]
+  },
+  {
+   "ayah": 2,
+   "translation": "Until ye come to the graves.",
+   "fragments": [
+    {
+     "page": 600,
+     "line": 13
+    }
+   ]
+  },
+  {
+   "ayah": 3,
+   "translation": "Nay, but ye will come to know!",
+   "fragments": [
+    {
+     "page": 600,
+     "line": 13
+    }
+   ]
+  },
+  {
+   "ayah": 4,
+   "translation": "Nay, but ye will come to know!",
+   "fragments": [
+    {
+     "page": 600,
+     "line": 13
+    },
+    {
+     "page": 600,
+     "line": 14
+    }
+   ]
+  },
+  {
+   "ayah": 5,
+   "translation": "Nay, would that ye knew (now) with a sure knowledge!",
+   "fragments": [
+    {
+     "page": 600,
+     "line": 14
+    }
+   ]
+  },
+  {
+   "ayah": 6,
+   "translation": "For ye will behold hell-fire.",
+   "fragments": [
+    {
+     "page": 600,
+     "line": 14
+    }
+   ]
+  },
+  {
+   "ayah": 7,
+   "translation": "Aye, ye will behold it with sure vision.",
+   "fragments": [
+    {
+     "page": 600,
+     "line": 15
+    }
+   ]
+  },
+  {
+   "ayah": 8,
+   "translation": "Then, on that day, ye will be asked concerning pleasure.",
+   "fragments": [
+    {
+     "page": 600,
+     "line": 15
+    }
+   ]
+  }
+ ]
+}

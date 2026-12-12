@@ -1,0 +1,631 @@
+{
+ "surah": 86,
+ "ayahCount": 17,
+ "translation": "pickthall",
+ "basmala": {
+  "text": "ﲪﲫﲮﲴ",
+  "fontFamily": "mushaf-surah-names-v4",
+  "fontFile": "surah_names.woff2"
+ },
+ "lines": [
+  {
+   "page": 591,
+   "line": 3,
+   "fontFamily": "mushaf-qpc-v4-p591",
+   "words": [
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱁ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱂ"
+    },
+    {
+     "ayah": 1,
+     "kind": "end",
+     "text": "ﱃ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱄ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱅ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱆ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱇ"
+    },
+    {
+     "ayah": 2,
+     "kind": "end",
+     "text": "ﱈ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱉ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱊ"
+    },
+    {
+     "ayah": 3,
+     "kind": "end",
+     "text": "ﱋ"
+    }
+   ]
+  },
+  {
+   "page": 591,
+   "line": 4,
+   "fontFamily": "mushaf-qpc-v4-p591",
+   "words": [
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱌ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱍ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱎ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱏ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱐ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱑ"
+    },
+    {
+     "ayah": 4,
+     "kind": "end",
+     "text": "ﱒ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱓ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱔ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱕ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱖ"
+    },
+    {
+     "ayah": 5,
+     "kind": "end",
+     "text": "ﱗ"
+    }
+   ]
+  },
+  {
+   "page": 591,
+   "line": 5,
+   "fontFamily": "mushaf-qpc-v4-p591",
+   "words": [
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱘ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱙ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱚ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱛ"
+    },
+    {
+     "ayah": 6,
+     "kind": "end",
+     "text": "ﱜ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱝ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱞ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱟ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱠ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱡ"
+    },
+    {
+     "ayah": 7,
+     "kind": "end",
+     "text": "ﱢ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﱣ"
+    }
+   ]
+  },
+  {
+   "page": 591,
+   "line": 6,
+   "fontFamily": "mushaf-qpc-v4-p591",
+   "words": [
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﱤ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﱥ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﱦ"
+    },
+    {
+     "ayah": 8,
+     "kind": "end",
+     "text": "ﱧ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﱨ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﱩ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﱪ"
+    },
+    {
+     "ayah": 9,
+     "kind": "end",
+     "text": "ﱫ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﱬ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﱭ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﱮ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﱯ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﱰ"
+    }
+   ]
+  },
+  {
+   "page": 591,
+   "line": 7,
+   "fontFamily": "mushaf-qpc-v4-p591",
+   "words": [
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﱱ"
+    },
+    {
+     "ayah": 10,
+     "kind": "end",
+     "text": "ﱲ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﱳ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﱴ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﱵ"
+    },
+    {
+     "ayah": 11,
+     "kind": "end",
+     "text": "ﱶ"
+    },
+    {
+     "ayah": 12,
+     "kind": "word",
+     "text": "ﱷ"
+    },
+    {
+     "ayah": 12,
+     "kind": "word",
+     "text": "ﱸ"
+    },
+    {
+     "ayah": 12,
+     "kind": "word",
+     "text": "ﱹ"
+    },
+    {
+     "ayah": 12,
+     "kind": "end",
+     "text": "ﱺ"
+    }
+   ]
+  },
+  {
+   "page": 591,
+   "line": 8,
+   "fontFamily": "mushaf-qpc-v4-p591",
+   "words": [
+    {
+     "ayah": 13,
+     "kind": "word",
+     "text": "ﱻ"
+    },
+    {
+     "ayah": 13,
+     "kind": "word",
+     "text": "ﱼ"
+    },
+    {
+     "ayah": 13,
+     "kind": "word",
+     "text": "ﱽ"
+    },
+    {
+     "ayah": 13,
+     "kind": "end",
+     "text": "ﱾ"
+    },
+    {
+     "ayah": 14,
+     "kind": "word",
+     "text": "ﱿ"
+    },
+    {
+     "ayah": 14,
+     "kind": "word",
+     "text": "ﲀ"
+    },
+    {
+     "ayah": 14,
+     "kind": "word",
+     "text": "ﲁ"
+    },
+    {
+     "ayah": 14,
+     "kind": "end",
+     "text": "ﲂ"
+    },
+    {
+     "ayah": 15,
+     "kind": "word",
+     "text": "ﲃ"
+    },
+    {
+     "ayah": 15,
+     "kind": "word",
+     "text": "ﲄ"
+    },
+    {
+     "ayah": 15,
+     "kind": "word",
+     "text": "ﲅ"
+    },
+    {
+     "ayah": 15,
+     "kind": "end",
+     "text": "ﲆ"
+    }
+   ]
+  },
+  {
+   "page": 591,
+   "line": 9,
+   "fontFamily": "mushaf-qpc-v4-p591",
+   "words": [
+    {
+     "ayah": 16,
+     "kind": "word",
+     "text": "ﲇ"
+    },
+    {
+     "ayah": 16,
+     "kind": "word",
+     "text": "ﲈ"
+    },
+    {
+     "ayah": 16,
+     "kind": "end",
+     "text": "ﲉ"
+    },
+    {
+     "ayah": 17,
+     "kind": "word",
+     "text": "ﲊ"
+    },
+    {
+     "ayah": 17,
+     "kind": "word",
+     "text": "ﲋ"
+    },
+    {
+     "ayah": 17,
+     "kind": "word",
+     "text": "ﲌ"
+    },
+    {
+     "ayah": 17,
+     "kind": "word",
+     "text": "ﲍ"
+    },
+    {
+     "ayah": 17,
+     "kind": "end",
+     "text": "ﲎ"
+    }
+   ]
+  }
+ ],
+ "ayahs": [
+  {
+   "ayah": 1,
+   "translation": "By the heaven and the Morning Star",
+   "fragments": [
+    {
+     "page": 591,
+     "line": 3
+    }
+   ]
+  },
+  {
+   "ayah": 2,
+   "translation": "- Ah, what will tell thee what the Morning Star is!",
+   "fragments": [
+    {
+     "page": 591,
+     "line": 3
+    }
+   ]
+  },
+  {
+   "ayah": 3,
+   "translation": "- The piercing Star!",
+   "fragments": [
+    {
+     "page": 591,
+     "line": 3
+    }
+   ]
+  },
+  {
+   "ayah": 4,
+   "translation": "No human soul but hath a guardian over it.",
+   "fragments": [
+    {
+     "page": 591,
+     "line": 4
+    }
+   ]
+  },
+  {
+   "ayah": 5,
+   "translation": "So let man consider from what he is created.",
+   "fragments": [
+    {
+     "page": 591,
+     "line": 4
+    }
+   ]
+  },
+  {
+   "ayah": 6,
+   "translation": "He is created from a gushing fluid",
+   "fragments": [
+    {
+     "page": 591,
+     "line": 5
+    }
+   ]
+  },
+  {
+   "ayah": 7,
+   "translation": "That issued from between the loins and ribs.",
+   "fragments": [
+    {
+     "page": 591,
+     "line": 5
+    }
+   ]
+  },
+  {
+   "ayah": 8,
+   "translation": "Lo! He verily is Able to return him (unto life)",
+   "fragments": [
+    {
+     "page": 591,
+     "line": 5
+    },
+    {
+     "page": 591,
+     "line": 6
+    }
+   ]
+  },
+  {
+   "ayah": 9,
+   "translation": "On the day when hidden thoughts shall be searched out.",
+   "fragments": [
+    {
+     "page": 591,
+     "line": 6
+    }
+   ]
+  },
+  {
+   "ayah": 10,
+   "translation": "Then will he have no might nor any helper.",
+   "fragments": [
+    {
+     "page": 591,
+     "line": 6
+    },
+    {
+     "page": 591,
+     "line": 7
+    }
+   ]
+  },
+  {
+   "ayah": 11,
+   "translation": "By the heaven which giveth the returning rain,",
+   "fragments": [
+    {
+     "page": 591,
+     "line": 7
+    }
+   ]
+  },
+  {
+   "ayah": 12,
+   "translation": "And the earth which splitteth (with the growth of trees and plants)",
+   "fragments": [
+    {
+     "page": 591,
+     "line": 7
+    }
+   ]
+  },
+  {
+   "ayah": 13,
+   "translation": "Lo! this (Qur'an) is a conclusive word,",
+   "fragments": [
+    {
+     "page": 591,
+     "line": 8
+    }
+   ]
+  },
+  {
+   "ayah": 14,
+   "translation": "It is no pleasantry.",
+   "fragments": [
+    {
+     "page": 591,
+     "line": 8
+    }
+   ]
+  },
+  {
+   "ayah": 15,
+   "translation": "Lo! they plot a plot (against thee, O Muhammad)",
+   "fragments": [
+    {
+     "page": 591,
+     "line": 8
+    }
+   ]
+  },
+  {
+   "ayah": 16,
+   "translation": "And I plot a plot (against them).",
+   "fragments": [
+    {
+     "page": 591,
+     "line": 9
+    }
+   ]
+  },
+  {
+   "ayah": 17,
+   "translation": "So give a respite to the disbelievers. Deal thou gently with them for a while.",
+   "fragments": [
+    {
+     "page": 591,
+     "line": 9
+    }
+   ]
+  }
+ ]
+}

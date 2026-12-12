@@ -1,0 +1,54 @@
+{
+ "video": "surah-113-16x9.mp4",
+ "cards": 6,
+ "offset_min": -0.11,
+ "offset_max": -0.05,
+ "median": -0.06,
+ "opening_card_at": 0.27,
+ "problems": [],
+ "passed": true,
+ "rows": [
+  {
+   "card": "basmala",
+   "card_start": 0.27,
+   "audio_onset": 0.32,
+   "offset": -0.05,
+   "duration": 7.21
+  },
+  {
+   "card": "ayah 1",
+   "card_start": 7.48,
+   "audio_onset": 7.59,
+   "offset": -0.11,
+   "duration": 4.3
+  },
+  {
+   "card": "ayah 2",
+   "card_start": 11.78,
+   "audio_onset": 11.84,
+   "offset": -0.06,
+   "duration": 3.94
+  },
+  {
+   "card": "ayah 3",
+   "card_start": 15.72,
+   "audio_onset": 15.8,
+   "offset": -0.08,
+   "duration": 6.02
+  },
+  {
+   "card": "ayah 4",
+   "card_start": 21.74,
+   "audio_onset": 21.82,
+   "offset": -0.08,
+   "duration": 7.02
+  },
+  {
+   "card": "ayah 5",
+   "card_start": 28.76,
+   "audio_onset": 28.82,
+   "offset": -0.06,
+   "duration": 6.43
+  }
+ ]
+}

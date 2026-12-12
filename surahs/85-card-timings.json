@@ -1,0 +1,215 @@
+{
+ "surah": 85,
+ "fps": 30,
+ "size": "16x9",
+ "lead": 0.1,
+ "cards": [
+  {
+   "order": 1,
+   "card": "basmala",
+   "card_start": 0.56,
+   "card_end": 6.413,
+   "card_duration": 5.853,
+   "audio_onset": 0.66,
+   "offset": -0.1
+  },
+  {
+   "order": 2,
+   "card": "ayah 1",
+   "card_start": 6.413,
+   "card_end": 12.649,
+   "card_duration": 6.236,
+   "audio_onset": 6.513,
+   "offset": -0.1
+  },
+  {
+   "order": 3,
+   "card": "ayah 2",
+   "card_start": 12.649,
+   "card_end": 16.599,
+   "card_duration": 3.95,
+   "audio_onset": 12.749,
+   "offset": -0.1
+  },
+  {
+   "order": 4,
+   "card": "ayah 3",
+   "card_start": 16.599,
+   "card_end": 22.524,
+   "card_duration": 5.925,
+   "audio_onset": 16.699,
+   "offset": -0.1
+  },
+  {
+   "order": 5,
+   "card": "ayah 4",
+   "card_start": 22.524,
+   "card_end": 27.381,
+   "card_duration": 4.857,
+   "audio_onset": 22.624,
+   "offset": -0.1
+  },
+  {
+   "order": 6,
+   "card": "ayah 5",
+   "card_start": 27.381,
+   "card_end": 32.745,
+   "card_duration": 5.364,
+   "audio_onset": 27.481,
+   "offset": -0.1
+  },
+  {
+   "order": 7,
+   "card": "ayah 6",
+   "card_start": 32.745,
+   "card_end": 37.415,
+   "card_duration": 4.67,
+   "audio_onset": 32.845,
+   "offset": -0.1
+  },
+  {
+   "order": 8,
+   "card": "ayah 7",
+   "card_start": 37.415,
+   "card_end": 46.233,
+   "card_duration": 8.818,
+   "audio_onset": 37.515,
+   "offset": -0.1
+  },
+  {
+   "order": 9,
+   "card": "ayah 8",
+   "card_start": 46.233,
+   "card_end": 59.075,
+   "card_duration": 12.842,
+   "audio_onset": 46.333,
+   "offset": -0.1
+  },
+  {
+   "order": 10,
+   "card": "ayah 9",
+   "card_start": 59.075,
+   "card_end": 72.55,
+   "card_duration": 13.475,
+   "audio_onset": 59.175,
+   "offset": -0.1
+  },
+  {
+   "order": 11,
+   "card": "ayah 10",
+   "card_start": 72.55,
+   "card_end": 91.369,
+   "card_duration": 18.819,
+   "audio_onset": 72.65,
+   "offset": -0.1
+  },
+  {
+   "order": 12,
+   "card": "ayah 11",
+   "card_start": 91.369,
+   "card_end": 111.016,
+   "card_duration": 19.647,
+   "audio_onset": 91.469,
+   "offset": -0.1
+  },
+  {
+   "order": 13,
+   "card": "ayah 12",
+   "card_start": 111.016,
+   "card_end": 116.493,
+   "card_duration": 5.477,
+   "audio_onset": 111.116,
+   "offset": -0.1
+  },
+  {
+   "order": 14,
+   "card": "ayah 13",
+   "card_start": 116.493,
+   "card_end": 122.975,
+   "card_duration": 6.482,
+   "audio_onset": 116.593,
+   "offset": -0.1
+  },
+  {
+   "order": 15,
+   "card": "ayah 14",
+   "card_start": 122.975,
+   "card_end": 127.713,
+   "card_duration": 4.738,
+   "audio_onset": 123.075,
+   "offset": -0.1
+  },
+  {
+   "order": 16,
+   "card": "ayah 15",
+   "card_start": 127.713,
+   "card_end": 132.173,
+   "card_duration": 4.46,
+   "audio_onset": 127.813,
+   "offset": -0.1
+  },
+  {
+   "order": 17,
+   "card": "ayah 16",
+   "card_start": 132.173,
+   "card_end": 137.657,
+   "card_duration": 5.484,
+   "audio_onset": 132.273,
+   "offset": -0.1
+  },
+  {
+   "order": 18,
+   "card": "ayah 17",
+   "card_start": 137.657,
+   "card_end": 143.414,
+   "card_duration": 5.757,
+   "audio_onset": 137.757,
+   "offset": -0.1
+  },
+  {
+   "order": 19,
+   "card": "ayah 18",
+   "card_start": 143.414,
+   "card_end": 147.535,
+   "card_duration": 4.121,
+   "audio_onset": 143.514,
+   "offset": -0.1
+  },
+  {
+   "order": 20,
+   "card": "ayah 19",
+   "card_start": 147.535,
+   "card_end": 154.224,
+   "card_duration": 6.689,
+   "audio_onset": 147.635,
+   "offset": -0.1
+  },
+  {
+   "order": 21,
+   "card": "ayah 20",
+   "card_start": 154.224,
+   "card_end": 162.77,
+   "card_duration": 8.546,
+   "audio_onset": 154.324,
+   "offset": -0.1
+  },
+  {
+   "order": 22,
+   "card": "ayah 21",
+   "card_start": 162.77,
+   "card_end": 168.551,
+   "card_duration": 5.781,
+   "audio_onset": 162.87,
+   "offset": -0.1
+  },
+  {
+   "order": 23,
+   "card": "ayah 22",
+   "card_start": 168.551,
+   "card_end": 174.576,
+   "card_duration": 6.025,
+   "audio_onset": 168.651,
+   "offset": -0.1
+  }
+ ]
+}

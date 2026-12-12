@@ -1,0 +1,332 @@
+{
+ "surah": 95,
+ "ayahCount": 8,
+ "translation": "pickthall",
+ "basmala": {
+  "text": "ﲪﲫﲮﲴ",
+  "fontFamily": "mushaf-surah-names-v4",
+  "fontFile": "surah_names.woff2"
+ },
+ "lines": [
+  {
+   "page": 597,
+   "line": 5,
+   "fontFamily": "mushaf-qpc-v4-p597",
+   "words": [
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱛ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﱜ"
+    },
+    {
+     "ayah": 1,
+     "kind": "end",
+     "text": "ﱝ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱞ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﱟ"
+    },
+    {
+     "ayah": 2,
+     "kind": "end",
+     "text": "ﱠ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱡ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱢ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﱣ"
+    },
+    {
+     "ayah": 3,
+     "kind": "end",
+     "text": "ﱤ"
+    }
+   ]
+  },
+  {
+   "page": 597,
+   "line": 6,
+   "fontFamily": "mushaf-qpc-v4-p597",
+   "words": [
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱥ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱦ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱧ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱨ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱩ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﱪ"
+    },
+    {
+     "ayah": 4,
+     "kind": "end",
+     "text": "ﱫ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱬ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱭ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱮ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱯ"
+    },
+    {
+     "ayah": 5,
+     "kind": "end",
+     "text": "ﱰ"
+    }
+   ]
+  },
+  {
+   "page": 597,
+   "line": 7,
+   "fontFamily": "mushaf-qpc-v4-p597",
+   "words": [
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱱ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱲ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱳ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱴ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱵ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱶ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱷ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱸ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱹ"
+    },
+    {
+     "ayah": 6,
+     "kind": "end",
+     "text": "ﱺ"
+    }
+   ]
+  },
+  {
+   "page": 597,
+   "line": 8,
+   "fontFamily": "mushaf-qpc-v4-p597",
+   "words": [
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱻ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱼ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱽ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱾ"
+    },
+    {
+     "ayah": 7,
+     "kind": "end",
+     "text": "ﱿ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲀ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲁ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲂ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲃ"
+    },
+    {
+     "ayah": 8,
+     "kind": "end",
+     "text": "ﲄ"
+    }
+   ]
+  }
+ ],
+ "ayahs": [
+  {
+   "ayah": 1,
+   "translation": "By the fig and the olive,",
+   "fragments": [
+    {
+     "page": 597,
+     "line": 5
+    }
+   ]
+  },
+  {
+   "ayah": 2,
+   "translation": "By Mount Sinai,",
+   "fragments": [
+    {
+     "page": 597,
+     "line": 5
+    }
+   ]
+  },
+  {
+   "ayah": 3,
+   "translation": "And by this land made safe;",
+   "fragments": [
+    {
+     "page": 597,
+     "line": 5
+    }
+   ]
+  },
+  {
+   "ayah": 4,
+   "translation": "Surely We created man of the best stature",
+   "fragments": [
+    {
+     "page": 597,
+     "line": 6
+    }
+   ]
+  },
+  {
+   "ayah": 5,
+   "translation": "Then we reduced him to the lowest of the low,",
+   "fragments": [
+    {
+     "page": 597,
+     "line": 6
+    }
+   ]
+  },
+  {
+   "ayah": 6,
+   "translation": "Save those who believe and do good works, and theirs is a reward unfailing.",
+   "fragments": [
+    {
+     "page": 597,
+     "line": 7
+    }
+   ]
+  },
+  {
+   "ayah": 7,
+   "translation": "So who henceforth will give the lie to thee about the judgment?",
+   "fragments": [
+    {
+     "page": 597,
+     "line": 8
+    }
+   ]
+  },
+  {
+   "ayah": 8,
+   "translation": "Is not Allah the most conclusive of all judges?",
+   "fragments": [
+    {
+     "page": 597,
+     "line": 8
+    }
+   ]
+  }
+ ]
+}
