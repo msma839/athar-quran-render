@@ -63,6 +63,19 @@ jobs:
           run-id: ${{ inputs.run_id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: captions (sidecar .vtt + soft subtitle track)
+        env:
+          SURAH: ${{ matrix.surah }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -euo pipefail
+          python3 bin/make_captions.py --surah "$SURAH" \
+            --video "art/out/surah-$SURAH-$SIZE.mp4" \
+            --data "art/work/surah-$SURAH/data.json" \
+            --timeline "art/work/surah-$SURAH/timeline.json" \
+            --out-video "art/out/surah-$SURAH-$SIZE-cc.mp4" \
+            --out-vtt "art/out/athar-juz-amma-$SURAH.vtt"
+
       - name: upload to Cloudflare R2
         id: r2
         continue-on-error: true
@@ -77,7 +90,8 @@ jobs:
         run: |
           set -euo pipefail
           OUT=$(python3 bin/upload_r2.py --surah "$SURAH" --size "$SIZE" \
-            --video "art/out/surah-$SURAH-$SIZE.mp4" \
+            --video "art/out/surah-$SURAH-$SIZE-cc.mp4" \
+            --vtt "art/out/athar-juz-amma-$SURAH.vtt" \
             --verify "art/out/verify-$SURAH.json" \
             --timeline "art/work/surah-$SURAH/timeline.json")
           echo "### سورة $SURAH — $OUT" >> "$GITHUB_STEP_SUMMARY"

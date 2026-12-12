@@ -103,6 +103,19 @@ jobs:
             --logo assets/logo-badge.png --size "$SIZE" \
             --json "out/verify-$SURAH.json"
 
+      - name: captions (sidecar .vtt + soft subtitle track)
+        env:
+          SURAH: ${{ matrix.surah }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -euo pipefail
+          python3 bin/make_captions.py --surah "$SURAH" \
+            --video "out/surah-$SURAH-$SIZE.mp4" \
+            --data "work/surah-$SURAH/data.json" \
+            --timeline "work/surah-$SURAH/timeline.json" \
+            --out-video "out/surah-$SURAH-$SIZE-cc.mp4" \
+            --out-vtt "out/athar-juz-amma-$SURAH.vtt"
+
       - name: python deps for upload
         run: python3 -m pip install --quiet --disable-pip-version-check boto3
 
@@ -120,7 +133,8 @@ jobs:
         run: |
           set -euo pipefail
           OUT=$(python3 bin/upload_r2.py --surah "$SURAH" --size "$SIZE" \
-            --video "out/surah-$SURAH-$SIZE.mp4" \
+            --video "out/surah-$SURAH-$SIZE-cc.mp4" \
+            --vtt "out/athar-juz-amma-$SURAH.vtt" \
             --verify "out/verify-$SURAH.json" \
             --timeline "work/surah-$SURAH/timeline.json")
           echo "### سورة $SURAH — $OUT" >> "$GITHUB_STEP_SUMMARY"
@@ -136,7 +150,8 @@ jobs:
         with:
           name: surah-${{ matrix.surah }}-${{ inputs.size }}
           path: |
-            out/surah-${{ matrix.surah }}-${{ inputs.size }}.mp4
+            out/surah-${{ matrix.surah }}-${{ inputs.size }}-cc.mp4
+            out/athar-juz-amma-${{ matrix.surah }}.vtt
             out/verify-${{ matrix.surah }}.json
             work/surah-${{ matrix.surah }}/data.json
             work/surah-${{ matrix.surah }}/timeline.json

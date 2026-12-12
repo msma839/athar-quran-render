@@ -20,6 +20,7 @@ def main():
     ap.add_argument('--video', required=True)
     ap.add_argument('--verify', default='')
     ap.add_argument('--timeline', default='')
+    ap.add_argument('--vtt', default='')
     ap.add_argument('--size', default='16x9')
     ap.add_argument('--prefix', default='')
     args = ap.parse_args()
@@ -66,6 +67,9 @@ def main():
     if args.timeline and os.path.exists(args.timeline):
         plan.append((args.timeline, 'athar-juz-amma-%03d.timeline.json' % args.surah,
                      'application/json'))
+    if args.vtt and os.path.exists(args.vtt):
+        plan.append((args.vtt, 'athar-juz-amma-%03d.vtt' % args.surah,
+                     'text/vtt; charset=utf-8'))
 
     urls = []
     for path, name, ctype in plan:
