@@ -166,13 +166,19 @@ def main():
             if not frame_at(args.video, t, fp):
                 continue
             arr = np.array(Image.open(fp).convert('RGB'))
-            bright = (arr.astype(np.uint8).max(axis=2) > 150)
+            mx = arr.astype(np.uint8).max(axis=2)
             worst, detail = 1.0, []
             for a, b in segs:
-                want = int(ink[a:b + 1].sum())
+                band = ink[a:b + 1]
+                want = int(band.sum())
                 if want <= 300:
                     continue
-                got = int(bright[a:b + 1].sum())
+                # the gold reciter line is dimmer than the cream mushaf line, and
+                # video encoding softens thin strokes: judge each block against its
+                # own brightness instead of one fixed cut-off for all three.
+                vals = ca[a:b + 1, :, :3].max(axis=2)[band]
+                thr = max(120.0, 0.62 * float(np.median(vals)))
+                got = int((mx[a:b + 1] > thr)[band].sum())
                 r = got / float(want)
                 detail.append((a, b, got, want))
                 worst = min(worst, r)
