@@ -253,12 +253,17 @@ else
     --out "$WORK/timeline.json"
 fi
 
-# a saved timeline may predate basmala support: give the basmala its window too.
-# (only for one continuous recording — per-ayah everyayah files carry no basmala)
-if [ "$BASMALA" -eq 1 ] && [ -n "$AUDIO_URL" ] && [ -z "$SURAH_FILE" ]; then
-  python3 bin/basmala.py --audio "$WORK/audio.wav" --timeline "$WORK/timeline.json" \
-    --surah "$SURAH" --out "$WORK/timeline.json" --json "$WORK/basmala-report.json" \
-    | python3 -c 'import json,sys; r=json.load(sys.stdin); print("    basmala:", r.get("basmala") or r.get("skipped") or r.get("error"))'
+# One continuous recording: anchor every card boundary to a silence the reciter
+# actually makes, and give the basmala the window its own recitation fills. A
+# stored or previously aligned timeline is only a starting point — a boundary
+# that lands inside a word (or inside the basmala) makes every later card lead
+# the voice, which is exactly what shipped once.
+if [ -n "$AUDIO_URL" ] && [ -z "$SURAH_FILE" ]; then
+  echo "==> [3b/5] re-anchor the timeline on the recitation's real silences"
+  cp "$WORK/timeline.json" "$WORK/timeline-unaligned.json" 2>/dev/null || true
+  python3 bin/reanchor.py --audio "$WORK/audio.wav" --data "$WORK/data.json" \
+    --out "$WORK/timeline.json" --json "$WORK/reanchor-report.json" || \
+    die "re-anchoring the timeline failed — the cards would not follow the voice"
 fi
 
 # --- 4. ayah cards ---------------------------------------------------------
