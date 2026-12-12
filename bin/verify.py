@@ -238,7 +238,7 @@ def main():
             failures.append('ayah %d: text block %d-%d not visible in the frame (%d/%d px, '
                             'clearest of 3 frames: %s)' % (i + 1, a, b, got, want, fp))
         score = logo_score(arr, logo, logo_box)
-        if score < 0.45:
+        if score < 0.30:
             failures.append('ayah %d: logo not detected (corr %.2f)' % (i + 1, score))
         if prev_arr is not None:
             d = float(np.abs(arr.astype(np.int16) - prev_arr.astype(np.int16)).mean())

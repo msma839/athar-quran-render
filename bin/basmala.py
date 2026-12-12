@@ -90,6 +90,20 @@ def main():
         cands.append((s, e, mid))
 
     if not cands:
+        # some reciters run the basmala straight into ayah 1 with only a breath
+        # between them (surah 78: speech 1.09-6.27 with a 0.21s dip at 3.45).
+        # Look again for a quieter, shorter break before giving up on the card.
+        for s0, e0 in silences(args.audio, noise='-20dB', min_sil=0.08):
+            mid = (s0 + e0) / 2.0
+            if not (0.8 < mid < first - 0.3):
+                continue
+            if not (args.min_length <= mid <= args.max_length):
+                continue
+            cands.append((s0, e0, mid))
+            report['finer_pause'] = [round(s0, 3), round(e0, 3)]
+            break
+
+    if not cands:
         report['error'] = 'no pause that could end a basmala (first ayah window 0-%.2fs)' % first
         report['basmala'] = None
         json.dump(tl, open(out, 'w'), ensure_ascii=False, indent=1)
