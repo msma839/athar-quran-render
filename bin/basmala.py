@@ -89,42 +89,50 @@ def main():
             continue
         cands.append((s, e, mid))
 
-    if not cands:
-        # some reciters run the basmala straight into ayah 1 with only a breath
-        # between them (surah 78: speech 1.09-6.27 with a 0.21s dip at 3.45).
-        # Look again for a quieter, shorter break before giving up on the card.
-        for s0, e0 in silences(args.audio, noise='-20dB', min_sil=0.08):
-            mid = (s0 + e0) / 2.0
-            if not (0.8 < mid < first - 0.3):
+    # Some reciters run the basmala straight into ayah 1 with only a breath
+    # between them (surah 78: speech 1.09-6.27 with a 0.21s dip at 3.45, while
+    # the only full stop is at 6.79 — the pause AFTER ayah 1). So collect pauses
+    # at the normal threshold and at a quieter one, and take the earliest that
+    # still leaves ayah 1 a real window.
+    for noise, min_sil in (('-30dB', args.min_pause), ('-20dB', 0.08)):
+        for s0, e0 in silences(args.audio, noise=noise, min_sil=min_sil):
+            mid0 = (s0 + e0) / 2.0
+            if e0 - s0 < min_sil:
                 continue
-            if not (args.min_length <= mid <= args.max_length):
+            if not (0.8 < mid0 < first - 0.3):
                 continue
-            cands.append((s0, e0, mid))
-            report['finer_pause'] = [round(s0, 3), round(e0, 3)]
+            if not (args.min_length <= mid0 <= args.max_length):
+                continue
+            if all(abs(mid0 - c[2]) > 0.05 for c in cands):
+                cands.append((s0, e0, mid0, noise))
+    cands.sort(key=lambda c: c[2])
+
+    pick = None
+    for s0, e0, mid0, noise in cands:
+        if first - mid0 >= args.min_ayah_window:
+            pick = (s0, e0, mid0, noise)
             break
 
-    if not cands:
-        report['error'] = 'no pause that could end a basmala (first ayah window 0-%.2fs)' % first
-        report['basmala'] = None
-        json.dump(tl, open(out, 'w'), ensure_ascii=False, indent=1)
-        print(json.dumps(report, ensure_ascii=False, indent=1))
-        sys.exit(0)
-
-    # the earliest qualifying pause: the basmala is the first thing recited.
-    # A cut that would leave ayah 1 under a second is a mis-pick, not a basmala.
-    s, e, mid = cands[0]
-    if first - mid < 1.0:
-        report['error'] = ('the only pause that could end a basmala leaves ayah 1 %.2fs '
-                           '(cut %.2f, first cut %.2f) — the timeline itself needs re-cutting'
-                           % (first - mid, mid, first))
+    if pick is None:
+        if cands:
+            s0, e0, mid0, noise = cands[0]
+            report['error'] = ('the only pause that could end a basmala leaves ayah 1 %.2fs '
+                               '(cut %.2f, first cut %.2f) — the timeline itself needs re-cutting'
+                               % (first - mid0, mid0, first))
+        else:
+            report['error'] = ('no pause that could end a basmala (first ayah window 0-%.2fs)'
+                               % first)
         report['basmala'] = None
         json.dump(tl, open(out, 'w'), ensure_ascii=False, indent=1)
         print(json.dumps(report, ensure_ascii=False, indent=1))
         return
+
+    s, e, mid, noise = pick
     cut = round(mid, 3)
     tl['basmala'] = [0.0, cut]
     tl['bounds'] = [cut] + [round(b, 3) for b in bounds[1:]]
-    tl['basmala_method'] = 'first pause after the opening (silence %.2f-%.2f)' % (s, e)
+    tl['basmala_method'] = ('first pause after the opening (silence %.2f-%.2f at %s)'
+                            % (s, e, noise))
     json.dump(tl, open(out, 'w'), ensure_ascii=False, indent=1)
 
     report.update({
