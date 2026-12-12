@@ -74,8 +74,26 @@ def main():
 
     bounds = tl['bounds']
     first = bounds[1]
+    sils = silences(args.audio)
+
+    # A timeline built against a per-ayah reference already puts ayah 1 at the
+    # pause that ends the basmala: there the window exists and only needs naming.
+    for s, e in sils:
+        if e - s < args.min_pause:
+            continue
+        if s - 0.35 <= first <= e + 0.35 and args.min_length <= first <= args.max_length:
+            tl['basmala'] = [0.0, round(first, 3)]
+            tl['basmala_method'] = ('ayah 1 already starts at the pause %.2f-%.2f that '
+                                    'ends the basmala' % (s, e))
+            json.dump(tl, open(out, 'w'), ensure_ascii=False, indent=1)
+            report.update({'basmala': tl['basmala'], 'pause': [round(s, 3), round(e, 3)],
+                           'first_ayah_window': [first, bounds[2]],
+                           'note': 'window existed; nothing moved'})
+            print(json.dumps(report, ensure_ascii=False, indent=1))
+            return
+
     cands = []
-    for s, e in silences(args.audio):
+    for s, e in sils:
         mid = (s + e) / 2.0
         if e - s < args.min_pause:
             continue
