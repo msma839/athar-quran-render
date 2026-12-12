@@ -74,15 +74,27 @@ def parse_args():
     p.add_argument('--surah-names-font', default='assets/fonts/surah_names.woff2',
                    help='QUL surah-name font (the basmala glyph lives in it)')
     p.add_argument('--mushaf-size', type=int, default=0)
+    p.add_argument('--tajweed-palette', type=int, default=1,
+                   help='CPAL palette for the colour fonts: 0 = black ink for white '
+                        'paper, 1 = light ink for a dark screen (default 1)')
+    p.add_argument('--tajweed', action='store_true',
+                   help='draw the mushaf lines from the KFGQPC V4 colour page fonts '
+                        '(COLR/CPAL tajweed marks) instead of one flat colour')
     p.add_argument('--word-gap', type=float, default=0.08,
                    help='space between words as a fraction of the font size')
     p.add_argument('--work', default='')
     return p.parse_args()
 
 
-def page_font(font_dir, page, cache_dir):
-    """Convert the page's woff2 to a TTF once, then reuse it."""
-    ttf = os.path.join(cache_dir, 'p%d.ttf' % page)
+def page_font(font_dir, page, cache_dir, tag='', palette=None):
+    """Convert the page's woff2 to a TTF once, then reuse it.
+
+    The colour page fonts carry six CPAL palettes: 0 is the printed-page one
+    (black ink, meant for white paper), 1 is the light-ink one for dark screens.
+    FreeType always paints palette 0, so when a different palette is asked for
+    it is moved to the front before the font is written out.
+    """
+    ttf = os.path.join(cache_dir, 'p%d%s.ttf' % (page, tag))
     if os.path.exists(ttf):
         return ttf
     src = os.path.join(font_dir, 'p%d.woff2' % page)
@@ -92,6 +104,11 @@ def page_font(font_dir, page, cache_dir):
 
     f = TTFont(src)
     f.flavor = None
+    if palette and 'CPAL' in f:
+        cpal = f['CPAL']
+        pals = cpal.palettes
+        if 0 <= palette < len(pals):
+            cpal.palettes = [pals[palette]] + [q for i, q in enumerate(pals) if i != palette]
     f.save(ttf)
     return ttf
 
@@ -136,7 +153,7 @@ def gradient(size, stops):
 
 
 
-def word_line_image(words, font, fill, gap):
+def word_line_image(words, font, fill, gap, colour=False, kinds=None):
     """One mushaf line drawn word by word, right to left, with a real gap.
 
     The QPC-V4 word glyphs carry an advance that is equal to (often a little
@@ -159,15 +176,28 @@ def word_line_image(words, font, fill, gap):
     img = Image.new('RGBA', (int(total + abs(left) + 40), int(bot - top + 40)), (0, 0, 0, 0))
     d = ImageDraw.Draw(img)
     x = 20.0 - left
-    for w, adv, _bb in reversed(items):
-        d.text((x, 20 - top), w, font=font, fill=fill)
+    for i in reversed(range(len(items))):
+        w, adv, _bb = items[i]
+        # the ayah-end medallion keeps the flat ink colour: its own palette fill
+        # is dark, which would swallow the number inside it on a dark frame.
+        use_colour = colour and (kinds is None or kinds[i] == 'word')
+        if use_colour:
+            # a COLR font carries its own colours (tajweed marks); a fill would
+            # flatten every layer to one colour, so composite the glyph's own
+            # RGBA mask instead of drawing it.
+            m, off = font.getmask2(w, mode='RGBA')
+            layer = Image.Image()._new(m).convert('RGBA')
+            img.alpha_composite(layer, (int(x + off[0]), int(20 - top + off[1])))
+        else:
+            d.text((x, 20 - top), w, font=font, fill=fill)
         x += adv + gap
     return img, int(bot - top)
 
 
-def draw_word_line(base, shadow, words, font, cx, top, fill, gap, blur, offset):
+def draw_word_line(base, shadow, words, font, cx, top, fill, gap, blur, offset, colour=False,
+                   kinds=None):
     """Draw a word-by-word mushaf line centred on cx, with the usual drop shadow."""
-    img, h = word_line_image(words, font, fill, gap)
+    img, h = word_line_image(words, font, fill, gap, colour=colour, kinds=kinds)
     if img is None:
         return 0
     x = int(round(cx - img.width / 2.0))
@@ -329,14 +359,15 @@ def render_card(entry, lines_by_id, args, size_key, fonts, out_path):
     for frag in entry['fragments']:
         key = '%d:%d' % (frag['page'], frag['line'])
         line = lines_by_id[key]
-        words = [wd['text'] for wd in line['words'] if wd['ayah'] == entry['ayah']]
-        if words:
-            frags.append((frag['page'], words))
+        wds = [wd for wd in line['words'] if wd['ayah'] == entry['ayah']]
+        if wds:
+            frags.append((frag['page'], [wd['text'] for wd in wds],
+                          [wd.get('kind', 'word') for wd in wds]))
 
     # one font size for the whole ayah, small enough that every line fits
     gap_ratio = args.word_gap
     size = mushaf_base
-    for page, words in frags:
+    for page, words, _kinds in frags:
         f = ImageFont.truetype(fonts[page], mushaf_base)
         gap = mushaf_base * gap_ratio
         wd = sum(f.getlength(w) for w in words) + gap * max(0, len(words) - 1)
@@ -344,12 +375,12 @@ def render_card(entry, lines_by_id, args, size_key, fonts, out_path):
             size = min(size, int(mushaf_base * cfg['mushaf_max_w'] / wd))
 
     mushaf_blocks = []
-    for page, words in frags:
+    for page, words, kinds in frags:
         f = ImageFont.truetype(fonts[page], size)
         gap = size * gap_ratio
         wd = sum(f.getlength(w) for w in words) + gap * max(0, len(words) - 1)
         img, ht = word_line_image(words, f, MUSHAF_COLOR, gap)
-        mushaf_blocks.append((words, f, wd, ht, gap))
+        mushaf_blocks.append((words, f, wd, ht, gap, kinds))
 
     tr_font = ImageFont.truetype(os.path.join(args.assets, 'fonts', 'DejaVuSerif.ttf'), cfg['tr_size'])
     tr_lines = wrap(probe, entry['translation'], tr_font, cfg['tr_max_w'])
@@ -375,8 +406,9 @@ def render_card(entry, lines_by_id, args, size_key, fonts, out_path):
         draw_panel(base, (cx - widest / 2 - pad, y - pad, cx + widest / 2 + pad,
                           y + total + pad), args.panel_alpha, args.panel_blur)
 
-    for words, f, wd, ht, gap in mushaf_blocks:
-        draw_word_line(base, shadow, words, f, cx, y, MUSHAF_COLOR, gap, blur=16, offset=6)
+    for words, f, wd, ht, gap, kinds in mushaf_blocks:
+        draw_word_line(base, shadow, words, f, cx, y, MUSHAF_COLOR, gap, blur=16, offset=6,
+                       colour=args.tajweed, kinds=kinds)
         y += ht + cfg['mushaf_gap']
     y += cfg['gap_after'] - cfg['mushaf_gap']
 
@@ -401,7 +433,9 @@ def main():
 
     lines_by_id = {'%d:%d' % (l['page'], l['line']): l for l in data['lines']}
     pages = sorted({l['page'] for l in data['lines']})
-    fonts = {p: page_font(args.font_dir, p, cache_dir) for p in pages}
+    tag = '-tajweed-p%d' % args.tajweed_palette if args.tajweed else ''
+    pal = args.tajweed_palette if args.tajweed else None
+    fonts = {p: page_font(args.font_dir, p, cache_dir, tag, pal) for p in pages}
 
     basmala = data.get('basmala')
     if basmala:

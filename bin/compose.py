@@ -15,6 +15,8 @@ import subprocess
 import sys
 
 PRESET = 'veryfast'
+PLATE_PRESET = 'veryfast'
+PLATE_CRF = 14
 SIZES = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
 LOGO = {'16x9': (132, 48, 40), '9x16': (132, 60, 60)}  # height, margin-right, margin-top
 FADE = 0.12
@@ -59,7 +61,7 @@ def is_image(path):
     return streams[0].get('nb_frames') in ('1', 1)
 
 
-def loop_plate(bg, dur, size, fps, work, tag, start=0.0):
+def loop_plate(bg, dur, size, fps, work, tag, start=0.0, threads=None):
     """Make a motion plate from a still image (slow push-in), or a looping video clip."""
     w, h = size
     plate = os.path.join(work, 'plate-%s.mp4' % tag)
@@ -83,8 +85,11 @@ def loop_plate(bg, dur, size, fps, work, tag, start=0.0):
               'eq=contrast=1.03:saturation=1.02,format=yuv420p') % (w, h, w, h, fps)
         offset = start % clip_dur
         cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % offset, '-t', '%.3f' % dur, '-i', bg, '-vf', vf,
-               '-frames:v', str(frames), '-r', str(fps), '-c:v', 'libx264', '-preset', 'veryfast',
-               '-crf', '18', '-pix_fmt', 'yuv420p', plate]
+               '-frames:v', str(frames), '-r', str(fps), '-c:v', 'libx264', '-preset', PLATE_PRESET,
+               '-crf', str(PLATE_CRF), '-pix_fmt', 'yuv420p']
+        if threads:
+            cmd += ['-threads', str(threads)]
+        cmd.append(plate)
         run(cmd)
         return plate
     # shorter clip: ping-pong loop (forward then reversed) so the seam is invisible
@@ -115,8 +120,11 @@ def loop_plate(bg, dur, size, fps, work, tag, start=0.0):
             if 2 * (probe_duration(fwd) + probe_duration(rev)) * 2 >= dur + 2:
                 break
     cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-t', '%.3f' % dur,
-           '-r', str(fps), '-c:v', 'libx264', '-preset', PRESET, '-crf', '18',
-           '-pix_fmt', 'yuv420p', plate]
+           '-r', str(fps), '-c:v', 'libx264', '-preset', PLATE_PRESET, '-crf', str(PLATE_CRF),
+           '-pix_fmt', 'yuv420p']
+    if threads:
+        cmd += ['-threads', str(threads)]
+    cmd.append(plate)
     run(cmd)
     return plate
 
@@ -154,13 +162,13 @@ def audio_onsets(path, windows, thr=0.02, hop=0.02):
     return onsets
 
 
-def build_chunk(args, size, chunk, entries, fps, work, idx, bg):
+def build_chunk(args, size, chunk, entries, fps, work, idx, bg, threads=None):
     """entries: [(card path, start, end), ...] in playing order."""
     w, h = size
     start = entries[0][1]
     end = entries[-1][2]
     dur = end - start
-    plate = loop_plate(bg, dur, size, fps, work, '%02d' % idx, start)
+    plate = loop_plate(bg, dur, size, fps, work, '%02d' % idx, start, threads)
 
     cmd = ['ffmpeg', '-v', 'error', '-y', '-i', plate,
            '-loop', '1', '-framerate', str(fps), '-i', os.path.join(args.cards, 'scrim.png'),
@@ -198,7 +206,10 @@ def build_chunk(args, size, chunk, entries, fps, work, idx, bg):
     out = os.path.join(work, 'chunk-%02d.mp4' % idx)
     cmd += ['-filter_complex', ';'.join(fc), '-map', '[vout]', '-t', '%.3f' % dur, '-r', str(fps),
             '-c:v', 'libx264', '-preset', PRESET, '-crf', str(args.crf),
-            '-profile:v', 'high', '-level', '4.1', '-pix_fmt', 'yuv420p', out]
+            '-profile:v', 'high', '-level', '4.1', '-pix_fmt', 'yuv420p']
+    if threads:
+        cmd += ['-threads', str(threads)]
+    cmd.append(out)
     run(cmd)
     return out
 
@@ -220,6 +231,10 @@ def main():
     ap.add_argument('--preset', default='veryfast',
                     help='x264 preset for the plate and chunk encodes (veryfast default)')
     ap.add_argument('--keep-chunks', action='store_true')
+    ap.add_argument('--jobs', type=int, default=0,
+                    help='chunks encoded at the same time (default: one per CPU core, max 4). '
+                         'The final quality is unchanged: the same encoder settings, only the '
+                         'scheduling changes.')
     ap.add_argument('--onset-sync', dest='onset_sync', action='store_true', default=True,
                     help='change each card when the recitation actually starts (default)')
     ap.add_argument('--no-onset-sync', dest='onset_sync', action='store_false')
@@ -285,14 +300,38 @@ def main():
     for b in bgs:
         if not os.path.exists(b) and '://' not in b:
             sys.exit('compose: background not found: %s' % b)
-    chunks = []
-    idx = 0
+    parts = []
     for i in range(0, len(entries), args.chunk):
-        part = entries[i:i + args.chunk]
-        chunks.append(build_chunk(args, size, args.chunk, part, args.fps, args.work,
-                                  idx, bgs[idx % len(bgs)]))
-        print('compose: chunk %02d — %d cards, %.2f-%.2fs' % (idx, len(part), part[0][1], part[-1][2]))
-        idx += 1
+        parts.append((len(parts), entries[i:i + args.chunk]))
+
+    cores = os.cpu_count() or 1
+    jobs = args.jobs or min(cores, 4, len(parts))
+    jobs = max(1, min(jobs, len(parts)))
+    threads = max(1, cores // jobs)
+    print('compose: %d chunks over %d job(s), %d thread(s) each (%d cores)'
+          % (len(parts), jobs, threads, cores))
+    chunks = [None] * len(parts)
+    import time as _time
+    t0 = _time.time()
+
+    def work(item):
+        idx, part = item
+        path = build_chunk(args, size, args.chunk, part, args.fps, args.work,
+                           idx, bgs[idx % len(bgs)], threads)
+        print('compose: chunk %02d done — %d cards, %.2f-%.2fs (%.0fs elapsed)'
+              % (idx, len(part), part[0][1], part[-1][2], _time.time() - t0))
+        return idx, path
+
+    if jobs == 1:
+        for item in parts:
+            idx, path = work(item)
+            chunks[idx] = path
+    else:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            for idx, path in pool.map(work, parts):
+                chunks[idx] = path
+    print('compose: all %d chunks encoded in %.0fs' % (len(chunks), _time.time() - t0))
 
     lst = os.path.join(args.work, 'chunks.txt')
     with open(lst, 'w') as f:

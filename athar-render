@@ -26,6 +26,7 @@ CHUNK=4
 WORK="work"
 KEEP=0
 BASMALA=1
+TAJWEED=1
 AUDIO_URL=""
 TIMELINE_FILE=""
 
@@ -57,6 +58,7 @@ Options:
                        used instead of fetching and aligning everything again.
   --preset NAME        x264 preset for the encode (default veryfast; ultrafast is quicker)
   --no-basmala         do not put the basmala on screen before ayah 1
+  --no-tajweed         flat black mushaf text instead of the colour (tajweed) page fonts
   --keep               keep intermediate files
   -h, --help           this text
 
@@ -97,6 +99,7 @@ while [ $# -gt 0 ]; do
     --timeline-file) TIMELINE_FILE="${2:-}"; shift 2;;
     --keep) KEEP=1; shift;;
     --no-basmala) BASMALA=0; shift;;
+    --no-tajweed) TAJWEED=0; shift;;
     --preset) PRESET="${2:-veryfast}"; shift 2;;
     --surah-file) SURAH_FILE="${2:-}"; shift 2;;
     -h|--help) usage; exit 0;;
@@ -169,6 +172,12 @@ if ! python3 -c "import PIL, fontTools" >/dev/null 2>&1; then
 fi
 
 FONT_DIR="node_modules/@tlawat/mushaf-fonts-qpc-v4/fonts"
+CARDS_TAJWEED=""
+if [ "$TAJWEED" = "1" ]; then
+  # the same printed page, with the KFGQPC tajweed colours in COLR layers
+  FONT_DIR="node_modules/@tlawat/mushaf-fonts-qpc-v4-tajweed/fonts"
+  CARDS_TAJWEED="--tajweed"
+fi
 mkdir -p "$WORK"
 mkdir -p "$(dirname "$OUT")"; OUTDIR="$(cd "$(dirname "$OUT")" && pwd)"
 
@@ -243,7 +252,8 @@ fi
 echo "==> [4/5] ayah cards ($SIZE)"
 rm -rf "$WORK/cards"; mkdir -p "$WORK/cards"
 python3 bin/cards.py --data "$WORK/data.json" --size "$SIZE" --out "$WORK/cards" \
-  --font-dir "$FONT_DIR" --assets assets --reciter-label "$RECITER_LABEL" --work "$WORK"
+  --font-dir "$FONT_DIR" --assets assets --reciter-label "$RECITER_LABEL" --work "$WORK" \
+  $CARDS_TAJWEED
 
 # --- 5. composite ----------------------------------------------------------
 echo "==> [5/5] composite over $BACKGROUND"
