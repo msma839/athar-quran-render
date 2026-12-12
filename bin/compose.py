@@ -130,7 +130,7 @@ def loop_plate(bg, dur, size, fps, work, tag, start=0.0, threads=None):
 
 
 
-def audio_onsets(path, windows, thr=0.02, hop=0.02):
+def audio_onsets(path, windows, thr=0.02, hop=0.02, rel=0.15):
     """First moment the recitation is actually audible inside each ayah window.
 
     The DTW cut lands where the previous ayah stopped, which is often a little
@@ -157,7 +157,12 @@ def audio_onsets(path, windows, thr=0.02, hop=0.02):
         if len(seg) == 0 or seg.max() <= thr:
             onsets.append(None)
             continue
-        idx = int(np.argmax(seg > thr))
+        # a fixed threshold mistakes the quiet tail of the previous ayah (or a
+        # low breath) for the start of this one, so scale it to the window's own
+        # loudness: a fifth of the peak clears the tail and still catches a soft
+        # opening.
+        limit = max(thr, rel * float(seg.max()))
+        idx = int(np.argmax(seg > limit))
         onsets.append(round(s + idx * hop, 3))
     return onsets
 
@@ -231,6 +236,8 @@ def main():
     ap.add_argument('--preset', default='veryfast',
                     help='x264 preset for the plate and chunk encodes (veryfast default)')
     ap.add_argument('--keep-chunks', action='store_true')
+    ap.add_argument('--dry-run', action='store_true',
+                    help='work out the card timings and write them, but encode nothing')
     ap.add_argument('--jobs', type=int, default=0,
                     help='chunks encoded at the same time (default: one per CPU core, max 4). '
                          'The final quality is unchanged: the same encoder settings, only the '
@@ -283,15 +290,61 @@ def main():
                 on = onsets[k - 1] if k - 1 < len(onsets) else None
                 if on is None:
                     continue
-                start = min(max(on - args.onset_lead, s0 + 0.2), e0 - 0.4)
+                start = min(max(on - args.onset_lead, s0 + 0.05), e0 - 0.4)
                 if start <= s0 + 0.05:
                     continue
                 entries[k] = (path, round(start, 3), e0)
                 pp, ps, _pe = entries[k - 1]
                 entries[k - 1] = (pp, ps, round(start, 3))
                 moved += 1
+            # the opening card (the basmala) has its own voice too: if it opens
+            # before the reciter starts, it waits for the voice like every other
+            # card instead of sitting on screen through the leading silence.
+            p0, s0, e0 = entries[0]
+            own = audio_onsets(args.audio, [(s0, e0)])
+            if own and own[0] is not None and s0 < own[0] - args.onset_lead - 0.05:
+                entries[0] = (p0, round(max(s0, own[0] - args.onset_lead), 3), e0)
+                moved += 1
+                print('compose: opening card waits for its own voice (%.2fs -> %.2fs)'
+                      % (s0, entries[0][1]))
             print('compose: %d card changes moved onto the voice (lead %.2fs)'
                   % (moved, args.onset_lead))
+
+    # --- timing report: every card, its own audio onset and the offset between
+    # them. The onset is measured inside the ayah's own timeline window (or the
+    # basmala's), so it does not depend on where the card was placed.
+    own = []
+    if basmala:
+        own.append(audio_onsets(args.audio, [(basmala[0], basmala[1])])[0])
+    for (s, e) in windows:
+        own.append(audio_onsets(args.audio, [(s, e)])[0])
+    rows = []
+    for i, (path, s, e) in enumerate(entries):
+        label = 'basmala' if (basmala and i == 0) else 'ayah %d' % (i + 1 - (1 if basmala else 0))
+        on = own[i] if i < len(own) else None
+        rows.append({
+            'order': i + 1,
+            'card': label,
+            'card_start': round(s, 3),
+            'card_end': round(e, 3),
+            'card_duration': round(e - s, 3),
+            'audio_onset': on,
+            'offset': None if on is None else round(s - on, 3),
+        })
+    os.makedirs(args.work, exist_ok=True)
+    timings_path = os.path.join(args.work, 'card-timings.json')
+    json.dump({'surah': data.get('surah'), 'fps': args.fps, 'size': args.size,
+               'lead': args.onset_lead, 'cards': rows},
+              open(timings_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    late = [r for r in rows if r['offset'] is not None and r['offset'] > 0.25]
+    early = [r for r in rows if r['offset'] is not None and r['offset'] < -0.25]
+    print('compose: %d cards, %d with the card more than 0.25s after the voice, '
+          '%d more than 0.25s before -> %s' % (len(rows), len(late), len(early), timings_path))
+    if args.dry_run:
+        for r in rows[:12]:
+            print('  %-8s start %7.2f  onset %s  offset %s  dur %.2f'
+                  % (r['card'], r['card_start'], r['audio_onset'], r['offset'], r['card_duration']))
+        return
 
     os.makedirs(args.work, exist_ok=True)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)

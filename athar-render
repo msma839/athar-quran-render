@@ -262,6 +262,11 @@ python3 bin/compose.py --data "$WORK/data.json" --timeline "$WORK/timeline.json"
   --audio "$WORK/audio.wav" --out "$OUT" --work "$WORK" --crf "$CRF" --fps "$FPS" --chunk "$CHUNK" \
   --preset "$PRESET"
 
+# --- 6. timing report: every card against its own recitation onset -----------
+python3 bin/card-timings.py --json "$WORK/card-timings.json" --out-dir out \
+  --prefix "surah-$SURAH" || echo "athar-render: card timings failed (the video is fine)"
+cp "$WORK/card-timings.json" "out/surah-$SURAH-card-timings.json" 2>/dev/null || true
+
 if [ "$KEEP" -eq 0 ]; then
   rm -rf "$WORK/plate-"*.mp4 "$WORK/clip-"*.mp4 2>/dev/null || true
 fi

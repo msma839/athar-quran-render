@@ -162,6 +162,9 @@ jobs:
             out/surah-${{ matrix.surah }}-${{ inputs.size }}-cc.mp4
             out/athar-juz-amma-${{ matrix.surah }}.vtt
             out/verify-${{ matrix.surah }}.json
+            out/surah-${{ matrix.surah }}-card-timings.json
+            out/surah-${{ matrix.surah }}-card-timings.csv
+            out/surah-${{ matrix.surah }}-card-timings.md
             work/surah-${{ matrix.surah }}/data.json
             work/surah-${{ matrix.surah }}/timeline.json
             work/surah-${{ matrix.surah }}/basmala-report.json
