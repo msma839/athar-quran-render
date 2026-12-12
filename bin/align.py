@@ -61,7 +61,9 @@ def align(dur, cands, weights, share):
     def seg_cost(t0, t1, k):
         actual = t1 - t0
         expected = share[k] * dur
-        if actual <= 0.2:
+        # no ayah is recited in under a second, and the basmala takes several:
+        # a cut pair that squeezes a segment that small is a mis-pick, not a fit.
+        if actual < 0.9:
             return INF
         rel = (actual - expected) / max(expected, 0.5)
         return rel * rel

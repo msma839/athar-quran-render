@@ -157,6 +157,9 @@ def main():
             notes.append('ayah %d: card has %d text blocks (expected 3)' % (i + 1, len(segs)))
 
         s, e = bounds[i], bounds[i + 1]
+        if e - s < 1.0:
+            failures.append('ayah %d: window is only %.2fs (%.2f-%.2f) — the cut is wrong, '
+                            'not just tight' % (i + 1, e - s, s, e))
         # a card fades in and out, and a very short window is mostly transition:
         # read three frames inside the window and judge the clearest one.
         best = None
