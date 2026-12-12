@@ -130,6 +130,30 @@ def loop_plate(bg, dur, size, fps, work, tag, start=0.0, threads=None):
 
 
 
+def bg_plate(bg, size, fps, work, tag, threads=None):
+    """Encode a background clip once, whole, and reuse it for every chunk.
+
+    Each chunk then takes its slice from this one file with an input seek, so the
+    background is encoded once per clip instead of once per chunk.
+    """
+    w, h = size
+    plate = os.path.join(work, 'bgplate-%s.mp4' % tag)
+    dur = probe_duration(plate) if os.path.exists(plate) else 0
+    clip = probe_duration(bg)
+    if dur and clip and abs(dur - clip) < 1.5:
+        return plate, dur
+    vf = ('scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1,fps=%d,'
+          'eq=contrast=1.03:saturation=1.02,format=yuv420p') % (w, h, w, h, fps)
+    cmd = ['ffmpeg', '-v', 'error', '-y', '-i', bg, '-vf', vf, '-r', str(fps),
+           '-c:v', 'libx264', '-preset', PLATE_PRESET, '-crf', str(PLATE_CRF),
+           '-pix_fmt', 'yuv420p']
+    if threads:
+        cmd += ['-threads', str(threads)]
+    cmd.append(plate)
+    run(cmd)
+    return plate, probe_duration(plate)
+
+
 def audio_onsets(path, windows, thr=0.02, hop=0.02, rel=0.15):
     """First moment the recitation is actually audible inside each ayah window.
 
@@ -167,15 +191,22 @@ def audio_onsets(path, windows, thr=0.02, hop=0.02, rel=0.15):
     return onsets
 
 
-def build_chunk(args, size, chunk, entries, fps, work, idx, bg, threads=None):
+def build_chunk(args, size, chunk, entries, fps, work, idx, bg, threads=None, plate=None):
     """entries: [(card path, start, end), ...] in playing order."""
     w, h = size
     start = entries[0][1]
     end = entries[-1][2]
     dur = end - start
-    plate = loop_plate(bg, dur, size, fps, work, '%02d' % idx, start, threads)
+    plate_seek = None
+    if plate is not None and not is_image(bg):
+        plate_seek = start % max(0.1, probe_duration(plate))
+    if plate is None:
+        plate = loop_plate(bg, dur, size, fps, work, '%02d' % idx, start, threads)
 
-    cmd = ['ffmpeg', '-v', 'error', '-y', '-i', plate,
+    head = ['ffmpeg', '-v', 'error', '-y']
+    if plate_seek is not None:
+        head += ['-ss', '%.3f' % plate_seek, '-stream_loop', '-1']
+    cmd = head + ['-i', plate,
            '-loop', '1', '-framerate', str(fps), '-i', os.path.join(args.cards, 'scrim.png'),
            '-loop', '1', '-framerate', str(fps), '-i', args.logo]
     sweep_dir = os.path.join(work, 'logo-sweep')
@@ -363,6 +394,29 @@ def main():
     threads = max(1, cores // jobs)
     print('compose: %d chunks over %d job(s), %d thread(s) each (%d cores)'
           % (len(parts), jobs, threads, cores))
+
+    # One motion plate per background clip, long enough for the longest chunk,
+    # shared by every chunk that uses that clip. Building a plate per chunk meant
+    # encoding the same background eleven times for one surah.
+    import time as _t0
+    tp = _t0.time()
+    plates = [None] * len(bgs)
+
+    def make_plate(j):
+        if is_image(bgs[j]):
+            return j          # stills keep the per-chunk push-in plate
+        plates[j], _d = bg_plate(bgs[j], size, args.fps, args.work, 'bg%d' % j, threads)
+        return j
+
+    if len(bgs) > 1 and jobs > 1:
+        from concurrent.futures import ThreadPoolExecutor as _TP
+        with _TP(max_workers=min(jobs, len(bgs))) as pool:
+            list(pool.map(make_plate, range(len(bgs))))
+    else:
+        for j in range(len(bgs)):
+            make_plate(j)
+    print('compose: %d background clip(s) encoded once in %.0fs'
+          % (sum(1 for p in plates if p), _t0.time() - tp))
     chunks = [None] * len(parts)
     import time as _time
     t0 = _time.time()
@@ -370,7 +424,7 @@ def main():
     def work(item):
         idx, part = item
         path = build_chunk(args, size, args.chunk, part, args.fps, args.work,
-                           idx, bgs[idx % len(bgs)], threads)
+                           idx, bgs[idx % len(bgs)], threads, plates[idx % len(bgs)])
         print('compose: chunk %02d done — %d cards, %.2f-%.2fs (%.0fs elapsed)'
               % (idx, len(part), part[0][1], part[-1][2], _time.time() - t0))
         return idx, path
