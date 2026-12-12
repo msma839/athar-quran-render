@@ -68,7 +68,7 @@ def main():
     ap.add_argument('--data', required=True)
     ap.add_argument('--out', required=True)
     ap.add_argument('--json', default='')
-    ap.add_argument('--min-basmala', type=float, default=2.0)
+    ap.add_argument('--min-basmala', type=float, default=2.5)
     ap.add_argument('--min-ayah', type=float, default=0.8)
     a = ap.parse_args()
 
