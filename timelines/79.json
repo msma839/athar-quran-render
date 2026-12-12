@@ -1,6 +1,6 @@
 {
  "bounds": [
-  0.0,
+  6.556,
   11.48,
   16.78,
   20.66,
@@ -97,5 +97,10 @@
   0.0,
   0.0,
   0.2
- ]
+ ],
+ "basmala": [
+  0.0,
+  6.556
+ ],
+ "basmala_method": "first pause after the opening (silence 6.09-7.02)"
 }

@@ -110,8 +110,17 @@ def main():
         print(json.dumps(report, ensure_ascii=False, indent=1))
         sys.exit(0)
 
-    # the earliest qualifying pause: the basmala is the first thing recited
+    # the earliest qualifying pause: the basmala is the first thing recited.
+    # A cut that would leave ayah 1 under a second is a mis-pick, not a basmala.
     s, e, mid = cands[0]
+    if first - mid < 1.0:
+        report['error'] = ('the only pause that could end a basmala leaves ayah 1 %.2fs '
+                           '(cut %.2f, first cut %.2f) — the timeline itself needs re-cutting'
+                           % (first - mid, mid, first))
+        report['basmala'] = None
+        json.dump(tl, open(out, 'w'), ensure_ascii=False, indent=1)
+        print(json.dumps(report, ensure_ascii=False, indent=1))
+        return
     cut = round(mid, 3)
     tl['basmala'] = [0.0, cut]
     tl['bounds'] = [cut] + [round(b, 3) for b in bounds[1:]]
