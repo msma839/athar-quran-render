@@ -44,6 +44,32 @@ def bright_pixels(arr, y0, y1, thresh=195):
     return int(((band > thresh).all(axis=2)).sum())
 
 
+
+def card_affinity(arr, card_rgba, pad=40):
+    """How strongly a frame's text area matches one card's own ink.
+
+    Used to catch two cards drawn at once: the basmala card and ayah 1's card
+    can share a window, and then both are on screen (the ayah's medallion lands
+    inside the basmala). Whichever card the frame matches better is the one the
+    viewer sees.
+    """
+    ca = np.asarray(card_rgba, dtype=np.float32)
+    ink = ca[:, :, :3].mean(axis=2)
+    mask = ca[:, :, 3] > 120
+    ys, xs = np.nonzero(mask)
+    if len(xs) == 0:
+        return 0.0
+    y0, y1 = max(0, ys.min() - pad), min(arr.shape[0], ys.max() + pad)
+    x0, x1 = max(0, xs.min() - pad), min(arr.shape[1], xs.max() + pad)
+    m = mask[y0:y1, x0:x1]
+    f = arr[y0:y1, x0:x1, :3].astype(np.float32).mean(axis=2)[m]
+    r = ink[y0:y1, x0:x1][m]
+    f = f - f.mean()
+    r = r - r.mean()
+    denom = np.sqrt((f * f).sum()) * np.sqrt((r * r).sum())
+    return 0.0 if denom == 0 else float((f * r).sum() / denom)
+
+
 def logo_score(arr, logo_rgba, box):
     """Colour correlation between the badge's corner and the badge image.
 
@@ -143,6 +169,14 @@ def main():
                                         % (a, b, got, want))
                 if logo_score(arr, logo, logo_box) < 0.30:
                     failures.append('basmala: logo not detected')
+                ay1 = os.path.join(args.cards, 'card-000.png')
+                if os.path.exists(ay1):
+                    b_aff = card_affinity(arr, Image.open(card).convert('RGBA'))
+                    a_aff = card_affinity(arr, Image.open(ay1).convert('RGBA'))
+                    if a_aff >= b_aff:
+                        failures.append(
+                            'basmala: ayah 1 card is on screen at the same time '
+                            '(frame matches ayah 1 %.2f, basmala %.2f)' % (a_aff, b_aff))
                 if basmala[1] - basmala[0] < 1.0:
                     failures.append('basmala window is %.2fs — too short to read'
                                     % (basmala[1] - basmala[0]))
