@@ -409,10 +409,12 @@ def main():
                   % (r['card'], r['card_start'], r['audio_onset'], r['offset'], r['card_duration']))
         return
 
+    _first_card = 0
     if args.cards_range:
         a, _, z = args.cards_range.partition(':')
         a, z = int(a or 0), int(z or len(entries))
         entries = entries[a:z]
+        _first_card = a
         if not entries:
             sys.exit('compose: --cards-range %s leaves no cards' % args.cards_range)
         print('compose: segment cards %d:%d -> %s' % (a, z, args.out))
@@ -465,7 +467,7 @@ def main():
         idx, part = item
         path = build_chunk(args, size, args.chunk, part, args.fps, args.work,
                            idx, bgs[idx % len(bgs)], threads, plates[idx % len(bgs)],
-                           0.0 if (idx == 0 and not args.cards_range) else None)
+                           0.0 if (idx == 0 and _first_card == 0) else None)
         print('compose: chunk %02d done — %d cards, %.2f-%.2fs (%.0fs elapsed)'
               % (idx, len(part), part[0][1], part[-1][2], _time.time() - t0))
         return idx, path
