@@ -5,7 +5,7 @@
 //
 // No browser is involved: getMushafLines() is pure data.
 
-import {getMushafLines} from '@tlawat/remotion-mushaf-line';
+import {getMushafLine, getMushafLines} from '@tlawat/remotion-mushaf-line';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -74,13 +74,30 @@ for (let n = 1; n <= ayahCount; n++) {
 
 // The basmala is printed above every surah except 1 (where it is ayah 1) and 9
 // (which has none). It belongs to no ayah's text, so the renderer shows it on a
-// card of its own — the glyph comes from QUL's surah-name font, exactly as the
-// mushaf prints it, and is never redrawn.
-const BASMALA_GLYPH = '\uFCAA\uFCAB\uFCAE\uFCB4';
+// card of its own. The glyphs come from the mushaf itself: page 1 line 2 prints
+// the Fatiha's basmala with its long stretched kashida filling the whole line,
+// which reads as one run-on sweep on a card, so take the four words as An-Naml
+// 27:30 prints them — same page font, normal word spacing, no kashida, no ayah
+// medallion, nothing redrawn. Fall back to the Fatiha line if that ever changes.
+async function basmalaWords() {
+  const naml = await getMushafLine({mushafId: 'qpc-v4', page: 379, line: 10, theme: 'plain'});
+  const words = naml.words.filter((w) => w.ayah === 30 && w.kind === 'word');
+  if (words.length === 4) {
+    return {text: words.map((w) => w.text).join(''), page: naml.page};
+  }
+  const fatiha = await getMushafLine({mushafId: 'qpc-v4', page: 1, line: 2, theme: 'plain'});
+  return {
+    text: fatiha.words.filter((w) => w.kind === 'word').map((w) => w.text).join(''),
+    page: fatiha.page,
+  };
+}
 const basmala =
   surah === 1 || surah === 9
     ? null
-    : {text: BASMALA_GLYPH, fontFamily: 'mushaf-surah-names-v4', fontFile: 'surah_names.woff2'};
+    : await (async () => {
+        const {text, page} = await basmalaWords();
+        return {text, fontFamily: `mushaf-qpc-v4-p${page}`, fontFile: `p${page}.woff2`, page};
+      })();
 
 fs.mkdirSync(path.dirname(out), {recursive: true});
 fs.writeFileSync(

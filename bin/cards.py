@@ -63,6 +63,14 @@ def parse_args():
     p.add_argument('--font-dir', required=True)
     p.add_argument('--assets', default='assets')
     p.add_argument('--reciter-label', default='')
+    p.add_argument('--panel', default='on', choices=['on', 'off'],
+                   help='soft dark panel behind the text instead of a full-frame scrim')
+    p.add_argument('--panel-alpha', type=int, default=140,
+                   help='panel opacity 0-255 (140 is about 55%%)')
+    p.add_argument('--panel-blur', type=int, default=30,
+                   help='how soft the panel edges are, in pixels')
+    p.add_argument('--panel-pad', type=int, default=80,
+                   help='extra padding around the text block (0 = from the design)')
     p.add_argument('--surah-names-font', default='assets/fonts/surah_names.woff2',
                    help='QUL surah-name font (the basmala glyph lives in it)')
     p.add_argument('--mushaf-size', type=int, default=0)
@@ -154,6 +162,17 @@ def shared_font(woff2, cache_dir):
     return ttf
 
 
+def draw_panel(canvas, box, alpha, blur):
+    """A soft-edged dark panel behind the text: no hard edge, no full-frame dim."""
+    x0, y0, x1, y1 = [int(v) for v in box]
+    layer = Image.new('RGBA', canvas.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    d.rounded_rectangle([x0, y0, x1, y1], radius=int(min(x1 - x0, y1 - y0) * 0.18),
+                        fill=(6, 10, 22, alpha))
+    layer = layer.filter(ImageFilter.GaussianBlur(blur))
+    canvas.alpha_composite(layer)
+
+
 def render_basmala_card(basmala, args, size_key, out_path):
     """The basmala on its own: printed glyph, no translation, reciter line below."""
     w, h = SIZES[size_key]
@@ -162,10 +181,14 @@ def render_basmala_card(basmala, args, size_key, out_path):
     shadow = Image.new('RGBA', (w, h), (0, 0, 0, 0))
     probe = ImageDraw.Draw(base)
 
-    ttf = shared_font(args.surah_names_font, os.path.join(args.work or args.out, 'fonts'))
+    cache_dir = os.path.join(args.work or args.out, 'fonts')
+    if basmala.get('page'):
+        # the mushaf prints the basmala on page 1 line 2: same page font, same
+        # spacing and same measure as every ayah line.
+        ttf = page_font(args.font_dir, int(basmala['page']), cache_dir)
+    else:
+        ttf = shared_font(args.surah_names_font, cache_dir)
     mushaf_base = args.mushaf_size or cfg['mushaf_size']
-    # the printed basmala carries its kashida, so it is wider than a short ayah:
-    # one size for the line, fitted to the same measure as the ayah lines.
     size = mushaf_base
     f = ImageFont.truetype(ttf, mushaf_base)
     wd = probe.textlength(basmala['text'], font=f)
@@ -186,6 +209,11 @@ def render_basmala_card(basmala, args, size_key, out_path):
         total += cfg['gap_after_tr'] + rec_h
     y = (h - total) / 2 + cfg['offset_y']
     cx = w / 2
+
+    if args.panel == 'on':
+        pad = args.panel_pad or int(cfg['tr_size'] * 1.6)
+        draw_panel(base, (cx - wd / 2 - pad, y - pad, cx + wd / 2 + pad, y + total + pad),
+                   args.panel_alpha, args.panel_blur)
 
     draw_element(base, shadow, basmala['text'], f, cx, y, MUSHAF_COLOR, blur=16, offset=6)
     y += ht
@@ -289,6 +317,12 @@ def render_card(entry, lines_by_id, args, size_key, fonts, out_path):
     y = (h - total) / 2 + cfg['offset_y']
     cx = w / 2
 
+    if args.panel == 'on':
+        pad = args.panel_pad or int(cfg['tr_size'] * 1.6)
+        widest = max([b[2] for b in mushaf_blocks] + [cfg['tr_max_w'] * 0.75])
+        draw_panel(base, (cx - widest / 2 - pad, y - pad, cx + widest / 2 + pad,
+                          y + total + pad), args.panel_alpha, args.panel_blur)
+
     for glyphs, f, wd, ht in mushaf_blocks:
         draw_element(base, shadow, glyphs, f, cx, y, MUSHAF_COLOR, blur=16, offset=6)
         y += ht + cfg['mushaf_gap']
@@ -331,9 +365,13 @@ def main():
                                    os.path.join(args.out, 'card-000.png'))
         print('cards: basmala moved %+d px onto the ayah line' % dy)
 
-    # background scrim: same stops the accepted compositions used
-    stops = [(0.0, (3, 6, 16, 150)), (0.30, (3, 6, 16, 80)),
-             (0.55, (3, 6, 16, 122)), (1.0, (3, 6, 16, 190))]
+    # background scrim: a light overall wash when the panel carries the contrast
+    if args.panel == 'on':
+        stops = [(0.0, (3, 6, 16, 60)), (0.30, (3, 6, 16, 30)),
+                 (0.55, (3, 6, 16, 50)), (1.0, (3, 6, 16, 80))]
+    else:
+        stops = [(0.0, (3, 6, 16, 150)), (0.30, (3, 6, 16, 80)),
+                 (0.55, (3, 6, 16, 122)), (1.0, (3, 6, 16, 190))]
     gradient(SIZES[args.size], stops).save(os.path.join(args.out, 'scrim.png'))
     print('cards: %d cards%s -> %s (%s)' % (len(data['ayahs']),
                                             ' + basmala' if basmala else '', args.out, args.size))
