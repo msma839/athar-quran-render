@@ -7,8 +7,8 @@ on:
         description: "surah numbers, space separated (e.g. 108 103 112)"
         default: "108"
       size:
-        description: "9x16 (vertical 1080x1920) or 16x9 (landscape 1920x1080)"
-        default: "9x16"
+        description: "16x9 (1920x1080) — the channel format"
+        default: "16x9"
       crf:
         description: "x264 crf (lower = better)"
         default: "23"
@@ -41,7 +41,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 4
+      max-parallel: 8
       matrix:
         surah: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     steps:

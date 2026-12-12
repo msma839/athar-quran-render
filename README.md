@@ -4,6 +4,8 @@
 
 بيشتغل على أي لينكس، وعلى Colab، وعلى GitHub Actions.
 
+**المخرجات أفقية 16:9 (1920×1080).** كل سور جزء عم أطول من ٣ دقايق، فمش شورتس، ومفيش نسخة عمودية في الإنتاج.
+
 ---
 
 ## ١. المشروع بيعمل إيه
@@ -58,7 +60,7 @@ chmod +x athar-render
   --audio-url "https://upload.wikimedia.org/wikipedia/commons/9/91/Chapter_108%2C_Al-Kawthar_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3" \
   --timeline-file timelines/108.json \
   --background "https://cdn.coverr.co/videos/coverr-trees-in-the-misty-forest-442/1080p.mp4" \
-  --size 9x16 --out out/surah-108.mp4
+  --size 16x9 --out out/surah-108.mp4
 ```
 
 ---
@@ -73,7 +75,7 @@ chmod +x athar-render
 | `--reciter SLUG` | القارئ: بيحدّد اسم القارئ المكتوب على الشاشة، ومجلد التلاوة على everyayah لو مفيش `--audio-url` | `abdulbasit` |
 | `--audio-url URL` | ملف تلاوة واحد للسورة كلها (mp3/wav/m4a/ogg) بدل تنزيل آية آية | فاضي |
 | `--timeline-file PATH` | تايم لاين محسوب مسبقًا لنفس الملف الصوتي (JSON فيه `bounds`) | فاضي |
-| `--size 16x9\|9x16` | `16x9` = 1920×1080 أفقي، `9x16` = 1080×1920 **عمودي** (الشورتس) | `16x9` |
+| `--size 16x9\|9x16` | `16x9` = 1920×1080 أفقي. ده مقاس أثر: كل سور الجزء أطول من ٣ دقايق فمش شورتس، فمفيش نسخة عمودية | `16x9` |
 | `--translation NAME` | ترجمة alquran.cloud: `pickthall`, `sahih`, `arberry`, `yusufali`… | `pickthall` |
 | `--crf N` | جودة x264، أقل = أحسن وأكبر | `19` |
 | `--fps N` | عدد الفريمات في الثانية | `30` |
@@ -201,7 +203,7 @@ python3 bin/logo_sweep.py --logo assets/logo-badge.png --out work/logo-sweep \
 ```bash
 ./athar-render --surah 78 --reciter aaqib-azeez \
   --audio-url "<رابط mp3>" --timeline-file timelines/78.json \
-  --background "clip1.mp4,clip2.mp4" --size 9x16 --out out/surah-78.mp4
+  --background "clip1.mp4,clip2.mp4" --size 16x9 --out out/surah-78.mp4
 ```
 
 الزمن التقريبي: حوالي **٥ أضعاف طول الفيديو** على ماكينة عادية (سورة ٤–٥ دقايق ≈ ٢٠ دقيقة). الـ`--chunk 8` بينزّل الزمن شوية على ماكينة قوية.
@@ -219,7 +221,7 @@ python3 bin/logo_sweep.py --logo assets/logo-badge.png --out work/logo-sweep \
   --audio-url "https://upload.wikimedia.org/wikipedia/commons/9/91/Chapter_108%2C_Al-Kawthar_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3" \
   --timeline-file timelines/108.json \
   --background "https://cdn.coverr.co/videos/coverr-trees-in-the-misty-forest-442/1080p.mp4" \
-  --size 9x16 --out out/surah-108.mp4
+  --size 16x9 --out out/surah-108.mp4
 from google.colab import files; files.download('out/surah-108.mp4')
 ```
 
@@ -230,8 +232,8 @@ Workflow: `.github/workflows/render.yml`
 من **Actions → render → Run workflow**:
 
 - `surahs`: أرقام سور مفصولة بمسافة، مثال `108 103 112` — كل سورة في job مستقل، وحتى ٤ سور بالتوازي.
-- `size`: `9x16` (عمودي) أو `16x9`.
-- `crf`: الجودة (23 مناسب للمعاينة، 19 للتسليم).
+- `size`: `16x9` (1920×1080) — ده المقاس المستخدم.
+- `crf`: الجودة (23 هو المستخدم في إنتاج الجزء).
 - `chunk`: عدد الآيات في مقطع الترميز.
 
 كل job بيعمل الفحص (`bin/verify.py`) وبيفشل لو الفحص وقع، وبيطلع artifact اسمه `surah-<n>-<size>` فيه: الـMP4 + `data.json` + `timeline.json` + `verify.json` (متاح ١٤ يوم).
@@ -255,7 +257,7 @@ Workflow: `.github/workflows/render.yml`
 ```bash
 python3 bin/verify.py --video out/surah-108.mp4 --data work/data.json \
   --timeline work/timeline.json --cards work/cards --logo assets/logo-badge.png \
-  --size 9x16 --json out/verify.json
+  --size 16x9 --json out/verify.json
 ```
 
 بيتأكد إن:
