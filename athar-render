@@ -23,6 +23,7 @@ FPS=30
 CHUNK=4
 WORK="work"
 KEEP=0
+BASMALA=1
 AUDIO_URL=""
 TIMELINE_FILE=""
 
@@ -49,8 +50,13 @@ Options:
   --fps N              frame rate (default 30)
   --chunk N            ayahs per encode pass (default 4; raise on a fast machine)
   --work DIR           scratch directory (default ./work)
+  --no-basmala         do not put the basmala on screen before ayah 1
   --keep               keep intermediate files
   -h, --help           this text
+
+The basmala: almost every recording opens with one, and it belongs to no ayah.
+Unless the surah is 1 (where it is ayah 1) or 9 (which has none), it gets its own
+card and its own window, before ayah 1. --no-basmala turns that off.
 
 Reciters (everyayah folders):
   abdulbasit           عبد الباسط عبد الصمد (مرتل)   Abdul_Basit_Murattal_192kbps
@@ -84,6 +90,7 @@ while [ $# -gt 0 ]; do
     --audio-url) AUDIO_URL="${2:-}"; shift 2;;
     --timeline-file) TIMELINE_FILE="${2:-}"; shift 2;;
     --keep) KEEP=1; shift;;
+    --no-basmala) BASMALA=0; shift;;
     -h|--help) usage; exit 0;;
     *) die "unknown option: $1 (try --help)" 2;;
   esac
@@ -116,6 +123,9 @@ case "$SIZE" in 16x9|9x16) ;; *) die "--size must be 16x9 or 9x16" 2;; esac
 for bin in node npm python3 ffmpeg ffprobe; do
   command -v "$bin" >/dev/null 2>&1 || die "missing dependency: $bin"
 done
+
+# surah 1 carries the basmala as its first ayah; surah 9 has none
+if [ "$SURAH" = "1" ] || [ "$SURAH" = "9" ]; then BASMALA=0; fi
 
 # --- reciter lookup ---------------------------------------------------------
 RECITER_DIR="$RECITER"
@@ -166,8 +176,10 @@ if [ -n "$AUDIO_URL" ]; then
   ffmpeg -v error -y -i "$SRC" -c:a pcm_s16le -ar 48000 -ac 2 "$WORK/audio.wav"
   if [ -z "$TIMELINE_FILE" ]; then
     echo "==> [3/5] timing — alignment (no per-ayah audio for this reciter)"
+    BASM_FLAG=""
+    if [ "$BASMALA" -eq 1 ]; then BASM_FLAG="--basmala"; fi
     python3 bin/align.py --audio "$SRC" --surah "$SURAH" --data "$WORK/data.json" \
-      --out "$WORK/timeline.json" --json "$WORK/align-report.json"
+      --out "$WORK/timeline.json" --json "$WORK/align-report.json" $BASM_FLAG
   else
     echo "==> [3/5] timing — precomputed timeline $TIMELINE_FILE"
     cp "$TIMELINE_FILE" "$WORK/timeline.json"
@@ -192,6 +204,14 @@ else
   echo "==> [3/5] timing (silence-detected, sample accurate)"
   python3 bin/timeline.py --dir "$AUDIO_DIR" --surah "$SURAH" --count "$AYAH_COUNT" --lead 0.25 \
     --out "$WORK/timeline.json"
+fi
+
+# a saved timeline may predate basmala support: give the basmala its window too.
+# (only for one continuous recording — per-ayah everyayah files carry no basmala)
+if [ "$BASMALA" -eq 1 ] && [ -n "$AUDIO_URL" ]; then
+  python3 bin/basmala.py --audio "$WORK/audio.wav" --timeline "$WORK/timeline.json" \
+    --surah "$SURAH" --out "$WORK/timeline.json" --json "$WORK/basmala-report.json" \
+    | python3 -c 'import json,sys; r=json.load(sys.stdin); print("    basmala:", r.get("basmala") or r.get("skipped") or r.get("error"))'
 fi
 
 # --- 4. ayah cards ---------------------------------------------------------

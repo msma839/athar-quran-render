@@ -108,6 +108,37 @@ def main():
                 merged.append((a, b))
         return [m for m in merged if m[1] - m[0] > 6]
 
+    # --- basmala: its own card, on screen for its own window
+    basmala = tl.get('basmala')
+    if basmala:
+        card = os.path.join(args.cards, 'card-basmala.png')
+        if not os.path.exists(card):
+            failures.append('timeline has a basmala window but card-basmala.png is missing')
+        else:
+            ca = np.array(Image.open(card).convert('RGBA'))
+            ink = (ca[:, :, 3] > 150) & (ca[:, :, :3].max(axis=2) > 140)
+            if ink.sum() < 2000:
+                failures.append('basmala card is nearly empty')
+            t = (basmala[0] + basmala[1]) / 2.0
+            fp = os.path.join(args.tmp, 'f-basmala.png')
+            if not frame_at(args.video, t, fp):
+                failures.append('could not read a frame in the basmala window')
+            else:
+                arr = np.array(Image.open(fp).convert('RGB'))
+                bright = (arr.astype(np.uint8).max(axis=2) > 150)
+                segs = segments(ink)
+                for a, b in segs:
+                    want = int(ink[a:b + 1].sum())
+                    got = int(bright[a:b + 1].sum())
+                    if want > 300 and got < 0.55 * want:
+                        failures.append('basmala: text block %d-%d not visible in the frame (%d/%d px)'
+                                        % (a, b, got, want))
+                if logo_score(arr, logo, logo_box) < 0.45:
+                    failures.append('basmala: logo not detected')
+                if basmala[1] - basmala[0] < 1.0:
+                    failures.append('basmala window is %.2fs — too short to read'
+                                    % (basmala[1] - basmala[0]))
+
     prev_arr = None
     onsets_ok = 0
     for i in range(count):
@@ -167,6 +198,7 @@ def main():
         'video': args.video,
         'duration': round(dur, 3),
         'ayahs': count,
+        'basmala': (round(basmala[1] - basmala[0], 2) if basmala else None),
         'onsets_in_window': onsets_ok,
         'failures': failures,
         'notes': notes,

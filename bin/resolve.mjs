@@ -72,10 +72,20 @@ for (let n = 1; n <= ayahCount; n++) {
   ayahs.push({ayah: n, translation: translations.get(n) || '', fragments});
 }
 
+// The basmala is printed above every surah except 1 (where it is ayah 1) and 9
+// (which has none). It belongs to no ayah's text, so the renderer shows it on a
+// card of its own — the glyph comes from QUL's surah-name font, exactly as the
+// mushaf prints it, and is never redrawn.
+const BASMALA_GLYPH = '\uFCAA\uFCAB\uFCAE\uFCB4';
+const basmala =
+  surah === 1 || surah === 9
+    ? null
+    : {text: BASMALA_GLYPH, fontFamily: 'mushaf-surah-names-v4', fontFile: 'surah_names.woff2'};
+
 fs.mkdirSync(path.dirname(out), {recursive: true});
 fs.writeFileSync(
   out,
-  JSON.stringify({surah, ayahCount, translation, lines: slimLines, ayahs}, null, 1),
+  JSON.stringify({surah, ayahCount, translation, basmala, lines: slimLines, ayahs}, null, 1),
 );
 console.log(
   `resolve: surah ${surah} — ${ayahCount} ayahs, ${slimLines.length} mushaf lines, ` +

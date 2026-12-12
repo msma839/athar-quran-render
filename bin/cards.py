@@ -63,6 +63,8 @@ def parse_args():
     p.add_argument('--font-dir', required=True)
     p.add_argument('--assets', default='assets')
     p.add_argument('--reciter-label', default='')
+    p.add_argument('--surah-names-font', default='assets/fonts/surah_names.woff2',
+                   help='QUL surah-name font (the basmala glyph lives in it)')
     p.add_argument('--mushaf-size', type=int, default=0)
     p.add_argument('--work', default='')
     return p.parse_args()
@@ -135,6 +137,106 @@ def draw_element(base, shadow, text, font, cx, top, fill, blur, offset):
     d2 = ImageDraw.Draw(base)
     d2.text((x, y), text, font=font, fill=fill)
     return h
+
+
+def shared_font(woff2, cache_dir):
+    """Convert QUL's surah-name woff2 to a TTF once, then reuse it."""
+    if not os.path.exists(woff2):
+        sys.exit('cards: shared font missing (%s)' % woff2)
+    ttf = os.path.join(cache_dir, 'surah_names.ttf')
+    if os.path.exists(ttf) and os.path.getmtime(ttf) >= os.path.getmtime(woff2):
+        return ttf
+    from fontTools.ttLib import TTFont
+
+    f = TTFont(woff2)
+    f.flavor = None
+    f.save(ttf)
+    return ttf
+
+
+def render_basmala_card(basmala, args, size_key, out_path):
+    """The basmala on its own: printed glyph, no translation, reciter line below."""
+    w, h = SIZES[size_key]
+    cfg = DESIGN[size_key]
+    base = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    shadow = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    probe = ImageDraw.Draw(base)
+
+    ttf = shared_font(args.surah_names_font, os.path.join(args.work or args.out, 'fonts'))
+    mushaf_base = args.mushaf_size or cfg['mushaf_size']
+    # the printed basmala carries its kashida, so it is wider than a short ayah:
+    # one size for the line, fitted to the same measure as the ayah lines.
+    size = mushaf_base
+    f = ImageFont.truetype(ttf, mushaf_base)
+    wd = probe.textlength(basmala['text'], font=f)
+    if wd > cfg['mushaf_max_w']:
+        size = int(mushaf_base * cfg['mushaf_max_w'] / wd)
+    f = ImageFont.truetype(ttf, size)
+    wd, ht, _ = line_box(probe, basmala['text'], f)
+
+    rec_font = None
+    rec_h = 0
+    if args.reciter_label:
+        rec_font = ImageFont.truetype(
+            os.path.join(args.assets, 'fonts', 'Amiri-Regular.ttf'), cfg['rec_size'])
+        _, rec_h, _ = line_box(probe, args.reciter_label, rec_font)
+
+    total = ht
+    if rec_font:
+        total += cfg['gap_after_tr'] + rec_h
+    y = (h - total) / 2 + cfg['offset_y']
+    cx = w / 2
+
+    draw_element(base, shadow, basmala['text'], f, cx, y, MUSHAF_COLOR, blur=16, offset=6)
+    y += ht
+    if rec_font:
+        y += cfg['gap_after_tr']
+        draw_element(base, shadow, args.reciter_label, rec_font, cx, y, RECITER_COLOR, blur=8, offset=3)
+
+    base.alpha_composite(shadow)
+    base.save(out_path)
+
+
+def ink_bands(img, gap=12, min_h=6):
+    """Vertical bands of bright ink in a card (same rule verify.py uses)."""
+    import numpy as np
+
+    arr = np.array(img.convert('RGBA'))
+    ink = (arr[:, :, 3] > 150) & (arr[:, :, :3].max(axis=2) > 140)
+    rows = ink.sum(1)
+    segs, inside = [], False
+    for y, v in enumerate(rows):
+        if v > 0 and not inside:
+            start, inside = y, True
+        elif v == 0 and inside:
+            segs.append((start, y - 1)); inside = False
+    if inside:
+        segs.append((start, len(rows) - 1))
+    merged = []
+    for a, b in segs:
+        if merged and a - merged[-1][1] <= gap:
+            merged[-1] = (merged[-1][0], b)
+        else:
+            merged.append((a, b))
+    return [m for m in merged if m[1] - m[0] > min_h]
+
+
+def align_basmala_to_ayah(basmala_path, ayah_path):
+    """Put the basmala on the line the ayah cards set their mushaf line on, so the
+    picture does not jump when ayah 1 comes in."""
+    b = Image.open(basmala_path)
+    a = Image.open(ayah_path)
+    ba, bb = ink_bands(a), ink_bands(b)
+    if not ba or not bb:
+        return 0
+    target = (ba[0][0] + ba[0][1]) / 2.0
+    cur = (bb[0][0] + bb[0][1]) / 2.0
+    dy = int(round(target - cur))
+    if dy:
+        canvas = Image.new('RGBA', b.size, (0, 0, 0, 0))
+        canvas.paste(b, (0, dy), b)
+        canvas.save(basmala_path)
+    return dy
 
 
 def render_card(entry, lines_by_id, args, size_key, fonts, out_path):
@@ -215,15 +317,26 @@ def main():
     pages = sorted({l['page'] for l in data['lines']})
     fonts = {p: page_font(args.font_dir, p, cache_dir) for p in pages}
 
+    basmala = data.get('basmala')
+    if basmala:
+        render_basmala_card(basmala, args, args.size,
+                            os.path.join(args.out, 'card-basmala.png'))
+
     for i, entry in enumerate(data['ayahs']):
         render_card(entry, lines_by_id, args, args.size, fonts,
                     os.path.join(args.out, 'card-%03d.png' % i))
+
+    if basmala and len(data['ayahs']):
+        dy = align_basmala_to_ayah(os.path.join(args.out, 'card-basmala.png'),
+                                   os.path.join(args.out, 'card-000.png'))
+        print('cards: basmala moved %+d px onto the ayah line' % dy)
 
     # background scrim: same stops the accepted compositions used
     stops = [(0.0, (3, 6, 16, 150)), (0.30, (3, 6, 16, 80)),
              (0.55, (3, 6, 16, 122)), (1.0, (3, 6, 16, 190))]
     gradient(SIZES[args.size], stops).save(os.path.join(args.out, 'scrim.png'))
-    print('cards: %d cards -> %s (%s)' % (len(data['ayahs']), args.out, args.size))
+    print('cards: %d cards%s -> %s (%s)' % (len(data['ayahs']),
+                                            ' + basmala' if basmala else '', args.out, args.size))
 
 
 if __name__ == '__main__':

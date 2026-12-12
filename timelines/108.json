@@ -1,11 +1,16 @@
 {
  "bounds": [
-  0.0,
+  7.48,
   15.71,
   20.61,
   26.645
  ],
  "total": 26.645,
  "source": "Aaqib Azeez (CC0, Wikimedia Commons)",
- "method": "exhaustive pause selection vs text-share fit"
+ "method": "exhaustive pause selection vs text-share fit",
+ "basmala": [
+  0.0,
+  7.48
+ ],
+ "basmala_method": "first pause after the opening (silence 6.59-8.37)"
 }

@@ -16,6 +16,10 @@ import subprocess
 import sys
 import urllib.request
 
+# The basmala as the mushaf prints it, used only to weigh its share of the time.
+BASMALA_TEXT = 'بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ'
+BASMALA_TEXT_LEN = len(BASMALA_TEXT)
+
 
 def probe_duration(path):
     return float(subprocess.run(
@@ -103,6 +107,9 @@ def main():
     ap.add_argument('--noise', default='-30dB')
     ap.add_argument('--min-silence', type=float, default=0.15)
     ap.add_argument('--lead', type=float, default=0.0)
+    ap.add_argument('--basmala', action='store_true',
+                    help='the recording opens with a basmala that belongs to no ayah: '
+                         'give it its own leading segment')
     ap.add_argument('--json', default='')
     args = ap.parse_args()
 
@@ -114,8 +121,16 @@ def main():
     lens = arabic_text_lengths(args.surah)
     if len(lens) != n:
         sys.exit('align: text has %d ayahs, data has %d' % (len(lens), n))
-    total = float(sum(lens))
-    share = [l / total for l in lens]
+    labels = ['ayah %d' % (i + 1) for i in range(n)]
+    seg_lens = list(lens)
+    if args.basmala:
+        # the basmala is recited first and belongs to no ayah, so it is a segment
+        # of its own: without it the first ayah's window swallows it.
+        seg_lens = [BASMALA_TEXT_LEN] + seg_lens
+        labels = ['basmala'] + labels
+    nseg = len(seg_lens)
+    total = float(sum(seg_lens))
+    share = [l / total for l in seg_lens]
 
     # candidate cuts: silence midpoints, outside the first/last second
     cands, weights = [], []
@@ -129,36 +144,47 @@ def main():
         'audio': args.audio, 'duration': round(dur, 3), 'ayahs': n,
         'silences_found': len(sil), 'candidates': len(cands),
     }
-    if len(cands) < n - 1:
-        report['error'] = 'not enough silences: %d candidates for %d ayahs' % (len(cands), n)
+    if len(cands) < nseg - 1:
+        report['error'] = 'not enough silences: %d candidates for %d segments' % (len(cands), nseg)
         print(json.dumps(report, ensure_ascii=False, indent=1))
         sys.exit(1)
 
     cuts, cost = align(dur, cands, weights, share)
-    bounds = [0.0] + [round(c, 3) for c in cuts] + [round(dur, 3)]
+    allb = [0.0] + [round(c, 3) for c in cuts] + [round(dur, 3)]
+    basmala = None
+    if args.basmala:
+        basmala = [0.0, round(cuts[0], 3)]
+        bounds = [round(cuts[0], 3)] + [round(c, 3) for c in cuts[1:]] + [round(dur, 3)]
+    else:
+        bounds = allb
 
     # fit quality
     devs = []
-    for i in range(n):
+    for i in range(nseg):
         expected = share[i] * dur
-        actual = bounds[i + 1] - bounds[i]
+        actual = allb[i + 1] - allb[i]
         devs.append((actual - expected) / max(expected, 0.5))
-    worst = sorted(range(n), key=lambda i: -abs(devs[i]))[:5]
+    worst = sorted(range(nseg), key=lambda i: -abs(devs[i]))[:5]
     report.update({
         'cost': round(cost, 3),
-        'mean_abs_rel_error': round(sum(abs(d) for d in devs) / n, 4),
-        'worst_ayahs': [{'ayah': i + 1, 'seconds': round(bounds[i + 1] - bounds[i], 2),
+        'mean_abs_rel_error': round(sum(abs(d) for d in devs) / nseg, 4),
+        'worst_ayahs': [{'segment': labels[i], 'seconds': round(allb[i + 1] - allb[i], 2),
                          'expected': round(share[i] * dur, 2), 'rel_err': round(devs[i], 3)} for i in worst],
         'cuts_in_silence': len(cuts),
     })
+    if basmala:
+        report['basmala'] = basmala
 
     if args.out:
-        json.dump({'durs': [bounds[i + 1] - bounds[i] for i in range(n)],
+        payload = {'durs': [bounds[i + 1] - bounds[i] for i in range(n)],
                    'off': [bounds[i] for i in range(n)],
                    'starts': [bounds[i] + args.lead for i in range(n)],
                    'ends': [bounds[i + 1] for i in range(n)],
-                   'bounds': bounds, 'total': round(dur, 3)},
-                  open(args.out, 'w'), indent=1)
+                   'bounds': bounds, 'total': round(dur, 3)}
+        if basmala:
+            payload['basmala'] = basmala
+            payload['basmala_method'] = 'aligned as its own leading segment'
+        json.dump(payload, open(args.out, 'w'), indent=1)
     if args.json:
         json.dump(report, open(args.json, 'w'), ensure_ascii=False, indent=1)
     print(json.dumps(report, ensure_ascii=False, indent=1))

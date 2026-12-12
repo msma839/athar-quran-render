@@ -110,10 +110,11 @@ def loop_plate(bg, dur, size, fps, work, tag, start=0.0):
     return plate
 
 
-def build_chunk(args, size, chunk, windows, card_idx, fps, work, idx, bg):
+def build_chunk(args, size, chunk, entries, fps, work, idx, bg):
+    """entries: [(card path, start, end), ...] in playing order."""
     w, h = size
-    start = windows[card_idx[0]][0]
-    end = windows[card_idx[-1]][1]
+    start = entries[0][1]
+    end = entries[-1][2]
     dur = end - start
     plate = loop_plate(bg, dur, size, fps, work, '%02d' % idx, start)
 
@@ -124,14 +125,13 @@ def build_chunk(args, size, chunk, windows, card_idx, fps, work, idx, bg):
     has_sweep = os.path.isdir(sweep_dir) and any(f.endswith('.png') for f in os.listdir(sweep_dir))
     if has_sweep:
         cmd += ['-stream_loop', '-1', '-framerate', str(fps), '-i', os.path.join(sweep_dir, '%03d.png')]
-    for i in card_idx:
-        cmd += ['-loop', '1', '-framerate', str(fps), '-i', os.path.join(args.cards, 'card-%03d.png' % i)]
+    for path, _s, _e in entries:
+        cmd += ['-loop', '1', '-framerate', str(fps), '-i', path]
 
     fc = ['[0:v]setsar=1[base]', '[base][1:v]overlay=0:0[bg]']
     last = 'bg'
     lh, lmr, lmt = LOGO[args.size]
-    for n, i in enumerate(card_idx):
-        s, e = windows[i]
+    for n, (_p, s, e) in enumerate(entries):
         d = e - s
         off = s - start
         fade = min(FADE, d / 3.0)
@@ -145,7 +145,7 @@ def build_chunk(args, size, chunk, windows, card_idx, fps, work, idx, bg):
     # itself every few seconds (masked by the badge's own alpha).
     if has_sweep:
         fc.append('[2:v]scale=-1:%d,format=rgba[logoA]' % lh)
-        fc.append('[%d:v]format=rgba[sweepA]' % (3 + len(card_idx)))
+        fc.append('[%d:v]format=rgba[sweepA]' % (3 + len(entries)))
         fc.append('[logoA][sweepA]overlay=0:0:format=auto[logo]')
     else:
         fc.append("[2:v]scale=-1:%d,format=rgba,eq=brightness='0.045*sin(2*PI*t/5)'[logo]" % lh)
@@ -185,6 +185,17 @@ def main():
     windows = [(bounds[i], bounds[i + 1]) for i in range(count)]
     size = SIZES[args.size]
 
+    # playing order: the basmala (when the timeline gives it a window), then the ayahs
+    entries = []
+    basmala = tl.get('basmala')
+    if basmala:
+        path = os.path.join(args.cards, 'card-basmala.png')
+        if not os.path.exists(path):
+            sys.exit('compose: timeline has a basmala window but %s is missing' % path)
+        entries.append((path, basmala[0], basmala[1]))
+    for i in range(count):
+        entries.append((os.path.join(args.cards, 'card-%03d.png' % i), bounds[i], bounds[i + 1]))
+
     os.makedirs(args.work, exist_ok=True)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
 
@@ -194,11 +205,11 @@ def main():
             sys.exit('compose: background not found: %s' % b)
     chunks = []
     idx = 0
-    for i in range(0, count, args.chunk):
-        card_idx = list(range(i, min(i + args.chunk, count)))
-        chunks.append(build_chunk(args, size, args.chunk, windows, card_idx, args.fps, args.work,
+    for i in range(0, len(entries), args.chunk):
+        part = entries[i:i + args.chunk]
+        chunks.append(build_chunk(args, size, args.chunk, part, args.fps, args.work,
                                   idx, bgs[idx % len(bgs)]))
-        print('compose: chunk %02d — ayahs %d-%d' % (idx, card_idx[0] + 1, card_idx[-1] + 1))
+        print('compose: chunk %02d — %d cards, %.2f-%.2fs' % (idx, len(part), part[0][1], part[-1][2]))
         idx += 1
 
     lst = os.path.join(args.work, 'chunks.txt')
