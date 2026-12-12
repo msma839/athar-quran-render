@@ -57,8 +57,21 @@ def main():
             dst = os.path.join(stage, name)
             shutil.copy2(src, dst)
             paths.append(dst)
-        ia.upload(ident, paths, metadata=meta, access_key=ak, secret_key=sk,
-                  retries=4, retries_sleep=15, verbose=False)
+        # the Archive throttles new accounts hard: back off instead of hammering
+        import time
+        for attempt in range(3):
+            try:
+                ia.upload(ident, paths, metadata=meta, access_key=ak, secret_key=sk,
+                          retries=3, retries_sleep=20, verbose=False)
+                break
+            except Exception as e:
+                msg = str(e)
+                throttled = 'request rate' in msg or 'spam' in msg
+                if not throttled or attempt == 2:
+                    raise
+                wait = 300 * (attempt + 1)
+                print('archive.org throttled — waiting %ds before retry' % wait, flush=True)
+                time.sleep(wait)
     except Exception as e:
         print('upload failed for %s: %s' % (ident, type(e).__name__), file=sys.stderr)
         print(str(e)[:400], file=sys.stderr)

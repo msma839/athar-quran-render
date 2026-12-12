@@ -125,7 +125,8 @@ jobs:
 
       - name: note a failed upload
         if: steps.archive.outcome == 'failure'
-        run: echo "### سورة ${{ matrix.surah }}: الرفع فشل — الفيديو محفوظ كـartifact ومحتاج إعادة رفع" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "### سورة ${{ matrix.surah }}: الرفع فشل — الفيديو محفوظ كـartifact ومحتاج إعادة رفع" >> "$GITHUB_STEP_SUMMARY"
 
       - name: upload
         if: always()
