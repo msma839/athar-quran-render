@@ -54,6 +54,8 @@ def main():
                     help='shortest plausible basmala (seconds of recitation)')
     ap.add_argument('--max-length', type=float, default=14.0,
                     help='longest plausible basmala (seconds of recitation)')
+    ap.add_argument('--min-ayah-window', type=float, default=1.2,
+                    help='seconds ayah 1 must keep after the basmala window')
     args = ap.parse_args()
 
     tl = json.load(open(args.timeline, encoding='utf-8'))
@@ -76,12 +78,16 @@ def main():
     first = bounds[1]
     sils = silences(args.audio)
 
-    # A timeline built against a per-ayah reference already puts ayah 1 at the
-    # pause that ends the basmala: there the window exists and only needs naming.
+    # A timeline built against a per-ayah reference puts ayah 1's END at `first`,
+    # so the pause around `first` is the one AFTER ayah 1, not the one after the
+    # basmala. Taking it would hand the basmala the whole of ayah 1's window and
+    # leave ayah 1 with nothing (both cards then draw at once). Only accept it
+    # when a real ayah window is left over.
     for s, e in sils:
         if e - s < args.min_pause:
             continue
-        if s - 0.35 <= first <= e + 0.35 and args.min_length <= first <= args.max_length:
+        if (s - 0.35 <= first <= e + 0.35 and args.min_length <= first <= args.max_length
+                and first - bounds[0] > args.min_ayah_window):
             tl['basmala'] = [0.0, round(first, 3)]
             tl['basmala_method'] = ('ayah 1 already starts at the pause %.2f-%.2f that '
                                     'ends the basmala' % (s, e))

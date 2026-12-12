@@ -69,8 +69,12 @@ def main():
     cues = []
     if tl.get('basmala'):
         cues.append((tl['basmala'][0], tl['basmala'][1], BASMALA, ''))
+    bas = (tl.get('basmala') or [None, None])[1]
     for i in range(len(bounds) - 1):
-        cues.append((bounds[i], bounds[i + 1], ar.get(i + 1, ''), tr.get(i + 1, '')))
+        start = bounds[i]
+        if i == 0 and bas:
+            start = max(start, bas)   # the basmala has its own cue; ayah 1 follows it
+        cues.append((start, bounds[i + 1], ar.get(i + 1, ''), tr.get(i + 1, '')))
 
     srt_path = args.srt or (args.out_vtt.rsplit('.', 1)[0] + '.srt')
     with open(srt_path, 'w', encoding='utf-8') as f:
