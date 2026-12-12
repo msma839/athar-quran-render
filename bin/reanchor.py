@@ -112,6 +112,19 @@ def main():
     wsum = float(sum(weights))
     target = [total * w / wsum for w in weights]
 
+    # A real pause >= 0.6s inside an ayah's window means the card is holding
+    # more than one ayah: a card that spans such a pause leads the voice for the
+    # whole ayah that follows. So every such pause is preferred as a boundary
+    # before the text weighting gets any say: the DP pays a large penalty for
+    # each one it leaves unused. (When a surah has more such pauses than ayah
+    # boundaries, the best subset is still chosen by the text fit.)
+    BIG = 1000.0
+    m_all = len(cands)
+    gap = [rest[p + 1][0] - rest[p][1] for p in range(m_all)]
+    PB = [0] * (m_all + 1)
+    for p in range(m_all):
+        PB[p + 1] = PB[p] + (1 if gap[p] >= 0.6 else 0)
+
     # DP: choose n-1 boundaries out of cands, keeping cumulative time close to
     # the text-weighted targets
     INF = float('inf')
@@ -128,15 +141,18 @@ def main():
                     continue
                 start = rest[0][0] if j == 0 else cands[j - 1]
                 dur = cands[i - 1] - start
-                cost = dp[j][k - 1] + (dur - target[k - 1]) ** 2 / max(1.0, target[k - 1])
+                skipped = (PB[i - 1] - PB[0]) if j == 0 else (PB[i - 1] - PB[j])
+                cost = dp[j][k - 1] + (dur - target[k - 1]) ** 2 / max(1.0, target[k - 1]) + BIG * skipped
                 if cost < best:
                     best, arg = cost, j
             dp[i][k] = best
             back[i][k] = arg
     best_k, best_cost = -1, INF
     for i in range(1, m + 1):
-        if dp[i][n - 1] < best_cost:
-            best_cost, best_k = dp[i][n - 1], i
+        tail = PB[m_all] - PB[i]
+        c = dp[i][n - 1] + BIG * tail
+        if c < best_cost:
+            best_cost, best_k = c, i
     if best_k < 0:
         sys.exit('reanchor: no valid boundary assignment')
     bounds, k, i = [round(rest[-1][1], 3)], n - 1, best_k
