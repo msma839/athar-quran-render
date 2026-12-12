@@ -17,6 +17,7 @@ RECITER="abdulbasit"
 BACKGROUND=""
 SIZE="16x9"
 SURAH_FILE=""
+PRESET="veryfast"
 OUT=""
 TRANSLATION="pickthall"
 CRF=19
@@ -54,6 +55,7 @@ Options:
   --surah-file PATH    a surah data file (surahs/NNN.json): text, translation,
                        timings and audio URL in one place. When it exists it is
                        used instead of fetching and aligning everything again.
+  --preset NAME        x264 preset for the encode (default veryfast; ultrafast is quicker)
   --no-basmala         do not put the basmala on screen before ayah 1
   --keep               keep intermediate files
   -h, --help           this text
@@ -95,6 +97,7 @@ while [ $# -gt 0 ]; do
     --timeline-file) TIMELINE_FILE="${2:-}"; shift 2;;
     --keep) KEEP=1; shift;;
     --no-basmala) BASMALA=0; shift;;
+    --preset) PRESET="${2:-veryfast}"; shift 2;;
     --surah-file) SURAH_FILE="${2:-}"; shift 2;;
     -h|--help) usage; exit 0;;
     *) die "unknown option: $1 (try --help)" 2;;
@@ -246,7 +249,8 @@ python3 bin/cards.py --data "$WORK/data.json" --size "$SIZE" --out "$WORK/cards"
 echo "==> [5/5] composite over $BACKGROUND"
 python3 bin/compose.py --data "$WORK/data.json" --timeline "$WORK/timeline.json" \
   --cards "$WORK/cards" --size "$SIZE" --bg "$BACKGROUND" --logo assets/logo-badge.png \
-  --audio "$WORK/audio.wav" --out "$OUT" --work "$WORK" --crf "$CRF" --fps "$FPS" --chunk "$CHUNK"
+  --audio "$WORK/audio.wav" --out "$OUT" --work "$WORK" --crf "$CRF" --fps "$FPS" --chunk "$CHUNK" \
+  --preset "$PRESET"
 
 if [ "$KEEP" -eq 0 ]; then
   rm -rf "$WORK/plate-"*.mp4 "$WORK/clip-"*.mp4 2>/dev/null || true

@@ -15,6 +15,9 @@ on:
       chunk:
         description: "ayahs per encode pass"
         default: "4"
+      preset:
+        description: "x264 preset (veryfast default, ultrafast to compare)"
+        default: "veryfast"
 
 permissions:
   contents: read
@@ -72,6 +75,7 @@ jobs:
           SIZE: ${{ inputs.size }}
           CRF: ${{ inputs.crf }}
           CHUNK: ${{ inputs.chunk }}
+          PRESET: ${{ inputs.preset }}
         run: |
           set -euo pipefail
           AUDIO=$(jq -r --arg s "$SURAH" '.[$s].audio // empty' surahs.json)
@@ -87,7 +91,7 @@ jobs:
           if [ -n "$TL" ]; then EXTRA="--timeline-file $TL"; fi
           time ./athar-render --surah "$SURAH" --size "$SIZE" --crf "$CRF" --chunk "$CHUNK" \
             --reciter aaqib-azeez --background "$BG" --audio-url "$AUDIO" $EXTRA \
-            --work "work/surah-$SURAH" --keep \
+            --work "work/surah-$SURAH" --keep --preset "$PRESET" \
             --out "out/surah-$SURAH-$SIZE.mp4"
 
       - name: verify surah ${{ matrix.surah }}

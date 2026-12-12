@@ -14,6 +14,7 @@ import os
 import subprocess
 import sys
 
+PRESET = 'veryfast'
 SIZES = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
 LOGO = {'16x9': (132, 48, 40), '9x16': (132, 60, 60)}  # height, margin-right, margin-top
 FADE = 0.4
@@ -71,7 +72,7 @@ def loop_plate(bg, dur, size, fps, work, tag, start=0.0):
         ) % (w, h, w, h, 0.07 / frames, w, h, fps)
         cmd = ['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', str(fps), '-t', '%.3f' % dur,
                '-i', bg, '-vf', vf, '-frames:v', str(frames), '-r', str(fps),
-               '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', plate]
+               '-c:v', 'libx264', '-preset', PRESET, '-crf', '18', '-pix_fmt', 'yuv420p', plate]
         run(cmd)
         return plate
     clip_dur = probe_duration(bg)
@@ -92,9 +93,9 @@ def loop_plate(bg, dur, size, fps, work, tag, start=0.0):
     fwd = os.path.join(work, 'clip-fwd-%s.mp4' % tag)
     rev = os.path.join(work, 'clip-rev-%s.mp4' % tag)
     run(['ffmpeg', '-v', 'error', '-y', '-i', bg, '-vf', vf, '-r', str(fps),
-         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', fwd])
+         '-c:v', 'libx264', '-preset', PRESET, '-crf', '18', '-pix_fmt', 'yuv420p', fwd])
     run(['ffmpeg', '-v', 'error', '-y', '-i', fwd, '-vf', 'reverse', '-r', str(fps),
-         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', rev])
+         '-c:v', 'libx264', '-preset', PRESET, '-crf', '18', '-pix_fmt', 'yuv420p', rev])
     lst = os.path.join(work, 'loop-%s.txt' % tag)
     with open(lst, 'w') as f:
         while True:
@@ -104,7 +105,7 @@ def loop_plate(bg, dur, size, fps, work, tag, start=0.0):
             if 2 * (probe_duration(fwd) + probe_duration(rev)) * 2 >= dur + 2:
                 break
     cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-t', '%.3f' % dur,
-           '-r', str(fps), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18',
+           '-r', str(fps), '-c:v', 'libx264', '-preset', PRESET, '-crf', '18',
            '-pix_fmt', 'yuv420p', plate]
     run(cmd)
     return plate
@@ -153,7 +154,7 @@ def build_chunk(args, size, chunk, entries, fps, work, idx, bg):
 
     out = os.path.join(work, 'chunk-%02d.mp4' % idx)
     cmd += ['-filter_complex', ';'.join(fc), '-map', '[vout]', '-t', '%.3f' % dur, '-r', str(fps),
-            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(args.crf),
+            '-c:v', 'libx264', '-preset', PRESET, '-crf', str(args.crf),
             '-profile:v', 'high', '-level', '4.1', '-pix_fmt', 'yuv420p', out]
     run(cmd)
     return out
@@ -173,6 +174,8 @@ def main():
     ap.add_argument('--fps', type=int, default=30)
     ap.add_argument('--crf', type=int, default=19)
     ap.add_argument('--chunk', type=int, default=4)
+    ap.add_argument('--preset', default='veryfast',
+                    help='x264 preset for the plate and chunk encodes (veryfast default)')
     ap.add_argument('--keep-chunks', action='store_true')
     args = ap.parse_args()
 
