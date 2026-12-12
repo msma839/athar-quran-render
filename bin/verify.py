@@ -157,19 +157,35 @@ def main():
             notes.append('ayah %d: card has %d text blocks (expected 3)' % (i + 1, len(segs)))
 
         s, e = bounds[i], bounds[i + 1]
-        t = (s + e) / 2.0
-        fp = os.path.join(args.tmp, 'f-%03d.png' % i)
-        if not frame_at(args.video, t, fp):
+        # a card fades in and out, and a very short window is mostly transition:
+        # read three frames inside the window and judge the clearest one.
+        best = None
+        for k, frac in enumerate((0.35, 0.5, 0.65)):
+            t = s + (e - s) * frac
+            fp = os.path.join(args.tmp, 'f-%03d-%d.png' % (i, k))
+            if not frame_at(args.video, t, fp):
+                continue
+            arr = np.array(Image.open(fp).convert('RGB'))
+            bright = (arr.astype(np.uint8).max(axis=2) > 150)
+            worst, detail = 1.0, []
+            for a, b in segs:
+                want = int(ink[a:b + 1].sum())
+                if want <= 300:
+                    continue
+                got = int(bright[a:b + 1].sum())
+                r = got / float(want)
+                detail.append((a, b, got, want))
+                worst = min(worst, r)
+            if best is None or worst > best[0]:
+                best = (worst, detail, arr, fp)
+        if best is None:
             failures.append('could not read a frame at ayah %d' % (i + 1))
             continue
-        arr = np.array(Image.open(fp).convert('RGB'))
-        bright = (arr.astype(np.uint8).max(axis=2) > 150)
-        for a, b in segs:
-            want = int(ink[a:b + 1].sum())
-            got = int(bright[a:b + 1].sum())
-            if want > 300 and got < 0.55 * want:
-                failures.append('ayah %d: text block %d-%d not visible in the frame (%d/%d px)'
-                                % (i + 1, a, b, got, want))
+        worst, detail, arr, fp = best
+        if worst < 0.55:
+            a, b, got, want = min(detail, key=lambda d: d[2] / float(d[3])) if detail else (0, 0, 0, 1)
+            failures.append('ayah %d: text block %d-%d not visible in the frame (%d/%d px, '
+                            'clearest of 3 frames: %s)' % (i + 1, a, b, got, want, fp))
         score = logo_score(arr, logo, logo_box)
         if score < 0.45:
             failures.append('ayah %d: logo not detected (corr %.2f)' % (i + 1, score))

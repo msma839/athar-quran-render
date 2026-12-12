@@ -103,7 +103,9 @@ jobs:
             --logo assets/logo-badge.png --size "$SIZE" \
             --json "out/verify-$SURAH.json"
 
-      - uses: actions/upload-artifact@v4
+      - name: upload
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
           name: surah-${{ matrix.surah }}-${{ inputs.size }}
           path: |
@@ -111,5 +113,6 @@ jobs:
             out/verify-${{ matrix.surah }}.json
             work/surah-${{ matrix.surah }}/data.json
             work/surah-${{ matrix.surah }}/timeline.json
-          if-no-files-found: error
+            work/surah-${{ matrix.surah }}/basmala-report.json
+          if-no-files-found: warn
           retention-days: 14
