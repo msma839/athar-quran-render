@@ -16,6 +16,7 @@ SURAH=""
 RECITER="abdulbasit"
 BACKGROUND=""
 SIZE="16x9"
+SURAH_FILE=""
 OUT=""
 TRANSLATION="pickthall"
 CRF=19
@@ -50,6 +51,9 @@ Options:
   --fps N              frame rate (default 30)
   --chunk N            ayahs per encode pass (default 4; raise on a fast machine)
   --work DIR           scratch directory (default ./work)
+  --surah-file PATH    a surah data file (surahs/NNN.json): text, translation,
+                       timings and audio URL in one place. When it exists it is
+                       used instead of fetching and aligning everything again.
   --no-basmala         do not put the basmala on screen before ayah 1
   --keep               keep intermediate files
   -h, --help           this text
@@ -91,6 +95,7 @@ while [ $# -gt 0 ]; do
     --timeline-file) TIMELINE_FILE="${2:-}"; shift 2;;
     --keep) KEEP=1; shift;;
     --no-basmala) BASMALA=0; shift;;
+    --surah-file) SURAH_FILE="${2:-}"; shift 2;;
     -h|--help) usage; exit 0;;
     *) die "unknown option: $1 (try --help)" 2;;
   esac
@@ -119,6 +124,10 @@ for b in "${BG_LIST[@]}"; do
 done
 BACKGROUND="$(IFS=','; echo "${BG_LIST[*]}")"
 [ -n "$OUT" ] || die "--out is required" 2
+if [ -z "$SURAH_FILE" ]; then
+  CAND="surahs/$(printf '%03d' "$SURAH").json"
+  if [ -f "$CAND" ]; then SURAH_FILE="$CAND"; fi
+fi
 case "$SIZE" in 16x9|9x16) ;; *) die "--size must be 16x9 or 9x16" 2;; esac
 
 for bin in node npm python3 ffmpeg ffprobe; do
@@ -161,8 +170,17 @@ mkdir -p "$WORK"
 mkdir -p "$(dirname "$OUT")"; OUTDIR="$(cd "$(dirname "$OUT")" && pwd)"
 
 # --- 1. mushaf lines + translation ----------------------------------------
-echo "==> [1/5] mushaf lines + translation (surah $SURAH, $TRANSLATION)"
-node bin/resolve.mjs --surah "$SURAH" --translation "$TRANSLATION" --out "$WORK/data.json"
+if [ -n "$SURAH_FILE" ]; then
+  echo "==> [1/5] data from $SURAH_FILE (text, translation, timings, audio)"
+  FILE_AUDIO="$(python3 bin/fromfile.py --file "$SURAH_FILE" \
+      --data-out "$WORK/data.json" --timeline-out "$WORK/timeline.json")"
+  if [ -z "$AUDIO_URL" ] && [ -n "$FILE_AUDIO" ]; then AUDIO_URL="$FILE_AUDIO"; fi
+  TIMELINE_FILE="$WORK/timeline.json"
+  echo "    audio: $AUDIO_URL"
+else
+  echo "==> [1/5] mushaf lines + translation (surah $SURAH, $TRANSLATION)"
+  node bin/resolve.mjs --surah "$SURAH" --translation "$TRANSLATION" --out "$WORK/data.json"
+fi
 
 AYAH_COUNT="$(python3 -c "import json;print(json.load(open('$WORK/data.json'))['ayahCount'])")"
 
@@ -176,7 +194,9 @@ if [ -n "$AUDIO_URL" ]; then
       -o "$SRC" "$AUDIO_URL" || die "audio download failed: $AUDIO_URL"
   fi
   ffmpeg -v error -y -i "$SRC" -c:a pcm_s16le -ar 48000 -ac 2 "$WORK/audio.wav"
-  if [ -z "$TIMELINE_FILE" ]; then
+  if [ -n "$SURAH_FILE" ]; then
+    echo "==> [3/5] timing — from $SURAH_FILE"
+  elif [ -z "$TIMELINE_FILE" ]; then
     echo "==> [3/5] timing — alignment (no per-ayah audio for this reciter)"
     BASM_FLAG=""
     if [ "$BASMALA" -eq 1 ]; then BASM_FLAG="--basmala"; fi
@@ -210,7 +230,7 @@ fi
 
 # a saved timeline may predate basmala support: give the basmala its window too.
 # (only for one continuous recording — per-ayah everyayah files carry no basmala)
-if [ "$BASMALA" -eq 1 ] && [ -n "$AUDIO_URL" ]; then
+if [ "$BASMALA" -eq 1 ] && [ -n "$AUDIO_URL" ] && [ -z "$SURAH_FILE" ]; then
   python3 bin/basmala.py --audio "$WORK/audio.wav" --timeline "$WORK/timeline.json" \
     --surah "$SURAH" --out "$WORK/timeline.json" --json "$WORK/basmala-report.json" \
     | python3 -c 'import json,sys; r=json.load(sys.stdin); print("    basmala:", r.get("basmala") or r.get("skipped") or r.get("error"))'

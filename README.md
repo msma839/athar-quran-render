@@ -81,6 +81,7 @@ chmod +x athar-render
 | `--fps N` | عدد الفريمات في الثانية | `30` |
 | `--chunk N` | عدد الآيات في كل مقطع ترميز (encode pass) — رفع الرقم أسرع على ماكينة قوية | `4` |
 | `--work DIR` | مجلد الشغل المؤقت | `./work` |
+| `--surah-file PATH` | ملف بيانات سورة (`surahs/NNN.json`). لو موجود بيتستخدم تلقائيًا بدل تنزيل النص والمحاذاة | `surahs/NNN.json` لو موجود |
 | `--no-basmala` | ميعرضش البسملة قبل الآية ١ | البسملة بتتعرض |
 | `--keep` | يخلي الملفات الوسيطة (كروت، مقاطع) للمراجعة | مقفول |
 
@@ -121,6 +122,58 @@ chmod +x athar-render
 - رسم البسملة من خط أسماء السور بتاع مجمع الملك فهد (نفس خط المصحف)، مش مرسومة بإيد ولا بخط تاني.
 - تقدر تقفلها بـ`--no-basmala`.
 - سكربت مستقل: `python3 bin/basmala.py --audio ch.mp3 --timeline timelines/79.json --surah 79 --out timelines/79.json`
+
+### ملف بيانات كل سورة (`surahs/NNN.json` + `NNN.srt`)
+
+كل سورة ليها ملف واحد فيه كل حاجة: النص، الترجمة، التوقيتات، المصادر. الرندر بيقراه بدل ما يحسب كل حاجة من الأول، فتقدر تعدّل ترجمة أو تضيف تفسير وتعيد الرندر من غير أي محاذاة.
+
+```json
+{
+  "schema": "athar-surah/1",
+  "surah": 108,
+  "name": {"ar": "الكوثر", "en": "Al-Kawthar"},
+  "ayah_count": 3,
+  "audio": {"url": "https://…mp3", "duration": 26.645, "source": "Wikimedia Commons",
+            "license": "CC0-1.0", "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"},
+  "reciter": {"slug": "aaqib-azeez", "label": "عاقب عزيز", "license": "CC0-1.0"},
+  "text": {"mushaf": "KFGQPC QPC-V4 (1441H)", "translation": {"edition": "en.pickthall", "name": "pickthall"}},
+  "basmala": {"start": 0.0, "end": 7.48, "type": "pause"},
+  "ayahs": [
+    {"number": 1, "start": 7.48, "end": 15.71, "duration": 8.23,
+     "start_type": "pause", "start_pause": 1.78,
+     "end_type": "pause", "end_pause": 1.04,
+     "arabic": "إِنَّآ أَعْطَيْنَٰكَ ٱلْكَوْثَرَ",
+     "translation": "Lo! We have given thee Abundance;",
+     "mushaf": [{"page": 602, "line": 14}]}
+  ],
+  "lines": [ /* سطور المصحف بأكواد الحروف، عشان الكروت ترسم بدون إنترنت */ ],
+  "timing": {"method": "…", "total": 26.645, "pause_threshold_db": -30, "pause_min_seconds": 0.2},
+  "sources": ["التلاوة: عاقب عزيز — CC0، ويكيميديا كومنز", "…"]
+}
+```
+
+**كل حد توقيت ليه نوع:**
+
+| `start_type` / `end_type` | معناه |
+|---|---|
+| `pause` | الحد واقع جوه سكتة حقيقية في التلاوة، و`start_pause`/`end_pause` فيها طول السكتة بالثواني |
+| `estimated` | مفيش سكتة عند النقطة دي، فالحد اتحسب بالتقدير (نسبة طول نص الآية) — راجعه قبل النشر |
+
+`NNN.srt` هو نفس التوقيتات بصيغة ترجمة عادية: سطر عربي وسطر إنجليزي لكل آية، والبسملة أول cue. بيتفتح في أي برنامج ترجمة ويتعدل بسهولة.
+
+**لو عدّلت الملف:** عدّل `translation` أو `arabic` أو التوقيتات، وبعدها:
+
+```bash
+./athar-render --surah 108 --background clip.mp4 --size 16x9 --out out/surah-108.mp4
+```
+
+الأمر بيلاقي `surahs/108.json` لوحده ويستخدمه. لو عايز تتجاهله: `--surah-file ""` مش مدعوم، بس انقل الملف بره المجلد أو سمّه حاجة تانية.
+
+**توليد الملفات من جديد:**
+
+```bash
+python3 bin/make_surah_files.py --art <مجلد فيه artifacts الرندر> --audio-dir <مجلد الأصوات>
+```
 
 ### إزاي يتعمل تايم لاين لسورة جديدة
 
@@ -296,8 +349,12 @@ bin/snap.py             ضبط الحدود على السكتات الحقيقي
 bin/align.py            بديل: اختيار السكتات بالتناسب مع طول النص
 bin/verify.py           الفحص قبل التسليم
 bin/basmala.py          مدة البسملة قبل الآية ١
+bin/surahfile.py        بناء surahs/NNN.json + NNN.srt
+bin/fromfile.py         قراءة ملف السورة بدل حساب كل حاجة
+bin/make_surah_files.py توليد ملفات كل السور من artifacts الرندر
 bin/logo_sweep.py       لمعة النور على اللوجو
 assets/                 اللوجو + خطوط الترجمة
+surahs/                 ملف بيانات كل سورة (JSON) + التوقيتات (SRT)
 timelines/              تايم لاينات محسوبة ومحفوظة
 surahs.json             لكل سورة: رابط الصوت + التايم لاين
 ```
