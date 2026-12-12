@@ -367,8 +367,12 @@ def main():
 
     # background scrim: a light overall wash when the panel carries the contrast
     if args.panel == 'on':
-        stops = [(0.0, (3, 6, 16, 60)), (0.30, (3, 6, 16, 30)),
-                 (0.55, (3, 6, 16, 50)), (1.0, (3, 6, 16, 80))]
+        # the panel carries the contrast, so the frame stays bright — but the
+        # top corner holds the logo, and a white sky there swallows it, so the
+        # first 10% keeps a short dark falloff (130 -> 60) and fades out.
+        stops = [(0.0, (3, 6, 16, 130)), (0.10, (3, 6, 16, 60)),
+                 (0.30, (3, 6, 16, 30)), (0.55, (3, 6, 16, 50)),
+                 (1.0, (3, 6, 16, 80))]
     else:
         stops = [(0.0, (3, 6, 16, 150)), (0.30, (3, 6, 16, 80)),
                  (0.55, (3, 6, 16, 122)), (1.0, (3, 6, 16, 190))]

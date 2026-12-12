@@ -18,6 +18,9 @@ on:
       preset:
         description: "x264 preset (veryfast default, ultrafast to compare)"
         default: "veryfast"
+      upload:
+        description: "publish to R2 when the checks pass (true/false)"
+        default: "true"
 
 permissions:
   contents: read
@@ -125,6 +128,7 @@ jobs:
 
       - name: upload to Cloudflare R2
         id: r2
+        if: inputs.upload == 'true'
         continue-on-error: true
         env:
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
