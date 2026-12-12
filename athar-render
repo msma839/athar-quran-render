@@ -92,9 +92,24 @@ done
 [ -n "$SURAH" ] || { usage; die "--surah is required" 2; }
 [ -n "$BACKGROUND" ] || die "--background is required" 2
 IFS=',' read -r -a BG_LIST <<< "$BACKGROUND"
+mkdir -p "$WORK/bg"
+i=0
 for b in "${BG_LIST[@]}"; do
-  [ -f "$b" ] || die "background not found: $b" 2
+  i=$((i+1))
+  case "$b" in
+    http://*|https://*)
+      ext="${b%%\?*}"; ext="${ext##*.}"; case "$ext" in mp4|webm|mov|jpg|jpeg|png) ;; *) ext=mp4;; esac
+      dest="$WORK/bg/bg$i.$ext"
+      if [ ! -s "$dest" ]; then
+        echo "==> downloading background $i: $b"
+        curl -fsSL --retry 3 --retry-delay 2 -o "$dest" "$b" || die "background download failed: $b" 2
+      fi
+      BG_LIST[$((i-1))]="$dest"
+      ;;
+    *) [ -f "$b" ] || die "background not found: $b" 2 ;;
+  esac
 done
+BACKGROUND="$(IFS=','; echo "${BG_LIST[*]}")"
 [ -n "$OUT" ] || die "--out is required" 2
 case "$SIZE" in 16x9|9x16) ;; *) die "--size must be 16x9 or 9x16" 2;; esac
 
