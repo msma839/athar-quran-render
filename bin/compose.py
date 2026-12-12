@@ -17,7 +17,7 @@ import sys
 PRESET = 'veryfast'
 SIZES = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
 LOGO = {'16x9': (132, 48, 40), '9x16': (132, 60, 60)}  # height, margin-right, margin-top
-FADE = 0.4
+FADE = 0.12
 
 
 def run(cmd, **kw):
@@ -121,6 +121,39 @@ def loop_plate(bg, dur, size, fps, work, tag, start=0.0):
     return plate
 
 
+
+def audio_onsets(path, windows, thr=0.02, hop=0.02):
+    """First moment the recitation is actually audible inside each ayah window.
+
+    The DTW cut lands where the previous ayah stopped, which is often a little
+    before the reciter starts the next one, so a card that switches on the cut
+    is on screen before the voice. Measure the voice instead.
+    """
+    import array
+    import numpy as np
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', '16000',
+                        '-f', 's16le', '-'], capture_output=True)
+    if p.returncode != 0 or not p.stdout:
+        return None
+    raw = np.frombuffer(p.stdout, dtype=np.int16).astype(np.float32) / 32768.0
+    n = int(16000 * hop)
+    frames = len(raw) // n
+    if frames == 0:
+        return None
+    rms = np.sqrt((raw[:frames * n].reshape(frames, n) ** 2).mean(axis=1))
+    t = np.arange(frames) * hop
+    onsets = []
+    for s, e in windows:
+        m = (t >= s) & (t < e)
+        seg = rms[m]
+        if len(seg) == 0 or seg.max() <= thr:
+            onsets.append(None)
+            continue
+        idx = int(np.argmax(seg > thr))
+        onsets.append(round(s + idx * hop, 3))
+    return onsets
+
+
 def build_chunk(args, size, chunk, entries, fps, work, idx, bg):
     """entries: [(card path, start, end), ...] in playing order."""
     w, h = size
@@ -187,6 +220,11 @@ def main():
     ap.add_argument('--preset', default='veryfast',
                     help='x264 preset for the plate and chunk encodes (veryfast default)')
     ap.add_argument('--keep-chunks', action='store_true')
+    ap.add_argument('--onset-sync', dest='onset_sync', action='store_true', default=True,
+                    help='change each card when the recitation actually starts (default)')
+    ap.add_argument('--no-onset-sync', dest='onset_sync', action='store_false')
+    ap.add_argument('--onset-lead', type=float, default=0.10,
+                    help='seconds the card may appear before the voice')
     args = ap.parse_args()
 
     data = json.load(open(args.data, encoding='utf-8'))
@@ -219,6 +257,26 @@ def main():
             windows[0] = (basmala[1], windows[0][1])
     for i in range(count):
         entries.append((os.path.join(args.cards, 'card-%03d.png' % i), bounds[i], bounds[i + 1]))
+
+    # the card changes when the reciter starts the ayah, not at the raw cut
+    if args.onset_sync and len(entries) > 1:
+        onsets = audio_onsets(args.audio, windows)
+        if onsets:
+            moved = 0
+            for k in range(len(entries) - 1, 0, -1):
+                path, s0, e0 = entries[k]
+                on = onsets[k - 1] if k - 1 < len(onsets) else None
+                if on is None:
+                    continue
+                start = min(max(on - args.onset_lead, s0 + 0.2), e0 - 0.4)
+                if start <= s0 + 0.05:
+                    continue
+                entries[k] = (path, round(start, 3), e0)
+                pp, ps, _pe = entries[k - 1]
+                entries[k - 1] = (pp, ps, round(start, 3))
+                moved += 1
+            print('compose: %d card changes moved onto the voice (lead %.2fs)'
+                  % (moved, args.onset_lead))
 
     os.makedirs(args.work, exist_ok=True)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)

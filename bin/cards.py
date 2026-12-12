@@ -74,6 +74,8 @@ def parse_args():
     p.add_argument('--surah-names-font', default='assets/fonts/surah_names.woff2',
                    help='QUL surah-name font (the basmala glyph lives in it)')
     p.add_argument('--mushaf-size', type=int, default=0)
+    p.add_argument('--word-gap', type=float, default=0.08,
+                   help='space between words as a fraction of the font size')
     p.add_argument('--work', default='')
     return p.parse_args()
 
@@ -131,6 +133,52 @@ def gradient(size, stops):
         else:
             px[0, y] = stops[-1][1]
     return img.resize((w, h), Image.BILINEAR)
+
+
+
+def word_line_image(words, font, fill, gap):
+    """One mushaf line drawn word by word, right to left, with a real gap.
+
+    The QPC-V4 word glyphs carry an advance that is equal to (often a little
+    narrower than) their ink, so joining them into one string butts every word
+    against the next — measured overlap up to 83px on surah 78. The printed page
+    places each word at its own x; here each word gets its own position plus an
+    explicit gap, in the printed order.
+    """
+    probe = ImageDraw.Draw(Image.new('RGBA', (8, 8)))
+    items = []
+    for w in words:
+        bb = probe.textbbox((0, 0), w, font=font)
+        items.append((w, font.getlength(w), bb))
+    if not items:
+        return None, 0
+    top = min(bb[1] for _, _, bb in items)
+    bot = max(bb[3] for _, _, bb in items)
+    left = min(bb[0] for _, _, bb in items)
+    total = sum(a for _, a, _ in items) + gap * (len(items) - 1)
+    img = Image.new('RGBA', (int(total + abs(left) + 40), int(bot - top + 40)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    x = 20.0 - left
+    for w, adv, _bb in reversed(items):
+        d.text((x, 20 - top), w, font=font, fill=fill)
+        x += adv + gap
+    return img, int(bot - top)
+
+
+def draw_word_line(base, shadow, words, font, cx, top, fill, gap, blur, offset):
+    """Draw a word-by-word mushaf line centred on cx, with the usual drop shadow."""
+    img, h = word_line_image(words, font, fill, gap)
+    if img is None:
+        return 0
+    x = int(round(cx - img.width / 2.0))
+    y = int(round(top))
+    black = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    black.putalpha(img.split()[-1])
+    layer = Image.new('RGBA', base.size, (0, 0, 0, 0))
+    layer.alpha_composite(black, (max(0, x), max(0, y + offset)))
+    shadow.alpha_composite(layer.filter(ImageFilter.GaussianBlur(blur)))
+    base.alpha_composite(img, (max(0, x), max(0, y)))
+    return h
 
 
 def draw_element(base, shadow, text, font, cx, top, fill, blur, offset):
@@ -281,23 +329,27 @@ def render_card(entry, lines_by_id, args, size_key, fonts, out_path):
     for frag in entry['fragments']:
         key = '%d:%d' % (frag['page'], frag['line'])
         line = lines_by_id[key]
-        glyphs = ''.join(wd['text'] for wd in line['words'] if wd['ayah'] == entry['ayah'])
-        if glyphs:
-            frags.append((frag['page'], glyphs))
+        words = [wd['text'] for wd in line['words'] if wd['ayah'] == entry['ayah']]
+        if words:
+            frags.append((frag['page'], words))
 
     # one font size for the whole ayah, small enough that every line fits
+    gap_ratio = args.word_gap
     size = mushaf_base
-    for page, glyphs in frags:
+    for page, words in frags:
         f = ImageFont.truetype(fonts[page], mushaf_base)
-        wd = probe.textlength(glyphs, font=f)
+        gap = mushaf_base * gap_ratio
+        wd = sum(f.getlength(w) for w in words) + gap * max(0, len(words) - 1)
         if wd > cfg['mushaf_max_w']:
             size = min(size, int(mushaf_base * cfg['mushaf_max_w'] / wd))
 
     mushaf_blocks = []
-    for page, glyphs in frags:
+    for page, words in frags:
         f = ImageFont.truetype(fonts[page], size)
-        wd, ht, _ = line_box(probe, glyphs, f)
-        mushaf_blocks.append((glyphs, f, wd, ht))
+        gap = size * gap_ratio
+        wd = sum(f.getlength(w) for w in words) + gap * max(0, len(words) - 1)
+        img, ht = word_line_image(words, f, MUSHAF_COLOR, gap)
+        mushaf_blocks.append((words, f, wd, ht, gap))
 
     tr_font = ImageFont.truetype(os.path.join(args.assets, 'fonts', 'DejaVuSerif.ttf'), cfg['tr_size'])
     tr_lines = wrap(probe, entry['translation'], tr_font, cfg['tr_max_w'])
@@ -323,8 +375,8 @@ def render_card(entry, lines_by_id, args, size_key, fonts, out_path):
         draw_panel(base, (cx - widest / 2 - pad, y - pad, cx + widest / 2 + pad,
                           y + total + pad), args.panel_alpha, args.panel_blur)
 
-    for glyphs, f, wd, ht in mushaf_blocks:
-        draw_element(base, shadow, glyphs, f, cx, y, MUSHAF_COLOR, blur=16, offset=6)
+    for words, f, wd, ht, gap in mushaf_blocks:
+        draw_word_line(base, shadow, words, f, cx, y, MUSHAF_COLOR, gap, blur=16, offset=6)
         y += ht + cfg['mushaf_gap']
     y += cfg['gap_after'] - cfg['mushaf_gap']
 
