@@ -8,54 +8,54 @@
    "order": 1,
    "card": "basmala",
    "card_start": 0.2,
-   "card_end": 6.913,
-   "card_duration": 6.713,
+   "card_end": 7.0,
+   "card_duration": 6.8,
    "audio_onset": 0.3,
    "offset": -0.1
   },
   {
    "order": 2,
    "card": "ayah 1",
-   "card_start": 6.913,
-   "card_end": 14.525,
-   "card_duration": 7.612,
-   "audio_onset": 7.013,
-   "offset": -0.1
+   "card_start": 7.0,
+   "card_end": 13.54,
+   "card_duration": 6.54,
+   "audio_onset": 7.02,
+   "offset": -0.02
   },
   {
    "order": 3,
    "card": "ayah 2",
-   "card_start": 14.525,
-   "card_end": 23.461,
-   "card_duration": 8.936,
-   "audio_onset": 14.625,
-   "offset": -0.1
+   "card_start": 13.54,
+   "card_end": 23.48,
+   "card_duration": 9.94,
+   "audio_onset": 13.54,
+   "offset": 0.0
   },
   {
    "order": 4,
    "card": "ayah 3",
-   "card_start": 23.461,
-   "card_end": 29.732,
-   "card_duration": 6.271,
-   "audio_onset": 23.561,
+   "card_start": 23.48,
+   "card_end": 29.74,
+   "card_duration": 6.26,
+   "audio_onset": 23.58,
    "offset": -0.1
   },
   {
    "order": 5,
    "card": "ayah 4",
-   "card_start": 29.732,
-   "card_end": 36.113,
-   "card_duration": 6.381,
-   "audio_onset": 29.832,
+   "card_start": 29.74,
+   "card_end": 36.12,
+   "card_duration": 6.38,
+   "audio_onset": 29.84,
    "offset": -0.1
   },
   {
    "order": 6,
    "card": "ayah 5",
-   "card_start": 36.113,
-   "card_end": 43.546,
-   "card_duration": 7.433,
-   "audio_onset": 36.213,
+   "card_start": 36.12,
+   "card_end": 41.44,
+   "card_duration": 5.32,
+   "audio_onset": 36.22,
    "offset": -0.1
   }
  ]
