@@ -59,19 +59,29 @@ def row_width(words, font, gap):
     return sum(font.getlength(w) for w in words) + gap * max(0, len(words) - 1)
 
 
-def draw_row(d, words, font, gap, x_right, y):
+def draw_row(d, words, font, gap, x_right, y, img=None, colour=False):
     """First word of the printed line sits rightmost; the line runs leftwards."""
     x = x_right
     for w in words:
         adv = font.getlength(w)
-        d.text((x - adv, y), w, font=font, fill=(0, 0, 0))
+        if colour:
+            # a COLR font carries its own colours; a fill would flatten them
+            m, off = font.getmask2(w, mode='RGBA')
+            layer = Image.Image()._new(m).convert('RGBA')
+            img.alpha_composite(layer, (int(x - adv + off[0]), int(y + off[1])))
+        else:
+            d.text((x - adv, y), w, font=font, fill=(0, 0, 0))
         x -= adv + gap
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--data', required=True)
-    ap.add_argument('--font-dir', required=True)
+    ap.add_argument('--font-dir', default='',
+                    help='QPC page fonts; with --tajweed the colour (COLR) page fonts')
+    ap.add_argument('--tajweed', action='store_true',
+                    help='use the KFGQPC V4 colour page fonts (COLR/CPAL tajweed marks)')
+    ap.add_argument('--limit', type=int, default=0, help='only the first N cards')
     ap.add_argument('--assets', default='assets')
     ap.add_argument('--out-dir', required=True)
     ap.add_argument('--per-sheet', type=int, default=10)
@@ -87,6 +97,10 @@ def main():
     ap.add_argument('--work', default='')
     args = ap.parse_args()
 
+    if args.tajweed and not args.font_dir:
+        args.font_dir = 'node_modules/@tlawat/mushaf-fonts-qpc-v4-tajweed/fonts'
+    if not args.font_dir:
+        sys.exit('proofsheet: --font-dir is required (or pass --tajweed)')
     data = json.load(open(args.data, encoding='utf-8'))
     lines_by_id = {'%d:%d' % (l['page'], l['line']): l for l in data['lines']}
     pages = sorted({l['page'] for l in data['lines']})
@@ -120,8 +134,14 @@ def main():
     num_font = ImageFont.truetype(os.path.join(args.assets, 'fonts', 'Amiri-Regular.ttf'), num_size)
     head_font = ImageFont.truetype(os.path.join(args.assets, 'fonts', 'Amiri-Regular.ttf'), head_size)
     probe = ImageDraw.Draw(Image.new('RGB', (8, 8)))
-    BG = (255, 255, 255) if args.bg == 'white' else (0, 0, 0, 0)
-    MODE = 'RGB' if args.bg == 'white' else 'RGBA'
+    BG = (255, 255, 255, 255) if args.bg == 'white' else (0, 0, 0, 0)
+    # a COLR font is composited through alpha, so colour work always runs on RGBA
+    MODE = 'RGB' if (args.bg == 'white' and not args.tajweed) else 'RGBA'
+
+    def save_img(im, path):
+        if args.bg == 'white' and im.mode == 'RGBA':
+            im = im.convert('RGB')
+        im.save(path)
     avail = args.width - 2 * args.margin - int(size * 1.4)
 
     # the basmala glyph is one long calligraphic line: fit it to the same measure
@@ -131,6 +151,8 @@ def main():
             w = f.getlength(c['text'])
             c['scale'] = min(1.0, avail / w) if w else 1.0
 
+    if args.limit:
+        cards = cards[:args.limit]
     n = len(cards)
     sn = data.get('surah') if isinstance(data.get('surah'), int) else 0
     made = []
@@ -138,7 +160,9 @@ def main():
     def block_height(c):
         return row_h * max(1, len(c.get('rows', [1])))
 
-    def draw_card(d, c, y, centre_x, with_number=True, label_grey=(90, 90, 90)):
+    colour = args.tajweed
+
+    def draw_card(d, c, y, centre_x, with_number=True, label_grey=(90, 90, 90), img=None):
         """Draw one card centred on centre_x; returns the y after it."""
         if c['kind'] == 'glyphs':
             f = ImageFont.truetype(c['ttf'], max(8, int(size * c['scale'])))
@@ -163,7 +187,8 @@ def main():
         x_right = centre_x + block_w / 2
         text_right = x_right - num_w - pad
         for ri, (page, words) in enumerate(c['rows']):
-            draw_row(d, words, ImageFont.truetype(fonts[page], size), gap, text_right, y + ri * row_h)
+            draw_row(d, words, ImageFont.truetype(fonts[page], size), gap, text_right,
+                     y + ri * row_h, img=img, colour=colour)
         if with_number:
             d.text((x_right, y + (row_h - (nb[3] - nb[1])) / 2 - nb[1]), ar(c['num']),
                    font=num_font, fill=(0, 0, 0), anchor='ra')
@@ -183,7 +208,7 @@ def main():
             h = block_height(c) + 2 * int(size * 0.4)
             img = Image.new('RGBA', (max(w, 10), max(h, 10)), (0, 0, 0, 0))
             d = ImageDraw.Draw(img)
-            draw_card(d, c, int(size * 0.4), img.width / 2, with_number=False)
+            draw_card(d, c, int(size * 0.4), img.width / 2, with_number=False, img=img)
             bb = img.getbbox()
             if bb:
                 pad = int(size * 0.12)
@@ -191,7 +216,7 @@ def main():
                                 min(img.width, bb[2] + pad), min(img.height, bb[3] + pad)))
             name = 'basmala' if c['num'] is None else 'ayah-%03d' % c['num']
             path = os.path.join(out, '%02d-%s.png' % (order, name))
-            img.save(path)
+            save_img(img, path)
             made.append((path, img.size))
         print('proofsheet: %d card layers, text %dpx -> %s' % (len(made), size, out))
         return
@@ -202,10 +227,10 @@ def main():
         d = ImageDraw.Draw(img)
         y = args.margin
         for c in cards:
-            y = draw_card(d, c, y, args.width / 2, with_number=False)
+            y = draw_card(d, c, y, args.width / 2, with_number=False, img=img)
         path = os.path.join(args.out_dir, 'proof-%03d-all%s.png'
                             % (sn, '-alpha' if args.bg == 'transparent' else ''))
-        img.save(path)
+        save_img(img, path)
         made.append((path, img.size))
         print('proofsheet: %d cards in one image, text %dpx' % (len(cards), size))
         for p, sz in made:
@@ -230,10 +255,10 @@ def main():
         d.text((args.width - args.margin, args.margin), head, font=head_font, fill=(70, 70, 70), anchor='ra')
         y = args.margin + int(head_size * 2.4)
         for c in sheet:
-            y = draw_card(d, c, y, args.width / 2, with_number=True)
+            y = draw_card(d, c, y, args.width / 2, with_number=True, img=img)
         path = os.path.join(args.out_dir, 'proof-%03d-%d%s.png'
                             % (sn, si + 1, '-alpha' if args.bg == 'transparent' else ''))
-        img.save(path)
+        save_img(img, path)
         made.append((path, img.size))
     print('proofsheet: %d cards, %d sheets, text %dpx' % (n, len(made), size))
     for p, sz in made:
