@@ -1,0 +1,169 @@
+#!/usr/bin/env python3
+"""Check card timing against the voice, measured on the finished video.
+
+Not the plan: the frames and the audio of the mp4 itself. For every card it
+finds when that card actually takes the screen (which card the frame's ink
+matches better, so a card that had to wait for its voice is followed wherever it
+moved to) and when the recitation for its ayah actually starts (RMS onset inside
+the ayah's own window), then reports the offset between the two.
+
+Exit code 1 when any card leads its voice by more than --lead-max, lags it by
+more than --lag-max, or when a card is on screen before its own recitation.
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+import numpy as np
+from PIL import Image
+
+FPS = 15
+W, H = 480, 270
+
+
+def grab(video, start, dur, tmp):
+    d = tempfile.mkdtemp(dir=tmp)
+    subprocess.run(['ffmpeg', '-v', 'error', '-ss', '%.3f' % max(0.0, start), '-i', video,
+                    '-t', '%.3f' % dur, '-vf', 'fps=%d,scale=%d:%d' % (FPS, W, H),
+                    '-y', os.path.join(d, 'f%04d.png')], check=True, capture_output=True)
+    fs = sorted(os.listdir(d))
+    out = [np.array(Image.open(os.path.join(d, f)).convert('RGB'), dtype=np.float32) for f in fs]
+    for f in fs:
+        os.remove(os.path.join(d, f))
+    os.rmdir(d)
+    return out
+
+
+def load_card(path):
+    im = Image.open(path).convert('RGBA').resize((W, H), Image.LANCZOS)
+    a = np.asarray(im, dtype=np.float32)
+    mask = a[:, :, 3] > 120
+    ys, xs = np.nonzero(mask)
+    if len(xs) == 0:
+        return None
+    y0, y1 = max(0, ys.min() - 10), min(H, ys.max() + 10)
+    x0, x1 = max(0, xs.min() - 10), min(W, xs.max() + 10)
+    return {'ink': a[y0:y1, x0:x1, :3].mean(axis=2),
+            'mask': mask[y0:y1, x0:x1], 'box': (y0, y1, x0, x1)}
+
+
+def affinity(frame, card):
+    if card is None:
+        return -1.0
+    y0, y1, x0, x1 = card['box']
+    m = card['mask']
+    f = frame[y0:y1, x0:x1].mean(axis=2)[m]
+    r = card['ink'][m]
+    f = f - f.mean()
+    r = r - r.mean()
+    denom = np.sqrt((f * f).sum()) * np.sqrt((r * r).sum())
+    return 0.0 if denom == 0 else float((f * r).sum() / denom)
+
+
+def audio_rms(video):
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-i', video, '-ac', '1', '-ar', '16000',
+                        '-f', 's16le', '-'], capture_output=True)
+    raw = np.frombuffer(p.stdout, dtype=np.int16).astype(np.float32) / 32768.0
+    n = int(16000 * 0.02)
+    f = len(raw) // n
+    return np.sqrt((raw[:f * n].reshape(f, n) ** 2).mean(axis=1)), np.arange(f) * 0.02
+
+
+def onset(rms, t, a, z, rel=0.15, thr=0.02):
+    m = (t >= a) & (t < z)
+    seg = rms[m]
+    if len(seg) == 0 or seg.max() <= thr:
+        return None
+    limit = max(thr, rel * float(seg.max()))
+    return round(a + int(np.argmax(seg > limit)) * 0.02, 2)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--video', required=True)
+    ap.add_argument('--timeline', required=True)
+    ap.add_argument('--data', required=True)
+    ap.add_argument('--cards', required=True)
+    ap.add_argument('--json', default='')
+    ap.add_argument('--lead-max', type=float, default=0.25)
+    ap.add_argument('--lag-max', type=float, default=0.25)
+    args = ap.parse_args()
+
+    tl = json.load(open(args.timeline, encoding='utf-8'))
+    data = json.load(open(args.data, encoding='utf-8'))
+    b = tl['bounds']
+    basm = tl.get('basmala')
+    windows = [(b[i], b[i + 1]) for i in range(len(b) - 1)]
+    tmp = tempfile.mkdtemp()
+
+    cards = []      # (label, planned start, window, card image)
+    if basm:
+        cards.append(['basmala', basm[0], basm, load_card(os.path.join(args.cards, 'card-basmala.png'))])
+    for i, w in enumerate(windows):
+        cards.append(['ayah %d' % (i + 1), w[0], w,
+                      load_card(os.path.join(args.cards, 'card-%03d.png' % i))])
+
+    rms, t = audio_rms(args.video)
+
+    # when each card actually takes the screen
+    for k, c in enumerate(cards):
+        planned = c[1]
+        lo = max(0.0, planned - 0.8) if k else 0.0
+        dur = 3.6 if k else max(2.4, planned + 1.6)
+        ims = grab(args.video, lo, dur, tmp)
+        if not ims:
+            c.append(None)
+            continue
+        mine = np.array([affinity(f, c[3]) for f in ims])
+        if k == 0:
+            top = mine.max()
+            hit = np.where(mine > 0.5 * top)[0]
+            c.append(round(lo + (hit[0] / FPS), 2) if len(hit) else None)
+        else:
+            prev = cards[k - 1][3]
+            theirs = np.array([affinity(f, prev) for f in ims])
+            hit = np.where(mine > theirs)[0]
+            c.append(round(lo + (hit[0] / FPS), 2) if len(hit) else None)
+
+    rows, problems = [], []
+    for k, c in enumerate(cards):
+        label, planned, win, _card, start = c[0], c[1], c[2], c[3], c[4]
+        nxt = cards[k + 1][4] if k + 1 < len(cards) else windows[-1][1]
+        on = onset(rms, t, win[0], win[1])
+        off = None if (on is None or start is None) else round(start - on, 2)
+        dur = None if (start is None or nxt is None) else round(nxt - start, 2)
+        rows.append({'card': label, 'card_start': start, 'audio_onset': on,
+                     'offset': off, 'duration': dur})
+        if start is None:
+            problems.append('%s: could not see the card take the screen' % label)
+        elif on is None:
+            problems.append('%s: no recitation onset in its window %.2f-%.2f'
+                            % (label, win[0], win[1]))
+        elif off < -args.lead_max:
+            problems.append('%s: card is on screen %.2fs before its voice' % (label, -off))
+        elif off > args.lag_max:
+            problems.append('%s: card arrives %.2fs after its voice' % (label, off))
+
+    offs = [r['offset'] for r in rows if r['offset'] is not None]
+    summary = {'video': os.path.basename(args.video), 'cards': len(rows),
+               'offset_min': min(offs) if offs else None,
+               'offset_max': max(offs) if offs else None,
+               'median': sorted(offs)[len(offs) // 2] if offs else None,
+               'opening_card_at': rows[0]['card_start'] if rows and basm else None,
+               'problems': problems, 'passed': not problems, 'rows': rows}
+    if args.json:
+        json.dump(summary, open(args.json, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('check-timing: %d cards, offset %s..%s (median %s), opening card at %ss'
+          % (len(rows), summary['offset_min'], summary['offset_max'], summary['median'],
+             summary['opening_card_at']))
+    for p in problems:
+        print('  FAIL %s' % p)
+    print('check-timing: %s' % ('passed' if summary['passed'] else 'FAILED'))
+    return 0 if summary['passed'] else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

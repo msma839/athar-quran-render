@@ -47,7 +47,7 @@ jobs:
     timeout-minutes: 90
     strategy:
       fail-fast: false
-      max-parallel: 8
+      max-parallel: 20
       matrix:
         surah: ${{ fromJSON(needs.prepare.outputs.matrix) }}
     steps:
@@ -110,6 +110,18 @@ jobs:
             --logo assets/logo-badge.png --size "$SIZE" \
             --json "out/verify-$SURAH.json"
 
+      - name: timing check (measured on the finished video)
+        env:
+          SURAH: ${{ matrix.surah }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -euo pipefail
+          python3 bin/check-timing.py --video "out/surah-$SURAH-$SIZE.mp4" \
+            --timeline "work/surah-$SURAH/timeline.json" \
+            --data "work/surah-$SURAH/data.json" \
+            --cards "work/surah-$SURAH/cards" \
+            --json "out/surah-$SURAH-timing-check.json"
+
       - name: captions (sidecar .vtt + soft subtitle track)
         env:
           SURAH: ${{ matrix.surah }}
@@ -161,6 +173,8 @@ jobs:
             out/surah-${{ matrix.surah }}-${{ inputs.size }}.mp4
             out/surah-${{ matrix.surah }}-${{ inputs.size }}-cc.mp4
             out/athar-juz-amma-${{ matrix.surah }}.vtt
+            out/athar-juz-amma-${{ matrix.surah }}.srt
+            out/surah-${{ matrix.surah }}-timing-check.json
             out/verify-${{ matrix.surah }}.json
             out/surah-${{ matrix.surah }}-card-timings.json
             out/surah-${{ matrix.surah }}-card-timings.csv
@@ -170,3 +184,37 @@ jobs:
             work/surah-${{ matrix.surah }}/basmala-report.json
           if-no-files-found: warn
           retention-days: 14
+
+  publish-files:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: refresh surahs/ from this run
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          mkdir -p surahs
+          for d in artifacts/surah-*-*; do
+            n=$(basename "$d" | sed -E 's/^surah-([0-9]+)-.*/\1/')
+            cp -f "$d/out/athar-juz-amma-$n.vtt" "surahs/$n.vtt" 2>/dev/null || true
+            cp -f "$d/out/athar-juz-amma-$n.srt" "surahs/$n.srt" 2>/dev/null || true
+            cp -f "$d/out/surah-$n-card-timings.json" "surahs/$n-card-timings.json" 2>/dev/null || true
+            cp -f "$d/out/surah-$n-card-timings.csv" "surahs/$n-card-timings.csv" 2>/dev/null || true
+            cp -f "$d/out/surah-$n-card-timings.md" "surahs/$n-card-timings.md" 2>/dev/null || true
+            cp -f "$d/out/surah-$n-timing-check.json" "surahs/$n-timing-check.json" 2>/dev/null || true
+            cp -f "$d/work/surah-$n/data.json" "surahs/$n.json" 2>/dev/null || true
+          done
+          git config user.name "athar-render bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add surahs
+          if git diff --cached --quiet; then echo "no file changes"; exit 0; fi
+          git commit -m "captions + timings: تحديث ملفات الجزء من الرندر"
+          git pull --rebase --autostash origin main || true
+          git push
