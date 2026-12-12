@@ -1,0 +1,261 @@
+[
+ {
+  "surah": 78,
+  "ar": "النبأ",
+  "en": "An-Naba",
+  "ayahs": 40,
+  "id": "athar-juz-amma-078"
+ },
+ {
+  "surah": 79,
+  "ar": "النازعات",
+  "en": "An-Naazi'aat",
+  "ayahs": 46,
+  "id": "athar-juz-amma-079"
+ },
+ {
+  "surah": 80,
+  "ar": "عبس",
+  "en": "Abasa",
+  "ayahs": 42,
+  "id": "athar-juz-amma-080"
+ },
+ {
+  "surah": 81,
+  "ar": "التكوير",
+  "en": "At-Takwir",
+  "ayahs": 29,
+  "id": "athar-juz-amma-081"
+ },
+ {
+  "surah": 82,
+  "ar": "الانفطار",
+  "en": "Al-Infitaar",
+  "ayahs": 19,
+  "id": "athar-juz-amma-082"
+ },
+ {
+  "surah": 83,
+  "ar": "المطففين",
+  "en": "Al-Mutaffifin",
+  "ayahs": 36,
+  "id": "athar-juz-amma-083"
+ },
+ {
+  "surah": 84,
+  "ar": "الانشقاق",
+  "en": "Al-Inshiqaaq",
+  "ayahs": 25,
+  "id": "athar-juz-amma-084"
+ },
+ {
+  "surah": 85,
+  "ar": "البروج",
+  "en": "Al-Burooj",
+  "ayahs": 22,
+  "id": "athar-juz-amma-085"
+ },
+ {
+  "surah": 86,
+  "ar": "الطارق",
+  "en": "At-Taariq",
+  "ayahs": 17,
+  "id": "athar-juz-amma-086"
+ },
+ {
+  "surah": 87,
+  "ar": "الأعلى",
+  "en": "Al-A'laa",
+  "ayahs": 19,
+  "id": "athar-juz-amma-087"
+ },
+ {
+  "surah": 88,
+  "ar": "الغاشية",
+  "en": "Al-Ghaashiya",
+  "ayahs": 26,
+  "id": "athar-juz-amma-088"
+ },
+ {
+  "surah": 89,
+  "ar": "الفجر",
+  "en": "Al-Fajr",
+  "ayahs": 30,
+  "id": "athar-juz-amma-089"
+ },
+ {
+  "surah": 90,
+  "ar": "البلد",
+  "en": "Al-Balad",
+  "ayahs": 20,
+  "id": "athar-juz-amma-090"
+ },
+ {
+  "surah": 91,
+  "ar": "الشمس",
+  "en": "Ash-Shams",
+  "ayahs": 15,
+  "id": "athar-juz-amma-091"
+ },
+ {
+  "surah": 92,
+  "ar": "الليل",
+  "en": "Al-Lail",
+  "ayahs": 21,
+  "id": "athar-juz-amma-092"
+ },
+ {
+  "surah": 93,
+  "ar": "الضحى",
+  "en": "Ad-Dhuhaa",
+  "ayahs": 11,
+  "id": "athar-juz-amma-093"
+ },
+ {
+  "surah": 94,
+  "ar": "الشرح",
+  "en": "Ash-Sharh",
+  "ayahs": 8,
+  "id": "athar-juz-amma-094"
+ },
+ {
+  "surah": 95,
+  "ar": "التين",
+  "en": "At-Tin",
+  "ayahs": 8,
+  "id": "athar-juz-amma-095"
+ },
+ {
+  "surah": 96,
+  "ar": "العلق",
+  "en": "Al-Alaq",
+  "ayahs": 19,
+  "id": "athar-juz-amma-096"
+ },
+ {
+  "surah": 97,
+  "ar": "القدر",
+  "en": "Al-Qadr",
+  "ayahs": 5,
+  "id": "athar-juz-amma-097"
+ },
+ {
+  "surah": 98,
+  "ar": "البينة",
+  "en": "Al-Bayyina",
+  "ayahs": 8,
+  "id": "athar-juz-amma-098"
+ },
+ {
+  "surah": 99,
+  "ar": "الزلزلة",
+  "en": "Az-Zalzala",
+  "ayahs": 8,
+  "id": "athar-juz-amma-099"
+ },
+ {
+  "surah": 100,
+  "ar": "العاديات",
+  "en": "Al-Aadiyaat",
+  "ayahs": 11,
+  "id": "athar-juz-amma-100"
+ },
+ {
+  "surah": 101,
+  "ar": "القارعة",
+  "en": "Al-Qaari'a",
+  "ayahs": 11,
+  "id": "athar-juz-amma-101"
+ },
+ {
+  "surah": 102,
+  "ar": "التكاثر",
+  "en": "At-Takaathur",
+  "ayahs": 8,
+  "id": "athar-juz-amma-102"
+ },
+ {
+  "surah": 103,
+  "ar": "العصر",
+  "en": "Al-Asr",
+  "ayahs": 3,
+  "id": "athar-juz-amma-103"
+ },
+ {
+  "surah": 104,
+  "ar": "الهمزة",
+  "en": "Al-Humaza",
+  "ayahs": 9,
+  "id": "athar-juz-amma-104"
+ },
+ {
+  "surah": 105,
+  "ar": "الفيل",
+  "en": "Al-Fil",
+  "ayahs": 5,
+  "id": "athar-juz-amma-105"
+ },
+ {
+  "surah": 106,
+  "ar": "قريش",
+  "en": "Quraish",
+  "ayahs": 4,
+  "id": "athar-juz-amma-106"
+ },
+ {
+  "surah": 107,
+  "ar": "الماعون",
+  "en": "Al-Maa'un",
+  "ayahs": 7,
+  "id": "athar-juz-amma-107"
+ },
+ {
+  "surah": 108,
+  "ar": "الكوثر",
+  "en": "Al-Kawthar",
+  "ayahs": 3,
+  "id": "athar-juz-amma-108"
+ },
+ {
+  "surah": 109,
+  "ar": "الكافرون",
+  "en": "Al-Kaafiroon",
+  "ayahs": 6,
+  "id": "athar-juz-amma-109"
+ },
+ {
+  "surah": 110,
+  "ar": "النصر",
+  "en": "An-Nasr",
+  "ayahs": 3,
+  "id": "athar-juz-amma-110"
+ },
+ {
+  "surah": 111,
+  "ar": "المسد",
+  "en": "Al-Masad",
+  "ayahs": 5,
+  "id": "athar-juz-amma-111"
+ },
+ {
+  "surah": 112,
+  "ar": "الإخلاص",
+  "en": "Al-Ikhlaas",
+  "ayahs": 4,
+  "id": "athar-juz-amma-112"
+ },
+ {
+  "surah": 113,
+  "ar": "الفلق",
+  "en": "Al-Falaq",
+  "ayahs": 5,
+  "id": "athar-juz-amma-113"
+ },
+ {
+  "surah": 114,
+  "ar": "الناس",
+  "en": "An-Naas",
+  "ayahs": 6,
+  "id": "athar-juz-amma-114"
+ }
+]

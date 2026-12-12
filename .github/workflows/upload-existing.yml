@@ -1,0 +1,84 @@
+name: upload-existing
+
+# Re-upload videos that were rendered by an earlier run (an artifact per surah).
+# Use when a render finished while uploads were still being set up, or to retry
+# an upload that archive.org throttled.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "run id that holds the artifacts"
+        required: true
+      surahs:
+        description: "surah numbers, space separated"
+        required: true
+      size:
+        description: "16x9 or 9x16"
+        default: "16x9"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set.outputs.matrix }}
+    steps:
+      - id: set
+        env:
+          SURAHS: ${{ inputs.surahs }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          nums = [s for s in os.environ["SURAHS"].replace(",", " ").split() if s.isdigit()]
+          print("matrix=" + json.dumps(nums))
+          PY
+
+  upload:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        surah: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: python deps
+        run: python3 -m pip install --quiet --disable-pip-version-check internetarchive
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: surah-${{ matrix.surah }}-${{ inputs.size }}
+          path: art
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: upload to archive.org
+        id: archive
+        continue-on-error: true
+        env:
+          IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
+          IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
+          SURAH: ${{ matrix.surah }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -euo pipefail
+          OUT=$(python3 bin/upload_archive.py --surah "$SURAH" --size "$SIZE" \
+            --video "art/out/surah-$SURAH-$SIZE.mp4" \
+            --verify "art/out/verify-$SURAH.json" \
+            --timeline "art/work/surah-$SURAH/timeline.json")
+          echo "### سورة $SURAH — $OUT" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: fail the job if the upload failed
+        if: steps.archive.outcome == 'failure'
+        run: exit 1
