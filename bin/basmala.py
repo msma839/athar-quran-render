@@ -78,26 +78,6 @@ def main():
     first = bounds[1]
     sils = silences(args.audio)
 
-    # A timeline built against a per-ayah reference puts ayah 1's END at `first`,
-    # so the pause around `first` is the one AFTER ayah 1, not the one after the
-    # basmala. Taking it would hand the basmala the whole of ayah 1's window and
-    # leave ayah 1 with nothing (both cards then draw at once). Only accept it
-    # when a real ayah window is left over.
-    for s, e in sils:
-        if e - s < args.min_pause:
-            continue
-        if (s - 0.35 <= first <= e + 0.35 and args.min_length <= first <= args.max_length
-                and first - bounds[0] > args.min_ayah_window):
-            tl['basmala'] = [0.0, round(first, 3)]
-            tl['basmala_method'] = ('ayah 1 already starts at the pause %.2f-%.2f that '
-                                    'ends the basmala' % (s, e))
-            json.dump(tl, open(out, 'w'), ensure_ascii=False, indent=1)
-            report.update({'basmala': tl['basmala'], 'pause': [round(s, 3), round(e, 3)],
-                           'first_ayah_window': [first, bounds[2]],
-                           'note': 'window existed; nothing moved'})
-            print(json.dumps(report, ensure_ascii=False, indent=1))
-            return
-
     cands = []
     for s, e in sils:
         mid = (s + e) / 2.0

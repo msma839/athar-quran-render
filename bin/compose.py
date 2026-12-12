@@ -205,16 +205,18 @@ def main():
         path = os.path.join(args.cards, 'card-basmala.png')
         if not os.path.exists(path):
             sys.exit('compose: timeline has a basmala window but %s is missing' % path)
-        if not (windows[0][0] - 1e-6 <= basmala[0] and basmala[1] <= windows[0][1] + 1e-6):
-            sys.exit('compose: the basmala window %s is not inside ayah 1 window %s'
+        if not (basmala[0] < windows[0][1] - 0.2 and basmala[1] <= windows[0][1] + 1e-6):
+            sys.exit('compose: the basmala window %s does not fit in ayah 1 window %s'
                      % (basmala, windows[0]))
-        if basmala[1] >= windows[0][1] - 0.2:
-            sys.exit('compose: the basmala window leaves no room for ayah 1 (%.2fs)'
-                     % (windows[0][1] - basmala[1]))
         entries.append((path, basmala[0], basmala[1]))
-        # ayah 1 is recited after the basmala: its card starts where the basmala
-        # ends, otherwise both cards are on screen for the whole basmala window.
-        windows[0] = (basmala[1], windows[0][1])
+        if basmala[0] < windows[0][0] - 1e-6:
+            # this timeline keeps ayah 1's window starting at 0 and puts the
+            # basmala inside it; ayah 1's card must start where the basmala ends,
+            # or both cards are on screen for the whole basmala window.
+            if basmala[1] >= windows[0][1] - 0.2:
+                sys.exit('compose: the basmala window leaves no room for ayah 1 (%.2fs)'
+                         % (windows[0][1] - basmala[1]))
+            windows[0] = (basmala[1], windows[0][1])
     for i in range(count):
         entries.append((os.path.join(args.cards, 'card-%03d.png' % i), bounds[i], bounds[i + 1]))
 
