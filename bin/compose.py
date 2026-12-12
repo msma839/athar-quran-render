@@ -252,7 +252,8 @@ def build_chunk(args, size, chunk, entries, fps, work, idx, bg, threads=None, pl
     fc.append('[%s][logo]overlay=%d:%d,format=yuv420p[vout]' % (last, w - lmr - int(lh * 95 / 132), lmt))
 
     out = os.path.join(work, 'chunk-%02d.mp4' % idx)
-    cmd += ['-filter_complex', ';'.join(fc), '-map', '[vout]', '-t', '%.3f' % dur, '-r', str(fps),
+    frames = int(round(dur * fps))
+    cmd += ['-filter_complex', ';'.join(fc), '-map', '[vout]', '-frames:v', str(frames), '-r', str(fps),
             '-c:v', 'libx264', '-preset', PRESET, '-crf', str(args.crf),
             '-profile:v', 'high', '-level', '4.1', '-pix_fmt', 'yuv420p']
     if threads:
@@ -284,6 +285,12 @@ def main():
                          'empty string turns the grade off')
     ap.add_argument('--no-lut', dest='lut', action='store_const', const='',
                     help='same as --lut ""')
+    ap.add_argument('--cards-range', default='',
+                    help='render only cards A:B (0-based, B exclusive) — a segment of '
+                         'a long surah, written video-only so the segments can be '
+                         'joined with a stream copy and one audio mux')
+    ap.add_argument('--video-only', action='store_true',
+                    help='write the video without muxing the recitation (segments)')
     ap.add_argument('--dry-run', action='store_true',
                     help='work out the card timings and write them, but encode nothing')
     ap.add_argument('--jobs', type=int, default=0,
@@ -402,6 +409,14 @@ def main():
                   % (r['card'], r['card_start'], r['audio_onset'], r['offset'], r['card_duration']))
         return
 
+    if args.cards_range:
+        a, _, z = args.cards_range.partition(':')
+        a, z = int(a or 0), int(z or len(entries))
+        entries = entries[a:z]
+        if not entries:
+            sys.exit('compose: --cards-range %s leaves no cards' % args.cards_range)
+        print('compose: segment cards %d:%d -> %s' % (a, z, args.out))
+
     os.makedirs(args.work, exist_ok=True)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
 
@@ -450,7 +465,7 @@ def main():
         idx, part = item
         path = build_chunk(args, size, args.chunk, part, args.fps, args.work,
                            idx, bgs[idx % len(bgs)], threads, plates[idx % len(bgs)],
-                           0.0 if idx == 0 else None)
+                           0.0 if (idx == 0 and not args.cards_range) else None)
         print('compose: chunk %02d done — %d cards, %.2f-%.2fs (%.0fs elapsed)'
               % (idx, len(part), part[0][1], part[-1][2], _time.time() - t0))
         return idx, path
@@ -472,9 +487,13 @@ def main():
             f.write("file '%s'\n" % os.path.abspath(c))
     video_only = os.path.join(args.work, 'video-only.mp4')
     run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', video_only])
-    run(['ffmpeg', '-v', 'error', '-y', '-i', video_only, '-i', args.audio,
-         '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
-         '-movflags', '+faststart', '-shortest', args.out])
+    if args.video_only:
+        import shutil
+        shutil.move(video_only, args.out)
+    else:
+        run(['ffmpeg', '-v', 'error', '-y', '-i', video_only, '-i', args.audio,
+             '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
+             '-movflags', '+faststart', '-shortest', args.out])
     if not args.keep_chunks:
         for c in chunks:
             os.remove(c)

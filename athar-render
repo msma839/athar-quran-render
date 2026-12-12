@@ -30,6 +30,7 @@ TAJWEED=1
 GRADE=1
 AUDIO_URL=""
 TIMELINE_FILE=""
+SEGMENT=""
 
 die() { printf 'athar-render: %s\n' "$1" >&2; exit "${2:-1}"; }
 
@@ -61,6 +62,8 @@ Options:
   --no-basmala         do not put the basmala on screen before ayah 1
   --no-tajweed         flat black mushaf text instead of the colour (tajweed) page fonts
   --no-grade           no colour grade on the background (default: assets/luts/athar-soft.cube)
+  --segment K/N        render only segment K of N (cards split evenly on card boundaries),
+                       video only, for joining later with bin/join-segments.py
   --keep               keep intermediate files
   -h, --help           this text
 
@@ -103,6 +106,7 @@ while [ $# -gt 0 ]; do
     --no-basmala) BASMALA=0; shift;;
     --no-tajweed) TAJWEED=0; shift;;
     --no-grade) GRADE=0; shift;;
+    --segment) SEGMENT="${2:-}"; shift 2;;
     --preset) PRESET="${2:-veryfast}"; shift 2;;
     --surah-file) SURAH_FILE="${2:-}"; shift 2;;
     -h|--help) usage; exit 0;;
@@ -266,10 +270,28 @@ python3 bin/cards.py --data "$WORK/data.json" --size "$SIZE" --out "$WORK/cards"
 
 # --- 5. composite ----------------------------------------------------------
 echo "==> [5/5] composite over $BACKGROUND"
+SEG_ARGS=""
+if [ -n "$SEGMENT" ]; then
+  K="${SEGMENT%%/*}"; N="${SEGMENT##*/}"
+  RANGE=$(python3 - "$WORK" "$K" "$N" <<'PY2'
+import json, sys
+work, k, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+d = json.load(open(work + '/data.json', encoding='utf-8'))
+cards = d['ayahCount'] + (1 if d.get('basmala') else 0)
+per = -(-cards // n)
+a = min(cards, (k - 1) * per)
+b = min(cards, a + per)
+print('%d:%d' % (a, b))
+PY2
+)
+  SEG_ARGS="--cards-range $RANGE --video-only"
+  echo "==> segment $K/$N of surah $SURAH -> cards $RANGE"
+fi
+
 python3 bin/compose.py --data "$WORK/data.json" --timeline "$WORK/timeline.json" \
   --cards "$WORK/cards" --size "$SIZE" --bg "$BACKGROUND" --logo assets/logo-badge.png \
   --audio "$WORK/audio.wav" --out "$OUT" --work "$WORK" --crf "$CRF" --fps "$FPS" --chunk "$CHUNK" \
-  --preset "$PRESET" $GRADE_ARGS
+  --preset "$PRESET" $GRADE_ARGS $SEG_ARGS
 
 # --- 6. timing report: every card against its own recitation onset -----------
 python3 bin/card-timings.py --json "$WORK/card-timings.json" --out-dir out \
