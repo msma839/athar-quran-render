@@ -1,0 +1,97 @@
+name: render
+
+on:
+  workflow_dispatch:
+    inputs:
+      surahs:
+        description: "surah numbers, space separated (e.g. 108 103 112)"
+        default: "108"
+      size:
+        description: "16x9 or 9x16"
+        default: "16x9"
+      crf:
+        description: "x264 crf (lower = better)"
+        default: "23"
+      chunk:
+        description: "ayahs per encode pass"
+        default: "8"
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set.outputs.matrix }}
+    steps:
+      - id: set
+        env:
+          SURAHS: ${{ inputs.surahs }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          nums = [s for s in os.environ["SURAHS"].replace(",", " ").split() if s.isdigit()]
+          print("matrix=" + json.dumps(nums))
+          PY
+
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        surah: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: system deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core jq
+
+      - name: python deps
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow fonttools brotli numpy
+
+      - name: node deps
+        run: npm install --no-audit --no-fund --loglevel=error
+
+      - name: render surah ${{ matrix.surah }}
+        env:
+          SURAH: ${{ matrix.surah }}
+          SIZE: ${{ inputs.size }}
+          CRF: ${{ inputs.crf }}
+          CHUNK: ${{ inputs.chunk }}
+        run: |
+          set -euo pipefail
+          AUDIO=$(jq -r --arg s "$SURAH" '.[$s].audio // empty' surahs.json)
+          TL=$(jq -r --arg s "$SURAH" '.[$s].timeline // empty' surahs.json)
+          if [ -z "$AUDIO" ]; then echo "no audio for surah $SURAH"; exit 1; fi
+          # rotate background scenes per surah so consecutive videos do not look the same
+          case $(( SURAH % 3 )) in
+            0) BG="https://cdn.coverr.co/videos/coverr-trees-in-the-misty-forest-442/1080p.mp4,https://cdn.coverr.co/videos/coverr-the-ocean-7381/1080p.mp4,https://assets.mixkit.co/videos/4148/4148-1080.mp4" ;;
+            1) BG="https://cdn.coverr.co/videos/coverr-the-ocean-7381/1080p.mp4,https://assets.mixkit.co/videos/4148/4148-1080.mp4,https://cdn.coverr.co/videos/coverr-trees-in-the-misty-forest-442/1080p.mp4" ;;
+            2) BG="https://assets.mixkit.co/videos/4148/4148-1080.mp4,https://cdn.coverr.co/videos/coverr-trees-in-the-misty-forest-442/1080p.mp4,https://cdn.coverr.co/videos/coverr-the-ocean-7381/1080p.mp4" ;;
+          esac
+          EXTRA=""
+          if [ -n "$TL" ]; then EXTRA="--timeline-file $TL"; fi
+          time ./athar-render --surah "$SURAH" --size "$SIZE" --crf "$CRF" --chunk "$CHUNK" \
+            --reciter aaqib-azeez --background "$BG" --audio-url "$AUDIO" $EXTRA \
+            --out "out/surah-$SURAH-$SIZE.mp4"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: surah-${{ matrix.surah }}-${{ inputs.size }}
+          path: out/surah-*.mp4
+          if-no-files-found: error
+          retention-days: 14

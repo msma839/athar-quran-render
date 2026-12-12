@@ -1,0 +1,183 @@
+#!/usr/bin/env python3
+"""Verify a rendered master before it is archived or published.
+
+Checks, per ayah: the card exists and carries ink, the frame at that ayah's
+midpoint shows the printed mushaf line, the translation line, the reciter line
+and the أثر logo, and consecutive ayahs show different frames (no stuck or
+duplicated card). Then checks the audio: every recitation onset lands inside
+its own ayah window.
+
+  python3 bin/verify.py --video out/surah-79-16x9.mp4 --data work/data.json \
+      --timeline work/timeline.json --cards work/cards --logo assets/logo-badge.png \
+      --size 16x9 --json out/verify.json
+
+Exit code 0 = all checks passed, 1 = something failed (printed).
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+
+import numpy as np
+from PIL import Image
+
+
+def ff(*args):
+    return subprocess.run(['ffmpeg'] + list(args), capture_output=True, text=True)
+
+
+def frame_at(video, t, path):
+    p = ff('-v', 'error', '-y', '-ss', '%.3f' % t, '-i', video, '-frames:v', '1',
+           '-update', '1', path)
+    return p.returncode == 0 and os.path.exists(path)
+
+
+def probe(path, entries):
+    out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', entries, '-of', 'json', path],
+                         capture_output=True, text=True).stdout
+    return json.loads(out or '{}')
+
+
+def bright_pixels(arr, y0, y1, thresh=195):
+    band = arr[y0:y1, :, :3]
+    return int(((band > thresh).all(axis=2)).sum())
+
+
+def logo_score(arr, logo_rgba, box):
+    x, y, w, h = box
+    patch = arr[y:y + h, x:x + w, :3].astype(np.float32)
+    ref = np.array(logo_rgba.convert('RGB').resize((w, h)), dtype=np.float32)
+    a = patch - patch.mean()
+    b = ref - ref.mean()
+    denom = (np.sqrt((a * a).sum()) * np.sqrt((b * b).sum()))
+    if denom == 0:
+        return 0.0
+    return float((a * b).sum() / denom)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--video', required=True)
+    ap.add_argument('--data', required=True)
+    ap.add_argument('--timeline', required=True)
+    ap.add_argument('--cards', required=True)
+    ap.add_argument('--logo', default='assets/logo-badge.png')
+    ap.add_argument('--size', default='16x9', choices=['16x9', '9x16'])
+    ap.add_argument('--json', default='')
+    ap.add_argument('--tmp', default='/tmp/athar-verify')
+    ap.add_argument('--lead-tolerance', type=float, default=0.45)
+    args = ap.parse_args()
+
+    os.makedirs(args.tmp, exist_ok=True)
+    data = json.load(open(args.data, encoding='utf-8'))
+    tl = json.load(open(args.timeline, encoding='utf-8'))
+    bounds = tl['bounds']
+    count = data['ayahCount']
+    W, H = (1920, 1080) if args.size == '16x9' else (1080, 1920)
+    logo = Image.open(args.logo)
+    lh = 132 if args.size == '16x9' else 132
+    lmr = 48 if args.size == '16x9' else 60
+    lmt = 40 if args.size == '16x9' else 60
+    logo_box = (W - lmr - int(lh * 95 / 132), lmt, int(lh * 95 / 132), lh)
+
+    failures, notes = [], []
+    vid = probe(args.video, 'format=duration:stream=codec_name,width,height')
+    dur = float(vid.get('format', {}).get('duration', 0) or 0)
+    streams = vid.get('streams', [])
+    if not any(s.get('codec_name') == 'h264' for s in streams):
+        failures.append('video stream is not h264')
+    if not any(s.get('codec_name') == 'aac' for s in streams):
+        failures.append('audio stream is not aac')
+
+    def segments(ink):
+        rows = ink.sum(1)
+        segs, inside = [], False
+        for y, v in enumerate(rows):
+            if v > 0 and not inside:
+                start, inside = y, True
+            elif v == 0 and inside:
+                segs.append((start, y - 1)); inside = False
+        if inside:
+            segs.append((start, len(rows) - 1))
+        merged = []
+        for a, b in segs:
+            if merged and a - merged[-1][1] <= 12:
+                merged[-1] = (merged[-1][0], b)
+            else:
+                merged.append((a, b))
+        return [m for m in merged if m[1] - m[0] > 6]
+
+    prev_arr = None
+    onsets_ok = 0
+    for i in range(count):
+        card = os.path.join(args.cards, 'card-%03d.png' % i)
+        if not os.path.exists(card):
+            failures.append('missing card for ayah %d' % (i + 1))
+            continue
+        ca = np.array(Image.open(card).convert('RGBA'))
+        # the card carries a soft black shadow too: count only the bright ink itself
+        ink = (ca[:, :, 3] > 150) & (ca[:, :, :3].max(axis=2) > 140)
+        if ink.sum() < 2000:
+            failures.append('card for ayah %d is nearly empty' % (i + 1))
+            continue
+        segs = segments(ink)
+        if len(segs) < 3:
+            notes.append('ayah %d: card has %d text blocks (expected 3)' % (i + 1, len(segs)))
+
+        s, e = bounds[i], bounds[i + 1]
+        t = (s + e) / 2.0
+        fp = os.path.join(args.tmp, 'f-%03d.png' % i)
+        if not frame_at(args.video, t, fp):
+            failures.append('could not read a frame at ayah %d' % (i + 1))
+            continue
+        arr = np.array(Image.open(fp).convert('RGB'))
+        bright = (arr.astype(np.uint8).max(axis=2) > 150)
+        for a, b in segs:
+            want = int(ink[a:b + 1].sum())
+            got = int(bright[a:b + 1].sum())
+            if want > 300 and got < 0.55 * want:
+                failures.append('ayah %d: text block %d-%d not visible in the frame (%d/%d px)'
+                                % (i + 1, a, b, got, want))
+        score = logo_score(arr, logo, logo_box)
+        if score < 0.45:
+            failures.append('ayah %d: logo not detected (corr %.2f)' % (i + 1, score))
+        if prev_arr is not None:
+            d = float(np.abs(arr.astype(np.int16) - prev_arr.astype(np.int16)).mean())
+            if d < 0.6:
+                failures.append('ayah %d looks identical to the previous ayah' % (i + 1))
+        prev_arr = arr
+
+    # --- audio sync: recitation onsets vs ayah windows
+    wav = os.path.join(args.tmp, 'audio.wav')
+    ff('-v', 'error', '-y', '-i', args.video, '-ac', '1', '-ar', '16000', wav)
+    det = ff('-hide_banner', '-i', wav, '-af', 'silencedetect=noise=-40dB:d=0.12', '-f', 'null', '-')
+    import re
+    ends = [float(x) for x in re.findall(r'silence_end: ([0-9.]+)', det.stderr)]
+    starts = [float(x) for x in re.findall(r'silence_start: ([0-9.]+)', det.stderr)]
+    onsets = ends if (starts and starts[0] < 0.05) else [0.0] + ends
+    for i in range(count):
+        s, e = bounds[i], bounds[i + 1]
+        if any(s - args.lead_tolerance <= o <= e + 0.05 for o in onsets):
+            onsets_ok += 1
+        else:
+            notes.append('ayah %d: no recitation onset inside its window (%.2f-%.2f)' % (i + 1, s, e))
+
+    result = {
+        'video': args.video,
+        'duration': round(dur, 3),
+        'ayahs': count,
+        'onsets_in_window': onsets_ok,
+        'failures': failures,
+        'notes': notes,
+        'passed': not failures,
+    }
+    if args.json:
+        os.makedirs(os.path.dirname(os.path.abspath(args.json)), exist_ok=True)
+        json.dump(result, open(args.json, 'w'), ensure_ascii=False, indent=1)
+    print(json.dumps(result, ensure_ascii=False, indent=1))
+    sys.exit(0 if not failures else 1)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+"""Composite cards + logo + recitation over a background — ffmpeg only, no browser.
+
+  python3 bin/compose.py --data work/data.json --timeline work/timeline.json \
+      --cards work/cards --size 16x9 --bg bg.mp4 --logo assets/logo-badge.png \
+      --audio work/audio.wav --out out/video.mp4 --work work
+
+Background may be an image (gets a slow ken-burns push) or a video (used as-is,
+looped with a crossfade if it is shorter than the recitation).
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+
+SIZES = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
+LOGO = {'16x9': (132, 48, 40), '9x16': (132, 60, 60)}  # height, margin-right, margin-top
+FADE = 0.4
+
+
+def run(cmd, **kw):
+    p = subprocess.run(cmd, capture_output=True, text=True, **kw)
+    if p.returncode != 0:
+        sys.stderr.write('compose: ffmpeg failed\n%s\n%s\n' % (' '.join(cmd), p.stderr[-3000:]))
+        sys.exit(5)
+    return p
+
+
+def probe_duration(path):
+    out = subprocess.run(
+        ['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
+        capture_output=True, text=True).stdout.strip()
+    try:
+        return float(out)
+    except ValueError:
+        return 0.0
+
+
+def is_image(path):
+    """True when the file is a still image (single frame), not a video."""
+    out = subprocess.run(
+        ['ffprobe', '-v', 'error', '-show_entries', 'format=format_name', '-show_entries',
+         'stream=codec_name,nb_frames', '-of', 'json', path],
+        capture_output=True, text=True).stdout
+    try:
+        info = json.loads(out)
+    except json.JSONDecodeError:
+        return False
+    streams = info.get('streams', [])
+    if not streams:
+        return False
+    fmt = info.get('format', {}).get('format_name', '')
+    if 'image2' in fmt or fmt.endswith('_pipe'):
+        return True
+    if streams[0].get('codec_name') in ('png', 'mjpeg', 'bmp', 'tiff', 'webp'):
+        return True
+    return streams[0].get('nb_frames') in ('1', 1)
+
+
+def loop_plate(bg, dur, size, fps, work, tag, start=0.0):
+    """Make a motion plate from a still image (slow push-in), or a looping video clip."""
+    w, h = size
+    plate = os.path.join(work, 'plate-%s.mp4' % tag)
+    frames = max(1, int(round(dur * fps)))
+    if is_image(bg):
+        vf = (
+            'scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1,'
+            "zoompan=z='min(1.02+%.7f*on,1.09)':x='iw/2-(iw/zoom/2)+7*sin(on/95)':"
+            "y='ih/2-(ih/zoom/2)-5*sin(on/140)':d=1:s=%dx%d:fps=%d,format=yuv420p"
+        ) % (w, h, w, h, 0.07 / frames, w, h, fps)
+        cmd = ['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', str(fps), '-t', '%.3f' % dur,
+               '-i', bg, '-vf', vf, '-frames:v', str(frames), '-r', str(fps),
+               '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', plate]
+        run(cmd)
+        return plate
+    clip_dur = probe_duration(bg)
+    if clip_dur <= 0:
+        sys.exit('compose: cannot read background duration: %s' % bg)
+    if clip_dur + 0.05 >= dur:
+        vf = ('scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1,fps=%d,'
+              'eq=contrast=1.03:saturation=1.02,format=yuv420p') % (w, h, w, h, fps)
+        offset = start % clip_dur
+        cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % offset, '-t', '%.3f' % dur, '-i', bg, '-vf', vf,
+               '-frames:v', str(frames), '-r', str(fps), '-c:v', 'libx264', '-preset', 'veryfast',
+               '-crf', '18', '-pix_fmt', 'yuv420p', plate]
+        run(cmd)
+        return plate
+    # shorter clip: ping-pong loop (forward then reversed) so the seam is invisible
+    vf = ('scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1,fps=%d,'
+          'eq=contrast=1.03:saturation=1.02,format=yuv420p') % (w, h, w, h, fps)
+    fwd = os.path.join(work, 'clip-fwd-%s.mp4' % tag)
+    rev = os.path.join(work, 'clip-rev-%s.mp4' % tag)
+    run(['ffmpeg', '-v', 'error', '-y', '-i', bg, '-vf', vf, '-r', str(fps),
+         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', fwd])
+    run(['ffmpeg', '-v', 'error', '-y', '-i', fwd, '-vf', 'reverse', '-r', str(fps),
+         '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', rev])
+    lst = os.path.join(work, 'loop-%s.txt' % tag)
+    with open(lst, 'w') as f:
+        while True:
+            for p in (fwd, rev):
+                f.write("file '%s'\n" % os.path.abspath(p))
+            # cheap check: two passes of fwd+rev already exceed most short clips
+            if 2 * (probe_duration(fwd) + probe_duration(rev)) * 2 >= dur + 2:
+                break
+    cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-t', '%.3f' % dur,
+           '-r', str(fps), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18',
+           '-pix_fmt', 'yuv420p', plate]
+    run(cmd)
+    return plate
+
+
+def build_chunk(args, size, chunk, windows, card_idx, fps, work, idx, bg):
+    w, h = size
+    start = windows[card_idx[0]][0]
+    end = windows[card_idx[-1]][1]
+    dur = end - start
+    plate = loop_plate(bg, dur, size, fps, work, '%02d' % idx, start)
+
+    cmd = ['ffmpeg', '-v', 'error', '-y', '-i', plate,
+           '-loop', '1', '-framerate', str(fps), '-i', os.path.join(args.cards, 'scrim.png'),
+           '-loop', '1', '-framerate', str(fps), '-i', args.logo]
+    sweep_dir = os.path.join(work, 'logo-sweep')
+    has_sweep = os.path.isdir(sweep_dir) and any(f.endswith('.png') for f in os.listdir(sweep_dir))
+    if has_sweep:
+        cmd += ['-stream_loop', '-1', '-framerate', str(fps), '-i', os.path.join(sweep_dir, '%03d.png')]
+    for i in card_idx:
+        cmd += ['-loop', '1', '-framerate', str(fps), '-i', os.path.join(args.cards, 'card-%03d.png' % i)]
+
+    fc = ['[0:v]setsar=1[base]', '[base][1:v]overlay=0:0[bg]']
+    last = 'bg'
+    lh, lmr, lmt = LOGO[args.size]
+    for n, i in enumerate(card_idx):
+        s, e = windows[i]
+        d = e - s
+        off = s - start
+        fade = min(FADE, d / 3.0)
+        src = n + 3
+        fc.append(
+            '[%d:v]format=rgba,fade=t=in:st=0:d=%.2f:alpha=1,fade=t=out:st=%.2f:d=%.2f:alpha=1,'
+            'setpts=PTS-STARTPTS+%.3f/TB[c%d]' % (src, fade, max(0.0, d - fade), fade, off, n))
+        fc.append('[%s][c%d]overlay=0:0:eof_action=pass[v%d]' % (last, n, n))
+        last = 'v%d' % n
+    # أثر badge: native size, no distortion; a specular sweep crosses the badge
+    # itself every few seconds (masked by the badge's own alpha).
+    if has_sweep:
+        fc.append('[2:v]scale=-1:%d,format=rgba[logoA]' % lh)
+        fc.append('[%d:v]format=rgba[sweepA]' % (3 + len(card_idx)))
+        fc.append('[logoA][sweepA]overlay=0:0:format=auto[logo]')
+    else:
+        fc.append("[2:v]scale=-1:%d,format=rgba,eq=brightness='0.045*sin(2*PI*t/5)'[logo]" % lh)
+    fc.append('[%s][logo]overlay=%d:%d,format=yuv420p[vout]' % (last, w - lmr - int(lh * 95 / 132), lmt))
+
+    out = os.path.join(work, 'chunk-%02d.mp4' % idx)
+    cmd += ['-filter_complex', ';'.join(fc), '-map', '[vout]', '-t', '%.3f' % dur, '-r', str(fps),
+            '-c:v', 'libx264', '-preset', 'veryfast', '-crf', str(args.crf),
+            '-profile:v', 'high', '-level', '4.1', '-pix_fmt', 'yuv420p', out]
+    run(cmd)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--data', required=True)
+    ap.add_argument('--timeline', required=True)
+    ap.add_argument('--cards', required=True)
+    ap.add_argument('--size', default='16x9', choices=sorted(SIZES))
+    ap.add_argument('--bg', required=True)
+    ap.add_argument('--logo', default='assets/logo-badge.png')
+    ap.add_argument('--audio', required=True)
+    ap.add_argument('--out', required=True)
+    ap.add_argument('--work', default='work')
+    ap.add_argument('--fps', type=int, default=30)
+    ap.add_argument('--crf', type=int, default=19)
+    ap.add_argument('--chunk', type=int, default=4)
+    ap.add_argument('--keep-chunks', action='store_true')
+    args = ap.parse_args()
+
+    data = json.load(open(args.data, encoding='utf-8'))
+    tl = json.load(open(args.timeline, encoding='utf-8'))
+    bounds = tl['bounds']
+    count = data['ayahCount']
+    if len(bounds) != count + 1:
+        sys.exit('compose: timeline has %d bounds for %d ayahs' % (len(bounds), count))
+    windows = [(bounds[i], bounds[i + 1]) for i in range(count)]
+    size = SIZES[args.size]
+
+    os.makedirs(args.work, exist_ok=True)
+    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
+
+    bgs = [b for b in args.bg.split(',') if b.strip()]
+    for b in bgs:
+        if not os.path.exists(b) and '://' not in b:
+            sys.exit('compose: background not found: %s' % b)
+    chunks = []
+    idx = 0
+    for i in range(0, count, args.chunk):
+        card_idx = list(range(i, min(i + args.chunk, count)))
+        chunks.append(build_chunk(args, size, args.chunk, windows, card_idx, args.fps, args.work,
+                                  idx, bgs[idx % len(bgs)]))
+        print('compose: chunk %02d — ayahs %d-%d' % (idx, card_idx[0] + 1, card_idx[-1] + 1))
+        idx += 1
+
+    lst = os.path.join(args.work, 'chunks.txt')
+    with open(lst, 'w') as f:
+        for c in chunks:
+            f.write("file '%s'\n" % os.path.abspath(c))
+    video_only = os.path.join(args.work, 'video-only.mp4')
+    run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', video_only])
+    run(['ffmpeg', '-v', 'error', '-y', '-i', video_only, '-i', args.audio,
+         '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
+         '-movflags', '+faststart', '-shortest', args.out])
+    if not args.keep_chunks:
+        for c in chunks:
+            os.remove(c)
+    print('compose: %s (%.1fs, %dx%d)' % (args.out, probe_duration(args.out), size[0], size[1]))
+
+
+if __name__ == '__main__':
+    main()

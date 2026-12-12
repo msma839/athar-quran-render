@@ -1,0 +1,150 @@
+{
+ "100": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Chapter_100%2C_Al-Adiyat_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "101": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Chapter_101%2C_Al-Qaria_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "102": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/0/06/Chapter_102%2C_At-Takathur_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "103": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/1/19/Chapter_103%2C_Al-Asr_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "104": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Chapter_104%2C_Al-Humazah_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "105": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Chapter_105%2C_Al-Fil_%28Murattal%29_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "106": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Chapter_106%2C_Quraysh_%28Murattal%29_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "107": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/3/32/Chapter_107%2C_Al-Ma%27un_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "108": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/9/91/Chapter_108%2C_Al-Kawthar_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": "timelines/108.json"
+ },
+ "109": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/0/0e/Chapter_109%2C_Al-Kafirun_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "110": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Chapter_110%2C_An-Nasr_%28Murattal%29_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "111": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Chapter_111%2C_Al-Masad_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "112": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/2/20/Chapter_112%2C_Al-Ikhlas_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "113": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/a/ac/Chapter_113%2C_Al-Falaq_%28Murattal%29_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "114": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/8/82/Chapter_114%2C_Al-Nas_%28Murattal%29_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "78": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/3/38/Chapter_78%2C_An-Naba_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": "timelines/78.json"
+ },
+ "79": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/0/07/Chapter_79%2C_An-Nazi%27at_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": "timelines/79.json"
+ },
+ "80": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/0/00/Chapter_80%2C_Abasa_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": "timelines/80.json"
+ },
+ "81": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/6/63/Chapter_81%2C_At-Takwir_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": "timelines/81.json"
+ },
+ "82": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Chapter_82%2C_Al-Infitar_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "83": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/7/70/Chapter_83%2C_Al-Mutaffifin_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "84": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/7/71/Chapter_84%2C_Al-Inshiqaq_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "85": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Chapter_85%2C_Al-Burooj_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "86": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/d/df/Chapter_86%2C_At-Tariq_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "87": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Chapter_87%2C_Al-Ala_%28Murattal%29_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "88": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/5/52/Chapter_88%2C_Al-Ghashiyah_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "89": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/3/36/Chapter_89._Al-Fajr_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "90": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Chapter_90%2C_Al-Balad_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "91": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Chapter_91%2C_Ash-Shams_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "92": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/f/f4/Chapter_92%2C_Al-Layl_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "93": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Chapter_93%2C_Ad-Dhuha_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "94": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/9/96/Chapter_94%2C_Ash-Sharh_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "95": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/4/43/Chapter_95%2C_At-Tin_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "96": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/9/91/Chapter_96%2C_Al-Alaq_%28Murattal%29_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "97": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Chapter_97%2C_Al-Qadr_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "98": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/8/8e/Chapter_98%2C_Al-Bayyina_%28Murattal%29_v2-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ },
+ "99": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Chapter_99%2C_Al-Zalzalah_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": null
+ }
+}

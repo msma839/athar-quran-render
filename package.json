@@ -1,0 +1,10 @@
+{
+  "name": "athar-quran-render",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Athar - one-command Quran video renderer (ffmpeg + node + python, no browser)",
+  "dependencies": {
+    "@tlawat/mushaf-fonts-qpc-v4": "1.20260912.0",
+    "@tlawat/remotion-mushaf-line": "0.5.0"
+  }
+}
