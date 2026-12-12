@@ -90,12 +90,22 @@ def loop_plate(bg, dur, size, fps, work, tag, start=0.0):
     # shorter clip: ping-pong loop (forward then reversed) so the seam is invisible
     vf = ('scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1,fps=%d,'
           'eq=contrast=1.03:saturation=1.02,format=yuv420p') % (w, h, w, h, fps)
-    fwd = os.path.join(work, 'clip-fwd-%s.mp4' % tag)
-    rev = os.path.join(work, 'clip-rev-%s.mp4' % tag)
-    run(['ffmpeg', '-v', 'error', '-y', '-i', bg, '-vf', vf, '-r', str(fps),
-         '-c:v', 'libx264', '-preset', PRESET, '-crf', '18', '-pix_fmt', 'yuv420p', fwd])
-    run(['ffmpeg', '-v', 'error', '-y', '-i', fwd, '-vf', 'reverse', '-r', str(fps),
-         '-c:v', 'libx264', '-preset', PRESET, '-crf', '18', '-pix_fmt', 'yuv420p', rev])
+    # The forward and reversed copies of the clip are the same for every chunk:
+    # build them once per run and reuse them, instead of re-encoding the whole
+    # clip for each chunk (that was most of the render time).
+    import hashlib
+    cache = os.path.join(work, '.plate-cache')
+    os.makedirs(cache, exist_ok=True)
+    key = hashlib.md5(('%s|%dx%d|%d' % (os.path.abspath(bg), w, h, fps)).encode()).hexdigest()[:12]
+    fwd = os.path.join(cache, 'fwd-%s.mp4' % key)
+    rev = os.path.join(cache, 'rev-%s.mp4' % key)
+    if not (os.path.exists(fwd) and os.path.exists(rev)):
+        run(['ffmpeg', '-v', 'error', '-y', '-i', bg, '-vf', vf, '-r', str(fps),
+             '-c:v', 'libx264', '-preset', PRESET, '-crf', '18', '-pix_fmt', 'yuv420p', fwd])
+        run(['ffmpeg', '-v', 'error', '-y', '-i', fwd, '-vf', 'reverse', '-r', str(fps),
+             '-c:v', 'libx264', '-preset', PRESET, '-crf', '18', '-pix_fmt', 'yuv420p', rev])
+    else:
+        print('compose: reusing cached clip copies (%s)' % key)
     lst = os.path.join(work, 'loop-%s.txt' % tag)
     with open(lst, 'w') as f:
         while True:
