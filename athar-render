@@ -109,7 +109,8 @@ for b in "${BG_LIST[@]}"; do
       dest="$WORK/bg/bg$i.$ext"
       if [ ! -s "$dest" ]; then
         echo "==> downloading background $i: $b"
-        curl -fsSL --retry 3 --retry-delay 2 -o "$dest" "$b" || die "background download failed: $b" 2
+        curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors -A "athar-render/1.0 (https://github.com/msma839/athar-quran-render)" -o "$dest" "$b" \
+          || die "background download failed: $b" 2
       fi
       BG_LIST[$((i-1))]="$dest"
       ;;
@@ -171,7 +172,8 @@ if [ -n "$AUDIO_URL" ]; then
   EXT="${AUDIO_URL##*.}"; case "$EXT" in mp3|wav|m4a|ogg) ;; *) EXT=mp3;; esac
   SRC="$WORK/recitation.$EXT"
   if [ ! -s "$SRC" ]; then
-    curl -fsSL --retry 3 -o "$SRC" "$AUDIO_URL" || die "audio download failed: $AUDIO_URL"
+    curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors -A "athar-render/1.0 (https://github.com/msma839/athar-quran-render)" \
+      -o "$SRC" "$AUDIO_URL" || die "audio download failed: $AUDIO_URL"
   fi
   ffmpeg -v error -y -i "$SRC" -c:a pcm_s16le -ar 48000 -ac 2 "$WORK/audio.wav"
   if [ -z "$TIMELINE_FILE" ]; then
@@ -193,7 +195,7 @@ else
   for i in $(seq 1 "$AYAH_COUNT"); do
     f=$(printf '%s/%03d%03d.mp3' "$AUDIO_DIR" "$SURAH" "$i")
     if [ ! -s "$f" ]; then
-      curl -fsSL --retry 3 --retry-delay 2 -o "$f" \
+      curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors -A "athar-render/1.0 (https://github.com/msma839/athar-quran-render)" -o "$f" \
         "https://everyayah.com/data/$RECITER_DIR/$(printf '%03d%03d' "$SURAH" "$i").mp3" \
         || die "audio download failed for ayah $i"
     fi
