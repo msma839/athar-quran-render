@@ -7,14 +7,14 @@ on:
         description: "surah numbers, space separated (e.g. 108 103 112)"
         default: "108"
       size:
-        description: "16x9 or 9x16"
-        default: "16x9"
+        description: "9x16 (vertical 1080x1920) or 16x9 (landscape 1920x1080)"
+        default: "9x16"
       crf:
         description: "x264 crf (lower = better)"
         default: "23"
       chunk:
         description: "ayahs per encode pass"
-        default: "8"
+        default: "4"
 
 permissions:
   contents: read
@@ -87,11 +87,29 @@ jobs:
           if [ -n "$TL" ]; then EXTRA="--timeline-file $TL"; fi
           time ./athar-render --surah "$SURAH" --size "$SIZE" --crf "$CRF" --chunk "$CHUNK" \
             --reciter aaqib-azeez --background "$BG" --audio-url "$AUDIO" $EXTRA \
+            --work "work/surah-$SURAH" --keep \
             --out "out/surah-$SURAH-$SIZE.mp4"
+
+      - name: verify surah ${{ matrix.surah }}
+        env:
+          SURAH: ${{ matrix.surah }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -euo pipefail
+          python3 bin/verify.py --video "out/surah-$SURAH-$SIZE.mp4" \
+            --data "work/surah-$SURAH/data.json" \
+            --timeline "work/surah-$SURAH/timeline.json" \
+            --cards "work/surah-$SURAH/cards" \
+            --logo assets/logo-badge.png --size "$SIZE" \
+            --json "out/verify-$SURAH.json"
 
       - uses: actions/upload-artifact@v4
         with:
           name: surah-${{ matrix.surah }}-${{ inputs.size }}
-          path: out/surah-*.mp4
+          path: |
+            out/surah-${{ matrix.surah }}-${{ inputs.size }}.mp4
+            out/verify-${{ matrix.surah }}.json
+            work/surah-${{ matrix.surah }}/data.json
+            work/surah-${{ matrix.surah }}/timeline.json
           if-no-files-found: error
           retention-days: 14
