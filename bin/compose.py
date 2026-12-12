@@ -17,6 +17,7 @@ import sys
 PRESET = 'veryfast'
 PLATE_PRESET = 'veryfast'
 PLATE_CRF = 14
+LUT = ''
 SIZES = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
 LOGO = {'16x9': (132, 48, 40), '9x16': (132, 60, 60)}  # height, margin-right, margin-top
 FADE = 0.12
@@ -70,8 +71,11 @@ def loop_plate(bg, dur, size, fps, work, tag, start=0.0, threads=None):
         vf = (
             'scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1,'
             "zoompan=z='min(1.02+%.7f*on,1.09)':x='iw/2-(iw/zoom/2)+7*sin(on/95)':"
-            "y='ih/2-(ih/zoom/2)-5*sin(on/140)':d=1:s=%dx%d:fps=%d,format=yuv420p"
+            "y='ih/2-(ih/zoom/2)-5*sin(on/140)':d=1:s=%dx%d:fps=%d"
         ) % (w, h, w, h, 0.07 / frames, w, h, fps)
+        if LUT:
+            vf += ',lut3d=file=%s' % LUT
+        vf += ',format=yuv420p'
         cmd = ['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', str(fps), '-t', '%.3f' % dur,
                '-i', bg, '-vf', vf, '-frames:v', str(frames), '-r', str(fps),
                '-c:v', 'libx264', '-preset', PRESET, '-crf', '18', '-pix_fmt', 'yuv420p', plate]
@@ -94,7 +98,10 @@ def loop_plate(bg, dur, size, fps, work, tag, start=0.0, threads=None):
         return plate
     # shorter clip: ping-pong loop (forward then reversed) so the seam is invisible
     vf = ('scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1,fps=%d,'
-          'eq=contrast=1.03:saturation=1.02,format=yuv420p') % (w, h, w, h, fps)
+          'eq=contrast=1.03:saturation=1.02') % (w, h, w, h, fps)
+    if LUT:
+        vf += ',lut3d=file=%s' % LUT
+    vf += ',format=yuv420p'
     # The forward and reversed copies of the clip are the same for every chunk:
     # build them once per run and reuse them, instead of re-encoding the whole
     # clip for each chunk (that was most of the render time).
@@ -143,7 +150,10 @@ def bg_plate(bg, size, fps, work, tag, threads=None):
     if dur and clip and abs(dur - clip) < 1.5:
         return plate, dur
     vf = ('scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1,fps=%d,'
-          'eq=contrast=1.03:saturation=1.02,format=yuv420p') % (w, h, w, h, fps)
+          'eq=contrast=1.03:saturation=1.02') % (w, h, w, h, fps)
+    if LUT:
+        vf += ',lut3d=file=%s' % LUT
+    vf += ',format=yuv420p'
     cmd = ['ffmpeg', '-v', 'error', '-y', '-i', bg, '-vf', vf, '-r', str(fps),
            '-c:v', 'libx264', '-preset', PLATE_PRESET, '-crf', str(PLATE_CRF),
            '-pix_fmt', 'yuv420p']
@@ -269,6 +279,11 @@ def main():
     ap.add_argument('--preset', default='veryfast',
                     help='x264 preset for the plate and chunk encodes (veryfast default)')
     ap.add_argument('--keep-chunks', action='store_true')
+    ap.add_argument('--lut', default='assets/luts/athar-soft.cube',
+                    help='colour grade applied to the background only (.cube); '
+                         'empty string turns the grade off')
+    ap.add_argument('--no-lut', dest='lut', action='store_const', const='',
+                    help='same as --lut ""')
     ap.add_argument('--dry-run', action='store_true',
                     help='work out the card timings and write them, but encode nothing')
     ap.add_argument('--jobs', type=int, default=0,
@@ -281,6 +296,14 @@ def main():
     ap.add_argument('--onset-lead', type=float, default=0.10,
                     help='seconds the card may appear before the voice')
     args = ap.parse_args()
+    global LUT
+    LUT = args.lut or ''
+    if LUT:
+        if not os.path.exists(LUT) and '://' not in LUT:
+            sys.exit('compose: colour grade not found: %s' % LUT)
+        print('compose: colour grade %s' % LUT)
+    else:
+        print('compose: colour grade off')
 
     data = json.load(open(args.data, encoding='utf-8'))
     tl = json.load(open(args.timeline, encoding='utf-8'))

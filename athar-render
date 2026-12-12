@@ -27,6 +27,7 @@ WORK="work"
 KEEP=0
 BASMALA=1
 TAJWEED=1
+GRADE=1
 AUDIO_URL=""
 TIMELINE_FILE=""
 
@@ -59,6 +60,7 @@ Options:
   --preset NAME        x264 preset for the encode (default veryfast; ultrafast is quicker)
   --no-basmala         do not put the basmala on screen before ayah 1
   --no-tajweed         flat black mushaf text instead of the colour (tajweed) page fonts
+  --no-grade           no colour grade on the background (default: assets/luts/athar-soft.cube)
   --keep               keep intermediate files
   -h, --help           this text
 
@@ -100,6 +102,7 @@ while [ $# -gt 0 ]; do
     --keep) KEEP=1; shift;;
     --no-basmala) BASMALA=0; shift;;
     --no-tajweed) TAJWEED=0; shift;;
+    --no-grade) GRADE=0; shift;;
     --preset) PRESET="${2:-veryfast}"; shift 2;;
     --surah-file) SURAH_FILE="${2:-}"; shift 2;;
     -h|--help) usage; exit 0;;
@@ -172,6 +175,12 @@ if ! python3 -c "import PIL, fontTools" >/dev/null 2>&1; then
 fi
 
 FONT_DIR="node_modules/@tlawat/mushaf-fonts-qpc-v4/fonts"
+GRADE_ARGS=""
+if [ "$GRADE" = "1" ]; then
+  GRADE_ARGS="--lut assets/luts/athar-soft.cube"
+else
+  GRADE_ARGS="--no-lut"
+fi
 CARDS_TAJWEED=""
 if [ "$TAJWEED" = "1" ]; then
   # the same printed page, with the KFGQPC tajweed colours in COLR layers
@@ -260,7 +269,7 @@ echo "==> [5/5] composite over $BACKGROUND"
 python3 bin/compose.py --data "$WORK/data.json" --timeline "$WORK/timeline.json" \
   --cards "$WORK/cards" --size "$SIZE" --bg "$BACKGROUND" --logo assets/logo-badge.png \
   --audio "$WORK/audio.wav" --out "$OUT" --work "$WORK" --crf "$CRF" --fps "$FPS" --chunk "$CHUNK" \
-  --preset "$PRESET"
+  --preset "$PRESET" $GRADE_ARGS
 
 # --- 6. timing report: every card against its own recitation onset -----------
 python3 bin/card-timings.py --json "$WORK/card-timings.json" --out-dir out \
