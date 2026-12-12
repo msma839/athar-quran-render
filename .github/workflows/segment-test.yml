@@ -1,0 +1,118 @@
+name: segment-test
+
+# One-off test of the segmented render path for a long surah: two segments in
+# parallel, then a join that must reproduce the single-pass master.
+on:
+  workflow_dispatch:
+    inputs:
+      surah:
+        description: "surah number to split"
+        default: "78"
+      segments:
+        description: "how many segments"
+        default: "2"
+
+permissions:
+  contents: read
+
+jobs:
+  segment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        segment: ["1", "2"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: system deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core jq
+      - name: python deps
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow fonttools brotli numpy
+      - name: node deps
+        run: npm install --no-audit --no-fund --loglevel=error
+      - name: render segment ${{ matrix.segment }}/${{ inputs.segments }}
+        env:
+          SURAH: ${{ inputs.surah }}
+          SEG: ${{ matrix.segment }}/${{ inputs.segments }}
+        run: |
+          set -euo pipefail
+          AUDIO=$(jq -r --arg s "$SURAH" '.[$s].audio // empty' surahs.json)
+          TL=$(jq -r --arg s "$SURAH" '.[$s].timeline // empty' surahs.json)
+          EXTRA=""
+          if [ -n "$TL" ]; then EXTRA="--timeline-file $TL"; fi
+          BG="https://cdn.coverr.co/videos/coverr-trees-in-the-misty-forest-442/1080p.mp4,https://cdn.coverr.co/videos/coverr-the-ocean-7381/1080p.mp4,https://assets.mixkit.co/videos/4148/4148-1080.mp4"
+          time ./athar-render --surah "$SURAH" --size 16x9 --crf 23 --chunk 4 \
+            --reciter aaqib-azeez --background "$BG" --audio-url "$AUDIO" $EXTRA \
+            --work "work/surah-$SURAH" --keep --preset veryfast --segment "$SEG" \
+            --out "out/seg-$SURAH-${{ matrix.segment }}.mp4"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: seg-${{ inputs.surah }}-${{ matrix.segment }}
+          path: |
+            out/seg-${{ inputs.surah }}-${{ matrix.segment }}.mp4
+            work/surah-${{ inputs.surah }}/audio.wav
+            work/surah-${{ inputs.surah }}/data.json
+            work/surah-${{ inputs.surah }}/timeline.json
+            work/surah-${{ inputs.surah }}/cards/**
+          retention-days: 3
+
+  join:
+    needs: segment
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: system deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core jq
+      - name: python deps
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow fonttools brotli numpy
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: join and check the seams
+        env:
+          SURAH: ${{ inputs.surah }}
+          SEGS: ${{ inputs.segments }}
+        run: |
+          set -euo pipefail
+          mkdir -p out work
+          # take the per-surah inputs from the first segment
+          cp -r "parts/seg-$SURAH-1/work/surah-$SURAH" "work/surah-$SURAH"
+          PARTS=""
+          COUNTS=""
+          for k in $(seq 1 "$SEGS"); do PARTS="$PARTS parts/seg-$SURAH-$k/out/seg-$SURAH-$k.mp4"; done
+          COUNTS=$(python3 bin/segment-counts.py "work/surah-$SURAH/data.json" "$SEGS")
+          python3 bin/join-segments.py --parts $PARTS --audio "work/surah-$SURAH/audio.wav" \
+            --out "out/surah-$SURAH-16x9.mp4" --work work --card-counts "$COUNTS" \
+            --json out/join-$SURAH.json
+          python3 bin/verify.py --video "out/surah-$SURAH-16x9.mp4" --data "work/surah-$SURAH/data.json" \
+            --timeline "work/surah-$SURAH/timeline.json" --cards "work/surah-$SURAH/cards" \
+            --logo assets/logo-badge.png --size 16x9 --json "out/verify-$SURAH.json"
+          python3 bin/check-timing.py --video "out/surah-$SURAH-16x9.mp4" \
+            --timeline "work/surah-$SURAH/timeline.json" --data "work/surah-$SURAH/data.json" \
+            --cards "work/surah-$SURAH/cards" --json "out/timing-check-$SURAH.json"
+          python3 bin/check-seams.py --video "out/surah-$SURAH-16x9.mp4" --join "out/join-$SURAH.json" \
+            --cards "work/surah-$SURAH/cards" --json "out/seams-$SURAH.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: joined-${{ inputs.surah }}
+          path: |
+            out/join-${{ inputs.surah }}.json
+            out/verify-${{ inputs.surah }}.json
+            out/timing-check-${{ inputs.surah }}.json
+            out/seams-${{ inputs.surah }}.json
+          retention-days: 3
