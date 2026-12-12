@@ -1,0 +1,5 @@
+order,card,card_start_s,card_end_s,card_duration_s,audio_onset_s,offset_s
+1,basmala,0.360,8.260,7.900,0.460,-0.100
+2,ayah 1,8.260,15.970,7.710,8.360,-0.100
+3,ayah 2,15.970,20.750,4.780,16.070,-0.100
+4,ayah 3,20.750,26.645,5.895,20.850,-0.100
