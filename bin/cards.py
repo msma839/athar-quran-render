@@ -65,7 +65,7 @@ def parse_args():
     p.add_argument('--reciter-label', default='')
     p.add_argument('--panel', default='on', choices=['on', 'off'],
                    help='soft dark panel behind the text instead of a full-frame scrim')
-    p.add_argument('--panel-alpha', type=int, default=140,
+    p.add_argument('--panel-alpha', type=int, default=190,
                    help='panel opacity 0-255 (140 is about 55%%)')
     p.add_argument('--panel-blur', type=int, default=30,
                    help='how soft the panel edges are, in pixels')
@@ -456,9 +456,13 @@ def main():
         # the panel carries the contrast, so the frame stays bright — but the
         # top corner holds the logo, and a white sky there swallows it, so the
         # first 10% keeps a short dark falloff (130 -> 60) and fades out.
-        stops = [(0.0, (3, 6, 16, 130)), (0.10, (3, 6, 16, 60)),
-                 (0.30, (3, 6, 16, 30)), (0.55, (3, 6, 16, 50)),
-                 (1.0, (3, 6, 16, 80))]
+        # the background stays alive at the top and the bottom; the darkening
+        # is a soft band behind the text block itself, which is what keeps the
+        # mushaf line readable on any scene without dimming the whole frame.
+        stops = [(0.00, (3, 6, 16, 45)), (0.12, (3, 6, 16, 60)),
+                 (0.22, (3, 6, 16, 120)), (0.30, (3, 6, 16, 165)),
+                 (0.68, (3, 6, 16, 165)), (0.80, (3, 6, 16, 120)),
+                 (0.90, (3, 6, 16, 70)), (1.00, (3, 6, 16, 50))]
     else:
         stops = [(0.0, (3, 6, 16, 150)), (0.30, (3, 6, 16, 80)),
                  (0.55, (3, 6, 16, 122)), (1.0, (3, 6, 16, 190))]
