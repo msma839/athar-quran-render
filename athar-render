@@ -31,6 +31,7 @@ GRADE=1
 AUDIO_URL=""
 TIMELINE_FILE=""
 SEGMENT=""
+BADGE="assets/logo-badge.png"
 
 die() { printf 'athar-render: %s\n' "$1" >&2; exit "${2:-1}"; }
 
@@ -109,6 +110,7 @@ while [ $# -gt 0 ]; do
     --segment) SEGMENT="${2:-}"; shift 2;;
     --preset) PRESET="${2:-veryfast}"; shift 2;;
     --surah-file) SURAH_FILE="${2:-}"; shift 2;;
+    --badge) BADGE="${2:-}"; shift 2;;
     -h|--help) usage; exit 0;;
     *) die "unknown option: $1 (try --help)" 2;;
   esac
@@ -294,7 +296,7 @@ PY2
 fi
 
 python3 bin/compose.py --data "$WORK/data.json" --timeline "$WORK/timeline.json" \
-  --cards "$WORK/cards" --size "$SIZE" --bg "$BACKGROUND" --logo assets/logo-badge.png \
+  --cards "$WORK/cards" --size "$SIZE" --bg "$BACKGROUND" --logo "$BADGE" \
   --audio "$WORK/audio.wav" --out "$OUT" --work "$WORK" --crf "$CRF" --fps "$FPS" --chunk "$CHUNK" \
   --preset "$PRESET" $GRADE_ARGS $SEG_ARGS
 
