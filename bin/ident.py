@@ -19,6 +19,7 @@ FADE = 0.12
 TITLE_SIZE = {'16x9': 188, '9x16': 96}
 JUZ_SIZE = {'16x9': 52, '9x16': 40}
 NUM_SIZE = {'16x9': 62, '9x16': 46}
+RECITER_SIZE = {'16x9': 46, '9x16': 34}
 BRAND_SIZE = {'16x9': 56, '9x16': 40}
 BRAND_EN_SIZE = {'16x9': 30, '9x16': 24}
 GAPS = {'16x9': (26, 36, 40, 12), '9x16': (18, 24, 28, 8)}
@@ -50,7 +51,8 @@ def draw_tracked(base, shadow, text, font, cx, top, fill, tracking, blur=8, offs
             xx += probe.textlength(ch, font=font) + tracking
 
 
-def build_card(name, number, juz, brand, brand_en, size_key, assets, out_png, num_prefix='السورة'):
+def build_card(name, number, juz, brand, brand_en, size_key, assets, out_png, num_prefix='السورة',
+               reciter=''):
     size = cards.SIZES[size_key]
     w, h = size
     base = Image.new('RGBA', size, (0, 0, 0, 0))
@@ -58,16 +60,20 @@ def build_card(name, number, juz, brand, brand_en, size_key, assets, out_png, nu
     f_juz = ImageFont.truetype(os.path.join(assets, 'fonts', 'Amiri-Regular.ttf'), JUZ_SIZE[size_key])
     f_title = ImageFont.truetype(os.path.join(assets, 'fonts', 'Amiri-Regular.ttf'), TITLE_SIZE[size_key])
     f_num = ImageFont.truetype(os.path.join(assets, 'fonts', 'Amiri-Regular.ttf'), NUM_SIZE[size_key])
+    f_rec = ImageFont.truetype(os.path.join(assets, 'fonts', 'Amiri-Regular.ttf'), RECITER_SIZE[size_key])
     f_brand = ImageFont.truetype(os.path.join(assets, 'fonts', 'Amiri-Regular.ttf'), BRAND_SIZE[size_key])
     f_en = ImageFont.truetype(os.path.join(assets, 'fonts', 'DejaVuSerif.ttf'), BRAND_EN_SIZE[size_key])
     probe = ImageDraw.Draw(Image.new('RGBA', (10, 10)))
     _, juz_h, _ = cards.line_box(probe, juz, f_juz)
     _, title_h, _ = cards.line_box(probe, name, f_title)
     _, num_h, _ = cards.line_box(probe, ((num_prefix + ' ') if num_prefix else '') + arabic_digits(number), f_num)
+    rec_h = 0
+    if reciter:
+        _, rec_h, _ = cards.line_box(probe, reciter, f_rec)
     _, brand_h, _ = cards.line_box(probe, brand, f_brand)
     en_h = BRAND_EN_SIZE[size_key]
     g1, g2, g3, g4 = GAPS[size_key]
-    total = juz_h + g1 + title_h + g2 + num_h + g3 + brand_h + g4 + en_h
+    total = juz_h + g1 + title_h + g2 + num_h + (g4 + rec_h if reciter else 0) + g3 + brand_h + g4 + en_h
     y = int((h - total) / 2) - int(0.01 * h)
     cards.draw_element(base, shadow, juz, f_juz, w // 2, y, cards.RECITER_COLOR, blur=8, offset=3)
     y += juz_h + g1
@@ -83,6 +89,9 @@ def build_card(name, number, juz, brand, brand_en, size_key, assets, out_png, nu
     for x0 in (w // 2 - num_w / 2 - gap - rule_w, w // 2 + num_w / 2 + gap):
         d.line([(x0, ry), (x0 + rule_w, ry)], fill=(227, 182, 77, 190), width=2)
     y += num_h + g3
+    if reciter:
+        cards.draw_element(base, shadow, reciter, f_rec, w // 2, y, cards.RECITER_COLOR, blur=6, offset=2)
+        y += rec_h + g4
     cards.draw_element(base, shadow, brand, f_brand, w // 2, y, cards.RECITER_COLOR, blur=8, offset=3)
     y += brand_h + g4
     draw_tracked(base, shadow, brand_en, f_en, w // 2, y, (255, 255, 255, 205), tracking=BRAND_EN_SIZE[size_key] * 0.55)
@@ -104,6 +113,7 @@ def main():
     ap.add_argument('--number', type=int, default=0, help='surah number shown under the title')
     ap.add_argument('--num-prefix', default='السورة', help='word before the number (empty hides it)')
     ap.add_argument('--juz', default='جزء عم', help='juz line above the title (empty hides it)')
+    ap.add_argument('--reciter', default='', help='reciter line under the number (empty hides it)')
     ap.add_argument('--brand', default='أثر')
     ap.add_argument('--brand-en', default='ATHAR')
     ap.add_argument('--bg', required=True)
@@ -129,7 +139,7 @@ def main():
             os.makedirs(os.path.dirname(os.path.abspath(p)) or '.', exist_ok=True)
 
     card = build_card(a.name, a.number, a.juz, a.brand, a.brand_en, a.size, a.assets,
-                      os.path.join(a.work, 'card-ident.png'), a.num_prefix)
+                      os.path.join(a.work, 'card-ident.png'), a.num_prefix, a.reciter)
     scrim = build_scrim(a.size, os.path.join(a.work, 'scrim.png'))
 
     # background plate: the same motion + grade the surah videos use
