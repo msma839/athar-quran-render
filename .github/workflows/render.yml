@@ -21,6 +21,9 @@ on:
       upload:
         description: "publish to R2 when the checks pass (true/false)"
         default: "true"
+      prefix:
+        description: "key prefix on R2 (the juz folder): juz-29"
+        default: "juz-29"
 
 permissions:
   contents: read
@@ -72,6 +75,29 @@ jobs:
       - name: node deps
         run: npm install --no-audit --no-fund --loglevel=error
 
+      # The background is built from the recitation's own length: a long surah
+      # gets a reel that changes scene every ~50 s with a short crossfade, a
+      # short surah keeps one calm clip. assets/backgrounds.json documents the
+      # source and licence of every clip.
+      - name: background reel for this surah
+        id: bg
+        env:
+          SURAH: ${{ matrix.surah }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -euo pipefail
+          AUDIO=$(jq -r --arg s "$SURAH" '.[$s].audio // empty' surahs.json)
+          if [ -z "$AUDIO" ]; then echo "no audio for surah $SURAH"; exit 1; fi
+          mkdir -p work/bg
+          curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors -o "work/bg/recitation-$SURAH" "$AUDIO"
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "work/bg/recitation-$SURAH")
+          echo "recitation: ${DUR}s"
+          BG=$(python3 bin/scene-reel.py --surah "$SURAH" --seconds "$DUR" \
+                 --out "work/bg/reel-$SURAH.mp4" --work "work/bg/clips" --size "$SIZE")
+          echo "background: $BG"
+          echo "bg=$BG" >> "$GITHUB_OUTPUT"
+          echo "dur=$DUR" >> "$GITHUB_OUTPUT"
+
       - name: render surah ${{ matrix.surah }}
         env:
           SURAH: ${{ matrix.surah }}
@@ -79,21 +105,16 @@ jobs:
           CRF: ${{ inputs.crf }}
           CHUNK: ${{ inputs.chunk }}
           PRESET: ${{ inputs.preset }}
+          BG: ${{ steps.bg.outputs.bg }}
         run: |
           set -euo pipefail
           AUDIO=$(jq -r --arg s "$SURAH" '.[$s].audio // empty' surahs.json)
           TL=$(jq -r --arg s "$SURAH" '.[$s].timeline // empty' surahs.json)
-          if [ -z "$AUDIO" ]; then echo "no audio for surah $SURAH"; exit 1; fi
-          # rotate background scenes per surah so consecutive videos do not look the same
-          case $(( SURAH % 3 )) in
-            0) BG="https://cdn.coverr.co/videos/coverr-trees-in-the-misty-forest-442/1080p.mp4,https://cdn.coverr.co/videos/coverr-the-ocean-7381/1080p.mp4,https://assets.mixkit.co/videos/4148/4148-1080.mp4" ;;
-            1) BG="https://cdn.coverr.co/videos/coverr-the-ocean-7381/1080p.mp4,https://assets.mixkit.co/videos/4148/4148-1080.mp4,https://cdn.coverr.co/videos/coverr-trees-in-the-misty-forest-442/1080p.mp4" ;;
-            2) BG="https://assets.mixkit.co/videos/4148/4148-1080.mp4,https://cdn.coverr.co/videos/coverr-trees-in-the-misty-forest-442/1080p.mp4,https://cdn.coverr.co/videos/coverr-the-ocean-7381/1080p.mp4" ;;
-          esac
           EXTRA=""
           if [ -n "$TL" ]; then EXTRA="--timeline-file $TL"; fi
           time ./athar-render --surah "$SURAH" --size "$SIZE" --crf "$CRF" --chunk "$CHUNK" \
             --reciter aaqib-azeez --background "$BG" --audio-url "$AUDIO" $EXTRA \
+            --badge assets/logo-badge-name.png \
             --work "work/surah-$SURAH" --keep --preset "$PRESET" \
             --out "out/surah-$SURAH-$SIZE.mp4"
 
@@ -122,6 +143,35 @@ jobs:
             --cards "work/surah-$SURAH/cards" \
             --json "out/surah-$SURAH-timing-check.json"
 
+      # One object per surah: the surah, then the card of the surah that follows
+      # it, so the playlist is 11 files and nothing else.
+      - name: card of the next surah (it closes this file)
+        id: ident
+        env:
+          SURAH: ${{ matrix.surah }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -euo pipefail
+          NEXT=$(( SURAH + 1 )); if [ "$NEXT" -gt 114 ]; then NEXT=1; fi
+          echo "next=$NEXT" >> "$GITHUB_OUTPUT"
+          NAME=$(jq -r --arg s "$NEXT" '.[$s]' assets/surah-names.json)
+          if [ -z "$NAME" ] || [ "$NAME" = "null" ]; then echo "no name for surah $NEXT"; exit 1; fi
+          JUZ=$(python3 -c "n=$NEXT; print('جزء ٢٩' if 67 <= n <= 77 else ('جزء ٣٠' if 78 <= n <= 114 else 'جزء ١'))")
+          curl -sfL --retry 5 --retry-all-errors -o bg-ident.mp4 https://assets.mixkit.co/videos/4148/4148-1080.mp4
+          python3 bin/ident.py --name "سورة $NAME" --number "$NEXT" --juz "$JUZ" \
+            --reciter "عاقب عزيز" --bg bg-ident.mp4 --bg-offset 2.0 --size "$SIZE" \
+            --out "out/ident-$NEXT.mp4" --work "work/ident-$NEXT"
+
+      - name: merge the card into the end of the file
+        env:
+          SURAH: ${{ matrix.surah }}
+          SIZE: ${{ inputs.size }}
+          NEXT: ${{ steps.ident.outputs.next }}
+        run: |
+          set -euo pipefail
+          python3 bin/append-ident.py --video "out/surah-$SURAH-$SIZE.mp4" \
+            --ident "out/ident-$NEXT.mp4" --out "out/surah-$SURAH-$SIZE-full.mp4"
+
       - name: captions (sidecar .vtt + soft subtitle track)
         env:
           SURAH: ${{ matrix.surah }}
@@ -129,11 +179,37 @@ jobs:
         run: |
           set -euo pipefail
           python3 bin/make_captions.py --surah "$SURAH" \
-            --video "out/surah-$SURAH-$SIZE.mp4" \
+            --video "out/surah-$SURAH-$SIZE-full.mp4" \
             --data "work/surah-$SURAH/data.json" \
             --timeline "work/surah-$SURAH/timeline.json" \
             --out-video "out/surah-$SURAH-$SIZE-cc.mp4" \
             --out-vtt "out/athar-juz-amma-$SURAH.vtt"
+
+      # 20 s at 540p per surah: a small file to look at before anything goes live.
+      - name: preview (540p, first 20 s)
+        env:
+          SURAH: ${{ matrix.surah }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY2'
+          import json, os
+          vtt = 'out/athar-juz-amma-%s.vtt' % os.environ['SURAH']
+          dur = float(__import__('subprocess').run(
+              ['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0',
+               'out/surah-%s-%s-cc.mp4' % (os.environ['SURAH'], os.environ['SIZE'])],
+              capture_output=True, text=True).stdout.strip())
+          last = 0.0
+          for line in open(vtt, encoding='utf-8'):
+              if '-->' in line:
+                  last = max(last, float(line.split('-->')[1].strip().split(':')[-1]))
+          print('captions end at %.2fs, file is %.2fs' % (last, dur))
+          assert last <= dur + 0.05, 'caption cue runs past the end of the file'
+          PY2
+          ffmpeg -v error -y -t 20 -i "out/surah-$SURAH-$SIZE-cc.mp4" \
+            -vf "scale=-2:540" -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 96k \
+            -movflags +faststart "out/preview-$SURAH-540p.mp4"
+          ls -la "out/preview-$SURAH-540p.mp4"
 
       - name: python deps for upload
         run: python3 -m pip install --quiet --disable-pip-version-check boto3
@@ -150,9 +226,12 @@ jobs:
           R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
           SURAH: ${{ matrix.surah }}
           SIZE: ${{ inputs.size }}
+          PREFIX: ${{ inputs.prefix }}
         run: |
           set -euo pipefail
+          SLUG=$(jq -r --arg s "$SURAH" '.[$s] // ""' assets/surah-slugs.json)
           OUT=$(python3 bin/upload_r2.py --surah "$SURAH" --size "$SIZE" \
+            --prefix "$PREFIX" --slug "$SLUG" \
             --video "out/surah-$SURAH-$SIZE-cc.mp4" \
             --vtt "out/athar-juz-amma-$SURAH.vtt" \
             --verify "out/verify-$SURAH.json" \
@@ -171,7 +250,10 @@ jobs:
           name: surah-${{ matrix.surah }}-${{ inputs.size }}
           path: |
             out/surah-${{ matrix.surah }}-${{ inputs.size }}.mp4
+            out/surah-${{ matrix.surah }}-${{ inputs.size }}-full.mp4
             out/surah-${{ matrix.surah }}-${{ inputs.size }}-cc.mp4
+            out/ident-*.mp4
+            out/preview-${{ matrix.surah }}-540p.mp4
             out/athar-juz-amma-${{ matrix.surah }}.vtt
             out/athar-juz-amma-${{ matrix.surah }}.srt
             out/surah-${{ matrix.surah }}-timing-check.json
