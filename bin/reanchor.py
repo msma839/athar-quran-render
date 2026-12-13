@@ -77,7 +77,10 @@ def main():
     n = len(ayahs)
     runs = speech_runs(a.audio)
     if len(runs) < n + (1 if data.get('basmala') else 0):
-        sys.exit('reanchor: only %d speech runs for %d ayahs' % (len(runs), n))
+        # short ayahs recited in one breath: fewer runs than ayahs is normal in
+        # the long surahs, and the boundary search below splits the long runs
+        print('reanchor: %d speech runs for %d ayahs — splitting the long runs'
+              % (len(runs), n), file=sys.stderr)
 
     basmala = None
     idx = 0
@@ -104,10 +107,34 @@ def main():
                 words_by_ayah[w['ayah']] = words_by_ayah.get(w['ayah'], 0) + max(1, len(w['text']))
     weights = [max(1, words_by_ayah.get(e['ayah'], 1)) for e in ayahs]
 
-    # candidate boundaries = ends of the runs (the moment speech stops)
-    cands = [r[1] for r in rest[:-1]]
-    if len(cands) < n - 1:
-        sys.exit('reanchor: %d candidates for %d boundaries' % (len(cands), n - 1))
+    # candidate boundaries = ends of the runs (the moment speech stops). When
+    # the reciter runs several short ayahs together there are fewer pauses than
+    # boundaries, so the longest runs are also cut at even points: the DP keeps
+    # every real pause as a boundary first (it is weighted) and only splits a
+    # run where the text lengths leave it no choice.
+    pairs = [(round(rest[p][1], 3), rest[p + 1][0] - rest[p][1]) for p in range(len(rest) - 1)]
+    real = len(pairs)
+    # Every run that carries clearly more than one ayah's share of the time also
+    # offers split points, so the boundary search is never forced to leave five
+    # short ayahs on one card just because the reciter read them in one breath.
+    # A real pause still wins (skipping one is penalised), so these only matter
+    # where the voice gives the search nothing.
+    avg = max(0.5, (rest[-1][1] - rest[0][0]) / max(1, n))
+    extra = []
+    for i in range(len(rest)):
+        a0, b0 = rest[i]
+        if b0 - a0 < 1.6 * avg:
+            continue
+        k = int((b0 - a0) // (0.9 * avg))
+        for j in range(1, k + 1):
+            extra.append((round(a0 + (b0 - a0) * j / (k + 1), 3), 0.0))
+    if len(pairs) + len(extra) < n - 1:
+        sys.exit('reanchor: %d candidates for %d boundaries' % (len(pairs) + len(extra), n - 1))
+    if extra:
+        pairs = sorted(pairs + extra)
+        print('reanchor: %d real pauses + %d split points for %d boundaries'
+              % (real, len(extra), n - 1))
+    cands = [p[0] for p in pairs]
     total = rest[-1][1] - rest[0][0]
     wsum = float(sum(weights))
     target = [total * w / wsum for w in weights]
@@ -120,7 +147,7 @@ def main():
     # boundaries, the best subset is still chosen by the text fit.)
     BIG = 1000.0
     m_all = len(cands)
-    gap = [rest[p + 1][0] - rest[p][1] for p in range(m_all)]
+    gap = [p[1] for p in pairs]
     PB = [0] * (m_all + 1)
     for p in range(m_all):
         PB[p + 1] = PB[p] + (1 if gap[p] >= 0.6 else 0)
@@ -142,7 +169,13 @@ def main():
                 start = rest[0][0] if j == 0 else cands[j - 1]
                 dur = cands[i - 1] - start
                 skipped = (PB[i - 1] - PB[0]) if j == 0 else (PB[i - 1] - PB[j])
-                cost = dp[j][k - 1] + (dur - target[k - 1]) ** 2 / max(1.0, target[k - 1]) + BIG * skipped
+                # a card that holds several ayahs is the worst failure the eye
+                # catches, so a window that runs far past its text's share pays
+                # again on top of the squared fit — that is what pulls the DP
+                # onto a split point inside a long unbroken run.
+                over = max(0.0, dur - 2.5 * target[k - 1])
+                cost = (dp[j][k - 1] + (dur - target[k - 1]) ** 2 / max(1.0, target[k - 1])
+                        + BIG * skipped + 6.0 * over)
                 if cost < best:
                     best, arg = cost, j
             dp[i][k] = best
