@@ -1,0 +1,44 @@
+{
+  "_doc": "خلفيات فيديو حقيقية للسور: المصدر والترخيص لكل مقطع. كل المقاطع من Mixkit تحت Mixkit Stock Video Free License (استخدام تجاري مجاني، بدون نسب إلزامي) — https://mixkit.co/license/#videoFree . bin/scene-reel.py بيقرا الملف ده: بيختار مشهد بداية لكل سورة حسب نوعه، وبيغيّر المشهد كل ~50 ثانية بـcrossfade قصير.",
+  "license": {
+    "name": "Mixkit Stock Video Free License",
+    "url": "https://mixkit.co/license/#videoFree",
+    "commercial_use": true,
+    "attribution_required": false
+  },
+  "clips": [
+    {"id": "4132", "type": "جبال وغيوم", "url": "https://assets.mixkit.co/videos/4132/4132-1080.mp4", "source": "https://mixkit.co/free-stock-video/"},
+    {"id": "51791", "type": "سهل واسع وسماء", "url": "https://assets.mixkit.co/videos/51791/51791-1080.mp4", "source": "https://mixkit.co/free-stock-video/"},
+    {"id": "1164", "type": "سطح ماء هادي", "url": "https://assets.mixkit.co/videos/1164/1164-1080.mp4", "source": "https://mixkit.co/free-stock-video/"},
+    {"id": "51689", "type": "قمة صخرية", "url": "https://assets.mixkit.co/videos/51689/51689-1080.mp4", "source": "https://mixkit.co/free-stock-video/"},
+    {"id": "1926", "type": "بحر وأفق", "url": "https://assets.mixkit.co/videos/1926/1926-1080.mp4", "source": "https://mixkit.co/free-stock-video/"},
+    {"id": "4119", "type": "شروق على البحر", "url": "https://assets.mixkit.co/videos/4119/4119-1080.mp4", "source": "https://mixkit.co/free-stock-video/"},
+    {"id": "51105", "type": "غيوم وسماء زرقا", "url": "https://assets.mixkit.co/videos/51105/51105-1080.mp4", "source": "https://mixkit.co/free-stock-video/"},
+    {"id": "26108", "type": "غيوم كثيفة", "url": "https://assets.mixkit.co/videos/26108/26108-1080.mp4", "source": "https://mixkit.co/free-stock-video/"},
+    {"id": "1197", "type": "بحر وممشى خشب", "url": "https://assets.mixkit.co/videos/1197/1197-1080.mp4", "source": "https://mixkit.co/free-stock-video/"},
+    {"id": "2213", "type": "شلال", "url": "https://assets.mixkit.co/videos/2213/2213-1080.mp4", "source": "https://mixkit.co/free-stock-video/"},
+    {"id": "51585", "type": "نهر بين الشجر", "url": "https://assets.mixkit.co/videos/51585/51585-1080.mp4", "source": "https://mixkit.co/free-stock-video/"},
+    {"id": "4075", "type": "مرج وشجر", "url": "https://assets.mixkit.co/videos/4075/4075-1080.mp4", "source": "https://mixkit.co/free-stock-video/"},
+    {"id": "39768", "type": "نجوم ليل", "url": "https://assets.mixkit.co/videos/39768/39768-1080.mp4", "source": "https://mixkit.co/free-stock-video/"},
+    {"id": "1610", "type": "درب التبانة", "url": "https://assets.mixkit.co/videos/1610/1610-1080.mp4", "source": "https://mixkit.co/free-stock-video/"},
+    {"id": "3983", "type": "قمر على البحر", "url": "https://assets.mixkit.co/videos/3983/3983-1080.mp4", "source": "https://mixkit.co/free-stock-video/"},
+    {"id": "4433", "type": "قمر", "url": "https://assets.mixkit.co/videos/4433/4433-1080.mp4", "source": "https://mixkit.co/free-stock-video/"}
+  ],
+  "pools": {
+    "day": ["4132", "51791", "1164", "51689", "1926", "4119", "51105", "26108", "1197", "2213", "51585", "4075"],
+    "night": ["39768", "1610", "3983", "4433"]
+  },
+  "surahs": {
+    "67": {"id": "4132", "pool": "day"},
+    "68": {"id": "51791", "pool": "day"},
+    "69": {"id": "39768", "pool": "night"},
+    "70": {"id": "1610", "pool": "night"},
+    "71": {"id": "1164", "pool": "day"},
+    "72": {"id": "3983", "pool": "night"},
+    "73": {"id": "4433", "pool": "night"},
+    "74": {"id": "4119", "pool": "day"},
+    "75": {"id": "1926", "pool": "day"},
+    "76": {"id": "51689", "pool": "day"},
+    "77": {"id": "51105", "pool": "day"}
+  }
+}
