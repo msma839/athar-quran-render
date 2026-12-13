@@ -1,0 +1,299 @@
+{
+ "video": "surah-75-16x9.mp4",
+ "cards": 41,
+ "offset_min": -0.11,
+ "offset_max": 0.07,
+ "median": -0.04,
+ "opening_card_at": 0.27,
+ "problems": [],
+ "passed": true,
+ "rows": [
+  {
+   "card": "basmala",
+   "card_start": 0.27,
+   "audio_onset": 0.32,
+   "offset": -0.05,
+   "duration": 7.7
+  },
+  {
+   "card": "ayah 1",
+   "card_start": 7.97,
+   "audio_onset": 7.92,
+   "offset": 0.05,
+   "duration": 7.24
+  },
+  {
+   "card": "ayah 2",
+   "card_start": 15.21,
+   "audio_onset": 15.32,
+   "offset": -0.11,
+   "duration": 9.16
+  },
+  {
+   "card": "ayah 3",
+   "card_start": 24.37,
+   "audio_onset": 24.44,
+   "offset": -0.07,
+   "duration": 9.46
+  },
+  {
+   "card": "ayah 4",
+   "card_start": 33.83,
+   "audio_onset": 33.92,
+   "offset": -0.09,
+   "duration": 10.75
+  },
+  {
+   "card": "ayah 5",
+   "card_start": 44.58,
+   "audio_onset": 44.62,
+   "offset": -0.04,
+   "duration": 7.91
+  },
+  {
+   "card": "ayah 6",
+   "card_start": 52.49,
+   "audio_onset": 52.52,
+   "offset": -0.03,
+   "duration": 6.7
+  },
+  {
+   "card": "ayah 7",
+   "card_start": 59.19,
+   "audio_onset": 59.22,
+   "offset": -0.03,
+   "duration": 3.64
+  },
+  {
+   "card": "ayah 8",
+   "card_start": 62.83,
+   "audio_onset": 62.92,
+   "offset": -0.09,
+   "duration": 7.75
+  },
+  {
+   "card": "ayah 9",
+   "card_start": 70.58,
+   "audio_onset": 70.66,
+   "offset": -0.08,
+   "duration": 8.61
+  },
+  {
+   "card": "ayah 10",
+   "card_start": 79.19,
+   "audio_onset": 79.22,
+   "offset": -0.03,
+   "duration": 4.09
+  },
+  {
+   "card": "ayah 11",
+   "card_start": 83.28,
+   "audio_onset": 83.32,
+   "offset": -0.04,
+   "duration": 7.06
+  },
+  {
+   "card": "ayah 12",
+   "card_start": 90.34,
+   "audio_onset": 90.42,
+   "offset": -0.08,
+   "duration": 8.96
+  },
+  {
+   "card": "ayah 13",
+   "card_start": 99.3,
+   "audio_onset": 99.3,
+   "offset": 0.0,
+   "duration": 9.6
+  },
+  {
+   "card": "ayah 14",
+   "card_start": 108.9,
+   "audio_onset": 108.98,
+   "offset": -0.08,
+   "duration": 5.36
+  },
+  {
+   "card": "ayah 15",
+   "card_start": 114.26,
+   "audio_onset": 114.3,
+   "offset": -0.04,
+   "duration": 7.63
+  },
+  {
+   "card": "ayah 16",
+   "card_start": 121.89,
+   "audio_onset": 121.92,
+   "offset": -0.03,
+   "duration": 7.22
+  },
+  {
+   "card": "ayah 17",
+   "card_start": 129.11,
+   "audio_onset": 129.16,
+   "offset": -0.05,
+   "duration": 5.72
+  },
+  {
+   "card": "ayah 18",
+   "card_start": 134.83,
+   "audio_onset": 134.76,
+   "offset": 0.07,
+   "duration": 8.6
+  },
+  {
+   "card": "ayah 19",
+   "card_start": 143.43,
+   "audio_onset": 143.46,
+   "offset": -0.03,
+   "duration": 6.1
+  },
+  {
+   "card": "ayah 20",
+   "card_start": 149.53,
+   "audio_onset": 149.62,
+   "offset": -0.09,
+   "duration": 4.54
+  },
+  {
+   "card": "ayah 21",
+   "card_start": 154.07,
+   "audio_onset": 154.18,
+   "offset": -0.11,
+   "duration": 5.61
+  },
+  {
+   "card": "ayah 22",
+   "card_start": 159.68,
+   "audio_onset": 159.68,
+   "offset": 0.0,
+   "duration": 5.97
+  },
+  {
+   "card": "ayah 23",
+   "card_start": 165.65,
+   "audio_onset": 165.74,
+   "offset": -0.09,
+   "duration": 7.18
+  },
+  {
+   "card": "ayah 24",
+   "card_start": 172.83,
+   "audio_onset": 172.84,
+   "offset": -0.01,
+   "duration": 7.72
+  },
+  {
+   "card": "ayah 25",
+   "card_start": 180.55,
+   "audio_onset": 180.56,
+   "offset": -0.01,
+   "duration": 7.58
+  },
+  {
+   "card": "ayah 26",
+   "card_start": 188.13,
+   "audio_onset": 188.14,
+   "offset": -0.01,
+   "duration": 2.29
+  },
+  {
+   "card": "ayah 27",
+   "card_start": 190.42,
+   "audio_onset": 190.42,
+   "offset": 0.0,
+   "duration": 3.03
+  },
+  {
+   "card": "ayah 28",
+   "card_start": 193.45,
+   "audio_onset": 193.52,
+   "offset": -0.07,
+   "duration": 7.36
+  },
+  {
+   "card": "ayah 29",
+   "card_start": 200.81,
+   "audio_onset": 200.9,
+   "offset": -0.09,
+   "duration": 5.98
+  },
+  {
+   "card": "ayah 30",
+   "card_start": 206.79,
+   "audio_onset": 206.88,
+   "offset": -0.09,
+   "duration": 6.24
+  },
+  {
+   "card": "ayah 31",
+   "card_start": 213.03,
+   "audio_onset": 212.96,
+   "offset": 0.07,
+   "duration": 6.81
+  },
+  {
+   "card": "ayah 32",
+   "card_start": 219.84,
+   "audio_onset": 219.88,
+   "offset": -0.04,
+   "duration": 6.14
+  },
+  {
+   "card": "ayah 33",
+   "card_start": 225.98,
+   "audio_onset": 226.02,
+   "offset": -0.04,
+   "duration": 8.53
+  },
+  {
+   "card": "ayah 34",
+   "card_start": 234.51,
+   "audio_onset": 234.52,
+   "offset": -0.01,
+   "duration": 3.04
+  },
+  {
+   "card": "ayah 35",
+   "card_start": 237.55,
+   "audio_onset": 237.48,
+   "offset": 0.07,
+   "duration": 7.62
+  },
+  {
+   "card": "ayah 36",
+   "card_start": 245.17,
+   "audio_onset": 245.18,
+   "offset": -0.01,
+   "duration": 8.22
+  },
+  {
+   "card": "ayah 37",
+   "card_start": 253.39,
+   "audio_onset": 253.42,
+   "offset": -0.03,
+   "duration": 8.78
+  },
+  {
+   "card": "ayah 38",
+   "card_start": 262.17,
+   "audio_onset": 262.22,
+   "offset": -0.05,
+   "duration": 8.33
+  },
+  {
+   "card": "ayah 39",
+   "card_start": 270.5,
+   "audio_onset": 270.56,
+   "offset": -0.06,
+   "duration": 8.59
+  },
+  {
+   "card": "ayah 40",
+   "card_start": 279.09,
+   "audio_onset": 279.16,
+   "offset": -0.07,
+   "duration": 9.99
+  }
+ ]
+}
