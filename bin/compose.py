@@ -20,7 +20,7 @@ PLATE_CRF = 14
 LUT = ''
 SIZES = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
 LOGO = {'16x9': (132, 48, 40), '9x16': (132, 60, 60)}  # height, margin-right, margin-top
-FADE = 0.12
+FADE = 0.25
 
 
 def run(cmd, **kw):
@@ -215,6 +215,9 @@ def build_chunk(args, size, chunk, entries, fps, work, idx, bg, threads=None, pl
     if plate is None:
         plate = loop_plate(bg, dur, size, fps, work, '%02d' % idx, start, threads)
 
+    from PIL import Image as _Image
+    logo_px = _Image.open(args.logo).size
+
     head = ['ffmpeg', '-v', 'error', '-y']
     if plate_seek is not None:
         head += ['-ss', '%.3f' % plate_seek, '-stream_loop', '-1']
@@ -249,7 +252,11 @@ def build_chunk(args, size, chunk, entries, fps, work, idx, bg, threads=None, pl
         fc.append('[logoA][sweepA]overlay=0:0:format=auto[logo]')
     else:
         fc.append("[2:v]scale=-1:%d,format=rgba,eq=brightness='0.045*sin(2*PI*t/5)'[logo]" % lh)
-    fc.append('[%s][logo]overlay=%d:%d,format=yuv420p[vout]' % (last, w - lmr - int(lh * 95 / 132), lmt))
+    # the badge asset may carry the channel name beside the badge (the surah
+    # videos show «أثر» next to the logo); its right edge stays where the bare
+    # badge's right edge was, so the name grows leftward into empty background.
+    badge_w = int(lh * float(logo_px[0]) / float(logo_px[1]))
+    fc.append('[%s][logo]overlay=%d:%d,format=yuv420p[vout]' % (last, w - lmr - badge_w, lmt))
 
     out = os.path.join(work, 'chunk-%02d.mp4' % idx)
     frames = int(round(dur * fps))
