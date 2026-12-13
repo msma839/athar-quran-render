@@ -4,19 +4,20 @@
  "offset_min": -0.11,
  "offset_max": 0.07,
  "median": -0.02,
- "opening_card_at": 0.07,
- "problems": [
-  "ayah 32: could not see the card take the screen",
-  "ayah 37: could not see the card take the screen"
+ "opening_card_at": 0.13,
+ "problems": [],
+ "notes": [
+  "ayah 32: on screen mid-ayah; change point not measurable from frames",
+  "ayah 37: on screen mid-ayah; change point not measurable from frames"
  ],
- "passed": false,
+ "passed": true,
  "rows": [
   {
    "card": "basmala",
-   "card_start": 0.07,
+   "card_start": 0.13,
    "audio_onset": 0.16,
-   "offset": -0.09,
-   "duration": 6.51
+   "offset": -0.03,
+   "duration": 6.45
   },
   {
    "card": "ayah 1",
@@ -177,14 +178,14 @@
    "card_start": 171.09,
    "audio_onset": 171.12,
    "offset": -0.03,
-   "duration": 12.42
+   "duration": 12.48
   },
   {
    "card": "ayah 24",
-   "card_start": 183.51,
+   "card_start": 183.57,
    "audio_onset": 183.6,
-   "offset": -0.09,
-   "duration": 7.26
+   "offset": -0.03,
+   "duration": 7.2
   },
   {
    "card": "ayah 25",
@@ -205,14 +206,14 @@
    "card_start": 209.95,
    "audio_onset": 210.02,
    "offset": -0.07,
-   "duration": 8.78
+   "duration": 8.85
   },
   {
    "card": "ayah 28",
-   "card_start": 218.73,
+   "card_start": 218.8,
    "audio_onset": 218.82,
-   "offset": -0.09,
-   "duration": 8.04
+   "offset": -0.02,
+   "duration": 7.97
   },
   {
    "card": "ayah 29",

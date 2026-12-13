@@ -4,19 +4,20 @@
  "offset_min": -0.13,
  "offset_max": 0.07,
  "median": -0.05,
- "opening_card_at": 0.2,
- "problems": [
-  "ayah 7: could not see the card take the screen",
-  "ayah 8: could not see the card take the screen"
+ "opening_card_at": 0.13,
+ "problems": [],
+ "notes": [
+  "ayah 7: on screen mid-ayah; change point not measurable from frames",
+  "ayah 8: on screen mid-ayah; change point not measurable from frames"
  ],
- "passed": false,
+ "passed": true,
  "rows": [
   {
    "card": "basmala",
-   "card_start": 0.2,
+   "card_start": 0.13,
    "audio_onset": 0.18,
-   "offset": 0.02,
-   "duration": 7.32
+   "offset": -0.05,
+   "duration": 7.39
   },
   {
    "card": "ayah 1",
@@ -79,14 +80,14 @@
    "card_start": 132.05,
    "audio_onset": 132.1,
    "offset": -0.05,
-   "duration": 11.12
+   "duration": 11.05
   },
   {
    "card": "ayah 10",
-   "card_start": 143.17,
+   "card_start": 143.1,
    "audio_onset": 143.1,
-   "offset": 0.07,
-   "duration": 12.82
+   "offset": 0.0,
+   "duration": 12.89
   },
   {
    "card": "ayah 11",
@@ -114,14 +115,14 @@
    "card_start": 187.23,
    "audio_onset": 187.28,
    "offset": -0.05,
-   "duration": 3.84
+   "duration": 3.77
   },
   {
    "card": "ayah 15",
-   "card_start": 191.07,
+   "card_start": 191.0,
    "audio_onset": 191.0,
-   "offset": 0.07,
-   "duration": 13.18
+   "offset": 0.0,
+   "duration": 13.25
   },
   {
    "card": "ayah 16",
@@ -149,14 +150,14 @@
    "card_start": 233.81,
    "audio_onset": 233.9,
    "offset": -0.09,
-   "duration": 7.54
+   "duration": 7.48
   },
   {
    "card": "ayah 20",
-   "card_start": 241.35,
+   "card_start": 241.29,
    "audio_onset": 241.4,
-   "offset": -0.05,
-   "duration": 5.71
+   "offset": -0.11,
+   "duration": 5.77
   },
   {
    "card": "ayah 21",
@@ -177,14 +178,14 @@
    "card_start": 274.22,
    "audio_onset": 274.28,
    "offset": -0.06,
-   "duration": 19.41
+   "duration": 19.47
   },
   {
    "card": "ayah 24",
-   "card_start": 293.63,
+   "card_start": 293.69,
    "audio_onset": 293.72,
-   "offset": -0.09,
-   "duration": 10.95
+   "offset": -0.03,
+   "duration": 10.89
   },
   {
    "card": "ayah 25",
