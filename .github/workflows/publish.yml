@@ -1,0 +1,72 @@
+name: publish
+
+# Upload already-rendered surahs from a finished run's artifacts: the merged
+# video (surah + its closing card, with the soft-subtitle track), the captions,
+# the verify/timeline JSON and the description. Use it when the render finished
+# but the upload did not (bad or rotated R2 keys, throttling, a skipped step).
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "run id that holds the artifacts"
+        required: true
+      surahs:
+        description: "surah numbers, space separated"
+        default: "67 68 69 70 71 72 73 74 75 76 77"
+      prefix:
+        description: "R2 key prefix (the juz folder)"
+        default: "juz-29"
+      size:
+        description: "16x9"
+        default: "16x9"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 11
+      matrix:
+        surah: [67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: python deps
+        run: python3 -m pip install --quiet --disable-pip-version-check boto3
+      - uses: actions/download-artifact@v4
+        with:
+          name: surah-${{ matrix.surah }}-${{ inputs.size }}
+          path: art
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: upload video, captions, timings and description
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
+          SURAH: ${{ matrix.surah }}
+          PREFIX: ${{ inputs.prefix }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -euo pipefail
+          if ! echo " ${{ inputs.surahs }} " | grep -q " $SURAH "; then echo "skip $SURAH"; exit 0; fi
+          SLUG=$(jq -r --arg s "$SURAH" '.[$s]' assets/surah-slugs.json)
+          mkdir -p out
+          python3 bin/make_description.py --surah "$SURAH" --prefix "$PREFIX" --out "out/desc-$SURAH.md"
+          OUT=$(python3 bin/upload_r2.py --surah "$SURAH" --prefix "$PREFIX" --slug "$SLUG" \
+            --video "art/out/surah-$SURAH-$SIZE-cc.mp4" \
+            --vtt "art/out/athar-juz-amma-$SURAH.vtt" \
+            --verify "art/out/verify-$SURAH.json" \
+            --timeline "art/work/surah-$SURAH/timeline.json")
+          DESC=$(python3 bin/upload_desc.py --surah "$SURAH" --file "out/desc-$SURAH.md" --prefix "$PREFIX" --slug "$SLUG")
+          echo "### سورة $SURAH — $OUT — $DESC" >> "$GITHUB_STEP_SUMMARY"
