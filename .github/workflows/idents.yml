@@ -1,0 +1,100 @@
+name: idents
+
+# 3-second ident card before each surah: «جزء عم» + «السورة NNN» + name + أثر / ATHAR.
+# Rendered on the same background for all of them and uploaded next to the masters
+# as athar-juz-amma-fasel-NNN.mp4, so a concat -c copy stream can put the ident
+# in front of its surah without re-encoding.
+
+on:
+  workflow_dispatch:
+    inputs:
+      surahs:
+        description: "surah numbers, space separated (default: the whole juz 78-114)"
+        default: "78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 100 101 102 103 104 105 106 107 108 109 110 111 112 113 114"
+
+permissions:
+  contents: read
+
+jobs:
+  ident:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        surah: [78, 79, 80, 81, 82, 83, 84, 85, 86, 87, 88, 89, 90, 91, 92, 93, 94, 95, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 114]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: system deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+
+      - name: python deps
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow boto3
+
+      - name: background (the one scene every ident uses)
+        run: |
+          set -euo pipefail
+          curl -sfL -o bg.mp4 https://assets.mixkit.co/videos/4148/4148-1080.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 bg.mp4
+
+      - name: render the ident
+        env:
+          SURAH: ${{ matrix.surah }}
+        run: |
+          set -euo pipefail
+          NAME=$(jq -r --arg s "$SURAH" '.[$s]' assets/surah-names.json)
+          if [ -z "$NAME" ] || [ "$NAME" = "null" ]; then echo "no name for surah $SURAH"; exit 1; fi
+          echo "ident $SURAH — $NAME"
+          mkdir -p out
+          python3 bin/ident.py --name "سورة $NAME" --number "$SURAH" --juz "جزء عم" \
+            --bg bg.mp4 --bg-offset 2.0 \
+            --out "out/athar-juz-amma-fasel-$(printf '%03d' "$SURAH").mp4" \
+            --work "work/ident-$SURAH"
+
+      - name: check the technical spec (concat -c copy depends on it)
+        env:
+          SURAH: ${{ matrix.surah }}
+        run: |
+          set -euo pipefail
+          F="out/athar-juz-amma-fasel-$(printf '%03d' "$SURAH").mp4"
+          python3 - "$F" <<'PY'
+          import json, subprocess, sys
+          f = sys.argv[1]
+          v = json.loads(subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries',
+              'stream=codec_name,profile,level,width,height,pix_fmt,r_frame_rate','-of','json',f],
+              capture_output=True, text=True).stdout)['streams'][0]
+          a = json.loads(subprocess.run(['ffprobe','-v','error','-select_streams','a:0','-show_entries',
+              'stream=codec_name,sample_rate,channels','-of','json',f],
+              capture_output=True, text=True).stdout)['streams'][0]
+          want = dict(codec_name='h264', profile='High', level=41, width=1920, height=1080,
+                      pix_fmt='yuv420p', r_frame_rate='30/1')
+          bad = {k: (v.get(k), want[k]) for k in want if v.get(k) != want[k]}
+          if a.get('codec_name') != 'aac' or int(a.get('sample_rate', 0)) != 48000 or int(a.get('channels', 0)) != 2:
+              bad['audio'] = (a, 'aac 48000 2ch')
+          if bad:
+              print('spec mismatch:', bad); sys.exit(1)
+          print('spec ok:', v['profile'], v['level'], v['width'], v['height'], v['pix_fmt'], v['r_frame_rate'], '| aac', a['sample_rate'], a['channels'])
+          PY
+
+      - name: upload to Cloudflare R2
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
+          SURAH: ${{ matrix.surah }}
+        run: |
+          set -euo pipefail
+          F="out/athar-juz-amma-fasel-$(printf '%03d' "$SURAH").mp4"
+          OUT=$(python3 bin/upload_r2.py --surah "$SURAH" --video "$F" \
+            --name-template 'athar-juz-amma-fasel-%03d.mp4')
+          echo "### فاصل $SURAH — $OUT" >> "$GITHUB_STEP_SUMMARY"

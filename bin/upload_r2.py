@@ -23,6 +23,8 @@ def main():
     ap.add_argument('--vtt', default='')
     ap.add_argument('--size', default='16x9')
     ap.add_argument('--prefix', default='')
+    ap.add_argument('--name-template', default='athar-juz-amma-%03d.mp4',
+                    help='object name for the video; %03d is the surah number')
     args = ap.parse_args()
 
     need = ['R2_ACCOUNT_ID', 'R2_BUCKET', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY']
@@ -60,7 +62,7 @@ def main():
     if prefix:
         prefix += '/'
 
-    plan = [(args.video, 'athar-juz-amma-%03d.mp4' % args.surah, 'video/mp4')]
+    plan = [(args.video, args.name_template % args.surah, 'video/mp4')]
     if args.verify and os.path.exists(args.verify):
         plan.append((args.verify, 'athar-juz-amma-%03d.verify.json' % args.surah,
                      'application/json'))
