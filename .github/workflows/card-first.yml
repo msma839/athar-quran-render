@@ -1,0 +1,134 @@
+name: card-first
+
+# Re-open each surah file with its own 3-second ident card instead of closing it
+# with the next surah's card. The render is not repeated: the card is prepended
+# with a stream copy and the captions + timeline are shifted by the card length.
+# Uploads the new master set over juz-29/ and drops a 720p review copy and a
+# 480p 20s preview under juz-29/review/ for the review folder.
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "run id that holds the artifacts (the surah masters)"
+        required: true
+      surahs:
+        description: "surah numbers, space separated"
+        default: "67 68 69 70 71 72 73 74 75 76 77"
+      prefix:
+        description: "R2 key prefix (the juz folder)"
+        default: "juz-29"
+      size:
+        description: "16x9"
+        default: "16x9"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  card-first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 11
+      matrix:
+        surah: [67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: system deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core jq
+      - name: python deps
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow fonttools brotli numpy boto3
+      - name: skip
+        id: gate
+        run: |
+          if ! echo " ${{ inputs.surahs }} " | grep -q " ${{ matrix.surah }} "; then echo "skip"; echo "go=no" >> "$GITHUB_OUTPUT"; else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/download-artifact@v4
+        if: steps.gate.outputs.go == 'yes'
+        with:
+          name: surah-${{ matrix.surah }}-${{ inputs.size }}
+          path: art
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: its own card, then the surah
+        if: steps.gate.outputs.go == 'yes'
+        env:
+          SURAH: ${{ matrix.surah }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -euo pipefail
+          NAME=$(jq -r --arg s "$SURAH" '.[$s]' assets/surah-names.json)
+          if [ -z "$NAME" ] || [ "$NAME" = "null" ]; then echo "no name for surah $SURAH"; exit 1; fi
+          curl -sfL --retry 5 --retry-all-errors -o bg-ident.mp4 https://assets.mixkit.co/videos/4148/4148-1080.mp4
+          python3 bin/ident.py --name "سورة $NAME" --number "$SURAH" --juz "جزء ٢٩" \
+            --reciter "عاقب عزيز" --bg bg-ident.mp4 --bg-offset 2.0 --size "$SIZE" \
+            --out "out/ident-$SURAH.mp4" --work "work/ident-$SURAH"
+          python3 bin/card-first.py \
+            --video "art/out/surah-$SURAH-$SIZE.mp4" \
+            --ident "out/ident-$SURAH.mp4" \
+            --vtt "art/out/athar-juz-amma-$SURAH.vtt" \
+            --timeline "art/work/surah-$SURAH/timeline.json" \
+            --verify "art/out/verify-$SURAH.json" \
+            --outdir out2 --name "$(printf '%03d' "$SURAH")" --embed-subs
+      - name: upload over the old files
+        if: steps.gate.outputs.go == 'yes'
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
+          SURAH: ${{ matrix.surah }}
+          SIZE: ${{ inputs.size }}
+          PREFIX: ${{ inputs.prefix }}
+        run: |
+          set -euo pipefail
+          SLUG=$(jq -r --arg s "$SURAH" '.[$s] // ""' assets/surah-slugs.json)
+          NNN=$(printf '%03d' "$SURAH")
+          OUT=$(python3 bin/upload_r2.py --surah "$SURAH" --size "$SIZE" \
+            --prefix "$PREFIX" --slug "$SLUG" \
+            --video "out2/surah-$NNN-card-first.mp4" \
+            --vtt "out2/athar-juz-amma-$SURAH.vtt" \
+            --verify "out2/verify-$NNN.json" \
+            --timeline "out2/timeline-$NNN.json")
+          echo "### سورة $SURAH — $OUT" >> "$GITHUB_STEP_SUMMARY"
+      - name: review copy and preview
+        if: steps.gate.outputs.go == 'yes'
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
+          SURAH: ${{ matrix.surah }}
+          PREFIX: ${{ inputs.prefix }}
+        run: |
+          set -euo pipefail
+          SLUG=$(jq -r --arg s "$SURAH" '.[$s] // ""' assets/surah-slugs.json)
+          export SLUG
+          NNN=$(printf '%03d' "$SURAH")
+          ffmpeg -v error -y -i "out2/surah-$NNN-card-first.mp4" \
+            -vf "scale=-2:720,fps=24" -c:v libx264 -preset veryfast -crf 33 \
+            -c:a aac -b:a 96k -movflags +faststart "out2/review-720p.mp4"
+          ffmpeg -v error -y -t 20 -i "out2/surah-$NNN-card-first.mp4" \
+            -vf "scale=-2:480,fps=24" -c:v libx264 -preset veryfast -crf 30 -pix_fmt yuv420p \
+            -c:a aac -b:a 64k -movflags +faststart "out2/preview-480p.mp4"
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import os, boto3
+          s3 = boto3.client('s3', endpoint_url='https://%s.r2.cloudflarestorage.com' % os.environ['R2_ACCOUNT_ID'],
+                            aws_access_key_id=os.environ['R2_ACCESS_KEY_ID'],
+                            aws_secret_access_key=os.environ['R2_SECRET_ACCESS_KEY'], region_name='auto')
+          b = os.environ['R2_BUCKET']; p = os.environ['PREFIX']; n = '%03d' % int(os.environ['SURAH'])
+          slug = os.environ['SLUG']
+          for src, key in (('out2/review-720p.mp4', '%s/review/athar-%s-%s-720p-review.mp4' % (p, n, slug)),
+                           ('out2/preview-480p.mp4', '%s/review/athar-%s-%s-preview-480p.mp4' % (p, n, slug))):
+              s3.upload_file(src, b, key, ExtraArgs={'ContentType': 'video/mp4', 'CacheControl': 'public, max-age=300'})
+              print('review %s (%d bytes)' % (key, os.path.getsize(src)))
+          PY
