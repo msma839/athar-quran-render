@@ -1,0 +1,53 @@
+name: descriptions
+
+# The description that ships beside each surah on R2: recitation, licence and
+# source, mushaf font, translation, background credits — and the explicit
+# CC BY-SA attribution line for any surah whose recitation carries that licence.
+
+on:
+  workflow_dispatch:
+    inputs:
+      surahs:
+        description: "surah numbers, space separated"
+        default: "67 68 69 70 71 72 73 74 75 76 77"
+      prefix:
+        description: "R2 key prefix (the juz folder)"
+        default: "juz-29"
+
+permissions:
+  contents: read
+
+jobs:
+  describe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      max-parallel: 11
+      matrix:
+        surah: [67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: python deps
+        run: python3 -m pip install --quiet --disable-pip-version-check boto3
+      - name: write and upload the description
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
+          SURAH: ${{ matrix.surah }}
+          PREFIX: ${{ inputs.prefix }}
+        run: |
+          set -euo pipefail
+          if ! echo " ${{ inputs.surahs }} " | grep -q " $SURAH "; then echo "skip $SURAH"; exit 0; fi
+          SLUG=$(python3 -c "import json;print(json.load(open('assets/surah-slugs.json'))['$SURAH'])")
+          mkdir -p out
+          python3 bin/make_description.py --surah "$SURAH" --prefix "$PREFIX" --out "out/desc-$SURAH.md"
+          cat "out/desc-$SURAH.md"
+          OUT=$(python3 bin/upload_desc.py --surah "$SURAH" --file "out/desc-$SURAH.md" --prefix "$PREFIX" --slug "$SLUG")
+          echo "### سورة $SURAH — $OUT" >> "$GITHUB_STEP_SUMMARY"
