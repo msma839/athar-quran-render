@@ -23,8 +23,11 @@ def main():
     ap.add_argument('--vtt', default='')
     ap.add_argument('--size', default='16x9')
     ap.add_argument('--prefix', default='')
-    ap.add_argument('--name-template', default='athar-juz-amma-%03d.mp4',
-                    help='object name for the video; %03d is the surah number')
+    ap.add_argument('--slug', default='',
+                    help='surah slug appended to the object name, e.g. al-mulk -> '
+                         'athar-067-al-mulk.mp4 (empty keeps athar-juz-amma-067.mp4)')
+    ap.add_argument('--name-template', default='',
+                    help='override the video object name; %03d is the surah number')
     args = ap.parse_args()
 
     need = ['R2_ACCOUNT_ID', 'R2_BUCKET', 'R2_ACCESS_KEY_ID', 'R2_SECRET_ACCESS_KEY']
@@ -62,16 +65,20 @@ def main():
     if prefix:
         prefix += '/'
 
-    plan = [(args.video, args.name_template % args.surah, 'video/mp4')]
+    if args.name_template:
+        vid_name = args.name_template % args.surah
+    elif args.slug:
+        vid_name = 'athar-%03d-%s.mp4' % (args.surah, args.slug)
+    else:
+        vid_name = 'athar-juz-amma-%03d.mp4' % args.surah
+    base = vid_name[:-len('.mp4')] if vid_name.endswith('.mp4') else vid_name
+    plan = [(args.video, vid_name, 'video/mp4')]
     if args.verify and os.path.exists(args.verify):
-        plan.append((args.verify, 'athar-juz-amma-%03d.verify.json' % args.surah,
-                     'application/json'))
+        plan.append((args.verify, base + '.verify.json', 'application/json'))
     if args.timeline and os.path.exists(args.timeline):
-        plan.append((args.timeline, 'athar-juz-amma-%03d.timeline.json' % args.surah,
-                     'application/json'))
+        plan.append((args.timeline, base + '.timeline.json', 'application/json'))
     if args.vtt and os.path.exists(args.vtt):
-        plan.append((args.vtt, 'athar-juz-amma-%03d.vtt' % args.surah,
-                     'text/vtt; charset=utf-8'))
+        plan.append((args.vtt, base + '.vtt', 'text/vtt; charset=utf-8'))
 
     urls = []
     for path, name, ctype in plan:
