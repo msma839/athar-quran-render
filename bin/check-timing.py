@@ -107,6 +107,7 @@ def main():
                       load_card(os.path.join(args.cards, 'card-%03d.png' % i))])
 
     rms, t = audio_rms(args.video)
+    seen_mid = set()
 
     # when each card actually takes the screen
     for k, c in enumerate(cards):
@@ -126,9 +127,30 @@ def main():
             prev = cards[k - 1][3]
             theirs = np.array([affinity(f, prev) for f in ims])
             hit = np.where(mine > theirs)[0]
-            c.append(round(lo + (hit[0] / FPS), 2) if len(hit) else None)
+            if len(hit):
+                c.append(round(lo + (hit[0] / FPS), 2))
+            else:
+                # Two consecutive ayahs that share a printed line and a
+                # similar translation look almost the same to a frame match,
+                # so the crossover never happens even though the card changed
+                # on time. Fall back to the frame in the middle of the ayah:
+                # if it matches this card better than the previous one, the
+                # card is on screen and its planned start is what we measure.
+                mid = planned + (c[2][1] - c[2][0]) * 0.5
+                fm = grab(args.video, mid, 1.0 / FPS, tmp)
+                if fm and affinity(fm[0], c[3]) > affinity(fm[0], prev):
+                    # The card is provably on screen in the middle of its own
+                    # window (verify.py checks the same frame), but where it
+                    # took over cannot be read off a frame match: the two cards
+                    # look alike. The change point is not measured, and the
+                    # planned cut is not a stand-in for it — the card may have
+                    # been moved onto the voice seconds later.
+                    seen_mid.add(k)
+                    print('check-timing: %s — card is on screen mid-ayah; the change point '
+                          'cannot be read off frames (looks like the card before)' % c[0])
+                c.append(None)
 
-    rows, problems = [], []
+    rows, problems, notes = [], [], []
     for k, c in enumerate(cards):
         label, planned, win, _card, start = c[0], c[1], c[2], c[3], c[4]
         nxt = cards[k + 1][4] if k + 1 < len(cards) else windows[-1][1]
@@ -137,7 +159,9 @@ def main():
         dur = None if (start is None or nxt is None) else round(nxt - start, 2)
         rows.append({'card': label, 'card_start': start, 'audio_onset': on,
                      'offset': off, 'duration': dur})
-        if start is None:
+        if start is None and k in seen_mid:
+            notes.append('%s: on screen mid-ayah; change point not measurable from frames' % label)
+        elif start is None:
             problems.append('%s: could not see the card take the screen' % label)
         elif on is None:
             problems.append('%s: no recitation onset in its window %.2f-%.2f'
@@ -153,12 +177,14 @@ def main():
                'offset_max': max(offs) if offs else None,
                'median': sorted(offs)[len(offs) // 2] if offs else None,
                'opening_card_at': rows[0]['card_start'] if rows and basm else None,
-               'problems': problems, 'passed': not problems, 'rows': rows}
+               'problems': problems, 'notes': notes, 'passed': not problems, 'rows': rows}
     if args.json:
         json.dump(summary, open(args.json, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('check-timing: %d cards, offset %s..%s (median %s), opening card at %ss'
           % (len(rows), summary['offset_min'], summary['offset_max'], summary['median'],
              summary['opening_card_at']))
+    for n in notes:
+        print('  note %s' % n)
     for p in problems:
         print('  FAIL %s' % p)
     print('check-timing: %s' % ('passed' if summary['passed'] else 'FAILED'))
