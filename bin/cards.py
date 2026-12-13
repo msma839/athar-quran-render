@@ -77,6 +77,9 @@ def parse_args():
     p.add_argument('--tajweed-palette', type=int, default=1,
                    help='CPAL palette for the colour fonts: 0 = black ink for white '
                         'paper, 1 = light ink for a dark screen (default 1)')
+    p.add_argument('--plain-font-dir', default='node_modules/@tlawat/mushaf-fonts-qpc-v4/fonts',
+                   help='the flat page fonts; with --tajweed they draw the letter bodies '
+                        'under the colour layers, which FreeType sometimes drops')
     p.add_argument('--tajweed', action='store_true',
                    help='draw the mushaf lines from the KFGQPC V4 colour page fonts '
                         '(COLR/CPAL tajweed marks) instead of one flat colour')
@@ -153,7 +156,7 @@ def gradient(size, stops):
 
 
 
-def word_line_image(words, font, fill, gap, colour=False, kinds=None):
+def word_line_image(words, font, fill, gap, colour=False, kinds=None, body_font=None):
     """One mushaf line drawn word by word, right to left, with a real gap.
 
     The QPC-V4 word glyphs carry an advance that is equal to (often a little
@@ -185,9 +188,28 @@ def word_line_image(words, font, fill, gap, colour=False, kinds=None):
             # a COLR font carries its own colours (tajweed marks); a fill would
             # flatten every layer to one colour, so composite the glyph's own
             # RGBA mask instead of drawing it.
+            #
+            # The KFGQPC colour fonts put the letter body in a COLR layer of its
+            # own, and FreeType drops some of those layers: surah 68:1 loses the
+            # whole body of «ن» and keeps only its mark. So the plain (non-COLR)
+            # page font draws the same word underneath first: where the colour
+            # mask has ink it covers the outline, and where a layer went missing
+            # the letter is still there.
             m, off = font.getmask2(w, mode='RGBA')
-            layer = Image.Image()._new(m).convert('RGBA')
-            img.alpha_composite(layer, (int(x + off[0]), int(20 - top + off[1])))
+            keep = True
+            if body_font is not None:
+                pm, _poff = body_font.getmask2(w, mode='L')
+                # the colour font can lose a layer that carries the letter body
+                # (68:1 keeps the mark and drops the whole body of «ن»). When the
+                # colour mask comes back shorter than the flat one a layer is
+                # missing, so draw the flat word: the printed shape, not a word
+                # with a hole in it.
+                if pm is not None and m.size[1] < 0.9 * pm.size[1]:
+                    keep = False
+                    d.text((x, 20 - top), w, font=body_font, fill=fill)
+            if keep:
+                layer = Image.Image()._new(m).convert('RGBA')
+                img.alpha_composite(layer, (int(x + off[0]), int(20 - top + off[1])))
         else:
             d.text((x, 20 - top), w, font=font, fill=fill)
         x += adv + gap
@@ -195,9 +217,10 @@ def word_line_image(words, font, fill, gap, colour=False, kinds=None):
 
 
 def draw_word_line(base, shadow, words, font, cx, top, fill, gap, blur, offset, colour=False,
-                   kinds=None):
+                   kinds=None, body_font=None):
     """Draw a word-by-word mushaf line centred on cx, with the usual drop shadow."""
-    img, h = word_line_image(words, font, fill, gap, colour=colour, kinds=kinds)
+    img, h = word_line_image(words, font, fill, gap, colour=colour, kinds=kinds,
+                             body_font=body_font)
     if img is None:
         return 0
     x = int(round(cx - img.width / 2.0))
@@ -378,8 +401,13 @@ def render_card(entry, lines_by_id, args, size_key, fonts, out_path):
             f = ImageFont.truetype(fonts[page], size)
             gap = size * gap_ratio
             wd = sum(f.getlength(t) for t in words) + gap * max(0, len(words) - 1)
-            _img, ht = word_line_image(words, f, MUSHAF_COLOR, gap)
-            blocks.append((words, f, wd, ht, gap, kinds))
+            bf = None
+            if args.tajweed:
+                _cdir = os.path.join(args.work or args.out, 'fonts')
+                bf = ImageFont.truetype(
+                    page_font(args.plain_font_dir, page, _cdir, '-plain'), size)
+            _img, ht = word_line_image(words, f, MUSHAF_COLOR, gap, body_font=bf)
+            blocks.append((words, f, wd, ht, gap, kinds, bf))
         tr_size = max(12, int(round(cfg['tr_size'] * scale)))
         tr_font = ImageFont.truetype(os.path.join(args.assets, 'fonts', 'DejaVuSerif.ttf'), tr_size)
         tr_lines = wrap(probe, entry['translation'], tr_font, cfg['tr_max_w']) if show_tr else []
@@ -433,9 +461,9 @@ def render_card(entry, lines_by_id, args, size_key, fonts, out_path):
         draw_panel(base, (cx - widest / 2 - pad, y - pad, cx + widest / 2 + pad,
                           y + total + pad), args.panel_alpha, args.panel_blur)
 
-    for words, f, wd, ht, gap, kinds in mushaf_blocks:
+    for words, f, wd, ht, gap, kinds, bf in mushaf_blocks:
         draw_word_line(base, shadow, words, f, cx, y, MUSHAF_COLOR, gap, blur=16, offset=6,
-                       colour=args.tajweed, kinds=kinds)
+                       colour=args.tajweed, kinds=kinds, body_font=bf)
         y += ht + mg
     if tr_lines:
         y += ga - mg
