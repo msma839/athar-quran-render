@@ -207,7 +207,7 @@ jobs:
           assert last <= dur + 0.05, 'caption cue runs past the end of the file'
           PY2
           ffmpeg -v error -y -t 20 -i "out/surah-$SURAH-$SIZE-cc.mp4" \
-            -vf "scale=-2:540" -c:v libx264 -preset veryfast -crf 30 -c:a aac -b:a 96k \
+            -vf "scale=-2:540,fps=24" -c:v libx264 -preset veryfast -crf 38 -c:a aac -b:a 48k -ac 1 \
             -movflags +faststart "out/preview-$SURAH-540p.mp4"
           ls -la "out/preview-$SURAH-540p.mp4"
 
