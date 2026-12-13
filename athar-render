@@ -227,8 +227,23 @@ if [ -n "$AUDIO_URL" ]; then
     echo "==> [3/5] timing — alignment (no per-ayah audio for this reciter)"
     BASM_FLAG=""
     if [ "$BASMALA" -eq 1 ]; then BASM_FLAG="--basmala"; fi
-    python3 bin/align.py --audio "$SRC" --surah "$SURAH" --data "$WORK/data.json" \
-      --out "$WORK/timeline.json" --json "$WORK/align-report.json" $BASM_FLAG
+    if ! python3 bin/align.py --audio "$SRC" --surah "$SURAH" --data "$WORK/data.json" \
+         --out "$WORK/timeline.json" --json "$WORK/align-report.json" $BASM_FLAG; then
+      # a surah whose short ayahs are recited in one breath has fewer pauses
+      # than ayahs and the silence fit gives up. The seed only has to exist:
+      # reanchor places every boundary on the voice by itself.
+      echo "==> alignment gave up — seeding an even timeline for reanchor"
+      python3 - "$WORK/data.json" "$SRC" "$WORK/timeline.json" <<'PYSEED'
+import json, subprocess, sys
+data = json.load(open(sys.argv[1], encoding='utf-8'))
+dur = float(subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                            '-of', 'csv=p=0', sys.argv[2]], capture_output=True, text=True).stdout)
+n = data['ayahCount']
+json.dump({'bounds': [round(dur * i / n, 3) for i in range(n + 1)], 'basmala': None,
+           'source': 'seed'}, open(sys.argv[3], 'w', encoding='utf-8'))
+print('seed timeline: %d ayahs over %.2fs' % (n, dur))
+PYSEED
+    fi
   else
     echo "==> [3/5] timing — precomputed timeline $TIMELINE_FILE"
     cp "$TIMELINE_FILE" "$WORK/timeline.json"
