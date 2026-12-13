@@ -65,7 +65,7 @@ def parse_args():
     p.add_argument('--reciter-label', default='')
     p.add_argument('--panel', default='on', choices=['on', 'off'],
                    help='soft dark panel behind the text instead of a full-frame scrim')
-    p.add_argument('--panel-alpha', type=int, default=190,
+    p.add_argument('--panel-alpha', type=int, default=140,
                    help='panel opacity 0-255 (140 is about 55%%)')
     p.add_argument('--panel-blur', type=int, default=30,
                    help='how soft the panel edges are, in pixels')
@@ -353,6 +353,7 @@ def render_card(entry, lines_by_id, args, size_key, fonts, out_path):
     probe = ImageDraw.Draw(base)
 
     mushaf_base = args.mushaf_size or cfg['mushaf_size']
+    gap_ratio = args.word_gap
 
     # --- printed mushaf line(s): one fragment per printed line the ayah touches
     frags = []
@@ -364,38 +365,64 @@ def render_card(entry, lines_by_id, args, size_key, fonts, out_path):
             frags.append((frag['page'], [wd['text'] for wd in wds],
                           [wd.get('kind', 'word') for wd in wds]))
 
-    # one font size for the whole ayah, small enough that every line fits
-    gap_ratio = args.word_gap
-    size = mushaf_base
-    for page, words, _kinds in frags:
-        f = ImageFont.truetype(fonts[page], mushaf_base)
-        gap = mushaf_base * gap_ratio
-        wd = sum(f.getlength(w) for w in words) + gap * max(0, len(words) - 1)
-        if wd > cfg['mushaf_max_w']:
-            size = min(size, int(mushaf_base * cfg['mushaf_max_w'] / wd))
+    def build(scale, show_tr=True):
+        size = int(round(mushaf_base * scale))
+        for page, words, _kinds in frags:
+            f = ImageFont.truetype(fonts[page], size)
+            gap = size * gap_ratio
+            wd = sum(f.getlength(t) for t in words) + gap * max(0, len(words) - 1)
+            if wd > cfg['mushaf_max_w']:
+                size = min(size, int(size * cfg['mushaf_max_w'] / wd))
+        blocks = []
+        for page, words, kinds in frags:
+            f = ImageFont.truetype(fonts[page], size)
+            gap = size * gap_ratio
+            wd = sum(f.getlength(t) for t in words) + gap * max(0, len(words) - 1)
+            _img, ht = word_line_image(words, f, MUSHAF_COLOR, gap)
+            blocks.append((words, f, wd, ht, gap, kinds))
+        tr_size = max(12, int(round(cfg['tr_size'] * scale)))
+        tr_font = ImageFont.truetype(os.path.join(args.assets, 'fonts', 'DejaVuSerif.ttf'), tr_size)
+        tr_lines = wrap(probe, entry['translation'], tr_font, cfg['tr_max_w']) if show_tr else []
+        tr_line_h = int(tr_size * cfg['tr_lh'])
+        rec_font, rec_h = None, 0
+        if args.reciter_label:
+            rec_font = ImageFont.truetype(
+                os.path.join(args.assets, 'fonts', 'Amiri-Regular.ttf'),
+                max(12, int(round(cfg['rec_size'] * scale))))
+            _, rec_h, _ = line_box(probe, args.reciter_label, rec_font)
+        mg = int(cfg['mushaf_gap'] * scale)
+        ga = int(cfg['gap_after'] * scale)
+        gat = int(cfg['gap_after_tr'] * scale)
+        t = sum(x[3] for x in blocks) + mg * max(0, len(blocks) - 1)
+        if tr_lines:
+            t += ga + tr_line_h * len(tr_lines)
+        if rec_font:
+            t += gat + rec_h
+        return blocks, tr_font, tr_lines, tr_line_h, rec_font, rec_h, t, mg, ga, gat
 
-    mushaf_blocks = []
-    for page, words, kinds in frags:
-        f = ImageFont.truetype(fonts[page], size)
-        gap = size * gap_ratio
-        wd = sum(f.getlength(w) for w in words) + gap * max(0, len(words) - 1)
-        img, ht = word_line_image(words, f, MUSHAF_COLOR, gap)
-        mushaf_blocks.append((words, f, wd, ht, gap, kinds))
-
-    tr_font = ImageFont.truetype(os.path.join(args.assets, 'fonts', 'DejaVuSerif.ttf'), cfg['tr_size'])
-    tr_lines = wrap(probe, entry['translation'], tr_font, cfg['tr_max_w'])
-    tr_line_h = int(cfg['tr_size'] * cfg['tr_lh'])
-    rec_font = None
-    rec_h = 0
-    if args.reciter_label:
-        rec_font = ImageFont.truetype(
-            os.path.join(args.assets, 'fonts', 'Amiri-Regular.ttf'), cfg['rec_size'])
-        _, rec_h, _ = line_box(probe, args.reciter_label, rec_font)
-
-    total = sum(b[3] for b in mushaf_blocks) + cfg['mushaf_gap'] * max(0, len(mushaf_blocks) - 1)
-    total += cfg['gap_after'] + tr_line_h * len(tr_lines)
-    if rec_font:
-        total += cfg['gap_after_tr'] + rec_h
+    (mushaf_blocks, tr_font, tr_lines, tr_line_h, rec_font, rec_h, total,
+     mg, ga, gat) = build(1.0)
+    # A very long ayah (seven printed lines plus a paragraph of translation) is
+    # taller than the frame, and its translation used to be clipped at the
+    # bottom. Give up the translation on that one card first — the printed
+    # mushaf line is the Quran and has to stay whole — then shrink the mushaf
+    # line only if it still does not fit.
+    limit = h - int(h * 0.06)
+    scale = 1.0
+    if total > limit:
+        (mushaf_blocks, tr_font, tr_lines, tr_line_h, rec_font, rec_h, total,
+         mg, ga, gat) = build(1.0, False)
+        print('cards: ayah %s — too tall for the frame, translation left off this card'
+              % entry['ayah'])
+    guard = 0
+    while total > limit and scale > 0.40 and guard < 10:
+        scale = max(0.40, min(scale * 0.93, limit / float(total)))
+        (mushaf_blocks, tr_font, tr_lines, tr_line_h, rec_font, rec_h, total,
+         mg, ga, gat) = build(scale, bool(tr_lines))
+        guard += 1
+    if guard:
+        print('cards: ayah %s — mushaf line scaled to %.2f so it fits the frame'
+              % (entry['ayah'], scale))
 
     y = (h - total) / 2 + cfg['offset_y']
     cx = w / 2
@@ -409,15 +436,16 @@ def render_card(entry, lines_by_id, args, size_key, fonts, out_path):
     for words, f, wd, ht, gap, kinds in mushaf_blocks:
         draw_word_line(base, shadow, words, f, cx, y, MUSHAF_COLOR, gap, blur=16, offset=6,
                        colour=args.tajweed, kinds=kinds)
-        y += ht + cfg['mushaf_gap']
-    y += cfg['gap_after'] - cfg['mushaf_gap']
+        y += ht + mg
+    if tr_lines:
+        y += ga - mg
 
     for tl in tr_lines:
         draw_element(base, shadow, tl, tr_font, cx, y, TRANSLATION_COLOR, blur=9, offset=3)
         y += tr_line_h
 
     if rec_font:
-        y += cfg['gap_after_tr']
+        y += gat
         draw_element(base, shadow, args.reciter_label, rec_font, cx, y, RECITER_COLOR, blur=8, offset=3)
 
     base.alpha_composite(shadow)
@@ -456,13 +484,9 @@ def main():
         # the panel carries the contrast, so the frame stays bright — but the
         # top corner holds the logo, and a white sky there swallows it, so the
         # first 10% keeps a short dark falloff (130 -> 60) and fades out.
-        # the background stays alive at the top and the bottom; the darkening
-        # is a soft band behind the text block itself, which is what keeps the
-        # mushaf line readable on any scene without dimming the whole frame.
-        stops = [(0.00, (3, 6, 16, 45)), (0.12, (3, 6, 16, 60)),
-                 (0.22, (3, 6, 16, 120)), (0.30, (3, 6, 16, 165)),
-                 (0.68, (3, 6, 16, 165)), (0.80, (3, 6, 16, 120)),
-                 (0.90, (3, 6, 16, 70)), (1.00, (3, 6, 16, 50))]
+        stops = [(0.0, (3, 6, 16, 130)), (0.10, (3, 6, 16, 60)),
+                 (0.30, (3, 6, 16, 30)), (0.55, (3, 6, 16, 50)),
+                 (1.0, (3, 6, 16, 80))]
     else:
         stops = [(0.0, (3, 6, 16, 150)), (0.30, (3, 6, 16, 80)),
                  (0.55, (3, 6, 16, 122)), (1.0, (3, 6, 16, 190))]
