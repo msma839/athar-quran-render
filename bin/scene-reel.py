@@ -81,7 +81,10 @@ def main():
         print(path)
         return
 
-    need = a.seconds + a.xfade
+    # every crossfade eats its own overlap, and a source clip can come up a
+    # frame or two short of the requested slice, so ask for a margin and let
+    # the final -t trim it back to the recitation's length.
+    need = a.seconds + a.xfade + 2 * a.scene
     scenes = []
     while len(scenes) * a.scene < need:
         scenes.append(order[len(scenes) % len(order)])
@@ -108,7 +111,16 @@ def main():
 
     dur = float(probe(a.out, 'format=duration') or 0)
     if dur < a.seconds - 1.0:
-        sys.exit('scene-reel: reel is %.2fs for a %.2fs recitation' % (dur, a.seconds))
+        # last resort: loop what we have up to the recitation's length instead
+        # of handing compose a background that runs out mid-surah
+        print('scene-reel: reel came out %.2fs for %.2fs — looping it to length'
+              % (dur, a.seconds), file=sys.stderr)
+        run(['ffmpeg', '-v', 'error', '-y', '-stream_loop', '-1', '-i', a.out,
+             '-t', '%.3f' % a.seconds, '-c', 'copy', a.out + '.loop.mp4'], 'looping the reel')
+        os.replace(a.out + '.loop.mp4', a.out)
+        dur = float(probe(a.out, 'format=duration') or 0)
+        if dur < a.seconds - 1.0:
+            sys.exit('scene-reel: reel is still %.2fs for a %.2fs recitation' % (dur, a.seconds))
     print(a.out)
 
 
