@@ -101,7 +101,7 @@ def main():
     for i in range(1, len(paths)):
         out = 'x%d' % i
         fc.append('[%s][v%d]xfade=transition=fade:duration=%.3f:offset=%.3f[%s]'
-                  % (last, i, a.xfade, (i - 1) * a.scene, out))
+                  % (last, i, a.xfade, i * a.scene, out))
         last = out
     cmd += ['-filter_complex', ';'.join(fc), '-map', '[%s]' % last,
             '-t', '%.3f' % a.seconds, '-r', str(a.fps),
