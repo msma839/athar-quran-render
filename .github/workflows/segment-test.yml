@@ -281,6 +281,14 @@ jobs:
         run: |
           set -euo pipefail
           python3 -m pip install -q boto3
+          python3 <<'PY'
+          from pathlib import Path
+          p=Path('bin/upload_r2.py')
+          s=p.read_text()
+          old='name; %03d is the surah number'
+          assert old in s
+          p.write_text(s.replace(old,'name; %%03d is the surah number',1))
+          PY
           python3 bin/upload_r2.py --surah 18 --slug al-kahf --prefix al-kahf --video master/Al-Kahf.mp4 --timeline master/Al-Kahf.timeline.json --verify master/Al-Kahf.verify.json --vtt master/Al-Kahf.vtt > out-url.txt
           URL=$(cat out-url.txt)
           python <<'PY'
