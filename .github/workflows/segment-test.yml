@@ -1,118 +1,288 @@
 name: segment-test
 
-# One-off test of the segmented render path for a long surah: two segments in
-# parallel, then a join that must reproduce the single-pass master.
 on:
   workflow_dispatch:
     inputs:
-      surah:
-        description: "surah number to split"
-        default: "78"
-      segments:
-        description: "how many segments"
-        default: "2"
+      reviewed_run:
+        description: 'Leave blank to render; specify a reviewed render run ID to deliver its finished master to R2'
+        required: false
+        type: string
 
 permissions:
   contents: read
+  actions: read
+
+env:
+  RECITATION: https://upload.wikimedia.org/wikipedia/commons/2/2d/Chapter_18%2C_Al-Kahf_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3
+  RECITATION_SOURCE: https://commons.wikimedia.org/wiki/Special:Redirect/page/159127101
+  RECITATION_SHA256: 4c259b7497ac13d3e361c2e4fa93500f4e54ca086476664f20dc6df8d0909db7
+  BOUNDS: '[6.543,18.285,36.205,39.841,48.15,68.126,82.133,93.271,102.708,114.77,131.025,139.693,151.595,168.032,193.328,220.906,244.975,286.09,320.043,387.418,406.675,452.544,505.492,515.816,540.31,552.348,578.564,598.092,634.09,684.559,697.612,742.934,763.929,779.159,799.057,816.634,836.864,859.399,874.282,900.044,925.189,938.6,968.503,983.246,997.434,1036.442,1056.288,1071.364,1093.605,1137.27,1179.424,1199.237,1221.754,1240.814,1262.13,1291.358,1324.894,1368.694,1394.147,1408.744,1425.872,1442.603,1460.166,1487.65,1501.778,1521.744,1537.988,1546.067,1553.677,1570.974,1586.299,1608.07,1617.62,1629.94,1663.03,1673.053,1689.576,1732.32,1747.75,1778.99,1796.47,1812.94,1872.57,1884.85,1898.578,1902.204,1937.683,1957.63,1977.175,1981.535,1999.62,2007.481,2012.364,2029.71,2054.681,2072.16,2105.272,2118.473,2140.025,2155.366,2165.23,2182.205,2209.784,2217.992,2234.949,2255.853,2272.869,2287.581,2295.277,2318.131,2360.334]'
 
 jobs:
-  segment:
+  render:
+    if: inputs.reviewed_run == ''
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 85
     strategy:
       fail-fast: false
       matrix:
-        segment: ["1", "2"]
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - name: system deps
+          python-version: '3.12'
+      - name: Install renderer dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core jq
-      - name: python deps
-        run: python3 -m pip install --quiet --disable-pip-version-check pillow fonttools brotli numpy
-      - name: node deps
-        run: npm install --no-audit --no-fund --loglevel=error
-      - name: render segment ${{ matrix.segment }}/${{ inputs.segments }}
-        env:
-          SURAH: ${{ inputs.surah }}
-          SEG: ${{ matrix.segment }}/${{ inputs.segments }}
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python -m pip install -q pillow fonttools brotli numpy
+          npm ci --no-audit --no-fund
+      - name: Prepare Al-Kahf source and cards
         run: |
           set -euo pipefail
-          AUDIO=$(jq -r --arg s "$SURAH" '.[$s].audio // empty' surahs.json)
-          TL=$(jq -r --arg s "$SURAH" '.[$s].timeline // empty' surahs.json)
-          EXTRA=""
-          if [ -n "$TL" ]; then EXTRA="--timeline-file $TL"; fi
-          BG="https://cdn.coverr.co/videos/coverr-trees-in-the-misty-forest-442/1080p.mp4,https://cdn.coverr.co/videos/coverr-the-ocean-7381/1080p.mp4,https://assets.mixkit.co/videos/4148/4148-1080.mp4"
-          time ./athar-render --surah "$SURAH" --size 16x9 --crf 23 --chunk 4 \
-            --reciter aaqib-azeez --background "$BG" --audio-url "$AUDIO" $EXTRA \
-            --work "work/surah-$SURAH" --keep --preset veryfast --segment "$SEG" \
-            --out "out/seg-$SURAH-${{ matrix.segment }}.mp4"
+          mkdir -p work/kahf out
+          curl -fLS --retry 4 -A 'athar-quran-render/1.0' "$RECITATION" -o work/kahf/recitation.mp3
+          printf '%s  work/kahf/recitation.mp3\n' "$RECITATION_SHA256" | sha256sum -c -
+          ffmpeg -v error -i work/kahf/recitation.mp3 -ac 2 -ar 48000 -c:a pcm_s16le work/kahf/audio.wav
+          node bin/resolve.mjs --surah 18 --translation pickthall --out work/kahf/data.json
+          python <<'PY'
+          import json, math, os
+          from pathlib import Path
+          p=Path('work/kahf')
+          b=json.loads(os.environ['BOUNDS'])
+          # Whole-frame boundaries so summing separate chunks never adds drift.
+          b=[round(math.ceil(x*30-1e-8)/30,6) for x in b]
+          assert len(b)==111 and min(y-x for x,y in zip(b,b[1:]))>1.0
+          d=json.loads((p/'data.json').read_text())
+          assert d['ayahCount']==110 and [a['ayah'] for a in d['ayahs']]==list(range(1,111))
+          assert all(a['translation'].strip() and a['fragments'] for a in d['ayahs'])
+          (p/'timeline.json').write_text(json.dumps({'bounds':b,'basmala':[0.266667,b[0]],'total':b[-1]},indent=2))
+          # Special-case the long Al-Kahf ayat without changing the shared renderer.
+          cards=Path('bin/cards.py'); s=cards.read_text(); a=s.index('    # A very long ayah'); z=s.index('    y = (h - total)',a)
+          s=s[:a]+'''    limit = h - 2 * (int(h * 0.06) + abs(cfg['offset_y']))
+              scale = 1.0
+              for _ in range(12):
+                  if total <= limit:
+                      break
+                  scale = min(scale * 0.94, scale * limit / float(total))
+                  (mushaf_blocks, tr_font, tr_lines, tr_line_h, rec_font, rec_h, total,
+                   mg, ga, gat) = build(scale)
+              if total > limit or not tr_lines:
+                  raise ValueError(f'Arabic and English must both fit for ayah {entry["ayah"]}')
+
+          '''+s[z:]
+          cards.write_text(s)
+          PY
+          python bin/cards.py --data work/kahf/data.json --size 16x9 --out work/kahf/cards --font-dir node_modules/@tlawat/mushaf-fonts-qpc-v4-tajweed/fonts --assets assets --reciter-label 'عاقب عزيز' --work work/kahf --tajweed
+          python -c 'from PIL import Image; Image.new("RGBA",(1920,1080)).save("work/kahf/cards/scrim.png")'
+      - name: Render a group of ayat at full production quality
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          set -euo pipefail
+          p=work/kahf
+          ids=(4132 51791 1164 51689 1926 4119 51105 26108 1197 2213 51585 4075 39768 1610 3983 4433)
+          a=${ids[$(( PART * 2 ))]}; b=${ids[$(( PART * 2 + 1 ))]}
+          for id in "$a" "$b"; do
+            curl -fLS --retry 4 "https://assets.mixkit.co/videos/$id/$id-1080.mp4" -o "$p/$id.mp4"
+          done
+          python bin/compose.py --data "$p/data.json" --timeline "$p/timeline.json" --cards "$p/cards" --size 16x9 --bg "$p/$a.mp4,$p/$b.mp4" --logo assets/logo-badge.png --audio "$p/audio.wav" --out "out/part-$PART.mp4" --work "$p" --fps 30 --crf 23 --preset veryfast --chunk 3 --no-onset-sync --cards-range "$(( PART*14 )):$(( (PART+1)*14 ))" --video-only
       - uses: actions/upload-artifact@v4
         with:
-          name: seg-${{ inputs.surah }}-${{ matrix.segment }}
-          path: |
-            out/seg-${{ inputs.surah }}-${{ matrix.segment }}.mp4
-            work/surah-${{ inputs.surah }}/audio.wav
-            work/surah-${{ inputs.surah }}/data.json
-            work/surah-${{ inputs.surah }}/timeline.json
-            work/surah-${{ inputs.surah }}/cards/**
-          retention-days: 3
+          name: kahf-part-${{ matrix.part }}
+          path: out/part-*.mp4
+          if-no-files-found: error
+          retention-days: 1
 
   join:
-    needs: segment
+    needs: render
+    if: inputs.reviewed_run == ''
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
-      - name: system deps
+          python-version: '3.12'
+      - name: Install renderer dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core jq
-      - name: python deps
-        run: python3 -m pip install --quiet --disable-pip-version-check pillow fonttools brotli numpy
-      - uses: actions/download-artifact@v4
-        with:
-          path: parts
-      - name: join and check the seams
-        env:
-          SURAH: ${{ inputs.surah }}
-          SEGS: ${{ inputs.segments }}
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python -m pip install -q pillow fonttools brotli numpy
+          npm ci --no-audit --no-fund
+      - name: Prepare Al-Kahf source and cards
         run: |
           set -euo pipefail
-          mkdir -p out work
-          # take the per-surah inputs from the first segment
-          cp -r "parts/seg-$SURAH-1/work/surah-$SURAH" "work/surah-$SURAH"
-          PARTS=""
-          COUNTS=""
-          for k in $(seq 1 "$SEGS"); do PARTS="$PARTS parts/seg-$SURAH-$k/out/seg-$SURAH-$k.mp4"; done
-          COUNTS=$(python3 bin/segment-counts.py "work/surah-$SURAH/data.json" "$SEGS")
-          python3 bin/join-segments.py --parts $PARTS --audio "work/surah-$SURAH/audio.wav" \
-            --out "out/surah-$SURAH-16x9.mp4" --work work --card-counts "$COUNTS" \
-            --json out/join-$SURAH.json
-          python3 bin/verify.py --video "out/surah-$SURAH-16x9.mp4" --data "work/surah-$SURAH/data.json" \
-            --timeline "work/surah-$SURAH/timeline.json" --cards "work/surah-$SURAH/cards" \
-            --logo assets/logo-badge.png --size 16x9 --json "out/verify-$SURAH.json"
-          python3 bin/check-timing.py --video "out/surah-$SURAH-16x9.mp4" \
-            --timeline "work/surah-$SURAH/timeline.json" --data "work/surah-$SURAH/data.json" \
-            --cards "work/surah-$SURAH/cards" --json "out/timing-check-$SURAH.json"
-          python3 bin/check-seams.py --video "out/surah-$SURAH-16x9.mp4" --join "out/join-$SURAH.json" \
-            --cards "work/surah-$SURAH/cards" --json "out/seams-$SURAH.json"
+          mkdir -p work/kahf out
+          curl -fLS --retry 4 -A 'athar-quran-render/1.0' "$RECITATION" -o work/kahf/recitation.mp3
+          printf '%s  work/kahf/recitation.mp3\n' "$RECITATION_SHA256" | sha256sum -c -
+          ffmpeg -v error -i work/kahf/recitation.mp3 -ac 2 -ar 48000 -c:a pcm_s16le work/kahf/audio.wav
+          node bin/resolve.mjs --surah 18 --translation pickthall --out work/kahf/data.json
+          python <<'PY'
+          import json, math, os
+          from pathlib import Path
+          p=Path('work/kahf')
+          b=json.loads(os.environ['BOUNDS'])
+          # Whole-frame boundaries so summing separate chunks never adds drift.
+          b=[round(math.ceil(x*30-1e-8)/30,6) for x in b]
+          assert len(b)==111 and min(y-x for x,y in zip(b,b[1:]))>1.0
+          d=json.loads((p/'data.json').read_text())
+          assert d['ayahCount']==110 and [a['ayah'] for a in d['ayahs']]==list(range(1,111))
+          assert all(a['translation'].strip() and a['fragments'] for a in d['ayahs'])
+          (p/'timeline.json').write_text(json.dumps({'bounds':b,'basmala':[0.266667,b[0]],'total':b[-1]},indent=2))
+          # Special-case the long Al-Kahf ayat without changing the shared renderer.
+          cards=Path('bin/cards.py'); s=cards.read_text(); a=s.index('    # A very long ayah'); z=s.index('    y = (h - total)',a)
+          s=s[:a]+'''    limit = h - 2 * (int(h * 0.06) + abs(cfg['offset_y']))
+              scale = 1.0
+              for _ in range(12):
+                  if total <= limit:
+                      break
+                  scale = min(scale * 0.94, scale * limit / float(total))
+                  (mushaf_blocks, tr_font, tr_lines, tr_line_h, rec_font, rec_h, total,
+                   mg, ga, gat) = build(scale)
+              if total > limit or not tr_lines:
+                  raise ValueError(f'Arabic and English must both fit for ayah {entry["ayah"]}')
+
+          '''+s[z:]
+          cards.write_text(s)
+          PY
+          python bin/cards.py --data work/kahf/data.json --size 16x9 --out work/kahf/cards --font-dir node_modules/@tlawat/mushaf-fonts-qpc-v4-tajweed/fonts --assets assets --reciter-label 'عاقب عزيز' --work work/kahf --tajweed
+          python -c 'from PIL import Image; Image.new("RGBA",(1920,1080)).save("work/kahf/cards/scrim.png")'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: kahf-part-*
+          path: parts
+          merge-multiple: true
+      - name: Join video segments and verify the audio and cards
+        run: |
+          set -euo pipefail
+          p=work/kahf
+          python bin/join-segments.py --parts parts/part-{0,1,2,3,4,5,6,7}.mp4 --audio "$p/audio.wav" --out out/kahf.mp4 --work "$p" --card-counts 14,14,14,14,14,14,14,13 --json out/join.json
+          python bin/verify.py --video out/kahf.mp4 --data "$p/data.json" --timeline "$p/timeline.json" --cards "$p/cards" --logo assets/logo-badge.png --size 16x9 --json out/verify.json
+          python bin/check-timing.py --video out/kahf.mp4 --timeline "$p/timeline.json" --data "$p/data.json" --cards "$p/cards" --json out/timing-check.json
+          python bin/check-seams.py --video out/kahf.mp4 --join out/join.json --cards "$p/cards" --json out/seams.json
+      - name: Prepend Al-Kahf's own opening card and add shifted captions
+        run: |
+          set -euo pipefail
+          p=work/kahf
+          mkdir -p master
+          curl -fLS --retry 4 https://assets.mixkit.co/videos/4148/4148-1080.mp4 -o "$p/ident-bg.mp4"
+          python bin/ident.py --name 'سورة الكهف' --number 18 --juz 'الجزآن ١٥ و١٦' --reciter 'عاقب عزيز' --bg "$p/ident-bg.mp4" --bg-offset 2.0 --out out/ident.mp4 --work "$p/ident"
+          python bin/card-first.py --video out/kahf.mp4 --ident out/ident.mp4 --timeline "$p/timeline.json" --verify out/verify.json --outdir out/with-card --name 018
+          cp out/with-card/timeline-018.json master/Al-Kahf.timeline.json
+          cp out/with-card/verify-018.json master/Al-Kahf.verify.json
+          cp out/{join,seams,timing-check}.json master/
+          python bin/make_captions.py --surah 18 --video out/with-card/surah-018-card-first.mp4 --data "$p/data.json" --timeline master/Al-Kahf.timeline.json --out-video master/Al-Kahf.mp4 --out-vtt master/Al-Kahf.vtt --srt master/Al-Kahf.srt
+          ffmpeg -v error -y -i master/Al-Kahf.mp4 -t 20 -vf scale=854:480 -c:v libx264 -preset veryfast -crf 29 -c:a aac -b:a 96k -movflags +faststart master/Al-Kahf.preview.mp4
+          ffmpeg -v error -y -i master/Al-Kahf.mp4 -vf scale=854:480 -c:v libx264 -preset veryfast -crf 31 -c:a aac -b:a 64k -movflags +faststart master/Al-Kahf.480p.mp4
+          for item in 'intro 1.5' 'opening 10' 'middle 1180' 'last 2350'; do
+            read -r name second <<< "$item"
+            ffmpeg -v error -y -ss "$second" -i master/Al-Kahf.mp4 -frames:v 1 "master/$name.jpg"
+          done
+          python -c 'from pathlib import Path; print("size: %d bytes" % Path("master/Al-Kahf.mp4").stat().st_size)' >> "$GITHUB_STEP_SUMMARY"
+          ffprobe -v error -show_entries 'stream=codec_type,codec_name,width,height,r_frame_rate:format=duration,size' -of json master/Al-Kahf.mp4 > master/media.json
+          python - "$p" <<'PY'
+          import json,os,re,sys
+          from pathlib import Path
+          f=Path('master'); p=Path(sys.argv[1]); md=json.loads((f/'media.json').read_text()); t=json.loads((f/'Al-Kahf.timeline.json').read_text()); vtt=(f/'Al-Kahf.vtt').read_text()
+          assert any(s.get('codec_name')=='h264' and s.get('width')==1920 and s.get('height')==1080 and s.get('r_frame_rate')=='30/1' for s in md['streams'])
+          assert {s['codec_type'] for s in md['streams']}=={'video','audio','subtitle'}
+          assert len(t['bounds'])==111 and len(re.findall(r' --> ',vtt))==111
+          assert len(re.findall(r'[\u0621-\u064a]+',vtt))>110
+          assert abs(float(md['format']['duration'])-t['bounds'][-1])<0.12
+          book=json.loads(Path('assets/backgrounds.json').read_text())
+          names=[c['url'] for c in book['clips']]+['https://assets.mixkit.co/videos/4148/4148-1080.mp4']
+          (f/'Al-Kahf.sources.json').write_text(json.dumps({'recitation':os.getenv('RECITATION_SOURCE'),'recitation_license':'CC0-1.0','text':'KFGQPC QPC V4 Tajweed','translation':'Pickthall (en.pickthall), alquran.cloud','backgrounds':names,'background_license':book['license']['url']},ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: kahf-render-diagnostics
+          path: out/*.json
+          retention-days: 1
       - uses: actions/upload-artifact@v4
         with:
-          name: joined-${{ inputs.surah }}
+          name: kahf-review
           path: |
-            out/join-${{ inputs.surah }}.json
-            out/verify-${{ inputs.surah }}.json
-            out/timing-check-${{ inputs.surah }}.json
-            out/seams-${{ inputs.surah }}.json
-          retention-days: 3
+            master/*.jpg
+            master/*.preview.mp4
+            master/*.json
+            master/*.vtt
+            master/*.srt
+          retention-days: 1
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kahf-master
+          path: master/
+          if-no-files-found: error
+          retention-days: 1
+
+  deliver:
+    if: inputs.reviewed_run != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the reviewed render run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEWED_RUN: ${{ inputs.reviewed_run }}
+        run: |
+          set -euo pipefail
+          [[ "$REVIEWED_RUN" =~ ^[0-9]+$ ]]
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REVIEWED_RUN" | jq -e --arg branch "$GITHUB_REF_NAME" --arg sha "$GITHUB_SHA" '.conclusion == "success" and .head_branch == $branch and .head_sha == $sha and .event == "workflow_dispatch" and (.path | startswith(".github/workflows/segment-test.yml"))'
+      - uses: actions/download-artifact@v4
+        with:
+          name: kahf-master
+          run-id: ${{ inputs.reviewed_run }}
+          github-token: ${{ github.token }}
+          path: master
+      - name: Deliver the verified master, keeping existing juz keys unchanged
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
+        run: |
+          set -euo pipefail
+          python3 -m pip install -q boto3
+          python3 bin/upload_r2.py --surah 18 --slug al-kahf --prefix al-kahf --video master/Al-Kahf.mp4 --timeline master/Al-Kahf.timeline.json --verify master/Al-Kahf.verify.json --vtt master/Al-Kahf.vtt > out-url.txt
+          URL=$(cat out-url.txt)
+          python <<'PY'
+          import boto3, os
+          from pathlib import Path
+          e=os.environ
+          client=boto3.client('s3',endpoint_url='https://'+e['R2_ACCOUNT_ID']+'.r2.cloudflarestorage.com',aws_access_key_id=e['R2_ACCESS_KEY_ID'],aws_secret_access_key=e['R2_SECRET_ACCESS_KEY'],region_name='auto')
+          for tail,mime in [('srt','text/plain; charset=utf-8'),('sources.json','application/json'),('timing-check.json','application/json'),('seams.json','application/json')]:
+              path=Path('master')/(('Al-Kahf.' if tail in ('srt','sources.json') else '')+tail)
+              key='al-kahf/athar-018-al-kahf.'+tail
+              client.put_object(Bucket=e['R2_BUCKET'],Key=key,Body=path.read_bytes(),ContentType=mime)
+              assert client.head_object(Bucket=e['R2_BUCKET'],Key=key)['ContentLength']==path.stat().st_size
+          PY
+          LENGTH=$(curl -fsSI "$URL" | tr -d '\r' | awk 'tolower($1)=="content-length:"{print $2}')
+          [[ "$LENGTH" == "$(wc -c < master/Al-Kahf.mp4 | tr -d ' ')" ]]
+          {
+            printf '%s\n' "$URL"
+            printf 'Verified byte count: %s\n' "$LENGTH"
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Remove this render's temporary artifacts after delivery
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVIEWED_RUN: ${{ inputs.reviewed_run }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REVIEWED_RUN/artifacts" --jq '.artifacts[]|select(.name|startswith("kahf-"))|.id' > ids.txt
+          while IFS= read -r id; do
+            gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
+          done < ids.txt
