@@ -16,11 +16,13 @@ env:
   RECITATION: https://upload.wikimedia.org/wikipedia/commons/2/2d/Chapter_18%2C_Al-Kahf_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3
   RECITATION_SOURCE: https://commons.wikimedia.org/wiki/Special:Redirect/page/159127101
   RECITATION_SHA256: 4c259b7497ac13d3e361c2e4fa93500f4e54ca086476664f20dc6df8d0909db7
+  SEGMENT_SOURCE_RUN: '49751172452'
+  SEGMENT_SOURCE_SHA: '9712582e13f9c2d33606c1b306aa311af91234ec'
   BOUNDS: '[6.543,18.285,36.205,39.841,48.15,68.126,82.133,93.271,102.708,114.77,131.025,139.693,151.595,168.032,193.328,220.906,244.975,286.09,320.043,387.418,406.675,452.544,505.492,515.816,540.31,552.348,578.564,598.092,634.09,684.559,697.612,742.934,763.929,779.159,799.057,816.634,836.864,859.399,874.282,900.044,925.189,938.6,968.503,983.246,997.434,1036.442,1056.288,1071.364,1093.605,1137.27,1179.424,1199.237,1221.754,1240.814,1262.13,1291.358,1324.894,1368.694,1394.147,1408.744,1425.872,1442.603,1460.166,1487.65,1501.778,1521.744,1537.988,1546.067,1553.677,1570.974,1586.299,1608.07,1617.62,1629.94,1663.03,1673.053,1689.576,1732.32,1747.75,1778.99,1796.47,1812.94,1872.57,1884.85,1898.578,1902.204,1937.683,1957.63,1977.175,1981.535,1999.62,2007.481,2012.364,2029.71,2054.681,2072.16,2105.272,2118.473,2140.025,2155.366,2165.23,2182.205,2209.784,2217.992,2234.949,2255.853,2272.869,2287.581,2295.277,2318.131,2360.334]'
 
 jobs:
   render:
-    if: inputs.reviewed_run == ''
+    if: ${{ false }}
     runs-on: ubuntu-latest
     timeout-minutes: 85
     strategy:
@@ -99,7 +101,6 @@ jobs:
           retention-days: 1
 
   join:
-    needs: render
     if: inputs.reviewed_run == ''
     runs-on: ubuntu-latest
     timeout-minutes: 35
@@ -155,8 +156,17 @@ jobs:
           PY
           python bin/cards.py --data work/kahf/data.json --size 16x9 --out work/kahf/cards --font-dir node_modules/@tlawat/mushaf-fonts-qpc-v4-tajweed/fonts --assets assets --reciter-label 'عاقب عزيز' --work work/kahf --tajweed
           python -c 'from PIL import Image; Image.new("RGBA",(1920,1080)).save("work/kahf/cards/scrim.png")'
+      - name: Confirm the existing eight Al-Kahf render segments
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SEGMENT_SOURCE_RUN" | jq -e --arg branch "$GITHUB_REF_NAME" --arg sha "$SEGMENT_SOURCE_SHA" '.head_branch == $branch and .head_sha == $sha and .event == "workflow_dispatch"'
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SEGMENT_SOURCE_RUN/artifacts" | jq -e '([.artifacts[] | select(.expired == false and (.name | test("^kahf-part-[0-7]$"))) | .name] | sort | unique | length) == 8'
       - uses: actions/download-artifact@v4
         with:
+          run-id: ${{ env.SEGMENT_SOURCE_RUN }}
+          github-token: ${{ github.token }}
           pattern: kahf-part-*
           path: parts
           merge-multiple: true
@@ -164,10 +174,23 @@ jobs:
         run: |
           set -euo pipefail
           p=work/kahf
+          # The audio duration is within one frame of the video. Do not let
+          # ffmpeg trim buffered video frames when it encounters the audio end.
+          python <<'PY'
+          from pathlib import Path
+          p=Path('bin/join-segments.py')
+          s=p.read_text()
+          assert "'-shortest', args.out" in s
+          p.write_text(s.replace("'-shortest', args.out", "args.out", 1))
+          PY
           python bin/join-segments.py --parts parts/part-{0,1,2,3,4,5,6,7}.mp4 --audio "$p/audio.wav" --out out/kahf.mp4 --work "$p" --card-counts 14,14,14,14,14,14,14,13 --json out/join.json
-          python bin/verify.py --video out/kahf.mp4 --data "$p/data.json" --timeline "$p/timeline.json" --cards "$p/cards" --logo assets/logo-badge.png --size 16x9 --json out/verify.json
-          python bin/check-timing.py --video out/kahf.mp4 --timeline "$p/timeline.json" --data "$p/data.json" --cards "$p/cards" --json out/timing-check.json
-          python bin/check-seams.py --video out/kahf.mp4 --join out/join.json --cards "$p/cards" --json out/seams.json
+          # Seam checker filenames number ayat from zero without the basmala;
+          # subtract that leading card from the global render indices.
+          jq '.cards |= map(. - 1)' out/join.json > out/seam-input.json
+          python bin/verify.py --video out/kahf.mp4 --data "$p/data.json" --timeline "$p/timeline.json" --cards "$p/cards" --logo assets/logo-badge.png --size 16x9 --json out/verify.json || v=$?
+          python bin/check-timing.py --video out/kahf.mp4 --timeline "$p/timeline.json" --data "$p/data.json" --cards "$p/cards" --json out/timing-check.json || t=$?
+          python bin/check-seams.py --video out/kahf.mp4 --join out/seam-input.json --cards "$p/cards" --json out/seams.json || c=$?
+          (( ${v:-0} + ${t:-0} + ${c:-0} == 0 ))
       - name: Prepend Al-Kahf's own opening card and add shifted captions
         run: |
           set -euo pipefail
@@ -282,7 +305,9 @@ jobs:
           REVIEWED_RUN: ${{ inputs.reviewed_run }}
         run: |
           set -euo pipefail
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REVIEWED_RUN/artifacts" --jq '.artifacts[]|select(.name|startswith("kahf-"))|.id' > ids.txt
+          for run in "$REVIEWED_RUN" "$SEGMENT_SOURCE_RUN"; do
+            gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" --jq '.artifacts[]|select(.name|startswith("kahf-"))|.id'
+          done > ids.txt
           while IFS= read -r id; do
             gh api --method DELETE "repos/$GITHUB_REPOSITORY/actions/artifacts/$id"
           done < ids.txt
