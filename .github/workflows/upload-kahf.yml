@@ -1,0 +1,82 @@
+name: upload-kahf
+
+# Fast path: take the al-Kahf master that is already published on the channel,
+# download it at the best available quality (no re-encode of our own master
+# beyond YouTube's own rendition), and put it on R2 so the live stream can pull
+# it. Used when the finished file exists but is not reachable in the bucket.
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        description: "source video url"
+        default: "https://www.youtube.com/watch?v=GMHtWphz3Sc"
+      key:
+        description: "R2 object key (folder/name.mp4)"
+        default: "kahf/athar-018-al-kahf.mp4"
+      max_height:
+        description: "max video height"
+        default: "1080"
+
+permissions:
+  contents: read
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: system deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+      - name: deps
+        run: python3 -m pip install --quiet --disable-pip-version-check yt-dlp boto3
+      - name: download
+        env:
+          SRC: ${{ inputs.url }}
+          MAXH: ${{ inputs.max_height }}
+        run: |
+          set -euo pipefail
+          yt-dlp --no-playlist --no-progress \
+            -f "bv*[height<=${MAXH}][ext=mp4]+ba[ext=m4a]/b[height<=${MAXH}][ext=mp4]/bv*[height<=${MAXH}]+ba/b[height<=${MAXH}]" \
+            --merge-output-format mp4 -o kahf.mp4 "$SRC"
+          ls -la kahf.mp4
+          ffprobe -v error -show_entries format=duration,size -show_entries stream=codec_name,width,height,r_frame_rate -of default=noprint_wrappers=1 kahf.mp4
+      - name: upload to R2
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
+          KEY: ${{ inputs.key }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, boto3
+          from botocore.config import Config
+          key = os.environ['KEY']
+          s3 = boto3.client(
+              's3',
+              endpoint_url='https://%s.r2.cloudflarestorage.com' % os.environ['R2_ACCOUNT_ID'],
+              aws_access_key_id=os.environ['R2_ACCESS_KEY_ID'],
+              aws_secret_access_key=os.environ['R2_SECRET_ACCESS_KEY'],
+              region_name='auto',
+              config=Config(signature_version='s3v4'),
+          )
+          size = os.path.getsize('kahf.mp4')
+          print('uploading %d bytes to %s/%s' % (size, os.environ['R2_BUCKET'], key))
+          with open('kahf.mp4', 'rb') as f:
+              s3.upload_fileobj(f, os.environ['R2_BUCKET'], key,
+                                ExtraArgs={'ContentType': 'video/mp4'})
+          head = s3.head_object(Bucket=os.environ['R2_BUCKET'], Key=key)
+          print('stored bytes=%s' % head['ContentLength'])
+          base = os.environ.get('R2_PUBLIC_BASE', '').rstrip('/')
+          if base:
+              print('PUBLIC_URL=%s/%s' % (base, key))
+          PY
+          echo "### رفع الكهف على R2: $KEY" >> "$GITHUB_STEP_SUMMARY"
