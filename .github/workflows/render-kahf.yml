@@ -1,0 +1,172 @@
+name: render-kahf
+
+# One-off: render a long surah that is not in surahs.json (Surah al-Kahf, 18).
+# 39 minutes of recitation cannot finish inside one 90-minute job, so the surah
+# is split into parallel segments, then joined, checked, given its own card at
+# the start, and uploaded to R2. Same pipeline, same checks as render.yml.
+on:
+  workflow_dispatch:
+    inputs:
+      surah:
+        description: "surah number"
+        default: "18"
+      audio_url:
+        description: "single recitation file for the whole surah (mp3/wav/m4a)"
+        default: "https://upload.wikimedia.org/wikipedia/commons/2/2d/Chapter_18%2C_Al-Kahf_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3"
+      segments:
+        description: "how many parallel segments"
+        default: "4"
+      crf:
+        description: "x264 crf (lower = better)"
+        default: "23"
+      chunk:
+        description: "ayahs per encode pass inside a segment"
+        default: "6"
+      preset:
+        description: "x264 preset"
+        default: "veryfast"
+      prefix:
+        description: "R2 key prefix"
+        default: "kahf"
+
+permissions:
+  contents: read
+
+env:
+  SURAH: ${{ inputs.surah }}
+  AUDIO: ${{ inputs.audio_url }}
+  SIZE: "16x9"
+
+jobs:
+  segment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        segment: ["1", "2", "3", "4"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: system deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core jq
+      - name: python deps
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow fonttools brotli numpy
+      - name: node deps
+        run: npm install --no-audit --no-fund --loglevel=error
+      - name: render segment ${{ matrix.segment }}/${{ inputs.segments }}
+        env:
+          SEG: ${{ matrix.segment }}/${{ inputs.segments }}
+          CRF: ${{ inputs.crf }}
+          CHUNK: ${{ inputs.chunk }}
+          PRESET: ${{ inputs.preset }}
+        run: |
+          set -euo pipefail
+          BG="https://assets.mixkit.co/videos/4132/4132-1080.mp4,https://assets.mixkit.co/videos/51791/51791-1080.mp4,https://assets.mixkit.co/videos/1926/1926-1080.mp4,https://assets.mixkit.co/videos/1164/1164-1080.mp4"
+          time ./athar-render --surah "$SURAH" --size "$SIZE" --crf "$CRF" --chunk "$CHUNK" \
+            --reciter aaqib-azeez --background "$BG" --audio-url "$AUDIO" \
+            --work "work/surah-$SURAH" --keep --preset "$PRESET" \
+            --segment "$SEG" --out "out/seg-$SURAH-${{ matrix.segment }}.mp4"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: seg-${{ inputs.surah }}-${{ matrix.segment }}
+          path: |
+            out/seg-${{ inputs.surah }}-${{ matrix.segment }}.mp4
+            work/surah-${{ inputs.surah }}/audio.wav
+            work/surah-${{ inputs.surah }}/data.json
+            work/surah-${{ inputs.surah }}/timeline.json
+            work/surah-${{ inputs.surah }}/cards/**
+          retention-days: 3
+          if-no-files-found: warn
+
+  join:
+    needs: segment
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: system deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core jq
+      - name: python deps
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow fonttools brotli numpy boto3
+      - uses: actions/download-artifact@v4
+        with:
+          path: parts
+      - name: join, check the seams, check the timing
+        env:
+          SEGS: ${{ inputs.segments }}
+        run: |
+          set -euo pipefail
+          mkdir -p out work
+          cp -r "parts/seg-$SURAH-1/work/surah-$SURAH" "work/surah-$SURAH"
+          PARTS=""
+          for k in $(seq 1 "$SEGS"); do PARTS="$PARTS parts/seg-$SURAH-$k/out/seg-$SURAH-$k.mp4"; done
+          COUNTS=$(python3 bin/segment-counts.py "work/surah-$SURAH/data.json" "$SEGS")
+          python3 bin/join-segments.py --parts $PARTS --audio "work/surah-$SURAH/audio.wav" \
+            --out "out/surah-$SURAH-$SIZE.mp4" --work work --card-counts "$COUNTS" \
+            --json "out/join-$SURAH.json"
+          python3 bin/verify.py --video "out/surah-$SURAH-$SIZE.mp4" \
+            --data "work/surah-$SURAH/data.json" --timeline "work/surah-$SURAH/timeline.json" \
+            --cards "work/surah-$SURAH/cards" --logo assets/logo-badge.png --size "$SIZE" \
+            --json "out/verify-$SURAH.json"
+          python3 bin/check-timing.py --video "out/surah-$SURAH-$SIZE.mp4" \
+            --timeline "work/surah-$SURAH/timeline.json" --data "work/surah-$SURAH/data.json" \
+            --cards "work/surah-$SURAH/cards" --json "out/timing-check-$SURAH.json"
+          python3 bin/check-seams.py --video "out/surah-$SURAH-$SIZE.mp4" \
+            --join "out/join-$SURAH.json" --cards "work/surah-$SURAH/cards" \
+            --json "out/seams-$SURAH.json"
+      - name: its own card at the start
+        run: |
+          set -euo pipefail
+          curl -sfL --retry 5 --retry-all-errors -o bg-ident.mp4 https://assets.mixkit.co/videos/4148/4148-1080.mp4
+          python3 bin/ident.py --name "سورة الكهف" --number "$SURAH" --juz "" \
+            --reciter "عاقب عزيز" --bg bg-ident.mp4 --bg-offset 2.0 --size "$SIZE" \
+            --out "out/ident-$SURAH.mp4" --work "work/ident-$SURAH"
+          python3 bin/card-first.py --video "out/surah-$SURAH-$SIZE.mp4" \
+            --ident "out/ident-$SURAH.mp4" \
+            --timeline "work/surah-$SURAH/timeline.json" \
+            --verify "out/verify-$SURAH.json" \
+            --outdir out2 --name "$(printf '%03d' "$SURAH")"
+          ls -la out2
+      - name: upload to Cloudflare R2
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
+          PREFIX: ${{ inputs.prefix }}
+        run: |
+          set -euo pipefail
+          VID=$(ls out2/*.mp4 | head -1)
+          echo "uploading $VID"
+          python3 bin/upload_r2.py --surah "$SURAH" --size "$SIZE" \
+            --prefix "$PREFIX" --slug "al-kahf" \
+            --video "$VID" \
+            --verify "out/verify-$SURAH.json" \
+            --timeline "work/surah-$SURAH/timeline.json"
+          echo "### سورة $SURAH اترفعت على R2" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: kahf-joined
+          path: |
+            out/*.mp4
+            out2/*.mp4
+            out/*.json
+          retention-days: 3
+          if-no-files-found: warn
