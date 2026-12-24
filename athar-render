@@ -32,6 +32,7 @@ AUDIO_URL=""
 TIMELINE_FILE=""
 SEGMENT=""
 BADGE="assets/logo-badge.png"
+SPLIT=""
 
 die() { printf 'athar-render: %s\n' "$1" >&2; exit "${2:-1}"; }
 
@@ -111,6 +112,7 @@ while [ $# -gt 0 ]; do
     --preset) PRESET="${2:-veryfast}"; shift 2;;
     --surah-file) SURAH_FILE="${2:-}"; shift 2;;
     --badge) BADGE="${2:-}"; shift 2;;
+    --split-ayahs) SPLIT="${2:-}"; shift 2;;
     -h|--help) usage; exit 0;;
     *) die "unknown option: $1 (try --help)" 2;;
   esac
@@ -286,9 +288,16 @@ fi
 # --- 4. ayah cards ---------------------------------------------------------
 echo "==> [4/5] ayah cards ($SIZE)"
 rm -rf "$WORK/cards"; mkdir -p "$WORK/cards"
+# an ayah that even at the smallest readable size does not fit one card is drawn
+# as two cards; the list comes from --split-ayahs or surahs/NNN.split
+if [ -z "$SPLIT" ] && [ -f "surahs/$(printf '%03d' "$SURAH").split" ]; then
+  SPLIT="$(tr -d ' \n' < "surahs/$(printf '%03d' "$SURAH").split")"
+fi
+SPLIT_ARG=""
+if [ -n "$SPLIT" ]; then SPLIT_ARG="--split-ayahs $SPLIT"; fi
 python3 bin/cards.py --data "$WORK/data.json" --size "$SIZE" --out "$WORK/cards" \
   --font-dir "$FONT_DIR" --assets assets --reciter-label "$RECITER_LABEL" --work "$WORK" \
-  $CARDS_TAJWEED
+  $CARDS_TAJWEED $SPLIT_ARG
 
 # --- 5. composite ----------------------------------------------------------
 echo "==> [5/5] composite over $BACKGROUND"
