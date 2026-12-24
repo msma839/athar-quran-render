@@ -50,6 +50,7 @@ DESIGN = {
     },
 }
 
+OUTLINES = {'dark': (0, 0, 0, 165), 'cream': (250, 246, 236, 180)}
 MUSHAF_COLOR = (253, 243, 207, 255)
 TRANSLATION_COLOR = (255, 255, 255, 232)
 RECITER_COLOR = (227, 182, 77, 255)
@@ -65,14 +66,19 @@ def parse_args():
     p.add_argument('--reciter-label', default='')
     p.add_argument('--panel', default='on', choices=['on', 'off'],
                    help='soft dark panel behind the text instead of a full-frame scrim')
-    p.add_argument('--panel-alpha', type=int, default=205,
+    p.add_argument('--panel-alpha', type=int, default=90,
                    help='panel opacity 0-255 (140 is about 55%%)')
+    p.add_argument('--outline', default='dark', choices=['none', 'dark', 'cream'],
+                   help='a thin fixed-colour outline on the letters: dark (near-black), '
+                        'cream, or none')
+    p.add_argument('--outline-width', type=int, default=5,
+                   help='outline thickness in pixels at 1080p (odd, 3-9)')
     p.add_argument('--fit', default='keep', choices=['drop', 'keep'],
                    help="a card taller than the frame: 'drop' gives up the translation "
                         "first (default), 'keep' shrinks the mushaf line to keep it")
-    p.add_argument('--panel-blur', type=int, default=52,
+    p.add_argument('--panel-blur', type=int, default=70,
                    help='how soft the panel edges are, in pixels')
-    p.add_argument('--panel-pad', type=int, default=80,
+    p.add_argument('--panel-pad', type=int, default=40,
                    help='extra padding around the text block (0 = from the design)')
     p.add_argument('--surah-names-font', default='assets/fonts/surah_names.woff2',
                    help='QUL surah-name font (the basmala glyph lives in it)')
@@ -220,7 +226,7 @@ def word_line_image(words, font, fill, gap, colour=False, kinds=None, body_font=
 
 
 def draw_word_line(base, shadow, words, font, cx, top, fill, gap, blur, offset, colour=False,
-                   kinds=None, body_font=None):
+                   kinds=None, body_font=None, outline=None, outline_width=5):
     """Draw a word-by-word mushaf line centred on cx, with the usual drop shadow."""
     img, h = word_line_image(words, font, fill, gap, colour=colour, kinds=kinds,
                              body_font=body_font)
@@ -233,11 +239,24 @@ def draw_word_line(base, shadow, words, font, cx, top, fill, gap, blur, offset, 
     layer = Image.new('RGBA', base.size, (0, 0, 0, 0))
     layer.alpha_composite(black, (max(0, x), max(0, y + offset)))
     shadow.alpha_composite(layer.filter(ImageFilter.GaussianBlur(blur)))
+    tight = Image.new('RGBA', base.size, (0, 0, 0, 0))
+    tight.alpha_composite(black, (max(0, x), max(0, y)))
+    base.alpha_composite(tight.filter(ImageFilter.GaussianBlur(3)))
+    if outline:
+        w = outline_width if outline_width % 2 else outline_width + 1
+        a = img.split()[-1]
+        if w >= 3:
+            a = a.filter(ImageFilter.MaxFilter(min(9, w)))
+        col = Image.new('RGBA', img.size, outline)
+        col.putalpha(a)
+        ol = Image.new('RGBA', base.size, (0, 0, 0, 0))
+        ol.alpha_composite(col, (max(0, x), max(0, y)))
+        base.alpha_composite(ol)
     base.alpha_composite(img, (max(0, x), max(0, y)))
     return h
 
 
-def draw_element(base, shadow, text, font, cx, top, fill, blur, offset):
+def draw_element(base, shadow, text, font, cx, top, fill, blur, offset, stroke=0, stroke_col=None):
     """Draw one line of text with a soft drop shadow; returns the ink height."""
     tmp = Image.new('RGBA', base.size, (0, 0, 0, 0))
     d = ImageDraw.Draw(tmp)
@@ -246,8 +265,9 @@ def draw_element(base, shadow, text, font, cx, top, fill, blur, offset):
     y = top - b[1]
     d.text((x, y), text, font=font, fill=(0, 0, 0, 255))
     shadow.alpha_composite(tmp.filter(ImageFilter.GaussianBlur(blur)), (0, offset))
+    base.alpha_composite(tmp.filter(ImageFilter.GaussianBlur(2)))
     d2 = ImageDraw.Draw(base)
-    d2.text((x, y), text, font=font, fill=fill)
+    d2.text((x, y), text, font=font, fill=fill, stroke_width=stroke, stroke_fill=stroke_col)
     return h
 
 
@@ -474,13 +494,15 @@ def render_card(entry, lines_by_id, args, size_key, fonts, out_path):
 
     for words, f, wd, ht, gap, kinds, bf in mushaf_blocks:
         draw_word_line(base, shadow, words, f, cx, y, MUSHAF_COLOR, gap, blur=16, offset=6,
-                       colour=args.tajweed, kinds=kinds, body_font=bf)
+                       colour=args.tajweed, kinds=kinds, body_font=bf,
+                       outline=OUTLINES.get(args.outline), outline_width=args.outline_width)
         y += ht + mg
     if tr_lines:
         y += ga - mg
 
     for tl in tr_lines:
-        draw_element(base, shadow, tl, tr_font, cx, y, TRANSLATION_COLOR, blur=9, offset=3)
+        draw_element(base, shadow, tl, tr_font, cx, y, TRANSLATION_COLOR, blur=9, offset=3,
+                     stroke=2, stroke_col=(0, 0, 0, 170))
         y += tr_line_h
 
     if rec_font:
