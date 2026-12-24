@@ -206,10 +206,19 @@
    "order": 23,
    "card": "ayah 22",
    "card_start": 624.86,
-   "card_end": 700.552,
-   "card_duration": 75.692,
+   "card_end": 653.5,
+   "card_duration": 28.64,
    "audio_onset": 624.96,
    "offset": -0.1
+  },
+  {
+   "order": 24,
+   "card": "ayah 23",
+   "card_start": 653.5,
+   "card_end": 700.552,
+   "card_duration": 47.052,
+   "audio_onset": null,
+   "offset": null
   }
  ]
 }
