@@ -102,9 +102,17 @@ def main():
     cards = []      # (label, planned start, window, card image)
     if basm:
         cards.append(['basmala', basm[0], basm, load_card(os.path.join(args.cards, 'card-basmala.png'))])
+    splits_path = os.path.join(args.cards, 'splits.json')
+    splits = json.load(open(splits_path, encoding='utf-8')) if os.path.exists(splits_path) else {}
     for i, w in enumerate(windows):
-        cards.append(['ayah %d' % (i + 1), w[0], w,
-                      load_card(os.path.join(args.cards, 'card-%03d.png' % i))])
+        card = os.path.join(args.cards, 'card-%03d.png' % i)
+        sp = splits.get(str(i + 1))
+        if sp and not os.path.exists(card):
+            # a split ayah's first card carries the ayah's own start; the second
+            # card sits on a real pause inside the window and verify.py proves
+            # both cards are on screen there.
+            card = os.path.join(args.cards, sp['cards'][0])
+        cards.append(['ayah %d' % (i + 1), w[0], w, load_card(card)])
 
     rms, t = audio_rms(args.video)
     seen_mid = set()
