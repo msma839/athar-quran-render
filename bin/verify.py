@@ -181,10 +181,15 @@ def main():
                     failures.append('basmala window is %.2fs — too short to read'
                                     % (basmala[1] - basmala[0]))
 
+    splits_path = os.path.join(args.cards, 'splits.json')
+    splits = json.load(open(splits_path, encoding='utf-8')) if os.path.exists(splits_path) else {}
     prev_arr = None
     onsets_ok = 0
     for i in range(count):
         card = os.path.join(args.cards, 'card-%03d.png' % i)
+        sp = splits.get(str(i + 1))
+        if sp and not os.path.exists(card):
+            card = os.path.join(args.cards, sp['cards'][0])
         if not os.path.exists(card):
             failures.append('missing card for ayah %d' % (i + 1))
             continue
@@ -205,7 +210,8 @@ def main():
         # a card fades in and out, and a very short window is mostly transition:
         # read three frames inside the window and judge the clearest one.
         best = None
-        for k, frac in enumerate((0.35, 0.5, 0.65)):
+        fracs = (0.10, 0.22, 0.34) if sp else (0.35, 0.5, 0.65)
+        for k, frac in enumerate(fracs):
             t = s + (e - s) * frac
             fp = os.path.join(args.tmp, 'f-%03d-%d.png' % (i, k))
             if not frame_at(args.video, t, fp):
@@ -245,6 +251,26 @@ def main():
             if d < 0.6:
                 failures.append('ayah %d looks identical to the previous ayah' % (i + 1))
         prev_arr = arr
+
+    for key, sp in splits.items():
+        idx = int(key) - 1
+        s, e = bounds[idx], bounds[idx + 1]
+        cards = [Image.open(os.path.join(args.cards, c)).convert('RGBA') for c in sp['cards']]
+        seen = [False] * len(cards)
+        for k in range(6):
+            t = s + (e - s) * (0.08 + 0.16 * k)
+            fp = os.path.join(args.tmp, 'sp-%d-%d.png' % (idx, k))
+            if not frame_at(args.video, t, fp):
+                continue
+            arr = np.array(Image.open(fp).convert('RGB'))
+            aff = [card_affinity(arr, c) for c in cards]
+            best = int(np.argmax(aff))
+            if aff[best] > 0.5:
+                seen[best] = True
+        for j, ok in enumerate(seen):
+            if not ok:
+                failures.append('ayah %d: split card %d/%d never on screen in %.1f-%.1f'
+                                % (idx + 1, j + 1, len(cards), s, e))
 
     # --- audio sync: recitation onsets vs ayah windows
     wav = os.path.join(args.tmp, 'audio.wav')
