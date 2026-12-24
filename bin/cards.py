@@ -73,6 +73,10 @@ def parse_args():
                         'cream, or none')
     p.add_argument('--outline-width', type=int, default=5,
                    help='outline thickness in pixels at 1080p (odd, 3-9)')
+    p.add_argument('--split-ayahs', default='',
+                   help='comma-separated ayah numbers to split across frames when one '
+                        'card cannot hold them readably: writes card-Na.png / card-Nb.png '
+                        'and splits.json (the translation is split with the text)')
     p.add_argument('--fit', default='keep', choices=['drop', 'keep'],
                    help="a card taller than the frame: 'drop' gives up the translation "
                         "first (default), 'keep' shrinks the mushaf line to keep it")
@@ -391,6 +395,23 @@ def align_basmala_to_ayah(basmala_path, ayah_path):
     return dy
 
 
+def sentence_cut(words, share):
+    """Cut the translation at a sentence end near the text's share, not mid-sentence."""
+    n = len(words)
+    if n < 2:
+        return max(1, n)
+    target = share * n
+    best = None
+    for i, w in enumerate(words):
+        if i + 1 < n and w.rstrip() and w.rstrip()[-1] in '.?!;:':
+            d = abs((i + 1) - target)
+            if best is None or d < best[0]:
+                best = (d, i + 1)
+    if best and best[0] <= max(2.0, 0.18 * n):
+        return best[1]
+    return max(1, min(n - 1, int(round(target))))
+
+
 def render_card(entry, lines_by_id, args, size_key, fonts, out_path):
     w, h = SIZES[size_key]
     cfg = DESIGN[size_key]
@@ -531,9 +552,44 @@ def main():
         render_basmala_card(basmala, args, args.size,
                             os.path.join(args.out, 'card-basmala.png'))
 
+    split_list = [int(x) for x in args.split_ayahs.replace(' ', '').split(',') if x]
+    splits = {}
     for i, entry in enumerate(data['ayahs']):
-        render_card(entry, lines_by_id, args, args.size, fonts,
-                    os.path.join(args.out, 'card-%03d.png' % i))
+        out = os.path.join(args.out, 'card-%03d.png' % i)
+        if entry['ayah'] in split_list and len(entry['fragments']) > 1:
+            frags = entry['fragments']
+            wc = []
+            for f in frags:
+                line = lines_by_id['%d:%d' % (f['page'], f['line'])]
+                wc.append(sum(1 for w in line['words']
+                              if w['ayah'] == entry['ayah'] and w.get('kind') == 'word'))
+            tot = sum(wc) or len(frags)
+            words = entry['translation'].split()
+            best = None
+            acc = 0
+            for kk in range(1, len(frags)):
+                acc += wc[kk - 1]
+                share_k = acc / float(tot)
+                cut_k = sentence_cut(words, share_k)
+                cost = (2.0 * abs(share_k - cut_k / float(len(words) or 1))
+                        + 0.6 * abs(share_k - 0.5))
+                if best is None or cost < best[0]:
+                    best = (cost, kk, share_k, cut_k)
+            _, k, share, cut = best
+            parts = [dict(entry, fragments=frags[:k], translation=' '.join(words[:cut])),
+                     dict(entry, fragments=frags[k:], translation=' '.join(words[cut:]))]
+            names = []
+            for j, part in enumerate(parts):
+                name = 'card-%03d%s.png' % (i, 'ab'[j])
+                render_card(part, lines_by_id, args, args.size, fonts,
+                            os.path.join(args.out, name))
+                names.append(name)
+            splits[str(entry['ayah'])] = {'cards': names, 'shares': [round(share, 4),
+                                                                    round(1 - share, 4)]}
+            print('cards: ayah %d split into %d frames at word %d/%d (%s)'
+                  % (entry['ayah'], len(parts), cut, len(words), ', '.join(names)))
+            continue
+        render_card(entry, lines_by_id, args, args.size, fonts, out)
 
     if basmala and len(data['ayahs']):
         dy = align_basmala_to_ayah(os.path.join(args.out, 'card-basmala.png'),
@@ -552,6 +608,9 @@ def main():
         stops = [(0.0, (3, 6, 16, 150)), (0.30, (3, 6, 16, 80)),
                  (0.55, (3, 6, 16, 122)), (1.0, (3, 6, 16, 190))]
     gradient(SIZES[args.size], stops).save(os.path.join(args.out, 'scrim.png'))
+    if splits:
+        json.dump(splits, open(os.path.join(args.out, 'splits.json'), 'w', encoding='utf-8'),
+                  ensure_ascii=False, indent=1)
     print('cards: %d cards%s -> %s (%s)' % (len(data['ayahs']),
                                             ' + basmala' if basmala else '', args.out, args.size))
 
