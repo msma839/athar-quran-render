@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
-"""Composite cards + logo + recitation over a background — ffmpeg only, no browser.
+"""Render one transparent ayah card per ayah — no browser, no Remotion.
 
-  python3 bin/compose.py --data work/data.json --timeline work/timeline.json \
-      --cards work/cards --size 16x9 --bg bg.mp4 --logo assets/logo-badge.png \
-      --audio work/audio.wav --out out/video.mp4 --work work
+The printed-mushaf look comes from the KFGQPC QPC-V4 page fonts that ship with
+@tlawat/mushaf-fonts-qpc-v4: every word is a single pre-shaped glyph code, so the
+text needs no Arabic shaping, only correct right-to-left order (Pillow's libraqm
+handles that).
 
-Background may be an image (gets a slow ken-burns push) or a video (used as-is,
-looped with a crossfade if it is shorter than the recitation).
+  python3 bin/cards.py --data work/data.json --size 16x9 --out work/cards \
+      --font-dir node_modules/@tlawat/mushaf-fonts-qpc-v4/fonts \
+      --assets assets --reciter-label "عبد الباسط عبد الصمد (مرتل)"
+
+Outputs: card-000.png ... card-<n>.png (transparent, full frame) plus scrim.png.
 """
 import argparse
 import json
@@ -14,499 +18,542 @@ import os
 import subprocess
 import sys
 
-PRESET = 'veryfast'
-PLATE_PRESET = 'veryfast'
-PLATE_CRF = 14
-LUT = ''
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
 SIZES = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
-LOGO = {'16x9': (132, 48, 40), '9x16': (132, 60, 60)}  # height, margin-right, margin-top
-FADE = 0.25
+
+# Card design, mirrored from the accepted compositions (Card16 / CardOnly).
+DESIGN = {
+    '16x9': {
+        'mushaf_size': 199,
+        'mushaf_max_w': 1640,
+        'mushaf_gap': 10,
+        'gap_after': 145,
+        'tr_size': 46,
+        'tr_max_w': 1300,
+        'tr_lh': 1.45,
+        'gap_after_tr': 44,
+        'rec_size': 40,
+        'offset_y': 2,
+    },
+    '9x16': {
+        'mushaf_size': 108,
+        'mushaf_max_w': 940,
+        'mushaf_gap': 8,
+        'gap_after': 111,
+        'tr_size': 34,
+        'tr_max_w': 820,
+        'tr_lh': 1.5,
+        'gap_after_tr': 45,
+        'rec_size': 30,
+        'offset_y': -30,
+    },
+}
+
+OUTLINES = {'dark': (0, 0, 0, 165), 'cream': (250, 246, 236, 180)}
+MUSHAF_COLOR = (253, 243, 207, 255)
+TRANSLATION_COLOR = (255, 255, 255, 232)
+RECITER_COLOR = (227, 182, 77, 255)
 
 
-def run(cmd, **kw):
-    p = subprocess.run(cmd, capture_output=True, text=True, **kw)
-    if p.returncode != 0:
-        sys.stderr.write('compose: ffmpeg failed\n%s\n%s\n' % (' '.join(cmd), p.stderr[-3000:]))
-        sys.exit(5)
-    return p
+def parse_args():
+    p = argparse.ArgumentParser()
+    p.add_argument('--data', required=True)
+    p.add_argument('--size', default='16x9', choices=sorted(SIZES))
+    p.add_argument('--out', required=True)
+    p.add_argument('--font-dir', required=True)
+    p.add_argument('--assets', default='assets')
+    p.add_argument('--reciter-label', default='')
+    p.add_argument('--panel', default='on', choices=['on', 'off'],
+                   help='soft dark panel behind the text instead of a full-frame scrim')
+    p.add_argument('--panel-alpha', type=int, default=120,
+                   help='panel opacity 0-255 (140 is about 55%%)')
+    p.add_argument('--outline', default='dark', choices=['none', 'dark', 'cream'],
+                   help='a thin fixed-colour outline on the letters: dark (near-black), '
+                        'cream, or none')
+    p.add_argument('--outline-width', type=int, default=5,
+                   help='outline thickness in pixels at 1080p (odd, 3-9)')
+    p.add_argument('--fit', default='keep', choices=['drop', 'keep'],
+                   help="a card taller than the frame: 'drop' gives up the translation "
+                        "first (default), 'keep' shrinks the mushaf line to keep it")
+    p.add_argument('--panel-blur', type=int, default=70,
+                   help='how soft the panel edges are, in pixels')
+    p.add_argument('--panel-pad', type=int, default=40,
+                   help='extra padding around the text block (0 = from the design)')
+    p.add_argument('--surah-names-font', default='assets/fonts/surah_names.woff2',
+                   help='QUL surah-name font (the basmala glyph lives in it)')
+    p.add_argument('--mushaf-size', type=int, default=0)
+    p.add_argument('--tajweed-palette', type=int, default=1,
+                   help='CPAL palette for the colour fonts: 0 = black ink for white '
+                        'paper, 1 = light ink for a dark screen (default 1)')
+    p.add_argument('--plain-font-dir', default='node_modules/@tlawat/mushaf-fonts-qpc-v4/fonts',
+                   help='the flat page fonts; with --tajweed they draw the letter bodies '
+                        'under the colour layers, which FreeType sometimes drops')
+    p.add_argument('--tajweed', action='store_true',
+                   help='draw the mushaf lines from the KFGQPC V4 colour page fonts '
+                        '(COLR/CPAL tajweed marks) instead of one flat colour')
+    p.add_argument('--word-gap', type=float, default=0.08,
+                   help='space between words as a fraction of the font size')
+    p.add_argument('--work', default='')
+    return p.parse_args()
 
 
-def probe_duration(path):
-    out = subprocess.run(
-        ['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
-        capture_output=True, text=True).stdout.strip()
-    try:
-        return float(out)
-    except ValueError:
-        return 0.0
+def page_font(font_dir, page, cache_dir, tag='', palette=None):
+    """Convert the page's woff2 to a TTF once, then reuse it.
+
+    The colour page fonts carry six CPAL palettes: 0 is the printed-page one
+    (black ink, meant for white paper), 1 is the light-ink one for dark screens.
+    FreeType always paints palette 0, so when a different palette is asked for
+    it is moved to the front before the font is written out.
+    """
+    ttf = os.path.join(cache_dir, 'p%d%s.ttf' % (page, tag))
+    if os.path.exists(ttf):
+        return ttf
+    src = os.path.join(font_dir, 'p%d.woff2' % page)
+    if not os.path.exists(src):
+        sys.exit('cards: mushaf font missing for page %d (%s)' % (page, src))
+    from fontTools.ttLib import TTFont
+
+    f = TTFont(src)
+    f.flavor = None
+    if palette and 'CPAL' in f:
+        cpal = f['CPAL']
+        pals = cpal.palettes
+        if 0 <= palette < len(pals):
+            cpal.palettes = [pals[palette]] + [q for i, q in enumerate(pals) if i != palette]
+    f.save(ttf)
+    return ttf
 
 
-def is_image(path):
-    """True when the file is a still image (single frame), not a video."""
-    out = subprocess.run(
-        ['ffprobe', '-v', 'error', '-show_entries', 'format=format_name', '-show_entries',
-         'stream=codec_name,nb_frames', '-of', 'json', path],
-        capture_output=True, text=True).stdout
-    try:
-        info = json.loads(out)
-    except json.JSONDecodeError:
-        return False
-    streams = info.get('streams', [])
-    if not streams:
-        return False
-    fmt = info.get('format', {}).get('format_name', '')
-    if 'image2' in fmt or fmt.endswith('_pipe'):
-        return True
-    if streams[0].get('codec_name') in ('png', 'mjpeg', 'bmp', 'tiff', 'webp'):
-        return True
-    return streams[0].get('nb_frames') in ('1', 1)
+def wrap(draw, text, font, max_w):
+    words = text.split()
+    lines, cur = [], ''
+    for w in words:
+        trial = (cur + ' ' + w).strip()
+        if not cur or draw.textlength(trial, font=font) <= max_w:
+            cur = trial
+        else:
+            lines.append(cur)
+            cur = w
+    if cur:
+        lines.append(cur)
+    return lines
 
 
-def loop_plate(bg, dur, size, fps, work, tag, start=0.0, threads=None):
-    """Make a motion plate from a still image (slow push-in), or a looping video clip."""
+def line_box(draw, text, font):
+    b = draw.textbbox((0, 0), text, font=font)
+    return b[2] - b[0], b[3] - b[1], b
+
+
+def gradient(size, stops):
+    """Vertical gradient overlay, stops = [(pos 0..1, rgba)]."""
     w, h = size
-    plate = os.path.join(work, 'plate-%s.mp4' % tag)
-    frames = max(1, int(round(dur * fps)))
-    if is_image(bg):
-        vf = (
-            'scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1,'
-            "zoompan=z='min(1.02+%.7f*on,1.09)':x='iw/2-(iw/zoom/2)+7*sin(on/95)':"
-            "y='ih/2-(ih/zoom/2)-5*sin(on/140)':d=1:s=%dx%d:fps=%d"
-        ) % (w, h, w, h, 0.07 / frames, w, h, fps)
-        if LUT:
-            vf += ',lut3d=file=%s' % LUT
-        vf += ',format=yuv420p'
-        cmd = ['ffmpeg', '-v', 'error', '-y', '-loop', '1', '-framerate', str(fps), '-t', '%.3f' % dur,
-               '-i', bg, '-vf', vf, '-frames:v', str(frames), '-r', str(fps),
-               '-c:v', 'libx264', '-preset', PRESET, '-crf', '18', '-pix_fmt', 'yuv420p', plate]
-        run(cmd)
-        return plate
-    clip_dur = probe_duration(bg)
-    if clip_dur <= 0:
-        sys.exit('compose: cannot read background duration: %s' % bg)
-    if clip_dur + 0.05 >= dur:
-        vf = ('scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1,fps=%d,'
-              'eq=contrast=1.03:saturation=1.02,format=yuv420p') % (w, h, w, h, fps)
-        offset = start % clip_dur
-        cmd = ['ffmpeg', '-v', 'error', '-y', '-ss', '%.3f' % offset, '-t', '%.3f' % dur, '-i', bg, '-vf', vf,
-               '-frames:v', str(frames), '-r', str(fps), '-c:v', 'libx264', '-preset', PLATE_PRESET,
-               '-crf', str(PLATE_CRF), '-pix_fmt', 'yuv420p']
-        if threads:
-            cmd += ['-threads', str(threads)]
-        cmd.append(plate)
-        run(cmd)
-        return plate
-    # shorter clip: ping-pong loop (forward then reversed) so the seam is invisible
-    vf = ('scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1,fps=%d,'
-          'eq=contrast=1.03:saturation=1.02') % (w, h, w, h, fps)
-    if LUT:
-        vf += ',lut3d=file=%s' % LUT
-    vf += ',format=yuv420p'
-    # The forward and reversed copies of the clip are the same for every chunk:
-    # build them once per run and reuse them, instead of re-encoding the whole
-    # clip for each chunk (that was most of the render time).
-    import hashlib
-    cache = os.path.join(work, '.plate-cache')
-    os.makedirs(cache, exist_ok=True)
-    key = hashlib.md5(('%s|%dx%d|%d' % (os.path.abspath(bg), w, h, fps)).encode()).hexdigest()[:12]
-    fwd = os.path.join(cache, 'fwd-%s.mp4' % key)
-    rev = os.path.join(cache, 'rev-%s.mp4' % key)
-    if not (os.path.exists(fwd) and os.path.exists(rev)):
-        run(['ffmpeg', '-v', 'error', '-y', '-i', bg, '-vf', vf, '-r', str(fps),
-             '-c:v', 'libx264', '-preset', PRESET, '-crf', '18', '-pix_fmt', 'yuv420p', fwd])
-        run(['ffmpeg', '-v', 'error', '-y', '-i', fwd, '-vf', 'reverse', '-r', str(fps),
-             '-c:v', 'libx264', '-preset', PRESET, '-crf', '18', '-pix_fmt', 'yuv420p', rev])
-    else:
-        print('compose: reusing cached clip copies (%s)' % key)
-    lst = os.path.join(work, 'loop-%s.txt' % tag)
-    with open(lst, 'w') as f:
-        while True:
-            for p in (fwd, rev):
-                f.write("file '%s'\n" % os.path.abspath(p))
-            # cheap check: two passes of fwd+rev already exceed most short clips
-            if 2 * (probe_duration(fwd) + probe_duration(rev)) * 2 >= dur + 2:
+    img = Image.new('RGBA', (1, h))
+    px = img.load()
+    for y in range(h):
+        t = y / max(1, h - 1)
+        for i in range(len(stops) - 1):
+            p0, c0 = stops[i]
+            p1, c1 = stops[i + 1]
+            if p0 <= t <= p1:
+                f = 0 if p1 == p0 else (t - p0) / (p1 - p0)
+                px[0, y] = tuple(round(c0[j] + (c1[j] - c0[j]) * f) for j in range(4))
                 break
-    cmd = ['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-t', '%.3f' % dur,
-           '-r', str(fps), '-c:v', 'libx264', '-preset', PLATE_PRESET, '-crf', str(PLATE_CRF),
-           '-pix_fmt', 'yuv420p']
-    if threads:
-        cmd += ['-threads', str(threads)]
-    cmd.append(plate)
-    run(cmd)
-    return plate
+        else:
+            px[0, y] = stops[-1][1]
+    return img.resize((w, h), Image.BILINEAR)
 
 
 
-def bg_plate(bg, size, fps, work, tag, threads=None):
-    """Encode a background clip once, whole, and reuse it for every chunk.
+def word_line_image(words, font, fill, gap, colour=False, kinds=None, body_font=None):
+    """One mushaf line drawn word by word, right to left, with a real gap.
 
-    Each chunk then takes its slice from this one file with an input seek, so the
-    background is encoded once per clip instead of once per chunk.
+    The QPC-V4 word glyphs carry an advance that is equal to (often a little
+    narrower than) their ink, so joining them into one string butts every word
+    against the next — measured overlap up to 83px on surah 78. The printed page
+    places each word at its own x; here each word gets its own position plus an
+    explicit gap, in the printed order.
     """
-    w, h = size
-    plate = os.path.join(work, 'bgplate-%s.mp4' % tag)
-    dur = probe_duration(plate) if os.path.exists(plate) else 0
-    clip = probe_duration(bg)
-    if dur and clip and abs(dur - clip) < 1.5:
-        return plate, dur
-    vf = ('scale=%d:%d:force_original_aspect_ratio=increase,crop=%d:%d,setsar=1,fps=%d,'
-          'eq=contrast=1.03:saturation=1.02') % (w, h, w, h, fps)
-    if LUT:
-        vf += ',lut3d=file=%s' % LUT
-    vf += ',format=yuv420p'
-    cmd = ['ffmpeg', '-v', 'error', '-y', '-i', bg, '-vf', vf, '-r', str(fps),
-           '-c:v', 'libx264', '-preset', PLATE_PRESET, '-crf', str(PLATE_CRF),
-           '-pix_fmt', 'yuv420p']
-    if threads:
-        cmd += ['-threads', str(threads)]
-    cmd.append(plate)
-    run(cmd)
-    return plate, probe_duration(plate)
+    probe = ImageDraw.Draw(Image.new('RGBA', (8, 8)))
+    items = []
+    for w in words:
+        bb = probe.textbbox((0, 0), w, font=font)
+        items.append((w, font.getlength(w), bb))
+    if not items:
+        return None, 0
+    top = min(bb[1] for _, _, bb in items)
+    bot = max(bb[3] for _, _, bb in items)
+    left = min(bb[0] for _, _, bb in items)
+    total = sum(a for _, a, _ in items) + gap * (len(items) - 1)
+    img = Image.new('RGBA', (int(total + abs(left) + 40), int(bot - top + 40)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    x = 20.0 - left
+    for i in reversed(range(len(items))):
+        w, adv, _bb = items[i]
+        # the ayah-end medallion keeps the flat ink colour: its own palette fill
+        # is dark, which would swallow the number inside it on a dark frame.
+        use_colour = colour and (kinds is None or kinds[i] == 'word')
+        if use_colour:
+            # a COLR font carries its own colours (tajweed marks); a fill would
+            # flatten every layer to one colour, so composite the glyph's own
+            # RGBA mask instead of drawing it.
+            #
+            # The KFGQPC colour fonts put the letter body in a COLR layer of its
+            # own, and FreeType drops some of those layers: surah 68:1 loses the
+            # whole body of «ن» and keeps only its mark. So the plain (non-COLR)
+            # page font draws the same word underneath first: where the colour
+            # mask has ink it covers the outline, and where a layer went missing
+            # the letter is still there.
+            m, off = font.getmask2(w, mode='RGBA')
+            keep = True
+            if body_font is not None:
+                pm, _poff = body_font.getmask2(w, mode='L')
+                # the colour font can lose a layer that carries the letter body
+                # (68:1 keeps the mark and drops the whole body of «ن»). When the
+                # colour mask comes back shorter than the flat one a layer is
+                # missing, so draw the flat word: the printed shape, not a word
+                # with a hole in it.
+                if pm is not None and m.size[1] < 0.9 * pm.size[1]:
+                    keep = False
+                    d.text((x, 20 - top), w, font=body_font, fill=fill)
+            if keep:
+                layer = Image.Image()._new(m).convert('RGBA')
+                img.alpha_composite(layer, (int(x + off[0]), int(20 - top + off[1])))
+        else:
+            d.text((x, 20 - top), w, font=font, fill=fill)
+        x += adv + gap
+    return img, int(bot - top)
 
 
-def audio_onsets(path, windows, thr=0.02, hop=0.02, rel=0.15):
-    """First moment the recitation is actually audible inside each ayah window.
-
-    The DTW cut lands where the previous ayah stopped, which is often a little
-    before the reciter starts the next one, so a card that switches on the cut
-    is on screen before the voice. Measure the voice instead.
-    """
-    import array
-    import numpy as np
-    p = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', '16000',
-                        '-f', 's16le', '-'], capture_output=True)
-    if p.returncode != 0 or not p.stdout:
-        return None
-    raw = np.frombuffer(p.stdout, dtype=np.int16).astype(np.float32) / 32768.0
-    n = int(16000 * hop)
-    frames = len(raw) // n
-    if frames == 0:
-        return None
-    rms = np.sqrt((raw[:frames * n].reshape(frames, n) ** 2).mean(axis=1))
-    t = np.arange(frames) * hop
-    onsets = []
-    for s, e in windows:
-        m = (t >= s) & (t < e)
-        seg = rms[m]
-        if len(seg) == 0 or seg.max() <= thr:
-            onsets.append(None)
-            continue
-        # a fixed threshold mistakes the quiet tail of the previous ayah (or a
-        # low breath) for the start of this one, so scale it to the window's own
-        # loudness: a fifth of the peak clears the tail and still catches a soft
-        # opening.
-        limit = max(thr, rel * float(seg.max()))
-        idx = int(np.argmax(seg > limit))
-        onsets.append(round(s + idx * hop, 3))
-    return onsets
+def draw_word_line(base, shadow, words, font, cx, top, fill, gap, blur, offset, colour=False,
+                   kinds=None, body_font=None, outline=None, outline_width=5):
+    """Draw a word-by-word mushaf line centred on cx, with the usual drop shadow."""
+    img, h = word_line_image(words, font, fill, gap, colour=colour, kinds=kinds,
+                             body_font=body_font)
+    if img is None:
+        return 0
+    x = int(round(cx - img.width / 2.0))
+    y = int(round(top))
+    black = Image.new('RGBA', img.size, (0, 0, 0, 0))
+    black.putalpha(img.split()[-1])
+    layer = Image.new('RGBA', base.size, (0, 0, 0, 0))
+    layer.alpha_composite(black, (max(0, x), max(0, y + offset)))
+    shadow.alpha_composite(layer.filter(ImageFilter.GaussianBlur(blur)))
+    tight = Image.new('RGBA', base.size, (0, 0, 0, 0))
+    tight.alpha_composite(black, (max(0, x), max(0, y)))
+    base.alpha_composite(tight.filter(ImageFilter.GaussianBlur(3)))
+    if outline:
+        w = outline_width if outline_width % 2 else outline_width + 1
+        a = img.split()[-1]
+        if w >= 3:
+            a = a.filter(ImageFilter.MaxFilter(min(9, w)))
+        col = Image.new('RGBA', img.size, outline)
+        col.putalpha(a)
+        ol = Image.new('RGBA', base.size, (0, 0, 0, 0))
+        ol.alpha_composite(col, (max(0, x), max(0, y)))
+        base.alpha_composite(ol)
+    base.alpha_composite(img, (max(0, x), max(0, y)))
+    return h
 
 
-def build_chunk(args, size, chunk, entries, fps, work, idx, bg, threads=None, plate=None, t0=None):
-    """entries: [(card path, start, end), ...] in playing order."""
-    w, h = size
-    # the video always runs on the audio's own clock: a card that waits for its
-    # voice must not shift the whole timeline, or every later card slides with it
-    start = entries[0][1] if t0 is None else t0
-    end = entries[-1][2]
-    dur = end - start
-    plate_seek = None
-    if plate is not None and not is_image(bg):
-        plate_seek = start % max(0.1, probe_duration(plate))
-    if plate is None:
-        plate = loop_plate(bg, dur, size, fps, work, '%02d' % idx, start, threads)
+def draw_element(base, shadow, text, font, cx, top, fill, blur, offset, stroke=0, stroke_col=None):
+    """Draw one line of text with a soft drop shadow; returns the ink height."""
+    tmp = Image.new('RGBA', base.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(tmp)
+    w, h, b = line_box(d, text, font)
+    x = cx - w / 2 - b[0]
+    y = top - b[1]
+    d.text((x, y), text, font=font, fill=(0, 0, 0, 255))
+    shadow.alpha_composite(tmp.filter(ImageFilter.GaussianBlur(blur)), (0, offset))
+    base.alpha_composite(tmp.filter(ImageFilter.GaussianBlur(2)))
+    d2 = ImageDraw.Draw(base)
+    d2.text((x, y), text, font=font, fill=fill, stroke_width=stroke, stroke_fill=stroke_col)
+    return h
 
-    from PIL import Image as _Image
-    logo_px = _Image.open(args.logo).size
 
-    head = ['ffmpeg', '-v', 'error', '-y']
-    if plate_seek is not None:
-        head += ['-ss', '%.3f' % plate_seek, '-stream_loop', '-1']
-    cmd = head + ['-i', plate,
-           '-loop', '1', '-framerate', str(fps), '-i', os.path.join(args.cards, 'scrim.png'),
-           '-loop', '1', '-framerate', str(fps), '-i', args.logo]
-    sweep_dir = os.path.join(work, 'logo-sweep')
-    has_sweep = os.path.isdir(sweep_dir) and any(f.endswith('.png') for f in os.listdir(sweep_dir))
-    if has_sweep:
-        cmd += ['-stream_loop', '-1', '-framerate', str(fps), '-i', os.path.join(sweep_dir, '%03d.png')]
-    for path, _s, _e in entries:
-        cmd += ['-loop', '1', '-framerate', str(fps), '-i', path]
+def shared_font(woff2, cache_dir):
+    """Convert QUL's surah-name woff2 to a TTF once, then reuse it."""
+    if not os.path.exists(woff2):
+        sys.exit('cards: shared font missing (%s)' % woff2)
+    ttf = os.path.join(cache_dir, 'surah_names.ttf')
+    if os.path.exists(ttf) and os.path.getmtime(ttf) >= os.path.getmtime(woff2):
+        return ttf
+    from fontTools.ttLib import TTFont
 
-    fc = ['[0:v]setsar=1[base]', '[base][1:v]overlay=0:0[bg]']
-    last = 'bg'
-    lh, lmr, lmt = LOGO[args.size]
-    for n, (_p, s, e) in enumerate(entries):
-        d = e - s
-        off = s - start
-        fade = min(FADE, d / 3.0)
-        src = n + 3
-        fc.append(
-            '[%d:v]format=rgba,fade=t=in:st=0:d=%.2f:alpha=1,fade=t=out:st=%.2f:d=%.2f:alpha=1,'
-            'setpts=PTS-STARTPTS+%.3f/TB[c%d]' % (src, fade, max(0.0, d - fade), fade, off, n))
-        fc.append('[%s][c%d]overlay=0:0:eof_action=pass[v%d]' % (last, n, n))
-        last = 'v%d' % n
-    # أثر badge: native size, no distortion; a specular sweep crosses the badge
-    # itself every few seconds (masked by the badge's own alpha).
-    if has_sweep:
-        fc.append('[2:v]scale=-1:%d,format=rgba[logoA]' % lh)
-        fc.append('[%d:v]format=rgba[sweepA]' % (3 + len(entries)))
-        fc.append('[logoA][sweepA]overlay=0:0:format=auto[logo]')
+    f = TTFont(woff2)
+    f.flavor = None
+    f.save(ttf)
+    return ttf
+
+
+def draw_panel(canvas, box, alpha, blur):
+    """A soft-edged dark panel behind the text: no hard edge, no full-frame dim."""
+    x0, y0, x1, y1 = [int(v) for v in box]
+    layer = Image.new('RGBA', canvas.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    d.rounded_rectangle([x0, y0, x1, y1], radius=int(min(x1 - x0, y1 - y0) * 0.18),
+                        fill=(6, 10, 22, alpha))
+    layer = layer.filter(ImageFilter.GaussianBlur(blur))
+    canvas.alpha_composite(layer)
+
+
+def render_basmala_card(basmala, args, size_key, out_path):
+    """The basmala on its own: printed glyph, no translation, reciter line below."""
+    w, h = SIZES[size_key]
+    cfg = DESIGN[size_key]
+    base = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    shadow = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    probe = ImageDraw.Draw(base)
+
+    cache_dir = os.path.join(args.work or args.out, 'fonts')
+    if basmala.get('page'):
+        # the mushaf prints the basmala on page 1 line 2: same page font, same
+        # spacing and same measure as every ayah line.
+        ttf = page_font(args.font_dir, int(basmala['page']), cache_dir)
     else:
-        fc.append("[2:v]scale=-1:%d,format=rgba,eq=brightness='0.045*sin(2*PI*t/5)'[logo]" % lh)
-    # the badge asset may carry the channel name beside the badge (the surah
-    # videos show «أثر» next to the logo); its right edge stays where the bare
-    # badge's right edge was, so the name grows leftward into empty background.
-    badge_w = int(lh * float(logo_px[0]) / float(logo_px[1]))
-    fc.append('[%s][logo]overlay=%d:%d,format=yuv420p[vout]' % (last, w - lmr - badge_w, lmt))
+        ttf = shared_font(args.surah_names_font, cache_dir)
+    mushaf_base = args.mushaf_size or cfg['mushaf_size']
+    size = mushaf_base
+    f = ImageFont.truetype(ttf, mushaf_base)
+    wd = probe.textlength(basmala['text'], font=f)
+    if wd > cfg['mushaf_max_w']:
+        size = int(mushaf_base * cfg['mushaf_max_w'] / wd)
+    f = ImageFont.truetype(ttf, size)
+    wd, ht, _ = line_box(probe, basmala['text'], f)
 
-    out = os.path.join(work, 'chunk-%02d.mp4' % idx)
-    frames = int(round(dur * fps))
-    cmd += ['-filter_complex', ';'.join(fc), '-map', '[vout]', '-frames:v', str(frames), '-r', str(fps),
-            '-c:v', 'libx264', '-preset', PRESET, '-crf', str(args.crf),
-            '-profile:v', 'high', '-level', '4.1', '-pix_fmt', 'yuv420p']
-    if threads:
-        cmd += ['-threads', str(threads)]
-    cmd.append(out)
-    run(cmd)
-    return out
+    rec_font = None
+    rec_h = 0
+    if args.reciter_label:
+        rec_font = ImageFont.truetype(
+            os.path.join(args.assets, 'fonts', 'Amiri-Regular.ttf'), cfg['rec_size'])
+        _, rec_h, _ = line_box(probe, args.reciter_label, rec_font)
+
+    total = ht
+    if rec_font:
+        total += cfg['gap_after_tr'] + rec_h
+    y = (h - total) / 2 + cfg['offset_y']
+    cx = w / 2
+
+    if args.panel == 'on':
+        pad = args.panel_pad or int(cfg['tr_size'] * 1.6)
+        draw_panel(base, (cx - wd / 2 - pad, y - pad, cx + wd / 2 + pad, y + total + pad),
+                   args.panel_alpha, args.panel_blur)
+
+    draw_element(base, shadow, basmala['text'], f, cx, y, MUSHAF_COLOR, blur=16, offset=6)
+    y += ht
+    if rec_font:
+        y += cfg['gap_after_tr']
+        draw_element(base, shadow, args.reciter_label, rec_font, cx, y, RECITER_COLOR, blur=8, offset=3)
+
+    base.alpha_composite(shadow)
+    base.save(out_path)
+
+
+def ink_bands(img, gap=12, min_h=6):
+    """Vertical bands of bright ink in a card (same rule verify.py uses)."""
+    import numpy as np
+
+    arr = np.array(img.convert('RGBA'))
+    ink = (arr[:, :, 3] > 150) & (arr[:, :, :3].max(axis=2) > 140)
+    rows = ink.sum(1)
+    segs, inside = [], False
+    for y, v in enumerate(rows):
+        if v > 0 and not inside:
+            start, inside = y, True
+        elif v == 0 and inside:
+            segs.append((start, y - 1)); inside = False
+    if inside:
+        segs.append((start, len(rows) - 1))
+    merged = []
+    for a, b in segs:
+        if merged and a - merged[-1][1] <= gap:
+            merged[-1] = (merged[-1][0], b)
+        else:
+            merged.append((a, b))
+    return [m for m in merged if m[1] - m[0] > min_h]
+
+
+def align_basmala_to_ayah(basmala_path, ayah_path):
+    """Put the basmala on the line the ayah cards set their mushaf line on, so the
+    picture does not jump when ayah 1 comes in."""
+    b = Image.open(basmala_path)
+    a = Image.open(ayah_path)
+    ba, bb = ink_bands(a), ink_bands(b)
+    if not ba or not bb:
+        return 0
+    target = (ba[0][0] + ba[0][1]) / 2.0
+    cur = (bb[0][0] + bb[0][1]) / 2.0
+    dy = int(round(target - cur))
+    if dy:
+        canvas = Image.new('RGBA', b.size, (0, 0, 0, 0))
+        canvas.paste(b, (0, dy), b)
+        canvas.save(basmala_path)
+    return dy
+
+
+def render_card(entry, lines_by_id, args, size_key, fonts, out_path):
+    w, h = SIZES[size_key]
+    cfg = DESIGN[size_key]
+    base = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    shadow = Image.new('RGBA', (w, h), (0, 0, 0, 0))
+    probe = ImageDraw.Draw(base)
+
+    mushaf_base = args.mushaf_size or cfg['mushaf_size']
+    gap_ratio = args.word_gap
+
+    # --- printed mushaf line(s): one fragment per printed line the ayah touches
+    frags = []
+    for frag in entry['fragments']:
+        key = '%d:%d' % (frag['page'], frag['line'])
+        line = lines_by_id[key]
+        wds = [wd for wd in line['words'] if wd['ayah'] == entry['ayah']]
+        if wds:
+            frags.append((frag['page'], [wd['text'] for wd in wds],
+                          [wd.get('kind', 'word') for wd in wds]))
+
+    def build(scale, show_tr=True):
+        size = int(round(mushaf_base * scale))
+        for page, words, _kinds in frags:
+            f = ImageFont.truetype(fonts[page], size)
+            gap = size * gap_ratio
+            wd = sum(f.getlength(t) for t in words) + gap * max(0, len(words) - 1)
+            if wd > cfg['mushaf_max_w']:
+                size = min(size, int(size * cfg['mushaf_max_w'] / wd))
+        blocks = []
+        for page, words, kinds in frags:
+            f = ImageFont.truetype(fonts[page], size)
+            gap = size * gap_ratio
+            wd = sum(f.getlength(t) for t in words) + gap * max(0, len(words) - 1)
+            bf = None
+            if args.tajweed:
+                _cdir = os.path.join(args.work or args.out, 'fonts')
+                bf = ImageFont.truetype(
+                    page_font(args.plain_font_dir, page, _cdir, '-plain'), size)
+            _img, ht = word_line_image(words, f, MUSHAF_COLOR, gap, body_font=bf)
+            blocks.append((words, f, wd, ht, gap, kinds, bf))
+        tr_size = max(12, int(round(cfg['tr_size'] * scale)))
+        tr_font = ImageFont.truetype(os.path.join(args.assets, 'fonts', 'DejaVuSerif.ttf'), tr_size)
+        tr_lines = wrap(probe, entry['translation'], tr_font, cfg['tr_max_w']) if show_tr else []
+        tr_line_h = int(tr_size * cfg['tr_lh'])
+        rec_font, rec_h = None, 0
+        if args.reciter_label:
+            rec_font = ImageFont.truetype(
+                os.path.join(args.assets, 'fonts', 'Amiri-Regular.ttf'),
+                max(12, int(round(cfg['rec_size'] * scale))))
+            _, rec_h, _ = line_box(probe, args.reciter_label, rec_font)
+        mg = int(cfg['mushaf_gap'] * scale)
+        ga = int(cfg['gap_after'] * scale)
+        gat = int(cfg['gap_after_tr'] * scale)
+        t = sum(x[3] for x in blocks) + mg * max(0, len(blocks) - 1)
+        if tr_lines:
+            t += ga + tr_line_h * len(tr_lines)
+        if rec_font:
+            t += gat + rec_h
+        return blocks, tr_font, tr_lines, tr_line_h, rec_font, rec_h, t, mg, ga, gat
+
+    (mushaf_blocks, tr_font, tr_lines, tr_line_h, rec_font, rec_h, total,
+     mg, ga, gat) = build(1.0)
+    # A very long ayah (seven printed lines plus a paragraph of translation) is
+    # taller than the frame, and its translation used to be clipped at the
+    # bottom. Give up the translation on that one card first — the printed
+    # mushaf line is the Quran and has to stay whole — then shrink the mushaf
+    # line only if it still does not fit.
+    limit = h - int(h * 0.06)
+    scale = 1.0
+    if total > limit and args.fit == 'keep':
+        while total > limit and scale > 0.38:
+            scale = max(0.38, min(scale * 0.94, limit / float(total)))
+            (mushaf_blocks, tr_font, tr_lines, tr_line_h, rec_font, rec_h, total,
+             mg, ga, gat) = build(scale, True)
+        if total <= limit:
+            print('cards: ayah %s — mushaf line scaled to %.2f to keep the translation'
+                  % (entry['ayah'], scale))
+    if total > limit:
+        (mushaf_blocks, tr_font, tr_lines, tr_line_h, rec_font, rec_h, total,
+         mg, ga, gat) = build(scale, False)
+        print('cards: ayah %s — too tall for the frame, translation left off this card'
+              % entry['ayah'])
+    guard = 0
+    while total > limit and scale > 0.40 and guard < 10:
+        scale = max(0.40, min(scale * 0.93, limit / float(total)))
+        (mushaf_blocks, tr_font, tr_lines, tr_line_h, rec_font, rec_h, total,
+         mg, ga, gat) = build(scale, bool(tr_lines))
+        guard += 1
+    if guard:
+        print('cards: ayah %s — mushaf line scaled to %.2f so it fits the frame'
+              % (entry['ayah'], scale))
+
+    y = (h - total) / 2 + cfg['offset_y']
+    cx = w / 2
+
+    if args.panel == 'on':
+        pad = args.panel_pad or int(cfg['tr_size'] * 1.6)
+        widest = max([b[2] for b in mushaf_blocks] + [cfg['tr_max_w'] * 0.75])
+        draw_panel(base, (cx - widest / 2 - pad, y - pad, cx + widest / 2 + pad,
+                          y + total + pad), args.panel_alpha, args.panel_blur)
+
+    for words, f, wd, ht, gap, kinds, bf in mushaf_blocks:
+        draw_word_line(base, shadow, words, f, cx, y, MUSHAF_COLOR, gap, blur=16, offset=6,
+                       colour=args.tajweed, kinds=kinds, body_font=bf,
+                       outline=OUTLINES.get(args.outline), outline_width=args.outline_width)
+        y += ht + mg
+    if tr_lines:
+        y += ga - mg
+
+    for tl in tr_lines:
+        draw_element(base, shadow, tl, tr_font, cx, y, TRANSLATION_COLOR, blur=9, offset=3,
+                     stroke=2, stroke_col=(0, 0, 0, 170))
+        y += tr_line_h
+
+    if rec_font:
+        y += gat
+        draw_element(base, shadow, args.reciter_label, rec_font, cx, y, RECITER_COLOR, blur=8, offset=3)
+
+    base.alpha_composite(shadow)
+    base.save(out_path)
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument('--data', required=True)
-    ap.add_argument('--timeline', required=True)
-    ap.add_argument('--cards', required=True)
-    ap.add_argument('--size', default='16x9', choices=sorted(SIZES))
-    ap.add_argument('--bg', required=True)
-    ap.add_argument('--logo', default='assets/logo-badge.png')
-    ap.add_argument('--audio', required=True)
-    ap.add_argument('--out', required=True)
-    ap.add_argument('--work', default='work')
-    ap.add_argument('--fps', type=int, default=30)
-    ap.add_argument('--crf', type=int, default=19)
-    ap.add_argument('--chunk', type=int, default=4)
-    ap.add_argument('--preset', default='veryfast',
-                    help='x264 preset for the plate and chunk encodes (veryfast default)')
-    ap.add_argument('--keep-chunks', action='store_true')
-    ap.add_argument('--lut', default='assets/luts/athar-soft.cube',
-                    help='colour grade applied to the background only (.cube); '
-                         'empty string turns the grade off')
-    ap.add_argument('--no-lut', dest='lut', action='store_const', const='',
-                    help='same as --lut ""')
-    ap.add_argument('--cards-range', default='',
-                    help='render only cards A:B (0-based, B exclusive) — a segment of '
-                         'a long surah, written video-only so the segments can be '
-                         'joined with a stream copy and one audio mux')
-    ap.add_argument('--video-only', action='store_true',
-                    help='write the video without muxing the recitation (segments)')
-    ap.add_argument('--dry-run', action='store_true',
-                    help='work out the card timings and write them, but encode nothing')
-    ap.add_argument('--jobs', type=int, default=0,
-                    help='chunks encoded at the same time (default: one per CPU core, max 4). '
-                         'The final quality is unchanged: the same encoder settings, only the '
-                         'scheduling changes.')
-    ap.add_argument('--onset-sync', dest='onset_sync', action='store_true', default=True,
-                    help='change each card when the recitation actually starts (default)')
-    ap.add_argument('--no-onset-sync', dest='onset_sync', action='store_false')
-    ap.add_argument('--onset-lead', type=float, default=0.10,
-                    help='seconds the card may appear before the voice')
-    args = ap.parse_args()
-    global LUT
-    LUT = args.lut or ''
-    if LUT:
-        if not os.path.exists(LUT) and '://' not in LUT:
-            sys.exit('compose: colour grade not found: %s' % LUT)
-        print('compose: colour grade %s' % LUT)
-    else:
-        print('compose: colour grade off')
-
+    args = parse_args()
     data = json.load(open(args.data, encoding='utf-8'))
-    tl = json.load(open(args.timeline, encoding='utf-8'))
-    bounds = tl['bounds']
-    count = data['ayahCount']
-    if len(bounds) != count + 1:
-        sys.exit('compose: timeline has %d bounds for %d ayahs' % (len(bounds), count))
-    windows = [(bounds[i], bounds[i + 1]) for i in range(count)]
-    size = SIZES[args.size]
+    os.makedirs(args.out, exist_ok=True)
+    cache_dir = os.path.join(args.work or args.out, 'fonts')
+    os.makedirs(cache_dir, exist_ok=True)
 
-    # playing order: the basmala (when the timeline gives it a window), then the ayahs
-    entries = []
-    basmala = tl.get('basmala')
+    lines_by_id = {'%d:%d' % (l['page'], l['line']): l for l in data['lines']}
+    pages = sorted({l['page'] for l in data['lines']})
+    tag = '-tajweed-p%d' % args.tajweed_palette if args.tajweed else ''
+    pal = args.tajweed_palette if args.tajweed else None
+    fonts = {p: page_font(args.font_dir, p, cache_dir, tag, pal) for p in pages}
+
+    basmala = data.get('basmala')
     if basmala:
-        path = os.path.join(args.cards, 'card-basmala.png')
-        if not os.path.exists(path):
-            sys.exit('compose: timeline has a basmala window but %s is missing' % path)
-        if not (basmala[0] < windows[0][1] - 0.2 and basmala[1] <= windows[0][1] + 1e-6):
-            sys.exit('compose: the basmala window %s does not fit in ayah 1 window %s'
-                     % (basmala, windows[0]))
-        entries.append((path, basmala[0], basmala[1]))
-        if basmala[0] < windows[0][0] - 1e-6:
-            # this timeline keeps ayah 1's window starting at 0 and puts the
-            # basmala inside it; ayah 1's card must start where the basmala ends,
-            # or both cards are on screen for the whole basmala window.
-            if basmala[1] >= windows[0][1] - 0.2:
-                sys.exit('compose: the basmala window leaves no room for ayah 1 (%.2fs)'
-                         % (windows[0][1] - basmala[1]))
-            windows[0] = (basmala[1], windows[0][1])
-    for i in range(count):
-        entries.append((os.path.join(args.cards, 'card-%03d.png' % i), bounds[i], bounds[i + 1]))
+        render_basmala_card(basmala, args, args.size,
+                            os.path.join(args.out, 'card-basmala.png'))
 
-    # the card changes when the reciter starts the ayah, not at the raw cut
-    if args.onset_sync and len(entries) > 1:
-        onsets = audio_onsets(args.audio, windows)
-        if onsets:
-            moved = 0
-            for k in range(len(entries) - 1, 0, -1):
-                path, s0, e0 = entries[k]
-                on = onsets[k - 1] if k - 1 < len(onsets) else None
-                if on is None:
-                    continue
-                start = min(max(on - args.onset_lead, s0 + 0.05), e0 - 0.4)
-                if start <= s0 + 0.05:
-                    continue
-                entries[k] = (path, round(start, 3), e0)
-                pp, ps, _pe = entries[k - 1]
-                entries[k - 1] = (pp, ps, round(start, 3))
-                moved += 1
-            # the opening card (the basmala) has its own voice too: if it opens
-            # before the reciter starts, it waits for the voice like every other
-            # card instead of sitting on screen through the leading silence.
-            p0, s0, e0 = entries[0]
-            own = audio_onsets(args.audio, [(s0, e0)])
-            if own and own[0] is not None and s0 < own[0] - args.onset_lead - 0.05:
-                entries[0] = (p0, round(max(s0, own[0] - args.onset_lead), 3), e0)
-                moved += 1
-                print('compose: opening card waits for its own voice (%.2fs -> %.2fs)'
-                      % (s0, entries[0][1]))
-            print('compose: %d card changes moved onto the voice (lead %.2fs)'
-                  % (moved, args.onset_lead))
+    for i, entry in enumerate(data['ayahs']):
+        render_card(entry, lines_by_id, args, args.size, fonts,
+                    os.path.join(args.out, 'card-%03d.png' % i))
 
-    # --- timing report: every card, its own audio onset and the offset between
-    # them. The onset is measured inside the ayah's own timeline window (or the
-    # basmala's), so it does not depend on where the card was placed.
-    own = []
-    if basmala:
-        own.append(audio_onsets(args.audio, [(basmala[0], basmala[1])])[0])
-    for (s, e) in windows:
-        own.append(audio_onsets(args.audio, [(s, e)])[0])
-    rows = []
-    for i, (path, s, e) in enumerate(entries):
-        label = 'basmala' if (basmala and i == 0) else 'ayah %d' % (i + 1 - (1 if basmala else 0))
-        on = own[i] if i < len(own) else None
-        rows.append({
-            'order': i + 1,
-            'card': label,
-            'card_start': round(s, 3),
-            'card_end': round(e, 3),
-            'card_duration': round(e - s, 3),
-            'audio_onset': on,
-            'offset': None if on is None else round(s - on, 3),
-        })
-    os.makedirs(args.work, exist_ok=True)
-    timings_path = os.path.join(args.work, 'card-timings.json')
-    json.dump({'surah': data.get('surah'), 'fps': args.fps, 'size': args.size,
-               'lead': args.onset_lead, 'cards': rows},
-              open(timings_path, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    late = [r for r in rows if r['offset'] is not None and r['offset'] > 0.25]
-    early = [r for r in rows if r['offset'] is not None and r['offset'] < -0.25]
-    print('compose: %d cards, %d with the card more than 0.25s after the voice, '
-          '%d more than 0.25s before -> %s' % (len(rows), len(late), len(early), timings_path))
-    if args.dry_run:
-        for r in rows[:12]:
-            print('  %-8s start %7.2f  onset %s  offset %s  dur %.2f'
-                  % (r['card'], r['card_start'], r['audio_onset'], r['offset'], r['card_duration']))
-        return
+    if basmala and len(data['ayahs']):
+        dy = align_basmala_to_ayah(os.path.join(args.out, 'card-basmala.png'),
+                                   os.path.join(args.out, 'card-000.png'))
+        print('cards: basmala moved %+d px onto the ayah line' % dy)
 
-    _first_card = 0
-    if args.cards_range:
-        a, _, z = args.cards_range.partition(':')
-        a, z = int(a or 0), int(z or len(entries))
-        entries = entries[a:z]
-        _first_card = a
-        if not entries:
-            sys.exit('compose: --cards-range %s leaves no cards' % args.cards_range)
-        print('compose: segment cards %d:%d -> %s' % (a, z, args.out))
-
-    os.makedirs(args.work, exist_ok=True)
-    os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
-
-    bgs = [b for b in args.bg.split(',') if b.strip()]
-    for b in bgs:
-        if not os.path.exists(b) and '://' not in b:
-            sys.exit('compose: background not found: %s' % b)
-    parts = []
-    for i in range(0, len(entries), args.chunk):
-        parts.append((len(parts), entries[i:i + args.chunk]))
-
-    cores = os.cpu_count() or 1
-    jobs = args.jobs or min(cores, 4, len(parts))
-    jobs = max(1, min(jobs, len(parts)))
-    threads = max(1, cores // jobs)
-    print('compose: %d chunks over %d job(s), %d thread(s) each (%d cores)'
-          % (len(parts), jobs, threads, cores))
-
-    # One motion plate per background clip, long enough for the longest chunk,
-    # shared by every chunk that uses that clip. Building a plate per chunk meant
-    # encoding the same background eleven times for one surah.
-    import time as _t0
-    tp = _t0.time()
-    plates = [None] * len(bgs)
-
-    def make_plate(j):
-        if is_image(bgs[j]):
-            return j          # stills keep the per-chunk push-in plate
-        plates[j], _d = bg_plate(bgs[j], size, args.fps, args.work, 'bg%d' % j, threads)
-        return j
-
-    if len(bgs) > 1 and jobs > 1:
-        from concurrent.futures import ThreadPoolExecutor as _TP
-        with _TP(max_workers=min(jobs, len(bgs))) as pool:
-            list(pool.map(make_plate, range(len(bgs))))
+    # background scrim: a light overall wash when the panel carries the contrast
+    if args.panel == 'on':
+        # the panel carries the contrast, so the frame stays bright — but the
+        # top corner holds the logo, and a white sky there swallows it, so the
+        # first 10% keeps a short dark falloff (130 -> 60) and fades out.
+        stops = [(0.0, (3, 6, 16, 130)), (0.10, (3, 6, 16, 60)),
+                 (0.30, (3, 6, 16, 30)), (0.55, (3, 6, 16, 50)),
+                 (1.0, (3, 6, 16, 80))]
     else:
-        for j in range(len(bgs)):
-            make_plate(j)
-    print('compose: %d background clip(s) encoded once in %.0fs'
-          % (sum(1 for p in plates if p), _t0.time() - tp))
-    chunks = [None] * len(parts)
-    import time as _time
-    t0 = _time.time()
-
-    def work(item):
-        idx, part = item
-        path = build_chunk(args, size, args.chunk, part, args.fps, args.work,
-                           idx, bgs[idx % len(bgs)], threads, plates[idx % len(bgs)],
-                           0.0 if (idx == 0 and _first_card == 0) else None)
-        print('compose: chunk %02d done — %d cards, %.2f-%.2fs (%.0fs elapsed)'
-              % (idx, len(part), part[0][1], part[-1][2], _time.time() - t0))
-        return idx, path
-
-    if jobs == 1:
-        for item in parts:
-            idx, path = work(item)
-            chunks[idx] = path
-    else:
-        from concurrent.futures import ThreadPoolExecutor
-        with ThreadPoolExecutor(max_workers=jobs) as pool:
-            for idx, path in pool.map(work, parts):
-                chunks[idx] = path
-    print('compose: all %d chunks encoded in %.0fs' % (len(chunks), _time.time() - t0))
-
-    lst = os.path.join(args.work, 'chunks.txt')
-    with open(lst, 'w') as f:
-        for c in chunks:
-            f.write("file '%s'\n" % os.path.abspath(c))
-    video_only = os.path.join(args.work, 'video-only.mp4')
-    run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', video_only])
-    if args.video_only:
-        import shutil
-        shutil.move(video_only, args.out)
-    else:
-        run(['ffmpeg', '-v', 'error', '-y', '-i', video_only, '-i', args.audio,
-             '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
-             '-movflags', '+faststart', '-shortest', args.out])
-    if not args.keep_chunks:
-        for c in chunks:
-            os.remove(c)
-    print('compose: %s (%.1fs, %dx%d)' % (args.out, probe_duration(args.out), size[0], size[1]))
+        stops = [(0.0, (3, 6, 16, 150)), (0.30, (3, 6, 16, 80)),
+                 (0.55, (3, 6, 16, 122)), (1.0, (3, 6, 16, 190))]
+    gradient(SIZES[args.size], stops).save(os.path.join(args.out, 'scrim.png'))
+    print('cards: %d cards%s -> %s (%s)' % (len(data['ayahs']),
+                                            ' + basmala' if basmala else '', args.out, args.size))
 
 
 if __name__ == '__main__':
