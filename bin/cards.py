@@ -66,7 +66,7 @@ def parse_args():
     p.add_argument('--reciter-label', default='')
     p.add_argument('--panel', default='on', choices=['on', 'off'],
                    help='soft dark panel behind the text instead of a full-frame scrim')
-    p.add_argument('--panel-alpha', type=int, default=90,
+    p.add_argument('--panel-alpha', type=int, default=120,
                    help='panel opacity 0-255 (140 is about 55%%)')
     p.add_argument('--outline', default='dark', choices=['none', 'dark', 'cream'],
                    help='a thin fixed-colour outline on the letters: dark (near-black), '
