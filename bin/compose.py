@@ -376,11 +376,11 @@ def main():
     for i in range(count):
         sp = splits.get(str(i + 1))
         if not sp:
-            entries.append((os.path.join(args.cards, 'card-%03d.png' % i), windows[i], windows[i + 1]))
+            entries.append((os.path.join(args.cards, 'card-%03d.png' % i), windows[i][0], windows[i][1]))
             continue
         if pauses is None:
             pauses = window_pauses(args.audio)
-        s, e = windows[i], windows[i + 1]
+        s, e = windows[i][0], windows[i][1]
         target = s + sp['shares'][0] * (e - s)
         inside = [q for q in pauses if s + 0.4 < (q[0] + q[1]) / 2 < e - 0.4]
         cut = min(inside, key=lambda q: abs((q[0] + q[1]) / 2 - target)) if inside else None
