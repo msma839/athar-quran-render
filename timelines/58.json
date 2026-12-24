@@ -1,0 +1,34 @@
+{
+ "bounds": [
+  0.0,
+  29.92,
+  69.95,
+  104.75,
+  143.31,
+  176.93,
+  201.3,
+  254.51,
+  308.34,
+  338.63,
+  365.0,
+  404.75,
+  435.94,
+  466.96,
+  486.66,
+  501.51,
+  518.31,
+  539.6,
+  565.54,
+  593.14,
+  609.32,
+  623.48,
+  700.551825
+ ],
+ "total": 700.552,
+ "source": "consensus (2xDTW + pause DP), snapped to pauses",
+ "basmala": [
+  0.0,
+  6.095
+ ],
+ "method": "consensus: 3x DTW (Husary/Minshawy/Alafasy per-ayah refs) + pause DP, median, snapped to real pauses"
+}
