@@ -1,0 +1,1429 @@
+{
+ "schema": "athar-surah/1",
+ "surah": 63,
+ "name": {
+  "ar": "المنافقون",
+  "en": "Al-Munafiqun"
+ },
+ "ayah_count": 11,
+ "audio": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/36/Chapter_63%2C_Al-Munafiqun_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "duration": 293.486,
+  "source": "Wikimedia Commons",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+ },
+ "reciter": {
+  "slug": "aaqib-azeez",
+  "label": "عاقب عزيز",
+  "label_en": "Aaqib Azeez",
+  "license": "CC0-1.0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "source": "Wikimedia Commons"
+ },
+ "text": {
+  "mushaf": "KFGQPC QPC-V4 (1441H) — printed line glyphs, QUL",
+  "translation": {
+   "edition": "en.pickthall",
+   "name": "pickthall",
+   "source": "https://api.alquran.cloud/v1/surah/63/en.pickthall"
+  }
+ },
+ "basmala": {
+  "start": 0.0,
+  "end": 6.473,
+  "type": "pause",
+  "method": "first pause after the opening (silence 5.88-7.07 at -20dB)"
+ },
+ "ayahs": [
+  {
+   "number": 1,
+   "start": 6.473,
+   "end": 33.63,
+   "duration": 27.157,
+   "start_type": "pause",
+   "start_pause": 0.76,
+   "end_type": "pause",
+   "end_pause": 1.27,
+   "arabic": "إِذَا جَآءَكَ ٱلْمُنَٰفِقُونَ قَالُوا۟ نَشْهَدُ إِنَّكَ لَرَسُولُ ٱللَّهِ ۗ وَٱللَّهُ يَعْلَمُ إِنَّكَ لَرَسُولُهُۥ وَٱللَّهُ يَشْهَدُ إِنَّ ٱلْمُنَٰفِقِينَ لَكَٰذِبُونَ",
+   "translation": "When the hypocrites come unto thee (O Muhammad), they say: We bear witness that thou art indeed Allah's messenger. And Allah knoweth that thou art indeed His messenger, and Allah beareth witness that the hypocrites indeed are speaking falsely.",
+   "mushaf": [
+    {
+     "page": 554,
+     "line": 9
+    },
+    {
+     "page": 554,
+     "line": 10
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "start": 33.63,
+   "end": 56.95,
+   "duration": 23.32,
+   "start_type": "pause",
+   "start_pause": 1.27,
+   "end_type": "pause",
+   "end_pause": 1.51,
+   "arabic": "ٱتَّخَذُوٓا۟ أَيْمَٰنَهُمْ جُنَّةًۭ فَصَدُّوا۟ عَن سَبِيلِ ٱللَّهِ ۚ إِنَّهُمْ سَآءَ مَا كَانُوا۟ يَعْمَلُونَ",
+   "translation": "They make their faith a pretext so that they may turn (men) from the way of Allah. Verily evil is that which they are wont to do,",
+   "mushaf": [
+    {
+     "page": 554,
+     "line": 10
+    },
+    {
+     "page": 554,
+     "line": 11
+    },
+    {
+     "page": 554,
+     "line": 12
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "start": 56.95,
+   "end": 71.96,
+   "duration": 15.01,
+   "start_type": "pause",
+   "start_pause": 1.51,
+   "end_type": "pause",
+   "end_pause": 1.23,
+   "arabic": "ذَٰلِكَ بِأَنَّهُمْ ءَامَنُوا۟ ثُمَّ كَفَرُوا۟ فَطُبِعَ عَلَىٰ قُلُوبِهِمْ فَهُمْ لَا يَفْقَهُونَ",
+   "translation": "That is because they believed, then disbelieved, therefore their hearts are sealed so that they understand not.",
+   "mushaf": [
+    {
+     "page": 554,
+     "line": 12
+    },
+    {
+     "page": 554,
+     "line": 13
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "start": 71.96,
+   "end": 106.92,
+   "duration": 34.96,
+   "start_type": "pause",
+   "start_pause": 1.23,
+   "end_type": "pause",
+   "end_pause": 1.49,
+   "arabic": "۞ وَإِذَا رَأَيْتَهُمْ تُعْجِبُكَ أَجْسَامُهُمْ ۖ وَإِن يَقُولُوا۟ تَسْمَعْ لِقَوْلِهِمْ ۖ كَأَنَّهُمْ خُشُبٌۭ مُّسَنَّدَةٌۭ ۖ يَحْسَبُونَ كُلَّ صَيْحَةٍ عَلَيْهِمْ ۚ هُمُ ٱلْعَدُوُّ فَٱحْذَرْهُمْ ۚ قَٰتَلَهُمُ ٱللَّهُ ۖ أَنَّىٰ يُؤْفَكُونَ",
+   "translation": "And when thou seest them their figures please thee; and if they speak thou givest ear unto their speech. (They are) as though they were blocks of wood in striped cloaks. They deem every shout to be against them. They are the enemy, so beware of them. Allah confound them! How they are perverted!",
+   "mushaf": [
+    {
+     "page": 554,
+     "line": 13
+    },
+    {
+     "page": 554,
+     "line": 14
+    },
+    {
+     "page": 554,
+     "line": 15
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "start": 106.92,
+   "end": 127.1,
+   "duration": 20.18,
+   "start_type": "pause",
+   "start_pause": 1.49,
+   "end_type": "pause",
+   "end_pause": 1.17,
+   "arabic": "وَإِذَا قِيلَ لَهُمْ تَعَالَوْا۟ يَسْتَغْفِرْ لَكُمْ رَسُولُ ٱللَّهِ لَوَّوْا۟ رُءُوسَهُمْ وَرَأَيْتَهُمْ يَصُدُّونَ وَهُم مُّسْتَكْبِرُونَ",
+   "translation": "And when it is said unto them: Come! The messenger of Allah will ask forgiveness for you! they avert their faces and thou seest them turning away, disdainful.",
+   "mushaf": [
+    {
+     "page": 555,
+     "line": 1
+    },
+    {
+     "page": 555,
+     "line": 2
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "start": 127.1,
+   "end": 150.1,
+   "duration": 23.0,
+   "start_type": "pause",
+   "start_pause": 1.17,
+   "end_type": "pause",
+   "end_pause": 1.31,
+   "arabic": "سَوَآءٌ عَلَيْهِمْ أَسْتَغْفَرْتَ لَهُمْ أَمْ لَمْ تَسْتَغْفِرْ لَهُمْ لَن يَغْفِرَ ٱللَّهُ لَهُمْ ۚ إِنَّ ٱللَّهَ لَا يَهْدِى ٱلْقَوْمَ ٱلْفَٰسِقِينَ",
+   "translation": "Whether thou ask forgiveness for them or ask not forgiveness for them is all one for them; Allah will not forgive them. Lo! Allah guideth not the evil-living folk.",
+   "mushaf": [
+    {
+     "page": 555,
+     "line": 3
+    },
+    {
+     "page": 555,
+     "line": 4
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "start": 150.1,
+   "end": 180.3,
+   "duration": 30.2,
+   "start_type": "pause",
+   "start_pause": 1.31,
+   "end_type": "pause",
+   "end_pause": 1.19,
+   "arabic": "هُمُ ٱلَّذِينَ يَقُولُونَ لَا تُنفِقُوا۟ عَلَىٰ مَنْ عِندَ رَسُولِ ٱللَّهِ حَتَّىٰ يَنفَضُّوا۟ ۗ وَلِلَّهِ خَزَآئِنُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَلَٰكِنَّ ٱلْمُنَٰفِقِينَ لَا يَفْقَهُونَ",
+   "translation": "They it is who say: Spend not on behalf of those (who dwell) with Allah's messenger that they may disperse (and go away from you); when Allah's are the treasures of the heavens and the earth; but the hypocrites comprehend not.",
+   "mushaf": [
+    {
+     "page": 555,
+     "line": 5
+    },
+    {
+     "page": 555,
+     "line": 6
+    },
+    {
+     "page": 555,
+     "line": 7
+    }
+   ]
+  },
+  {
+   "number": 8,
+   "start": 180.3,
+   "end": 208.05,
+   "duration": 27.75,
+   "start_type": "pause",
+   "start_pause": 1.19,
+   "end_type": "pause",
+   "end_pause": 1.33,
+   "arabic": "يَقُولُونَ لَئِن رَّجَعْنَآ إِلَى ٱلْمَدِينَةِ لَيُخْرِجَنَّ ٱلْأَعَزُّ مِنْهَا ٱلْأَذَلَّ ۚ وَلِلَّهِ ٱلْعِزَّةُ وَلِرَسُولِهِۦ وَلِلْمُؤْمِنِينَ وَلَٰكِنَّ ٱلْمُنَٰفِقِينَ لَا يَعْلَمُونَ",
+   "translation": "They say: Surely, if we return to Al-Madinah the mightier will soon drive out the weaker; when might belongeth to Allah and to His messenger and to the believers; but the hypocrites know not.",
+   "mushaf": [
+    {
+     "page": 555,
+     "line": 7
+    },
+    {
+     "page": 555,
+     "line": 8
+    },
+    {
+     "page": 555,
+     "line": 9
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "start": 208.05,
+   "end": 235.67,
+   "duration": 27.62,
+   "start_type": "pause",
+   "start_pause": 1.33,
+   "end_type": "pause",
+   "end_pause": 1.25,
+   "arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُلْهِكُمْ أَمْوَٰلُكُمْ وَلَآ أَوْلَٰدُكُمْ عَن ذِكْرِ ٱللَّهِ ۚ وَمَن يَفْعَلْ ذَٰلِكَ فَأُو۟لَٰٓئِكَ هُمُ ٱلْخَٰسِرُونَ",
+   "translation": "O ye who believe! Let not your wealth nor your children distract you from remembrance of Allah. Those who do so, they are the losers.",
+   "mushaf": [
+    {
+     "page": 555,
+     "line": 10
+    },
+    {
+     "page": 555,
+     "line": 11
+    },
+    {
+     "page": 555,
+     "line": 12
+    }
+   ]
+  },
+  {
+   "number": 10,
+   "start": 235.67,
+   "end": 275.29,
+   "duration": 39.62,
+   "start_type": "pause",
+   "start_pause": 1.25,
+   "end_type": "pause",
+   "end_pause": 0.92,
+   "arabic": "وَأَنفِقُوا۟ مِن مَّا رَزَقْنَٰكُم مِّن قَبْلِ أَن يَأْتِىَ أَحَدَكُمُ ٱلْمَوْتُ فَيَقُولَ رَبِّ لَوْلَآ أَخَّرْتَنِىٓ إِلَىٰٓ أَجَلٍۢ قَرِيبٍۢ فَأَصَّدَّقَ وَأَكُن مِّنَ ٱلصَّٰلِحِينَ",
+   "translation": "And spend of that wherewith We have provided you before death cometh unto one of you and he saith: My Lord! If only thou wouldst reprieve me for a little while, then I would give alms and be among the righteous.",
+   "mushaf": [
+    {
+     "page": 555,
+     "line": 12
+    },
+    {
+     "page": 555,
+     "line": 13
+    },
+    {
+     "page": 555,
+     "line": 14
+    }
+   ]
+  },
+  {
+   "number": 11,
+   "start": 275.29,
+   "end": 293.486,
+   "duration": 18.196,
+   "start_type": "pause",
+   "start_pause": 0.92,
+   "end_type": "pause",
+   "end_pause": 1.62,
+   "arabic": "وَلَن يُؤَخِّرَ ٱللَّهُ نَفْسًا إِذَا جَآءَ أَجَلُهَا ۚ وَٱللَّهُ خَبِيرٌۢ بِمَا تَعْمَلُونَ",
+   "translation": "But Allah reprieveth no soul when its term cometh, and Allah is Informed of what ye do.",
+   "mushaf": [
+    {
+     "page": 555,
+     "line": 14
+    },
+    {
+     "page": 555,
+     "line": 15
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "page": 554,
+   "line": 9,
+   "fontFamily": "mushaf-qpc-v4-p554",
+   "words": [
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲀ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲁ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲂ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲃ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲄ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲅ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲆ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲇﲈ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲉ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲊ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲋ"
+    }
+   ]
+  },
+  {
+   "page": 554,
+   "line": 10,
+   "fontFamily": "mushaf-qpc-v4-p554",
+   "words": [
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲌ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲍ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲎ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲏ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲐ"
+    },
+    {
+     "ayah": 1,
+     "kind": "word",
+     "text": "ﲑ"
+    },
+    {
+     "ayah": 1,
+     "kind": "end",
+     "text": "ﲒ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲓ"
+    }
+   ]
+  },
+  {
+   "page": 554,
+   "line": 11,
+   "fontFamily": "mushaf-qpc-v4-p554",
+   "words": [
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲔ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲕ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲖ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲗ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲘ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲙﲚ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲛ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲜ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲝ"
+    },
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲞ"
+    }
+   ]
+  },
+  {
+   "page": 554,
+   "line": 12,
+   "fontFamily": "mushaf-qpc-v4-p554",
+   "words": [
+    {
+     "ayah": 2,
+     "kind": "word",
+     "text": "ﲟ"
+    },
+    {
+     "ayah": 2,
+     "kind": "end",
+     "text": "ﲠ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲡ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲢ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲣ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲤ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲥ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲦ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲧ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲨ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲩ"
+    }
+   ]
+  },
+  {
+   "page": 554,
+   "line": 13,
+   "fontFamily": "mushaf-qpc-v4-p554",
+   "words": [
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲪ"
+    },
+    {
+     "ayah": 3,
+     "kind": "word",
+     "text": "ﲫ"
+    },
+    {
+     "ayah": 3,
+     "kind": "end",
+     "text": "ﲬ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲭﲮ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲯ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲰ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲱﲲ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲳ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲴ"
+    }
+   ]
+  },
+  {
+   "page": 554,
+   "line": 14,
+   "fontFamily": "mushaf-qpc-v4-p554",
+   "words": [
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲵ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲶﲷ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲸ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲹ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲺﲻ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲼ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲽ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲾ"
+    }
+   ]
+  },
+  {
+   "page": 554,
+   "line": 15,
+   "fontFamily": "mushaf-qpc-v4-p554",
+   "words": [
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﲿﳀ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﳁ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﳂ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﳃﳄ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﳅ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﳆﳇ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﳈ"
+    },
+    {
+     "ayah": 4,
+     "kind": "word",
+     "text": "ﳉ"
+    },
+    {
+     "ayah": 4,
+     "kind": "end",
+     "text": "ﳊ"
+    }
+   ]
+  },
+  {
+   "page": 555,
+   "line": 1,
+   "fontFamily": "mushaf-qpc-v4-p555",
+   "words": [
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱁ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱂ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱃ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱄ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱅ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱆ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱇ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱈ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱉ"
+    }
+   ]
+  },
+  {
+   "page": 555,
+   "line": 2,
+   "fontFamily": "mushaf-qpc-v4-p555",
+   "words": [
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱊ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱋ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱌ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱍ"
+    },
+    {
+     "ayah": 5,
+     "kind": "word",
+     "text": "ﱎ"
+    },
+    {
+     "ayah": 5,
+     "kind": "end",
+     "text": "ﱏ"
+    }
+   ]
+  },
+  {
+   "page": 555,
+   "line": 3,
+   "fontFamily": "mushaf-qpc-v4-p555",
+   "words": [
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱐ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱑ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱒ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱓ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱔ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱕ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱖ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱗ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱘ"
+    }
+   ]
+  },
+  {
+   "page": 555,
+   "line": 4,
+   "fontFamily": "mushaf-qpc-v4-p555",
+   "words": [
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱙ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱚ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱛﱜ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱝ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱞ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱟ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱠ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱡ"
+    },
+    {
+     "ayah": 6,
+     "kind": "word",
+     "text": "ﱢ"
+    },
+    {
+     "ayah": 6,
+     "kind": "end",
+     "text": "ﱣ"
+    }
+   ]
+  },
+  {
+   "page": 555,
+   "line": 5,
+   "fontFamily": "mushaf-qpc-v4-p555",
+   "words": [
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱤ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱥ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱦ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱧ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱨ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱩ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱪ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱫ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱬ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱭ"
+    }
+   ]
+  },
+  {
+   "page": 555,
+   "line": 6,
+   "fontFamily": "mushaf-qpc-v4-p555",
+   "words": [
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱮ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱯﱰ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱱ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱲ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱳ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱴ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱵ"
+    }
+   ]
+  },
+  {
+   "page": 555,
+   "line": 7,
+   "fontFamily": "mushaf-qpc-v4-p555",
+   "words": [
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱶ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱷ"
+    },
+    {
+     "ayah": 7,
+     "kind": "word",
+     "text": "ﱸ"
+    },
+    {
+     "ayah": 7,
+     "kind": "end",
+     "text": "ﱹ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﱺ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﱻ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﱼ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﱽ"
+    }
+   ]
+  },
+  {
+   "page": 555,
+   "line": 8,
+   "fontFamily": "mushaf-qpc-v4-p555",
+   "words": [
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﱾ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﱿ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲀ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲁ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲂﲃ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲄ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲅ"
+    }
+   ]
+  },
+  {
+   "page": 555,
+   "line": 9,
+   "fontFamily": "mushaf-qpc-v4-p555",
+   "words": [
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲆ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲇ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲈ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲉ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲊ"
+    },
+    {
+     "ayah": 8,
+     "kind": "word",
+     "text": "ﲋ"
+    },
+    {
+     "ayah": 8,
+     "kind": "end",
+     "text": "ﲌ"
+    }
+   ]
+  },
+  {
+   "page": 555,
+   "line": 10,
+   "fontFamily": "mushaf-qpc-v4-p555",
+   "words": [
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲍ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲎ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲏ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲐ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲑ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲒ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲓ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲔ"
+    }
+   ]
+  },
+  {
+   "page": 555,
+   "line": 11,
+   "fontFamily": "mushaf-qpc-v4-p555",
+   "words": [
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲕ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲖ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲗﲘ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲙ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲚ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲛ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲜ"
+    },
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲝ"
+    }
+   ]
+  },
+  {
+   "page": 555,
+   "line": 12,
+   "fontFamily": "mushaf-qpc-v4-p555",
+   "words": [
+    {
+     "ayah": 9,
+     "kind": "word",
+     "text": "ﲞ"
+    },
+    {
+     "ayah": 9,
+     "kind": "end",
+     "text": "ﲟ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲠ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲡ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲢ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲣ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲤ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲥ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲦ"
+    }
+   ]
+  },
+  {
+   "page": 555,
+   "line": 13,
+   "fontFamily": "mushaf-qpc-v4-p555",
+   "words": [
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲧ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲨ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲩ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲪ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲫ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲬ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲭ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲮ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲯ"
+    }
+   ]
+  },
+  {
+   "page": 555,
+   "line": 14,
+   "fontFamily": "mushaf-qpc-v4-p555",
+   "words": [
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲰ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲱ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲲ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲳ"
+    },
+    {
+     "ayah": 10,
+     "kind": "word",
+     "text": "ﲴ"
+    },
+    {
+     "ayah": 10,
+     "kind": "end",
+     "text": "ﲵ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﲶ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﲷ"
+    }
+   ]
+  },
+  {
+   "page": 555,
+   "line": 15,
+   "fontFamily": "mushaf-qpc-v4-p555",
+   "words": [
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﲸ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﲹ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﲺ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﲻ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﲼﲽ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﲾ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﲿ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﳀ"
+    },
+    {
+     "ayah": 11,
+     "kind": "word",
+     "text": "ﳁ"
+    },
+    {
+     "ayah": 11,
+     "kind": "end",
+     "text": "ﳂ"
+    }
+   ]
+  }
+ ],
+ "timing": {
+  "method": "first pause after the opening (silence 5.88-7.07 at -20dB)",
+  "total": 293.485708,
+  "pause_threshold_db": -30,
+  "pause_min_seconds": 0.2
+ },
+ "generated_at": "2026-12-24T11:17:44+02:00",
+ "sources": [
+  "التلاوة: عاقب عزيز — CC0، ويكيميديا كومنز",
+  "النص والترجمة: alquran.cloud (quran-uthmani + en.pickthall)",
+  "خط المصحف: KFGQPC QPC-V4 عبر @tlawat/mushaf-fonts-qpc-v4"
+ ]
+}
