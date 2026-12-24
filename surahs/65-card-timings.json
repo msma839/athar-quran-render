@@ -1,0 +1,125 @@
+{
+ "surah": 65,
+ "fps": 30,
+ "size": "16x9",
+ "lead": 0.1,
+ "cards": [
+  {
+   "order": 1,
+   "card": "basmala",
+   "card_start": 0.24,
+   "card_end": 7.808,
+   "card_duration": 7.568,
+   "audio_onset": 0.34,
+   "offset": -0.1
+  },
+  {
+   "order": 2,
+   "card": "ayah 1",
+   "card_start": 7.808,
+   "card_end": 70.3,
+   "card_duration": 62.492,
+   "audio_onset": 7.908,
+   "offset": -0.1
+  },
+  {
+   "order": 3,
+   "card": "ayah 2",
+   "card_start": 70.3,
+   "card_end": 113.98,
+   "card_duration": 43.68,
+   "audio_onset": 70.4,
+   "offset": -0.1
+  },
+  {
+   "order": 4,
+   "card": "ayah 3",
+   "card_start": 113.98,
+   "card_end": 138.85,
+   "card_duration": 24.87,
+   "audio_onset": 114.08,
+   "offset": -0.1
+  },
+  {
+   "order": 5,
+   "card": "ayah 4",
+   "card_start": 138.85,
+   "card_end": 180.23,
+   "card_duration": 41.38,
+   "audio_onset": 138.95,
+   "offset": -0.1
+  },
+  {
+   "order": 6,
+   "card": "ayah 5",
+   "card_start": 180.23,
+   "card_end": 209.45,
+   "card_duration": 29.22,
+   "audio_onset": 180.33,
+   "offset": -0.1
+  },
+  {
+   "order": 7,
+   "card": "ayah 6",
+   "card_start": 209.45,
+   "card_end": 268.19,
+   "card_duration": 58.74,
+   "audio_onset": 209.47,
+   "offset": -0.02
+  },
+  {
+   "order": 8,
+   "card": "ayah 7",
+   "card_start": 268.19,
+   "card_end": 305.52,
+   "card_duration": 37.33,
+   "audio_onset": 268.29,
+   "offset": -0.1
+  },
+  {
+   "order": 9,
+   "card": "ayah 8",
+   "card_start": 305.52,
+   "card_end": 333.4,
+   "card_duration": 27.88,
+   "audio_onset": 305.62,
+   "offset": -0.1
+  },
+  {
+   "order": 10,
+   "card": "ayah 9",
+   "card_start": 333.4,
+   "card_end": 342.61,
+   "card_duration": 9.21,
+   "audio_onset": 333.5,
+   "offset": -0.1
+  },
+  {
+   "order": 11,
+   "card": "ayah 10",
+   "card_start": 342.61,
+   "card_end": 372.89,
+   "card_duration": 30.28,
+   "audio_onset": 342.71,
+   "offset": -0.1
+  },
+  {
+   "order": 12,
+   "card": "ayah 11",
+   "card_start": 372.89,
+   "card_end": 420.13,
+   "card_duration": 47.24,
+   "audio_onset": 372.99,
+   "offset": -0.1
+  },
+  {
+   "order": 13,
+   "card": "ayah 12",
+   "card_start": 420.13,
+   "card_end": 465.032,
+   "card_duration": 44.902,
+   "audio_onset": 420.23,
+   "offset": -0.1
+  }
+ ]
+}
