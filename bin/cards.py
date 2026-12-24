@@ -65,9 +65,12 @@ def parse_args():
     p.add_argument('--reciter-label', default='')
     p.add_argument('--panel', default='on', choices=['on', 'off'],
                    help='soft dark panel behind the text instead of a full-frame scrim')
-    p.add_argument('--panel-alpha', type=int, default=140,
+    p.add_argument('--panel-alpha', type=int, default=205,
                    help='panel opacity 0-255 (140 is about 55%%)')
-    p.add_argument('--panel-blur', type=int, default=30,
+    p.add_argument('--fit', default='keep', choices=['drop', 'keep'],
+                   help="a card taller than the frame: 'drop' gives up the translation "
+                        "first (default), 'keep' shrinks the mushaf line to keep it")
+    p.add_argument('--panel-blur', type=int, default=52,
                    help='how soft the panel edges are, in pixels')
     p.add_argument('--panel-pad', type=int, default=80,
                    help='extra padding around the text block (0 = from the design)')
@@ -437,9 +440,17 @@ def render_card(entry, lines_by_id, args, size_key, fonts, out_path):
     # line only if it still does not fit.
     limit = h - int(h * 0.06)
     scale = 1.0
+    if total > limit and args.fit == 'keep':
+        while total > limit and scale > 0.38:
+            scale = max(0.38, min(scale * 0.94, limit / float(total)))
+            (mushaf_blocks, tr_font, tr_lines, tr_line_h, rec_font, rec_h, total,
+             mg, ga, gat) = build(scale, True)
+        if total <= limit:
+            print('cards: ayah %s — mushaf line scaled to %.2f to keep the translation'
+                  % (entry['ayah'], scale))
     if total > limit:
         (mushaf_blocks, tr_font, tr_lines, tr_line_h, rec_font, rec_h, total,
-         mg, ga, gat) = build(1.0, False)
+         mg, ga, gat) = build(scale, False)
         print('cards: ayah %s — too tall for the frame, translation left off this card'
               % entry['ayah'])
     guard = 0
