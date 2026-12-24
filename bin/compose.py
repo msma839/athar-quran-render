@@ -361,7 +361,7 @@ def main():
             sys.exit('compose: the basmala window %s does not fit in ayah 1 window %s'
                      % (basmala, windows[0]))
         entries.append((path, basmala[0], basmala[1]))
-        if basmala[0] < windows[0][0] - 1e-6:
+        if basmala[0] <= windows[0][0] + 1e-6:
             # this timeline keeps ayah 1's window starting at 0 and puts the
             # basmala inside it; ayah 1's card must start where the basmala ends,
             # or both cards are on screen for the whole basmala window.
