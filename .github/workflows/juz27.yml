@@ -203,16 +203,28 @@ jobs:
               rd = '%s/ref-%s' % (w, r)
               os.makedirs(rd, exist_ok=True)
               def grab(a):
+                  import time
                   f = '%s/%03d%03d.mp3' % (rd, n, a)
-                  if os.path.exists(f) and os.path.getsize(f) > 1000:
-                      return 0
-                  return subprocess.run(['curl', '-fsSL', '--retry', '3', '-o', f,
-                                         'https://everyayah.com/data/%s/%03d%03d.mp3' % (r, n, a)],
-                                        capture_output=True, text=True).returncode
-              with cf.ThreadPoolExecutor(max_workers=16) as ex:
+                  for attempt in range(4):
+                      if os.path.exists(f) and os.path.getsize(f) > 1000:
+                          return 0
+                      rc = subprocess.run(['curl', '-fsSL', '--retry', '4', '--retry-delay', '2',
+                                           '--retry-all-errors', '-o', f,
+                                           'https://everyayah.com/data/%s/%03d%03d.mp3' % (r, n, a)],
+                                          capture_output=True, text=True).returncode
+                      if rc == 0:
+                          return 0
+                      time.sleep(1.5 * (attempt + 1))
+                  return rc
+              with cf.ThreadPoolExecutor(max_workers=8) as ex:
                   bad = [a for a, rc in zip(range(1, count + 1), ex.map(grab, range(1, count + 1))) if rc]
               if bad:
-                  sys.exit('reference download failed %s %s' % (r, bad[:5]))
+                  # a single flaky reference must not sink the surah: try again one by one,
+                  # then fall back to the other reciters instead of stopping
+                  retry = [a for a in bad if grab(a) != 0]
+                  if retry:
+                      print('reference set %s missing %s — skipping this reciter' % (r, retry[:6]))
+                      continue
               refjson = '%s/ref-%s.json' % (w, r)
               run(['python3', 'bin/timeline.py', '--dir', rd, '--surah', str(n), '--count', str(count),
                    '--lead', '0.25', '--out', refjson])
@@ -229,6 +241,8 @@ jobs:
               if len(c) != count - 1:
                   sys.exit('bad cut count %d for %d ayahs (%s)' % (len(c), count, r))
               cuts.append(c)
+          if len(cuts) < 2:
+              sys.exit('only %d reference reciters worked — not enough for a consensus' % len(cuts))
           med = [round(statistics.median([c[i] for c in cuts]), 3) for i in range(count - 1)]
           bounds = [0.0] + [round(be + m, 3) for m in med] + [round(total, 3)]
           # the basmala card must leave the screen when ayah 1's voice starts: measure
