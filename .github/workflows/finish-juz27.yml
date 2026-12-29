@@ -78,9 +78,18 @@ jobs:
             '56': 'https://upload.wikimedia.org/wikipedia/commons/8/86/Chapter_56%2C_Al-Waqi%27a_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
             '57': 'https://upload.wikimedia.org/wikipedia/commons/5/57/Chapter_57%2C_Al-Hadid_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
           }
+          names = {'51': ['الذاريات', 'Adh-Dhariyat'], '52': ['الطور', 'At-Tur'], '53': ['النجم', 'An-Najm'],
+                   '54': ['القمر', 'Al-Qamar'], '55': ['الرحمن', 'Ar-Rahman'], '56': ['الواقعة', "Al-Waqi'ah"],
+                   '57': ['الحديد', 'Al-Hadid']}
+          slugs = {'51': 'adh-dhariyat', '52': 'at-tur', '53': 'an-najm', '54': 'al-qamar',
+                   '55': 'ar-rahman', '56': 'al-waqiah', '57': 'al-hadid'}
           sj = json.load(open('surahs.json', encoding='utf-8'))
           sj[n] = {'audio': audio[n], 'timeline': None}
           json.dump(sj, open('surahs.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          for f, val in (('assets/surah-names.json', names[n]), ('assets/surah-slugs.json', slugs[n])):
+            d = json.load(open(f, encoding='utf-8'))
+            d[n] = val
+            json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
           print('ok', n)
           PYDATA
 
@@ -254,6 +263,7 @@ jobs:
           N: ${{ matrix.surah }}
         run: |
           set -euo pipefail
+          mkdir -p out out2 work
           python3 bin/make_captions.py --surah "$N" --video out-master.mp4 --data work/data.json --timeline work/timeline.json --out-video out-cc.mp4 --out-vtt "out/athar-juz-amma-$N.vtt"
 
       - name: its own card opens the surah
