@@ -475,6 +475,20 @@ def main():
     # its voice would otherwise leave the head of the video empty. The audio is
     # seeked by the same amount, so the file stays in sync.
     video_start = round(entries[0][1], 3)
+    if video_start > 0:
+        # the video now starts at the first card, so verify.py must read the
+        # timeline on the video's own clock, not the audio's
+        try:
+            _tl = json.load(open(args.timeline, encoding='utf-8'))
+            if 'bounds' in _tl:
+                _tl['bounds'] = [round(b - video_start, 3) for b in _tl['bounds']]
+            if _tl.get('basmala'):
+                _tl['basmala'] = [round(b - video_start, 3) for b in _tl['basmala']]
+            _tl['video_start'] = video_start
+            json.dump(_tl, open(args.timeline, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+            print('compose: timeline moved onto the video clock (-%.3fs)' % video_start)
+        except Exception as _e:
+            print('compose: could not rewrite the timeline (%s)' % _e)
     os.makedirs(args.work, exist_ok=True)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
 
