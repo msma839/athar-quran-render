@@ -1,0 +1,433 @@
+name: juz27
+
+# جزء ٢٧ (٥١–٥٧): يبني ملف السورة (نص المصحف + توقيتات DTW)، يرندر، يتأكد من
+# التوقيت على الفيديو نفسه، يحط كارت السورة في أولها، ويرفع على R2 تحت juz-27/.
+# كل سورة في job مستقل. ملفات السور اللي بيبنيها بتترجع للريبو في الآخر عشان
+# إعادة الرندر بعد كده متحتاجش محاذاة تاني.
+
+on:
+  workflow_dispatch:
+    inputs:
+      surahs:
+        description: "surah numbers, space separated"
+        default: "51 52 53 54 55 56 57"
+      size:
+        description: "16x9 (1920x1080) — the channel format"
+        default: "16x9"
+      crf:
+        description: "x264 crf (lower = better)"
+        default: "23"
+      chunk:
+        description: "ayahs per encode pass"
+        default: "4"
+      preset:
+        description: "x264 preset"
+        default: "veryfast"
+      upload:
+        description: "publish to R2 when the checks pass (true/false)"
+        default: "true"
+      prefix:
+        description: "R2 key prefix"
+        default: "juz-27"
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set.outputs.matrix }}
+    steps:
+      - id: set
+        env:
+          SURAHS: ${{ inputs.surahs }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          nums = [s for s in os.environ["SURAHS"].replace(",", " ").split() if s.isdigit()]
+          print("matrix=" + json.dumps(nums))
+          PY
+
+  render:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        surah: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: system deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core jq
+
+      - name: python deps
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow fonttools brotli numpy boto3
+
+      - name: node deps
+        run: npm install --no-audit --no-fund --loglevel=error
+
+      # بيانات السورة: رابط التلاوة + الاسم + الslug لو مش موجودين
+      - name: surah source data
+        env:
+          SURAH: ${{ matrix.surah }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import json, os
+          n = os.environ['SURAH']
+          audio = {
+            '51': 'https://upload.wikimedia.org/wikipedia/commons/7/77/Chapter_51%2C_Adh-Dhariyat_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
+            '52': 'https://upload.wikimedia.org/wikipedia/commons/c/c4/Chapter_52%2C_At-Tur_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
+            '53': 'https://upload.wikimedia.org/wikipedia/commons/c/ca/Chapter_53%2C_An-Najm_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
+            '54': 'https://upload.wikimedia.org/wikipedia/commons/2/2d/Chapter_54%2C_Al-Qamar_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
+            '55': 'https://upload.wikimedia.org/wikipedia/commons/d/d9/Chapter_55%2C_Ar-Rahman_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
+            '56': 'https://upload.wikimedia.org/wikipedia/commons/8/86/Chapter_56%2C_Al-Waqi%27a_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
+            '57': 'https://upload.wikimedia.org/wikipedia/commons/5/57/Chapter_57%2C_Al-Hadid_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
+          }
+          names = {'51': ['الذاريات', 'Adh-Dhariyat'], '52': ['الطور', 'At-Tur'], '53': ['النجم', 'An-Najm'],
+                   '54': ['القمر', 'Al-Qamar'], '55': ['الرحمن', 'Ar-Rahman'], '56': ['الواقعة', "Al-Waqi'ah"],
+                   '57': ['الحديد', 'Al-Hadid']}
+          slugs = {'51': 'adh-dhariyat', '52': 'at-tur', '53': 'an-najm', '54': 'al-qamar',
+                   '55': 'ar-rahman', '56': 'al-waqiah', '57': 'al-hadid'}
+          sj = json.load(open('surahs.json', encoding='utf-8'))
+          sj[n] = {'audio': audio[n], 'timeline': None}
+          json.dump(sj, open('surahs.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          for f, val in (('assets/surah-names.json', names[n]), ('assets/surah-slugs.json', slugs[n])):
+            d = json.load(open(f, encoding='utf-8'))
+            d[n] = val
+            json.dump(d, open(f, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+          print('surah data ready', n)
+          PY
+
+      # ملف السورة: نص المصحف + ترجمة + توقيتات (٣ محاذاة DTW + الوسيط + سكتات حقيقية).
+      # البسملة بتتقصّ الأول، لأن تسجيل القارئ بيبدأ بيها والمرجع الآية-آية من غيرها.
+      - name: surah file (text + consensus timings)
+        env:
+          SURAH: ${{ matrix.surah }}
+        run: |
+          set -euo pipefail
+          mkdir -p "work/s$SURAH"
+          cat > /tmp/build_surah.py <<'PY'
+          import json, os, re, statistics, subprocess, sys
+          import concurrent.futures as cf
+          n = int(os.environ['SURAH'])
+          w = 'work/s%d' % n
+          REC = ['Husary_128kbps', 'Minshawy_Murattal_128kbps', 'Alafasy_128kbps']
+
+          def run(cmd, cwd=None):
+              r = subprocess.run(cmd, capture_output=True, text=True, cwd=cwd)
+              if r.returncode != 0:
+                  sys.exit('FAILED %s\n%s' % (' '.join(cmd)[:300], r.stderr[-1500:]))
+              return r
+
+          def sil(path, noise, dur, start=0.0, t=None):
+              cmd = ['ffmpeg', '-hide_banner']
+              if start:
+                  cmd += ['-ss', str(start)]
+              if t:
+                  cmd += ['-t', str(t)]
+              cmd += ['-i', path, '-af', 'silencedetect=noise=%s:d=%s' % (noise, dur), '-f', 'null', '-']
+              out = subprocess.run(cmd, capture_output=True, text=True).stderr
+              a = [float(x) + start for x in re.findall(r'silence_start: ([0-9.]+)', out)]
+              b = [float(x) + start for x in re.findall(r'silence_end: ([0-9.]+)', out)]
+              return list(zip(a, b))
+
+          def basmala_end(path):
+              for noise, dur in (('-25dB', 0.25), ('-20dB', 0.15), ('-15dB', 0.10)):
+                  for s, e in sil(path, noise, dur, 0.0, 20.0):
+                      mid = (s + e) / 2.0
+                      if not (2.0 <= mid <= 13.0) or e - s < dur:
+                          continue
+                      nxt = sil(path, '-30dB', 0.20, e, 6.0)
+                      after = (nxt[0][0] - e) if nxt else 6.0
+                      if after >= 1.5:
+                          return round(mid, 3), 'silence %.2f-%.2f at %s' % (s, e, noise)
+              return None, 'no pause found'
+
+          audio = json.load(open('surahs.json', encoding='utf-8'))[str(n)]['audio']
+          if not os.path.exists(w + '/data.json'):
+              run(['node', 'bin/resolve.mjs', '--surah', str(n), '--translation', 'pickthall',
+                   '--out', w + '/data.json'])
+          data = json.load(open(w + '/data.json', encoding='utf-8'))
+          count = data['ayahCount']
+          rec = w + '/recitation.mp3'
+          if not os.path.exists(rec) or os.path.getsize(rec) < 1000000:
+              run(['curl', '-fsSL', '-A', 'athar-render/1.0 (https://github.com/msma839/athar-quran-render)',
+                   '--retry', '5', '--retry-delay', '5', '--retry-all-errors', '-o', rec, audio])
+          total = float(run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration',
+                             '-of', 'csv=p=0', rec]).stdout.strip())
+          be, how = basmala_end(rec)
+          if be is None:
+              sys.exit('no basmala pause found for surah %d' % n)
+          print('basmala ends %.3fs (%s)' % (be, how))
+          trim = w + '/after-basmala.wav'
+          run(['ffmpeg', '-v', 'error', '-y', '-ss', str(be), '-i', rec, '-ac', '1', '-ar', '16000', trim])
+          cuts = []
+          for r in REC:
+              rd = '%s/ref-%s' % (w, r)
+              os.makedirs(rd, exist_ok=True)
+              def grab(a):
+                  f = '%s/%03d%03d.mp3' % (rd, n, a)
+                  if os.path.exists(f) and os.path.getsize(f) > 1000:
+                      return 0
+                  return subprocess.run(['curl', '-fsSL', '--retry', '3', '-o', f,
+                                         'https://everyayah.com/data/%s/%03d%03d.mp3' % (r, n, a)],
+                                        capture_output=True, text=True).returncode
+              with cf.ThreadPoolExecutor(max_workers=16) as ex:
+                  bad = [a for a, rc in zip(range(1, count + 1), ex.map(grab, range(1, count + 1))) if rc]
+              if bad:
+                  sys.exit('reference download failed %s %s' % (r, bad[:5]))
+              refjson = '%s/ref-%s.json' % (w, r)
+              run(['python3', 'bin/timeline.py', '--dir', rd, '--surah', str(n), '--count', str(count),
+                   '--lead', '0.25', '--out', refjson])
+              refwav = '%s/ref-%s.wav' % (w, r)
+              lst = '%s/ref-%s.txt' % (w, r)
+              with open(lst, 'w') as fh:
+                  for a in range(1, count + 1):
+                      fh.write("file '%s/%03d%03d.mp3'\n" % (rd, n, a))
+              run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst,
+                   '-ac', '1', '-ar', '16000', refwav])
+              cf_ = '%s/cuts-%s.json' % (w, r)
+              run(['python3', 'bin/dtw_align.py', trim, refwav, refjson, cf_])
+              c = json.load(open(cf_))
+              if len(c) != count - 1:
+                  sys.exit('bad cut count %d for %d ayahs (%s)' % (len(c), count, r))
+              cuts.append(c)
+          med = [round(statistics.median([c[i] for c in cuts]), 3) for i in range(count - 1)]
+          bounds = [0.0] + [round(be + m, 3) for m in med] + [round(total, 3)]
+          tl = {'bounds': bounds, 'total': round(total, 3),
+                'method': 'consensus: 3x DTW (Husary/Minshawy/Alafasy per-ayah refs) on the recitation after the basmala + median, snapped to real pauses',
+                'basmala': [0.0, be], 'basmala_method': how}
+          json.dump(tl, open(w + '/timeline-raw.json', 'w'), indent=1)
+          run(['python3', 'bin/snap.py', '--audio', rec, '--timeline', w + '/timeline-raw.json',
+               '--out', w + '/timeline.json'])
+          t2 = json.load(open(w + '/timeline.json'))
+          t2['basmala'] = [0.0, be]
+          t2['bounds'][0] = 0.0
+          json.dump(t2, open(w + '/timeline.json', 'w'), indent=1)
+          run(['python3', 'bin/surahfile.py', '--surah', str(n), '--data', w + '/data.json',
+               '--timeline', w + '/timeline.json', '--audio', rec, '--audio-url', audio,
+               '--out', 'surahs/%03d.json' % n])
+          est = sum(1 for a in json.load(open('surahs/%03d.json' % n))['ayahs']
+                    if 'estimated' in (a['start_type'], a['end_type']))
+          print('surah %d: %d ayahs, %.1fs, %d estimated boundaries' % (n, count, total, est))
+          PY
+          python3 /tmp/build_surah.py
+
+      # الخلفية: مشاهد جديدة لكل سورة، كل مشهد بيظهر مرة واحدة
+      - name: background reel
+        id: bg
+        env:
+          SURAH: ${{ matrix.surah }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -euo pipefail
+          AUDIO=$(jq -r --arg s "$SURAH" '.[$s].audio' surahs.json)
+          mkdir -p work/bg
+          curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors -o "work/bg/recitation-$SURAH" "$AUDIO"
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "work/bg/recitation-$SURAH")
+          K=$(python3 -c "import json;b=json.load(open('assets/backgrounds.json'));print(len(b['pools'][b['surahs']['$SURAH']['pool']]))")
+          SCENE=$(python3 -c "print(round(($DUR+0.8)/max(1,$K-2),3))")
+          echo "surah $SURAH: ${DUR}s, $K clips, scene ${SCENE}s"
+          BG=$(python3 bin/scene-reel.py --surah "$SURAH" --seconds "$DUR" --scene "$SCENE" \
+                 --out "work/bg/reel-$SURAH.mp4" --work "work/bg/clips" --size "$SIZE")
+          echo "bg=$BG" >> "$GITHUB_OUTPUT"
+          echo "dur=$DUR" >> "$GITHUB_OUTPUT"
+
+      - name: render surah ${{ matrix.surah }}
+        env:
+          SURAH: ${{ matrix.surah }}
+          SIZE: ${{ inputs.size }}
+          CRF: ${{ inputs.crf }}
+          CHUNK: ${{ inputs.chunk }}
+          PRESET: ${{ inputs.preset }}
+          BG: ${{ steps.bg.outputs.bg }}
+        run: |
+          set -euo pipefail
+          AUDIO=$(jq -r --arg s "$SURAH" '.[$s].audio' surahs.json)
+          time ./athar-render --surah "$SURAH" --size "$SIZE" --crf "$CRF" --chunk "$CHUNK" \
+            --reciter aaqib-azeez --background "$BG" --audio-url "$AUDIO" \
+            --badge assets/logo-badge-name.png \
+            --work "work/surah-$SURAH" --keep --preset "$PRESET" \
+            --out "out/surah-$SURAH-$SIZE.mp4"
+
+      - name: verify surah ${{ matrix.surah }}
+        env:
+          SURAH: ${{ matrix.surah }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -euo pipefail
+          python3 bin/verify.py --video "out/surah-$SURAH-$SIZE.mp4" \
+            --data "work/surah-$SURAH/data.json" \
+            --timeline "work/surah-$SURAH/timeline.json" \
+            --cards "work/surah-$SURAH/cards" \
+            --logo assets/logo-badge.png --size "$SIZE" \
+            --json "out/verify-$SURAH.json"
+
+      - name: timing check (measured on the finished video)
+        env:
+          SURAH: ${{ matrix.surah }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -euo pipefail
+          python3 bin/check-timing.py --video "out/surah-$SURAH-$SIZE.mp4" \
+            --timeline "work/surah-$SURAH/timeline.json" \
+            --data "work/surah-$SURAH/data.json" \
+            --cards "work/surah-$SURAH/cards" \
+            --json "out/surah-$SURAH-timing-check.json"
+
+      - name: captions (sidecar .vtt + soft subtitle track)
+        env:
+          SURAH: ${{ matrix.surah }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -euo pipefail
+          python3 bin/make_captions.py --surah "$SURAH" \
+            --video "out/surah-$SURAH-$SIZE.mp4" \
+            --data "work/surah-$SURAH/data.json" \
+            --timeline "work/surah-$SURAH/timeline.json" \
+            --out-video "out/surah-$SURAH-$SIZE-cc.mp4" \
+            --out-vtt "out/athar-juz-amma-$SURAH.vtt"
+
+      # كارت السورة في أولها (اسم الجزء، اسم السورة، رقمها في المصحف، أثر، عاقب عزيز)
+      - name: its own card opens the surah
+        env:
+          SURAH: ${{ matrix.surah }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -euo pipefail
+          NAME=$(jq -r --arg s "$SURAH" '.[$s][0]' assets/surah-names.json)
+          curl -sfL --retry 5 --retry-all-errors -o bg-ident.mp4 https://assets.mixkit.co/videos/4148/4148-1080.mp4
+          python3 bin/ident.py --name "سورة $NAME" --number "$SURAH" --juz "جزء ٢٧" \
+            --reciter "عاقب عزيز" --bg bg-ident.mp4 --bg-offset 2.0 --size "$SIZE" \
+            --out "out/ident-$SURAH.mp4" --work "work/ident-$SURAH"
+          python3 bin/card-first.py --video "out/surah-$SURAH-$SIZE-cc.mp4" \
+            --ident "out/ident-$SURAH.mp4" --vtt "out/athar-juz-amma-$SURAH.vtt" \
+            --timeline "work/surah-$SURAH/timeline.json" --verify "out/verify-$SURAH.json" \
+            --outdir out2 --name "$SURAH" --embed-subs
+
+      # كروت مراجعة: كادر من الكارت + كادر من أول/وسط/آخر السورة
+      - name: review frames
+        env:
+          SURAH: ${{ matrix.surah }}
+        run: |
+          set -euo pipefail
+          V="out2/surah-$SURAH-card-first.mp4"
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$V")
+          mkdir -p out/frames
+          i=0
+          for t in 1.5 6 $DUR; do
+            i=$((i+1))
+          done
+          python3 - "$V" "$SURAH" "$DUR" <<'PY'
+          import subprocess, sys
+          v, s, dur = sys.argv[1], sys.argv[2], float(sys.argv[3])
+          pts = [1.5, 6.0, dur * 0.25, dur * 0.5, dur * 0.75, dur - 4.0]
+          for i, t in enumerate(pts, 1):
+              subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', '%.2f' % max(0.1, t), '-i', v,
+                              '-frames:v', '1', '-vf', 'scale=1280:-2',
+                              'out/frames/%s-%02d.jpg' % (s, i)], check=True)
+          PY
+
+      - name: preview (540p, first 20 s)
+        env:
+          SURAH: ${{ matrix.surah }}
+        run: |
+          set -euo pipefail
+          ffmpeg -v error -y -t 20 -i "out2/surah-$SURAH-card-first.mp4" \
+            -vf "scale=-2:540,fps=24" -c:v libx264 -preset veryfast -crf 38 -c:a aac -b:a 48k -ac 1 \
+            -movflags +faststart "out/preview-$SURAH-540p.mp4"
+
+      - name: upload to Cloudflare R2
+        id: r2
+        if: inputs.upload == 'true'
+        continue-on-error: true
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
+          SURAH: ${{ matrix.surah }}
+          PREFIX: ${{ inputs.prefix }}
+        run: |
+          set -euo pipefail
+          SLUG=$(jq -r --arg s "$SURAH" '.[$s] // ""' assets/surah-slugs.json)
+          OUT=$(python3 bin/upload_r2.py --surah "$SURAH" --size "16x9" \
+            --prefix "$PREFIX" --slug "$SLUG" \
+            --video "out2/surah-$SURAH-card-first.mp4" \
+            --vtt "out2/athar-juz-amma-$SURAH.vtt" \
+            --verify "out2/verify-$SURAH.json" \
+            --timeline "out2/timeline-$SURAH.json")
+          echo "### سورة $SURAH — $OUT" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: note a failed upload
+        if: steps.r2.outcome == 'failure'
+        run: |
+          echo "### سورة ${{ matrix.surah }}: الرفع فشل" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: surah-${{ matrix.surah }}-16x9
+          path: |
+            out2/surah-${{ matrix.surah }}-card-first.mp4
+            out2/athar-juz-amma-${{ matrix.surah }}.vtt
+            out2/timeline-${{ matrix.surah }}.json
+            out2/verify-${{ matrix.surah }}.json
+            out/preview-${{ matrix.surah }}-540p.mp4
+            out/frames/*.jpg
+            out/surah-${{ matrix.surah }}-timing-check.json
+            out/surah-${{ matrix.surah }}-card-timings.json
+            surahs/${{ matrix.surah }}.json
+            surahs/${{ matrix.surah }}.srt
+          if-no-files-found: warn
+          retention-days: 7
+
+  # ملفات السور + الخلفيات + روابط الصوت بترجع للريبو، عشان إعادة الرندر بعد كده
+  # تستخدم نفس النص ونفس التوقيتات من غير محاذاة.
+  save-files:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - name: copy the surah files back
+        continue-on-error: true
+        run: |
+          set -euo pipefail
+          mkdir -p surahs
+          for d in artifacts/surah-*-16x9; do
+            [ -d "$d" ] || continue
+            n=$(basename "$d" | sed -E 's/^surah-([0-9]+)-.*/\1/')
+            cp -f "$d/surahs/$n.json" "surahs/$n.json" 2>/dev/null || true
+            cp -f "$d/surahs/$n.srt" "surahs/$n.srt" 2>/dev/null || true
+            cp -f "$d/out/surah-$n-timing-check.json" "surahs/$n-timing-check.json" 2>/dev/null || true
+            cp -f "$d/out/surah-$n-card-timings.json" "surahs/$n-card-timings.json" 2>/dev/null || true
+          done
+          git config user.name "athar-render bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add surahs assets surahs.json
+          if git diff --cached --quiet; then echo "no file changes"; exit 0; fi
+          git commit -m "جزء ٢٧: ملفات السور والتوقيتات من الرندر"
+          git pull --rebase --autostash origin main || true
+          git push
