@@ -198,7 +198,7 @@ jobs:
               lst = '%s/ref-%s.txt' % (w, r)
               with open(lst, 'w') as fh:
                   for a in range(1, count + 1):
-                      fh.write("file '%s/%03d%03d.mp3'\n" % (rd, n, a))
+                      fh.write("file '%s'\n" % os.path.abspath('%s/%03d%03d.mp3' % (rd, n, a)))
               run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst,
                    '-ac', '1', '-ar', '16000', refwav])
               cf_ = '%s/cuts-%s.json' % (w, r)
