@@ -413,6 +413,22 @@ jobs:
         run: |
           echo "### سورة ${{ matrix.surah }}: الرفع فشل" >> "$GITHUB_STEP_SUMMARY"
 
+      # لو أي فحص وقع، الماستر بيتحفظ على R2 في مجلد review عشان يتراجع بالعين
+      # بدل ما يضيع جوّه الأرتيفاكت — وبيتنقل للمسار النهائي بعد المراجعة.
+      - name: keep the master for review when a check failed
+        if: failure()
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          SURAH: ${{ matrix.surah }}
+          PREFIX: ${{ inputs.prefix }}
+        run: |
+          set -euo pipefail
+          SLUG=$(jq -r --arg s "$SURAH" '.[$s] // ""' assets/surah-slugs.json)
+          python3 bin/upload_r2.py --surah "$SURAH" --size "16x9"             --prefix "$PREFIX/review" --slug "$SLUG"             --video "out/surah-$SURAH-16x9.mp4" || echo "review copy upload failed"
+
       - uses: actions/upload-artifact@v4
         if: always()
         with:
