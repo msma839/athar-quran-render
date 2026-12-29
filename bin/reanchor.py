@@ -196,12 +196,9 @@ def main():
     bounds.append(round(rest[0][0], 3))
     bounds = sorted(bounds)
     # the basmala card stays up until ayah 1's card takes over: a gap of silence
-    # with nothing on screen is worse than a card that lingers through the pause.
-    # It opens where the voice opens, not at 0: the recording starts with a breath
-    # of silence, and a card that shows through that breath leads its own voice.
+    # with nothing on screen is worse than a card that lingers through the pause
     if basmala:
-        head = round(max(0.0, runs[0][0] - 0.05), 3) if runs else 0.0
-        basmala = [head, round(bounds[0], 3)]
+        basmala = [0.0, round(bounds[0], 3)]
     out = {'bounds': bounds, 'basmala': basmala, 'source': 'reanchor', 'audio': a.audio}
     json.dump(out, open(a.out, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if a.json:
