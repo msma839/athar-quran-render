@@ -91,6 +91,19 @@ def main():
     if layout(vi, a.video) != layout(ii, a.ident):
         sys.exit('card-first: ident and video layouts differ; a copy concat would drift')
     card = round(dur(ii), 3)
+    # the composed video may already start at the first card's own start (compose
+    # waits for the voice), so what the file needs is the ident minus that head.
+    head = 0.0
+    if a.timeline:
+        _ct = os.path.join(os.path.dirname(os.path.abspath(a.timeline)), 'card-timings.json')
+        try:
+            _rows = json.load(open(_ct, encoding='utf-8')).get('cards') or []
+            if _rows:
+                head = float(_rows[0].get('card_start') or 0.0)
+        except Exception:
+            head = 0.0
+    shift = round(card - head, 3)
+    print('card-first: ident %.3fs, head %.3fs -> shift %.3fs' % (card, head, shift))
     total = round(dur(vi) + card, 3)
 
     os.makedirs(a.outdir, exist_ok=True)
@@ -114,7 +127,7 @@ def main():
             text = f.read()
         vtt_out = os.path.join(a.outdir, 'athar-juz-amma-%s.vtt' % a.name.lstrip('0'))
         with open(vtt_out, 'w', encoding='utf-8') as f:
-            f.write(shift_vtt(text, card))
+            f.write(shift_vtt(text, shift))
         print('vtt', vtt_out)
 
     if a.embed_subs and vtt_out:
@@ -131,10 +144,13 @@ def main():
     if a.timeline:
         tl = json.load(open(a.timeline, encoding='utf-8'))
         if 'bounds' in tl:
-            tl['bounds'] = [round(b + card, 3) for b in tl['bounds']]
+            tl['bounds'] = [round(b + shift, 3) for b in tl['bounds']]
         if 'basmala' in tl:
-            tl['basmala'] = [round(b + card, 3) for b in tl['basmala']]
-        tl['card_first'] = {'duration': card, 'shift': card}
+            tl['basmala'] = [round(b + shift, 3) for b in tl['basmala']]
+            if head > 0:
+                # the basmala card sits at the ident's end, not at its planned start
+                tl['basmala'][0] = round(card, 3)
+        tl['card_first'] = {'duration': card, 'shift': shift}
         p = os.path.join(a.outdir, 'timeline-%s.json' % a.name)
         json.dump(tl, open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
         print('timeline', p)
