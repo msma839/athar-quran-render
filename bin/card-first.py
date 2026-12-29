@@ -102,7 +102,7 @@ def main():
                 head = float(_rows[0].get('card_start') or 0.0)
         except Exception:
             head = 0.0
-    shift = round(card - head, 3)
+    shift = round(card, 3)  # compose already put the timeline on the video clock
     print('card-first: ident %.3fs, head %.3fs -> shift %.3fs' % (card, head, shift))
     total = round(dur(vi) + card, 3)
 
