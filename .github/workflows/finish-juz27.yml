@@ -234,7 +234,7 @@ jobs:
         env:
           N: ${{ matrix.surah }}
           REVIEW: ${{ inputs.review }}
-          BASE: ${{ secrets.R2_PUBLIC_BASE }}
+          BASE: https://pub-262c19b1ff51461c93deaf719339cc86.r2.dev
         run: |
           set -euo pipefail
           SLUG=$(jq -r --arg s "$N" '.[$s] // ""' assets/surah-slugs.json)
