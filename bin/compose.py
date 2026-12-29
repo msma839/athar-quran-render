@@ -528,7 +528,7 @@ def main():
         idx, part = item
         path = build_chunk(args, size, args.chunk, part, args.fps, args.work,
                            idx, bgs[idx % len(bgs)], threads, plates[idx % len(bgs)],
-                           video_start)
+                           video_start if idx == 0 else None)
         print('compose: chunk %02d done — %d cards, %.2f-%.2fs (%.0fs elapsed)'
               % (idx, len(part), part[0][1], part[-1][2], _time.time() - t0))
         return idx, path
