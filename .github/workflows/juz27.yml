@@ -217,7 +217,6 @@ jobs:
                '--out', w + '/timeline.json'])
           t2 = json.load(open(w + '/timeline.json'))
           t2['basmala'] = [0.0, be]
-          t2['bounds'][0] = 0.0
           json.dump(t2, open(w + '/timeline.json', 'w'), indent=1)
           run(['python3', 'bin/surahfile.py', '--surah', str(n), '--data', w + '/data.json',
                '--timeline', w + '/timeline.json', '--audio', rec, '--audio-url', audio,
