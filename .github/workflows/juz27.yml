@@ -146,6 +146,25 @@ jobs:
               b = [float(x) + start for x in re.findall(r'silence_end: ([0-9.]+)', out)]
               return list(zip(a, b))
 
+          def rms_env(path):
+              raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', '16000',
+                                    '-f', 's16le', '-'], capture_output=True).stdout
+              import numpy as np
+              x = np.frombuffer(raw, dtype=np.int16).astype(np.float32) / 32768.0
+              n = int(16000 * 0.02)
+              f = len(x) // n
+              return np.sqrt((x[:f * n].reshape(f, n) ** 2).mean(axis=1)), np.arange(f) * 0.02
+
+          def onset_of(rms, t, a, z, rel=0.15, thr=0.02):
+              # same detector check-timing.py uses on the finished video
+              import numpy as np
+              m = (t >= a) & (t < z)
+              seg = rms[m]
+              if len(seg) == 0 or seg.max() <= thr:
+                  return None
+              limit = max(thr, rel * float(seg.max()))
+              return round(a + int(np.argmax(seg > limit)) * 0.02, 2)
+
           def basmala_end(path):
               for noise, dur in (('-25dB', 0.25), ('-20dB', 0.15), ('-15dB', 0.10)):
                   for s, e in sil(path, noise, dur, 0.0, 20.0):
@@ -212,6 +231,18 @@ jobs:
               cuts.append(c)
           med = [round(statistics.median([c[i] for c in cuts]), 3) for i in range(count - 1)]
           bounds = [0.0] + [round(be + m, 3) for m in med] + [round(total, 3)]
+          # the basmala card must leave the screen when ayah 1's voice starts: measure
+          # that onset the same way check-timing.py does on the finished video, and put
+          # the cut just after it (a card that shows before its voice fails the check).
+          rms, tt = rms_env(rec)
+          on1 = onset_of(rms, tt, be, bounds[1])
+          if on1 is not None and be < on1 <= be + 2.5:
+              print('ayah 1 voice onset %.2fs -> basmala window ends there' % on1)
+              # the card's own 0.25s crossfade must start at the voice, so the
+              # text change lands on the voice instead of a fade-length early
+              be = round(on1 + 0.30, 3)
+              bounds[0] = 0.0
+              bounds = [0.0] + [round(be + m, 3) for m in med] + [round(total, 3)]
           tl = {'bounds': bounds, 'total': round(total, 3),
                 'method': 'consensus: 3x DTW (Husary/Minshawy/Alafasy per-ayah refs) on the recitation after the basmala + median, snapped to real pauses',
                 'basmala': [0.0, be], 'basmala_method': how}
