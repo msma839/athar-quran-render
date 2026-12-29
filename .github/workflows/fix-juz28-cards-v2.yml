@@ -1,0 +1,161 @@
+name: fix-juz28-cards
+
+# جزء ٢٨: كارت السورة اللي في آخر كل ملف كان مكتوب عليه «جزء ١» بدل «جزء ٢٨».
+# الوركفلو ده بيعمل كارت جديد بالاسم الصح ويستبدل الكارت القديم لوحده (قصّ بستريم
+# كوبي + لزق الكارت الجديد + إعادة تركيب الترجمة)، وبيرفع على نفس مسار R2 —
+# من غير إعادة رندر للسورة.
+
+on:
+  workflow_dispatch:
+    inputs:
+      files:
+        description: "أرقام ملفات السور اللي في آخرها الكارت الغلط (مثال 58 59 ... 65)"
+        default: "58 59 60 61 62 63 64 65"
+      prefix:
+        description: "R2 key prefix"
+        default: "juz-28"
+      size:
+        description: "16x9"
+        default: "16x9"
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set.outputs.matrix }}
+    steps:
+      - id: set
+        env:
+          FILES: ${{ inputs.files }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          nums = [s for s in os.environ["FILES"].replace(",", " ").split() if s.isdigit()]
+          print("matrix=" + json.dumps(nums))
+          PY
+
+  fix:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        file: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core jq
+          python3 -m pip install --quiet --disable-pip-version-check pillow fonttools brotli numpy boto3
+
+      - name: fetch the file from R2
+        env:
+          N: ${{ matrix.file }}
+          PREFIX: ${{ inputs.prefix }}
+          BASE: https://pub-262c19b1ff51461c93deaf719339cc86.r2.dev
+        run: |
+          set -euo pipefail
+          SLUG=$(jq -r --arg s "$N" '.[$s] // ""' assets/surah-slugs.json)
+          KEY="${PREFIX}/athar-$(printf '%03d' "$N")-$SLUG.mp4"
+          URL="$BASE/$KEY"
+          echo "KEY=$KEY" >> "$GITHUB_ENV"
+          echo "url=$URL" >> "$GITHUB_ENV"
+          curl -fsSL --retry 5 --retry-all-errors -o in.mp4 "$URL"
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 in.mp4)
+          echo "dur=$DUR" >> "$GITHUB_ENV"
+          echo "downloaded $URL (${DUR}s, $(stat -c%s in.mp4) bytes)"
+
+      - name: build the right card for the next surah
+        env:
+          N: ${{ matrix.file }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -euo pipefail
+          NEXT=$(( N + 1 ))
+          NAME=$(jq -r --arg s "$NEXT" '.[$s] // ""' assets/surah-names.json)
+          if [ -z "$NAME" ] || [ "$NAME" = "null" ]; then echo "no name for $NEXT"; exit 1; fi
+          echo "next=$NEXT name=$NAME" >> "$GITHUB_ENV"
+          curl -sfL --retry 5 --retry-all-errors -o bg.mp4 https://assets.mixkit.co/videos/4148/4148-1080.mp4
+          python3 bin/ident.py --name "سورة $NAME" --number "$NEXT" --juz "جزء ٢٨" \
+            --reciter "عاقب عزيز" --bg bg.mp4 --bg-offset 2.0 --size "$SIZE" \
+            --out ident.mp4 --work work-ident
+          CARD=$(ffprobe -v error -show_entries format=duration -of csv=p=0 ident.mp4)
+          echo "card=$CARD" >> "$GITHUB_ENV"
+          echo "new card is ${CARD}s for سورة $NAME"
+
+      - name: replace only the card
+        run: |
+          set -euo pipefail
+          KEEP=$(python3 -c "print(round(float('$dur') - float('$card'), 3))")
+          echo "keep ${KEEP}s of the surah, then the new card"
+          ffmpeg -v error -y -i in.mp4 -t "$KEEP" -map 0:v:0 -map 0:a:0 -c copy partA.mp4
+          SUBS=$(ffprobe -v error -select_streams s -show_entries stream=index -of csv=p=0 in.mp4 | head -1)
+          if [ -n "$SUBS" ]; then
+            ffmpeg -v error -y -i in.mp4 -map 0:s:0 -c:s copy subs.mov
+          fi
+          printf "file '%s'\nfile '%s'\n" "$(pwd)/partA.mp4" "$(pwd)/ident.mp4" > list.txt
+          ffmpeg -v error -y -f concat -safe 0 -i list.txt -c copy joined.mp4
+          if [ -f subs.mov ]; then
+            ffmpeg -v error -y -i joined.mp4 -i subs.mov -map 0 -map 1 -c copy -c:s mov_text \
+              -metadata:s:s:0 language=ara -metadata:s:s:0 title=Arabic -movflags +faststart final.mp4
+          else
+            cp joined.mp4 final.mp4
+          fi
+          NEW=$(ffprobe -v error -show_entries format=duration -of csv=p=0 final.mp4)
+          python3 - "$dur" "$NEW" <<'PY'
+          import sys
+          old, new = float(sys.argv[1]), float(sys.argv[2])
+          print('duration %.3f -> %.3f' % (old, new))
+          if abs(new - old) > 0.35:
+              sys.exit('duration moved too far: %.3f vs %.3f' % (new, old))
+          PY
+          ffprobe -v error -show_entries stream=codec_type,codec_name,width,height,r_frame_rate,sample_rate,channels -of json final.mp4
+
+      - name: check the new card is the last thing on screen
+        run: |
+          set -euo pipefail
+          DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 final.mp4)
+          T=$(python3 -c "print(round(float('$DUR') - 1.2, 2))")
+          ffmpeg -v error -y -ss "$T" -i final.mp4 -frames:v 1 -vf scale=1280:-2 card-check.jpg
+          ls -l card-check.jpg
+
+      - name: upload over the same R2 key
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          PREFIX: ${{ inputs.prefix }}
+          N: ${{ matrix.file }}
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import os, boto3
+          from botocore.config import Config
+          s3 = boto3.client('s3', endpoint_url='https://%s.r2.cloudflarestorage.com' % os.environ['R2_ACCOUNT_ID'],
+                            aws_access_key_id=os.environ['R2_ACCESS_KEY_ID'],
+                            aws_secret_access_key=os.environ['R2_SECRET_ACCESS_KEY'],
+                            region_name='auto', config=Config(signature_version='s3v4'))
+          key = os.environ['KEY']
+          with open('final.mp4', 'rb') as f:
+              s3.put_object(Bucket=os.environ['R2_BUCKET'], Key=key, Body=f, ContentType='video/mp4')
+          print('uploaded', key, os.path.getsize('final.mp4'))
+          PY
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fixed-${{ matrix.file }}
+          path: |
+            card-check.jpg
+          if-no-files-found: warn
+          retention-days: 7
