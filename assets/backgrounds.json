@@ -1,5 +1,5 @@
 {
- "_doc": "خلفيات فيديو حقيقية للسور: المصدر والترخيص لكل مقطع. كل المقاطع من Mixkit تحت Mixkit Stock Video Free License (استخدام تجاري مجاني، بدون نسب إلزامي) — https://mixkit.co/license/#videoFree . bin/scene-reel.py بيقرا الملف ده: بيختار مشهد بداية لكل سورة حسب نوعه، وبيغيّر المشهد كل ~50 ثانية بـcrossfade قصير.",
+ "_doc": "خلفيات جزء ٢٧: مشاهد Mixkit جديدة، كل مشهد بيظهر مرة واحدة في السورة، ومفيش مشهد متكرر بين سور الجزء أو مع الأجزاء ٢٨/٢٩/٣٠. المصدر والترخيص لكل مقطع مسجل هنا. bin/scene-reel.py بيقرا الملف: كل سورة عندها pool خاص بيها، والمشهد بيتغير بـcrossfade قصير.",
  "license": {
   "name": "Mixkit Stock Video Free License",
   "url": "https://mixkit.co/license/#videoFree",
@@ -8,204 +8,589 @@
  },
  "clips": [
   {
-   "id": "4132",
-   "type": "جبال وغيوم",
-   "url": "https://assets.mixkit.co/videos/4132/4132-1080.mp4",
-   "source": "https://mixkit.co/free-stock-video/"
+   "id": "10417",
+   "type": "infinite space covered in stars and galaxies with gradient colors",
+   "url": "https://assets.mixkit.co/videos/10417/10417-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/infinite-space-covered-in-stars-and-galaxies-with-gradient-colors/"
   },
   {
-   "id": "51791",
-   "type": "سهل واسع وسماء",
-   "url": "https://assets.mixkit.co/videos/51791/51791-1080.mp4",
-   "source": "https://mixkit.co/free-stock-video/"
+   "id": "106",
+   "type": "water drops creating ripples",
+   "url": "https://assets.mixkit.co/videos/106/106-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/water-drops-creating-ripples/"
   },
   {
-   "id": "1164",
-   "type": "سطح ماء هادي",
-   "url": "https://assets.mixkit.co/videos/1164/1164-1080.mp4",
-   "source": "https://mixkit.co/free-stock-video/"
+   "id": "1082",
+   "type": "natural seashore landscape",
+   "url": "https://assets.mixkit.co/videos/1082/1082-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/natural-seashore-landscape/"
   },
   {
-   "id": "51689",
-   "type": "قمة صخرية",
-   "url": "https://assets.mixkit.co/videos/51689/51689-1080.mp4",
-   "source": "https://mixkit.co/free-stock-video/"
+   "id": "1085",
+   "type": "beautiful aerial shot of beach shore",
+   "url": "https://assets.mixkit.co/videos/1085/1085-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/beautiful-aerial-shot-of-beach-shore/"
   },
   {
-   "id": "1926",
-   "type": "بحر وأفق",
-   "url": "https://assets.mixkit.co/videos/1926/1926-1080.mp4",
-   "source": "https://mixkit.co/free-stock-video/"
+   "id": "1086",
+   "type": "sunrise on the ocean",
+   "url": "https://assets.mixkit.co/videos/1086/1086-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/sunrise-on-the-ocean/"
   },
   {
-   "id": "4119",
-   "type": "شروق على البحر",
-   "url": "https://assets.mixkit.co/videos/4119/4119-1080.mp4",
-   "source": "https://mixkit.co/free-stock-video/"
+   "id": "1170",
+   "type": "sun setting or rising over palm trees",
+   "url": "https://assets.mixkit.co/videos/1170/1170-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/sun-setting-or-rising-over-palm-trees/"
   },
   {
-   "id": "51105",
-   "type": "غيوم وسماء زرقا",
-   "url": "https://assets.mixkit.co/videos/51105/51105-1080.mp4",
-   "source": "https://mixkit.co/free-stock-video/"
+   "id": "1173",
+   "type": "tree with yellow flowers",
+   "url": "https://assets.mixkit.co/videos/1173/1173-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/tree-with-yellow-flowers/"
   },
   {
-   "id": "26108",
-   "type": "غيوم كثيفة",
-   "url": "https://assets.mixkit.co/videos/26108/26108-1080.mp4",
-   "source": "https://mixkit.co/free-stock-video/"
+   "id": "1181",
+   "type": "yellow and white flowers in a tree",
+   "url": "https://assets.mixkit.co/videos/1181/1181-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/yellow-and-white-flowers-in-a-tree/"
   },
   {
-   "id": "1197",
-   "type": "بحر وممشى خشب",
-   "url": "https://assets.mixkit.co/videos/1197/1197-1080.mp4",
-   "source": "https://mixkit.co/free-stock-video/"
+   "id": "1185",
+   "type": "leaves under a blue sky",
+   "url": "https://assets.mixkit.co/videos/1185/1185-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/leaves-under-a-blue-sky/"
   },
   {
-   "id": "2213",
-   "type": "شلال",
-   "url": "https://assets.mixkit.co/videos/2213/2213-1080.mp4",
-   "source": "https://mixkit.co/free-stock-video/"
+   "id": "1186",
+   "type": "small pink flowers",
+   "url": "https://assets.mixkit.co/videos/1186/1186-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/small-pink-flowers/"
   },
   {
-   "id": "51585",
-   "type": "نهر بين الشجر",
-   "url": "https://assets.mixkit.co/videos/51585/51585-1080.mp4",
-   "source": "https://mixkit.co/free-stock-video/"
+   "id": "1187",
+   "type": "white flowers in the breeze",
+   "url": "https://assets.mixkit.co/videos/1187/1187-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/white-flowers-in-the-breeze/"
   },
   {
-   "id": "4075",
-   "type": "مرج وشجر",
-   "url": "https://assets.mixkit.co/videos/4075/4075-1080.mp4",
-   "source": "https://mixkit.co/free-stock-video/"
+   "id": "1188",
+   "type": "tree branches in the breeze",
+   "url": "https://assets.mixkit.co/videos/1188/1188-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/tree-branches-in-the-breeze/"
   },
   {
-   "id": "39768",
-   "type": "نجوم ليل",
-   "url": "https://assets.mixkit.co/videos/39768/39768-1080.mp4",
-   "source": "https://mixkit.co/free-stock-video/"
+   "id": "1191",
+   "type": "palm tree in front of the sun",
+   "url": "https://assets.mixkit.co/videos/1191/1191-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/palm-tree-in-front-of-the-sun/"
   },
   {
-   "id": "1610",
-   "type": "درب التبانة",
-   "url": "https://assets.mixkit.co/videos/1610/1610-1080.mp4",
-   "source": "https://mixkit.co/free-stock-video/"
+   "id": "1218",
+   "type": "raft going slowly down a river",
+   "url": "https://assets.mixkit.co/videos/1218/1218-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/raft-going-slowly-down-a-river/"
   },
   {
-   "id": "3983",
-   "type": "قمر على البحر",
-   "url": "https://assets.mixkit.co/videos/3983/3983-1080.mp4",
-   "source": "https://mixkit.co/free-stock-video/"
+   "id": "1564",
+   "type": "white sand beach background",
+   "url": "https://assets.mixkit.co/videos/1564/1564-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/white-sand-beach-background/"
   },
   {
-   "id": "4433",
-   "type": "قمر",
-   "url": "https://assets.mixkit.co/videos/4433/4433-1080.mp4",
-   "source": "https://mixkit.co/free-stock-video/"
+   "id": "1568",
+   "type": "sandbar island in the middle of the sea at sunset",
+   "url": "https://assets.mixkit.co/videos/1568/1568-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/sandbar-island-in-the-middle-of-the-sea-at-sunset/"
+  },
+  {
+   "id": "1704",
+   "type": "night sky with stars at a calm lake time lapse",
+   "url": "https://assets.mixkit.co/videos/1704/1704-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/night-sky-with-stars-at-a-calm-lake-time-lapse/"
+  },
+  {
+   "id": "1706",
+   "type": "eagle gliding in a clear sky bottom view",
+   "url": "https://assets.mixkit.co/videos/1706/1706-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/eagle-gliding-in-a-clear-sky-bottom-view/"
+  },
+  {
+   "id": "1709",
+   "type": "sunlight crossing the branches of trees",
+   "url": "https://assets.mixkit.co/videos/1709/1709-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/sunlight-crossing-the-branches-of-trees/"
+  },
+  {
+   "id": "1710",
+   "type": "unfocused waterfall shot in slow motion",
+   "url": "https://assets.mixkit.co/videos/1710/1710-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/unfocused-waterfall-shot-in-slow-motion/"
+  },
+  {
+   "id": "1751",
+   "type": "rain in a fountain slow motion shot",
+   "url": "https://assets.mixkit.co/videos/1751/1751-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/rain-in-a-fountain-slow-motion-shot/"
+  },
+  {
+   "id": "1780",
+   "type": "watering a flower pot",
+   "url": "https://assets.mixkit.co/videos/1780/1780-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/watering-a-flower-pot/"
+  },
+  {
+   "id": "18308",
+   "type": "drawing a heart on a foggy window on a rainy",
+   "url": "https://assets.mixkit.co/videos/18308/18308-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/drawing-a-heart-on-a-foggy-window-on-a-rainy/"
+  },
+  {
+   "id": "18309",
+   "type": "rain wetting the leaves of a tree in the garden",
+   "url": "https://assets.mixkit.co/videos/18309/18309-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/rain-wetting-the-leaves-of-a-tree-in-the-garden/"
+  },
+  {
+   "id": "18310",
+   "type": "very close shot of the leaves of a tree wet",
+   "url": "https://assets.mixkit.co/videos/18310/18310-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/very-close-shot-of-the-leaves-of-a-tree-wet/"
+  },
+  {
+   "id": "18312",
+   "type": "rain falling on the water of a lake seen up",
+   "url": "https://assets.mixkit.co/videos/18312/18312-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/rain-falling-on-the-water-of-a-lake-seen-up/"
+  },
+  {
+   "id": "1954",
+   "type": "sea waves in a little bay",
+   "url": "https://assets.mixkit.co/videos/1954/1954-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/sea-waves-in-a-little-bay/"
+  },
+  {
+   "id": "2079",
+   "type": "calm sea with paddleboarder",
+   "url": "https://assets.mixkit.co/videos/2079/2079-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/calm-sea-with-paddleboarder/"
+  },
+  {
+   "id": "2091",
+   "type": "turquoise ocean background with foaming waves",
+   "url": "https://assets.mixkit.co/videos/2091/2091-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/turquoise-ocean-background-with-foaming-waves/"
+  },
+  {
+   "id": "2092",
+   "type": "sunny desert plateau",
+   "url": "https://assets.mixkit.co/videos/2092/2092-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/sunny-desert-plateau/"
+  },
+  {
+   "id": "2168",
+   "type": "bright orange sunset on beach",
+   "url": "https://assets.mixkit.co/videos/2168/2168-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/bright-orange-sunset-on-beach/"
+  },
+  {
+   "id": "2186",
+   "type": "water falling over stones",
+   "url": "https://assets.mixkit.co/videos/2186/2186-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/water-falling-over-stones/"
+  },
+  {
+   "id": "2206",
+   "type": "raindrops on green leaves",
+   "url": "https://assets.mixkit.co/videos/2206/2206-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/raindrops-on-green-leaves/"
+  },
+  {
+   "id": "22728",
+   "type": "raining in a cloud forest full of tall trees",
+   "url": "https://assets.mixkit.co/videos/22728/22728-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/raining-in-a-cloud-forest-full-of-tall-trees/"
+  },
+  {
+   "id": "22729",
+   "type": "gloomy forest full of trees during a rainy afternoon",
+   "url": "https://assets.mixkit.co/videos/22729/22729-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/gloomy-forest-full-of-trees-during-a-rainy-afternoon/"
+  },
+  {
+   "id": "2408",
+   "type": "clouds and blue sky background",
+   "url": "https://assets.mixkit.co/videos/2408/2408-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/clouds-and-blue-sky-background/"
+  },
+  {
+   "id": "25542",
+   "type": "rocky waterfall on a river in nature",
+   "url": "https://assets.mixkit.co/videos/25542/25542-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/rocky-waterfall-on-a-river-in-nature/"
+  },
+  {
+   "id": "26070",
+   "type": "set of plateaus seen from the heights in a sunset",
+   "url": "https://assets.mixkit.co/videos/26070/26070-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/set-of-plateaus-seen-from-the-heights-in-a-sunset/"
+  },
+  {
+   "id": "26112",
+   "type": "blue sky with clouds moving with the wind",
+   "url": "https://assets.mixkit.co/videos/26112/26112-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/blue-sky-with-clouds-moving-with-the-wind/"
+  },
+  {
+   "id": "2716",
+   "type": "rain falling from the roof on a rainy day",
+   "url": "https://assets.mixkit.co/videos/2716/2716-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/rain-falling-from-the-roof-on-a-rainy-day/"
+  },
+  {
+   "id": "2788",
+   "type": "aerial view of a forest with cabins",
+   "url": "https://assets.mixkit.co/videos/2788/2788-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/aerial-view-of-a-forest-with-cabins/"
+  },
+  {
+   "id": "28338",
+   "type": "tree at the center of a meadow in a cloud",
+   "url": "https://assets.mixkit.co/videos/28338/28338-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/tree-at-the-center-of-a-meadow-in-a-cloud/"
+  },
+  {
+   "id": "28339",
+   "type": "forest covered by mist at sunrise from the heights",
+   "url": "https://assets.mixkit.co/videos/28339/28339-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/forest-covered-by-mist-at-sunrise-from-the-heights/"
+  },
+  {
+   "id": "28341",
+   "type": "aerial tour above a cloud forest",
+   "url": "https://assets.mixkit.co/videos/28341/28341-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/aerial-tour-above-a-cloud-forest/"
+  },
+  {
+   "id": "28342",
+   "type": "slow aerial tour through a mist covered forest",
+   "url": "https://assets.mixkit.co/videos/28342/28342-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/slow-aerial-tour-through-a-mist-covered-forest/"
+  },
+  {
+   "id": "28343",
+   "type": "forest covered by a mist seen from the air",
+   "url": "https://assets.mixkit.co/videos/28343/28343-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/forest-covered-by-a-mist-seen-from-the-air/"
+  },
+  {
+   "id": "2846",
+   "type": "window on a rainy day",
+   "url": "https://assets.mixkit.co/videos/2846/2846-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/window-on-a-rainy-day/"
+  },
+  {
+   "id": "3000",
+   "type": "red flower of a tree in a garden",
+   "url": "https://assets.mixkit.co/videos/3000/3000-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/red-flower-of-a-tree-in-a-garden/"
+  },
+  {
+   "id": "3100",
+   "type": "the sunset near the seashore",
+   "url": "https://assets.mixkit.co/videos/3100/3100-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/the-sunset-near-the-seashore/"
+  },
+  {
+   "id": "3308",
+   "type": "mist at the base of a snowy mountain",
+   "url": "https://assets.mixkit.co/videos/3308/3308-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/mist-at-the-base-of-a-snowy-mountain/"
+  },
+  {
+   "id": "3317",
+   "type": "curve on a snowy forest road",
+   "url": "https://assets.mixkit.co/videos/3317/3317-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/curve-on-a-snowy-forest-road/"
+  },
+  {
+   "id": "3350",
+   "type": "moon in the sky a snowy forest",
+   "url": "https://assets.mixkit.co/videos/3350/3350-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/moon-in-the-sky-a-snowy-forest/"
+  },
+  {
+   "id": "3352",
+   "type": "snow falling in a pine forest",
+   "url": "https://assets.mixkit.co/videos/3352/3352-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/snow-falling-in-a-pine-forest/"
+  },
+  {
+   "id": "3358",
+   "type": "snow covered pines in a canadian forest",
+   "url": "https://assets.mixkit.co/videos/3358/3358-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/snow-covered-pines-in-a-canadian-forest/"
+  },
+  {
+   "id": "3370",
+   "type": "top of a snow covered mountain range and pine forests",
+   "url": "https://assets.mixkit.co/videos/3370/3370-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/top-of-a-snow-covered-mountain-range-and-pine-forests/"
+  },
+  {
+   "id": "3371",
+   "type": "snowy hills with clouds",
+   "url": "https://assets.mixkit.co/videos/3371/3371-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/snowy-hills-with-clouds/"
+  },
+  {
+   "id": "3394",
+   "type": "sunset from a pine forest",
+   "url": "https://assets.mixkit.co/videos/3394/3394-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/sunset-from-a-pine-forest/"
+  },
+  {
+   "id": "3404",
+   "type": "frozen lake in cold weather and snow",
+   "url": "https://assets.mixkit.co/videos/3404/3404-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/frozen-lake-in-cold-weather-and-snow/"
+  },
+  {
+   "id": "3413",
+   "type": "landscape of a snowy forest with a river",
+   "url": "https://assets.mixkit.co/videos/3413/3413-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/landscape-of-a-snowy-forest-with-a-river/"
+  },
+  {
+   "id": "36615",
+   "type": "aerial panorama of a coast and its reliefs",
+   "url": "https://assets.mixkit.co/videos/36615/36615-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/aerial-panorama-of-a-coast-and-its-reliefs/"
+  },
+  {
+   "id": "38948",
+   "type": "sunset in the open sea from the top of a",
+   "url": "https://assets.mixkit.co/videos/38948/38948-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/sunset-in-the-open-sea-from-the-top-of-a/"
+  },
+  {
+   "id": "39770",
+   "type": "view of the night sky filled with stars",
+   "url": "https://assets.mixkit.co/videos/39770/39770-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/view-of-the-night-sky-filled-with-stars/"
+  },
+  {
+   "id": "3984",
+   "type": "wind moving the high branches of a tree",
+   "url": "https://assets.mixkit.co/videos/3984/3984-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/wind-moving-the-high-branches-of-a-tree/"
+  },
+  {
+   "id": "40047",
+   "type": "skyline of a desert with the moon at night",
+   "url": "https://assets.mixkit.co/videos/40047/40047-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/skyline-of-a-desert-with-the-moon-at-night/"
+  },
+  {
+   "id": "4028",
+   "type": "valley time lapse",
+   "url": "https://assets.mixkit.co/videos/4028/4028-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/valley-time-lapse/"
+  },
+  {
+   "id": "4033",
+   "type": "aurora borealis timelapse",
+   "url": "https://assets.mixkit.co/videos/4033/4033-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/aurora-borealis-timelapse/"
+  },
+  {
+   "id": "4038",
+   "type": "northern lights of blue and green colors in the night",
+   "url": "https://assets.mixkit.co/videos/4038/4038-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/northern-lights-of-blue-and-green-colors-in-the-night/"
+  },
+  {
+   "id": "4048",
+   "type": "desert time lapse",
+   "url": "https://assets.mixkit.co/videos/4048/4048-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/desert-time-lapse/"
+  },
+  {
+   "id": "4059",
+   "type": "electric storm over the ocean",
+   "url": "https://assets.mixkit.co/videos/4059/4059-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/electric-storm-over-the-ocean/"
+  },
+  {
+   "id": "40657",
+   "type": "meadow covered with grass and trees in the blazing sun",
+   "url": "https://assets.mixkit.co/videos/40657/40657-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/meadow-covered-with-grass-and-trees-in-the-blazing-sun/"
+  },
+  {
+   "id": "4070",
+   "type": "time lapse of a green meadow",
+   "url": "https://assets.mixkit.co/videos/4070/4070-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/time-lapse-of-a-green-meadow/"
+  },
+  {
+   "id": "4078",
+   "type": "ocean waves bursting on the shore of the coast",
+   "url": "https://assets.mixkit.co/videos/4078/4078-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/ocean-waves-bursting-on-the-shore-of-the-coast/"
+  },
+  {
+   "id": "4124",
+   "type": "many stars in the night sky",
+   "url": "https://assets.mixkit.co/videos/4124/4124-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/many-stars-in-the-night-sky/"
+  },
+  {
+   "id": "41378",
+   "type": "natural landscape in an aerial view around a forest",
+   "url": "https://assets.mixkit.co/videos/41378/41378-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/natural-landscape-in-an-aerial-view-around-a-forest/"
+  },
+  {
+   "id": "41389",
+   "type": "aerial view of a road that crosses through nature",
+   "url": "https://assets.mixkit.co/videos/41389/41389-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/aerial-view-of-a-road-that-crosses-through-nature/"
+  },
+  {
+   "id": "41397",
+   "type": "farm fields in an aerial view on a cloudy day",
+   "url": "https://assets.mixkit.co/videos/41397/41397-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/farm-fields-in-an-aerial-view-on-a-cloudy-day/"
+  },
+  {
+   "id": "41401",
+   "type": "fly over a huge canyon covered in vegetation",
+   "url": "https://assets.mixkit.co/videos/41401/41401-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/fly-over-a-huge-canyon-covered-in-vegetation/"
   }
  ],
  "pools": {
-  "day": [
-   "4132",
-   "51791",
-   "1164",
-   "51689",
-   "1926",
-   "4119",
-   "51105",
-   "26108",
-   "1197",
-   "2213",
-   "51585",
-   "4075"
+  "j27-51": [
+   "10417",
+   "106",
+   "1082",
+   "1085",
+   "1086",
+   "1170",
+   "1173",
+   "1181",
+   "1185",
+   "1186"
   ],
-  "night": [
-   "39768",
-   "1610",
-   "3983",
-   "4433"
+  "j27-52": [
+   "1187",
+   "1188",
+   "1191",
+   "1218",
+   "1564",
+   "1568",
+   "1704",
+   "1706",
+   "1709"
+  ],
+  "j27-53": [
+   "1710",
+   "1751",
+   "1780",
+   "18308",
+   "18309",
+   "18310",
+   "18312",
+   "1954",
+   "2079",
+   "2091"
+  ],
+  "j27-54": [
+   "2092",
+   "2168",
+   "2186",
+   "2206",
+   "22728",
+   "22729",
+   "2408",
+   "25542",
+   "26070",
+   "26112"
+  ],
+  "j27-55": [
+   "2716",
+   "2788",
+   "28338",
+   "28339",
+   "28341",
+   "28342",
+   "28343",
+   "2846",
+   "3000",
+   "3100",
+   "3308",
+   "3317"
+  ],
+  "j27-56": [
+   "3350",
+   "3352",
+   "3358",
+   "3370",
+   "3371",
+   "3394",
+   "3404",
+   "3413",
+   "36615",
+   "38948",
+   "39770",
+   "3984"
+  ],
+  "j27-57": [
+   "40047",
+   "4028",
+   "4033",
+   "4038",
+   "4048",
+   "4059",
+   "40657",
+   "4070",
+   "4078",
+   "4124",
+   "41378",
+   "41389",
+   "41397",
+   "41401"
   ]
  },
  "surahs": {
-  "67": {
-   "id": "4132",
-   "pool": "day"
+  "51": {
+   "id": "10417",
+   "pool": "j27-51"
   },
-  "68": {
-   "id": "51791",
-   "pool": "day"
+  "52": {
+   "id": "1187",
+   "pool": "j27-52"
   },
-  "69": {
-   "id": "39768",
-   "pool": "night"
+  "53": {
+   "id": "1710",
+   "pool": "j27-53"
   },
-  "70": {
-   "id": "1610",
-   "pool": "night"
+  "54": {
+   "id": "2092",
+   "pool": "j27-54"
   },
-  "71": {
-   "id": "1164",
-   "pool": "day"
+  "55": {
+   "id": "2716",
+   "pool": "j27-55"
   },
-  "72": {
-   "id": "3983",
-   "pool": "night"
+  "56": {
+   "id": "3350",
+   "pool": "j27-56"
   },
-  "73": {
-   "id": "4433",
-   "pool": "night"
-  },
-  "74": {
-   "id": "4119",
-   "pool": "day"
-  },
-  "75": {
-   "id": "1926",
-   "pool": "day"
-  },
-  "76": {
-   "id": "51689",
-   "pool": "day"
-  },
-  "77": {
-   "id": "51105",
-   "pool": "day"
-  },
-  "58": {
-   "id": "51585",
-   "pool": "day"
-  },
-  "59": {
-   "id": "51689",
-   "pool": "day"
-  },
-  "60": {
-   "id": "4075",
-   "pool": "day"
-  },
-  "61": {
-   "id": "4132",
-   "pool": "day"
-  },
-  "62": {
-   "id": "1926",
-   "pool": "day"
-  },
-  "63": {
-   "id": "2213",
-   "pool": "day"
-  },
-  "64": {
-   "id": "26108",
-   "pool": "day"
-  },
-  "65": {
-   "id": "4119",
-   "pool": "day"
-  },
-  "66": {
-   "id": "51105",
-   "pool": "day"
+  "57": {
+   "id": "40047",
+   "pool": "j27-57"
   }
  }
 }
