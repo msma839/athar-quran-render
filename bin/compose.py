@@ -19,7 +19,7 @@ PLATE_PRESET = 'veryfast'
 PLATE_CRF = 14
 LUT = ''
 SIZES = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
-LOGO = {'16x9': (132, 48, 40), '9x16': (132, 60, 60)}  # height, margin-right, margin-top
+LOGO = {'16x9': (132, 8, 8), '9x16': (132, 60, 60)}  # height, margin-right, margin-top
 FADE = 0.25
 
 

@@ -111,9 +111,12 @@ def main():
     W, H = (1920, 1080) if args.size == '16x9' else (1080, 1920)
     logo = Image.open(args.logo)
     lh = 132 if args.size == '16x9' else 132
-    lmr = 48 if args.size == '16x9' else 60
-    lmt = 40 if args.size == '16x9' else 60
-    logo_box = (W - lmr - int(lh * 95 / 132), lmt, int(lh * 95 / 132), lh)
+    lmr = 8 if args.size == '16x9' else 60
+    lmt = 8 if args.size == '16x9' else 60
+    # same placement rule as compose.py: the badge is scaled to lh and its right
+    # edge sits lmr from the frame edge.
+    badge_w = int(lh * logo.size[0] / logo.size[1])
+    logo_box = (W - lmr - badge_w, lmt, badge_w, lh)
 
     failures, notes = [], []
     vid = probe(args.video, 'format=duration:stream=codec_name,width,height')
@@ -210,7 +213,7 @@ def main():
         # a card fades in and out, and a very short window is mostly transition:
         # read three frames inside the window and judge the clearest one.
         best = None
-        fracs = (0.10, 0.22, 0.34) if sp else (0.35, 0.5, 0.65)
+        fracs = (0.10, 0.18, 0.26, 0.34) if sp else (0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80)
         for k, frac in enumerate(fracs):
             t = s + (e - s) * frac
             fp = os.path.join(args.tmp, 'f-%03d-%d.png' % (i, k))
