@@ -471,6 +471,10 @@ def main():
             sys.exit('compose: --cards-range %s leaves no cards' % args.cards_range)
         print('compose: segment cards %d:%d -> %s' % (a, z, args.out))
 
+    # the first chunk starts at its first card, not at 0: a card that waits for
+    # its voice would otherwise leave the head of the video empty. The audio is
+    # seeked by the same amount, so the file stays in sync.
+    video_start = round(entries[0][1], 3)
     os.makedirs(args.work, exist_ok=True)
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
 
@@ -524,7 +528,7 @@ def main():
         idx, part = item
         path = build_chunk(args, size, args.chunk, part, args.fps, args.work,
                            idx, bgs[idx % len(bgs)], threads, plates[idx % len(bgs)],
-                           0.0 if (idx == 0 and _first_card == 0) else None)
+                           video_start)
         print('compose: chunk %02d done — %d cards, %.2f-%.2fs (%.0fs elapsed)'
               % (idx, len(part), part[0][1], part[-1][2], _time.time() - t0))
         return idx, path
@@ -550,7 +554,8 @@ def main():
         import shutil
         shutil.move(video_only, args.out)
     else:
-        run(['ffmpeg', '-v', 'error', '-y', '-i', video_only, '-i', args.audio,
+        run(['ffmpeg', '-v', 'error', '-y', '-i', video_only,
+             '-ss', '%.3f' % video_start, '-i', args.audio,
              '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000',
              '-movflags', '+faststart', '-shortest', args.out])
     if not args.keep_chunks:
