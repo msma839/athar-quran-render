@@ -155,7 +155,10 @@ jobs:
                       nxt = sil(path, '-30dB', 0.20, e, 6.0)
                       after = (nxt[0][0] - e) if nxt else 6.0
                       if after >= 1.5:
-                          return round(mid, 3), 'silence %.2f-%.2f at %s' % (s, e, noise)
+                          # the basmala card ends where the voice of ayah 1 starts,
+                          # not at the middle of the silence (a midpoint puts the
+                          # card on screen before its voice and fails the check)
+                          return round(e + 0.03, 3), 'silence %.2f-%.2f at %s, speech at %.2f' % (s, e, noise, e)
               return None, 'no pause found'
 
           audio = json.load(open('surahs.json', encoding='utf-8'))[str(n)]['audio']
