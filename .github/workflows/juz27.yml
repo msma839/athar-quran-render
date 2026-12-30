@@ -114,6 +114,11 @@ jobs:
             '64': 'https://upload.wikimedia.org/wikipedia/commons/4/49/Chapter_64%2C_At-Taghabun_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
             '65': 'https://upload.wikimedia.org/wikipedia/commons/c/c9/Chapter_65%2C_At-Talaq_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
             '66': 'https://upload.wikimedia.org/wikipedia/commons/e/e5/Chapter_66%2C_At-Tahrim_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
+            '41': 'https://upload.wikimedia.org/wikipedia/commons/f/f1/Chapter_41%2C_Fussilat_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
+            '42': 'https://upload.wikimedia.org/wikipedia/commons/7/70/Chapter_42%2C_Ash-Shura_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
+            '43': 'https://upload.wikimedia.org/wikipedia/commons/6/64/Chapter_43%2C_Az-Zukhruf_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
+            '44': 'https://upload.wikimedia.org/wikipedia/commons/f/fd/Chapter_44%2C_Ad-Dukhan_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
+            '45': 'https://upload.wikimedia.org/wikipedia/commons/b/b4/Chapter_45%2C_Al-Jathiya_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
           }
           names = {'51': ['الذاريات', 'Adh-Dhariyat'], '52': ['الطور', 'At-Tur'], '53': ['النجم', 'An-Najm'],
                    '54': ['القمر', 'Al-Qamar'], '55': ['الرحمن', 'Ar-Rahman'], '56': ['الواقعة', "Al-Waqi'ah"],
@@ -122,12 +127,15 @@ jobs:
                    '49': ['الحجرات', 'Al-Hujurat'], '50': ['ق', 'Qaf'],
                    '58': ['المجادلة', 'Al-Mujadila'], '59': ['الحشر', 'Al-Hashr'], '60': ['الممتحنة', 'Al-Mumtahanah'],
                    '61': ['الصف', 'As-Saff'], '62': ['الجمعة', "Al-Jumu'ah"], '63': ['المنافقون', 'Al-Munafiqun'],
-                   '64': ['التغابن', 'At-Taghabun'], '65': ['الطلاق', 'At-Talaq'], '66': ['التحريم', 'At-Tahrim']}
+                   '64': ['التغابن', 'At-Taghabun'], '65': ['الطلاق', 'At-Talaq'], '66': ['التحريم', 'At-Tahrim'],
+                   '41': ['فصلت', 'Fussilat'], '42': ['الشورى', 'Ash-Shura'], '43': ['الزخرف', 'Az-Zukhruf'],
+                   '44': ['الدخان', 'Ad-Dukhan'], '45': ['الجاثية', 'Al-Jathiyah']}
           slugs = {'51': 'adh-dhariyat', '52': 'at-tur', '53': 'an-najm', '54': 'al-qamar',
                    '55': 'ar-rahman', '56': 'al-waqiah', '57': 'al-hadid',
                    '46': 'al-ahqaf', '47': 'muhammad', '48': 'al-fath', '49': 'al-hujurat', '50': 'qaf',
                    '58': 'al-mujadila', '59': 'al-hashr', '60': 'al-mumtahana', '61': 'as-saff',
-                   '62': 'al-jumuah', '63': 'al-munafiqun', '64': 'at-taghabun', '65': 'at-talaq', '66': 'at-tahrim'}
+                   '62': 'al-jumuah', '63': 'al-munafiqun', '64': 'at-taghabun', '65': 'at-talaq', '66': 'at-tahrim',
+                   '41': 'fussilat', '42': 'ash-shura', '43': 'az-zukhruf', '44': 'ad-dukhan', '45': 'al-jathiyah'}
           sj = json.load(open('surahs.json', encoding='utf-8'))
           sj[n] = {'audio': audio[n], 'timeline': None}
           json.dump(sj, open('surahs.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
