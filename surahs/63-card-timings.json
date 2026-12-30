@@ -8,37 +8,37 @@
    "order": 1,
    "card": "basmala",
    "card_start": 0.36,
-   "card_end": 6.953,
-   "card_duration": 6.593,
+   "card_end": 4.835,
+   "card_duration": 4.475,
    "audio_onset": 0.46,
    "offset": -0.1
   },
   {
    "order": 2,
    "card": "ayah 1",
-   "card_start": 6.953,
-   "card_end": 34.43,
-   "card_duration": 27.477,
-   "audio_onset": 7.053,
-   "offset": -0.1
+   "card_start": 4.835,
+   "card_end": 34.44,
+   "card_duration": 29.605,
+   "audio_onset": 7.085,
+   "offset": -2.25
   },
   {
    "order": 3,
    "card": "ayah 2",
-   "card_start": 34.43,
-   "card_end": 57.89,
-   "card_duration": 23.46,
-   "audio_onset": 34.53,
+   "card_start": 34.44,
+   "card_end": 57.91,
+   "card_duration": 23.47,
+   "audio_onset": 34.54,
    "offset": -0.1
   },
   {
    "order": 4,
    "card": "ayah 3",
-   "card_start": 57.89,
+   "card_start": 57.91,
    "card_end": 72.82,
-   "card_duration": 14.93,
-   "audio_onset": 57.99,
-   "offset": -0.1
+   "card_duration": 14.91,
+   "audio_onset": 58.0,
+   "offset": -0.09
   },
   {
    "order": 5,
@@ -71,45 +71,45 @@
    "order": 8,
    "card": "ayah 7",
    "card_start": 150.2,
-   "card_end": 180.4,
-   "card_duration": 30.2,
+   "card_end": 180.43,
+   "card_duration": 30.23,
    "audio_onset": 150.3,
    "offset": -0.1
   },
   {
    "order": 9,
    "card": "ayah 8",
-   "card_start": 180.4,
-   "card_end": 208.91,
-   "card_duration": 28.51,
+   "card_start": 180.43,
+   "card_end": 208.93,
+   "card_duration": 28.5,
    "audio_onset": 180.5,
-   "offset": -0.1
+   "offset": -0.07
   },
   {
    "order": 10,
    "card": "ayah 9",
-   "card_start": 208.91,
-   "card_end": 236.41,
-   "card_duration": 27.5,
-   "audio_onset": 209.01,
-   "offset": -0.1
+   "card_start": 208.93,
+   "card_end": 236.49,
+   "card_duration": 27.56,
+   "audio_onset": 209.02,
+   "offset": -0.09
   },
   {
    "order": 11,
    "card": "ayah 10",
-   "card_start": 236.41,
-   "card_end": 275.95,
-   "card_duration": 39.54,
-   "audio_onset": 236.51,
-   "offset": -0.1
+   "card_start": 236.49,
+   "card_end": 275.96,
+   "card_duration": 39.47,
+   "audio_onset": 236.52,
+   "offset": -0.03
   },
   {
    "order": 12,
    "card": "ayah 11",
-   "card_start": 275.95,
+   "card_start": 275.96,
    "card_end": 293.486,
-   "card_duration": 17.536,
-   "audio_onset": 276.05,
+   "card_duration": 17.526,
+   "audio_onset": 276.06,
    "offset": -0.1
   }
  ]
