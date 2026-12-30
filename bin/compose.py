@@ -397,7 +397,14 @@ def main():
 
     # the card changes when the reciter starts the ayah, not at the raw cut
     if args.onset_sync and len(entries) > 1:
-        onsets = audio_onsets(args.audio, windows)
+        # The basmala card can outlast ayah 1's voice: the cut sits at the pause
+        # after the basmala, but the reciter may already have started the ayah
+        # inside that pause, so a search that begins at the cut only ever finds
+        # the cut itself. Measure ayah 1 over a window that reaches back past it.
+        measure = list(windows)
+        if basmala and measure:
+            measure[0] = (max(0.0, measure[0][0] - 2.0), measure[0][1])
+        onsets = audio_onsets(args.audio, measure)
         if onsets:
             moved = 0
             for k in range(len(entries) - 1, 0, -1):
@@ -405,8 +412,19 @@ def main():
                 on = onsets[k - 1] if k - 1 < len(onsets) else None
                 if on is None:
                     continue
-                start = min(max(on - args.onset_lead, s0 + 0.05), e0 - 0.4)
-                if start <= s0 + 0.05:
+                if basmala and k == 1:
+                    # the card fades in over FADE seconds, so it has to start
+                    # FADE before the voice for the fade to be finished when the
+                    # recitation starts, not after it.
+                    start = round(on - FADE, 3)
+                    lo = round(entries[0][1] + 1.5, 3)
+                    if start < lo:
+                        print('compose: ayah 1 voice starts only %.2fs after the basmala '
+                              'cut; keeping %.1fs of basmala card' % (on - s0, lo - entries[0][1]))
+                        start = min(lo, round(e0 - 0.4, 3))
+                else:
+                    start = min(max(on - args.onset_lead, s0 + 0.05), e0 - 0.4)
+                if abs(start - s0) < 0.02:
                     continue
                 entries[k] = (path, round(start, 3), e0)
                 pp, ps, _pe = entries[k - 1]
