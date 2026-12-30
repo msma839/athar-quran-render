@@ -8,19 +8,19 @@
    "order": 1,
    "card": "basmala",
    "card_start": 0.26,
-   "card_end": 5.223,
-   "card_duration": 4.963,
+   "card_end": 7.183,
+   "card_duration": 6.923,
    "audio_onset": 0.36,
    "offset": -0.1
   },
   {
    "order": 2,
    "card": "ayah 1",
-   "card_start": 5.223,
+   "card_start": 7.183,
    "card_end": 22.52,
-   "card_duration": 17.297,
+   "card_duration": 15.337,
    "audio_onset": 7.473,
-   "offset": -2.25
+   "offset": -0.29
   },
   {
    "order": 3,

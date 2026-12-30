@@ -1,12 +1,12 @@
 {
  "video": "surah-62-16x9.mp4",
  "cards": 12,
- "offset_min": -0.8,
+ "offset_min": -0.26,
  "offset_max": 0.03,
  "median": -0.06,
  "opening_card_at": 0.13,
  "problems": [
-  "ayah 1: card is on screen 0.80s before its voice"
+  "ayah 1: card is on screen 0.26s before its voice"
  ],
  "notes": [],
  "passed": false,
@@ -16,14 +16,14 @@
    "card_start": 0.13,
    "audio_onset": 0.1,
    "offset": 0.03,
-   "duration": 6.28
+   "duration": 6.82
   },
   {
    "card": "ayah 1",
-   "card_start": 6.41,
+   "card_start": 6.95,
    "audio_onset": 7.21,
-   "offset": -0.8,
-   "duration": 15.84
+   "offset": -0.26,
+   "duration": 15.3
   },
   {
    "card": "ayah 2",
