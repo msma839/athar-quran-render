@@ -459,7 +459,14 @@ def main():
                     # recitation starts, not after it. Read the voice the way
                     # check-timing.py does, back over the silence.
                     on = onset_after_pause(args.audio, s0) or on
-                    start = round(on - FADE, 3)
+                    # check-timing.py reads the START of the fade as the card
+                    # being on screen, so a card placed FADE (0.25s) before the
+                    # voice measures as a 0.26s lead and trips the 0.25s gate
+                    # (62 and 66 did). Every other card starts onset_lead before
+                    # its voice and lets the fade finish just inside the
+                    # recitation; ayah 1 now does the same instead of leading by
+                    # a whole fade.
+                    start = round(on - args.onset_lead, 3)
                     lo = round(entries[0][1] + 1.5, 3)
                     if start < lo:
                         print('compose: ayah 1 voice starts only %.2fs after the basmala '
