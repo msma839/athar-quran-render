@@ -29,6 +29,9 @@ on:
       prefix:
         description: "R2 key prefix"
         default: "juz-27"
+      juz:
+        description: "the juz line printed on each surah card"
+        default: "جزء ٢٧"
 
 permissions:
   contents: read
@@ -97,12 +100,20 @@ jobs:
             '55': 'https://upload.wikimedia.org/wikipedia/commons/d/d9/Chapter_55%2C_Ar-Rahman_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
             '56': 'https://upload.wikimedia.org/wikipedia/commons/8/86/Chapter_56%2C_Al-Waqi%27a_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
             '57': 'https://upload.wikimedia.org/wikipedia/commons/5/57/Chapter_57%2C_Al-Hadid_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
+            '46': 'https://upload.wikimedia.org/wikipedia/commons/a/a6/Chapter_46%2C_Al-Ahqaf_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
+            '47': 'https://upload.wikimedia.org/wikipedia/commons/d/df/Chapter_47%2C_Muhammad_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
+            '48': 'https://upload.wikimedia.org/wikipedia/commons/5/54/Chapter_48%2C_Al-Fath_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
+            '49': 'https://upload.wikimedia.org/wikipedia/commons/a/aa/Chapter_49%2C_Al-Hujurat_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
+            '50': 'https://upload.wikimedia.org/wikipedia/commons/c/cd/Chapter_50%2C_Qaf_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3',
           }
           names = {'51': ['الذاريات', 'Adh-Dhariyat'], '52': ['الطور', 'At-Tur'], '53': ['النجم', 'An-Najm'],
                    '54': ['القمر', 'Al-Qamar'], '55': ['الرحمن', 'Ar-Rahman'], '56': ['الواقعة', "Al-Waqi'ah"],
-                   '57': ['الحديد', 'Al-Hadid']}
+                   '57': ['الحديد', 'Al-Hadid'],
+                   '46': ['الأحقاف', 'Al-Ahqaf'], '47': ['محمد', 'Muhammad'], '48': ['الفتح', 'Al-Fath'],
+                   '49': ['الحجرات', 'Al-Hujurat'], '50': ['ق', 'Qaf']}
           slugs = {'51': 'adh-dhariyat', '52': 'at-tur', '53': 'an-najm', '54': 'al-qamar',
-                   '55': 'ar-rahman', '56': 'al-waqiah', '57': 'al-hadid'}
+                   '55': 'ar-rahman', '56': 'al-waqiah', '57': 'al-hadid',
+                   '46': 'al-ahqaf', '47': 'muhammad', '48': 'al-fath', '49': 'al-hujurat', '50': 'qaf'}
           sj = json.load(open('surahs.json', encoding='utf-8'))
           sj[n] = {'audio': audio[n], 'timeline': None}
           json.dump(sj, open('surahs.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -355,11 +366,12 @@ jobs:
         env:
           SURAH: ${{ matrix.surah }}
           SIZE: ${{ inputs.size }}
+          JUZ: ${{ inputs.juz }}
         run: |
           set -euo pipefail
           NAME=$(jq -r --arg s "$SURAH" '.[$s][0]' assets/surah-names.json)
           curl -sfL --retry 5 --retry-all-errors -o bg-ident.mp4 https://assets.mixkit.co/videos/4148/4148-1080.mp4
-          python3 bin/ident.py --name "سورة $NAME" --number "$SURAH" --juz "جزء ٢٧" \
+          python3 bin/ident.py --name "سورة $NAME" --number "$SURAH" --juz "$JUZ" \
             --reciter "عاقب عزيز" --bg bg-ident.mp4 --bg-offset 2.0 --size "$SIZE" \
             --out "out/ident-$SURAH.mp4" --work "work/ident-$SURAH"
           python3 bin/card-first.py --video "out/surah-$SURAH-$SIZE-cc.mp4" \
