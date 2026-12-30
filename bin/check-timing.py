@@ -63,6 +63,18 @@ def affinity(frame, card):
     return 0.0 if denom == 0 else float((f * r).sum() / denom)
 
 
+def card_from_frame(frame):
+    """The ink the frame itself shows, as a card-like box to follow."""
+    g = frame.mean(axis=2)
+    m = g > 150
+    ys, xs = np.nonzero(m)
+    if len(xs) < 50:
+        return None
+    y0, y1 = max(0, ys.min() - 10), min(H, ys.max() + 10)
+    x0, x1 = max(0, xs.min() - 10), min(W, xs.max() + 10)
+    return {'ink': g[y0:y1, x0:x1], 'mask': m[y0:y1, x0:x1], 'box': (y0, y1, x0, x1)}
+
+
 def ink_fraction(frame, card):
     """How much of this card's own ink is still bright in the frame (0..1)."""
     if card is None:
@@ -154,7 +166,14 @@ def main():
                 # one only in a few letters) never wins the whole-frame match,
                 # so the crossover cannot be read. The card that leaves is still
                 # measurable: its own ink goes dark when its fade-out finishes.
-                frac = np.array([ink_fraction(f, prev) for f in ims]) if prev is not None else np.array([])
+                ref = prev
+                frac = np.array([ink_fraction(f, ref) for f in ims]) if ref is not None else np.array([])
+                if len(frac) == 0 or frac.max() <= 0.25:
+                    # the card file and the frame disagree about where the ink
+                    # is; take the window's own first frame as the reference —
+                    # that is the card that was on screen when the window opens.
+                    ref = card_from_frame(ims[0]) if ims else None
+                    frac = np.array([ink_fraction(f, ref) for f in ims]) if ref is not None else np.array([])
                 gone = None
                 if len(frac) and frac.max() > 0.25:
                     base = float(frac[:max(1, len(frac) // 5)].max())

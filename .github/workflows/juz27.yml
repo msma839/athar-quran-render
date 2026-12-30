@@ -456,6 +456,8 @@ jobs:
             out/frames/*.jpg
             out/surah-${{ matrix.surah }}-timing-check.json
             out/surah-${{ matrix.surah }}-card-timings.json
+            work/surah-${{ matrix.surah }}/timeline.json
+            work/surah-${{ matrix.surah }}/cards/*.png
             surahs/${{ matrix.surah }}.json
             surahs/${{ matrix.surah }}.srt
           if-no-files-found: warn
