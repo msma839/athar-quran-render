@@ -166,6 +166,44 @@ def bg_plate(bg, size, fps, work, tag, threads=None):
     return plate, probe_duration(plate)
 
 
+def onset_after_pause(path, cut, back=1.2, hop=0.02, thr=0.02, rel=0.15):
+    """The voice onset of the card that starts at `cut`.
+
+    The reciter can begin the ayah before the cut, inside the silence that
+    follows the basmala, so a search that opens at the cut only ever finds the
+    cut itself. Walk back over that silence first and take the first audible
+    frame after it — the same reading check-timing.py makes, so placement and
+    check agree.
+    """
+    import numpy as np
+    p = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-ac', '1', '-ar', '16000',
+                        '-f', 's16le', '-'], capture_output=True)
+    if p.returncode != 0 or not p.stdout:
+        return None
+    raw = np.frombuffer(p.stdout, dtype=np.int16).astype(np.float32) / 32768.0
+    n = int(16000 * hop)
+    frames = len(raw) // n
+    if frames == 0:
+        return None
+    rms = np.sqrt((raw[:frames * n].reshape(frames, n) ** 2).mean(axis=1))
+    t = np.arange(frames) * hop
+    a0 = max(0.0, cut - back)
+    m = (t >= a0) & (t < cut)
+    seg = rms[m]
+    if len(seg) == 0:
+        return None
+    if float(seg.min()) < 0.25 * max(1e-6, float(seg.max())):
+        # there is a real silence in there: the voice starts after it
+        k = int(np.argmax(seg <= 0.25 * float(seg.max())))
+        start = k
+        rest = rms[m][start:]
+        if len(rest) == 0 or rest.max() <= thr:
+            return None
+        limit = max(thr, rel * float(rest.max()))
+        return round(a0 + (start + int(np.argmax(rest > limit))) * hop, 3)
+    return None
+
+
 def audio_onsets(path, windows, thr=0.02, hop=0.02, rel=0.15):
     """First moment the recitation is actually audible inside each ayah window.
 
@@ -418,7 +456,9 @@ def main():
                 if basmala and k == 1:
                     # the card fades in over FADE seconds, so it has to start
                     # FADE before the voice for the fade to be finished when the
-                    # recitation starts, not after it.
+                    # recitation starts, not after it. Read the voice the way
+                    # check-timing.py does, back over the silence.
+                    on = onset_after_pause(args.audio, s0) or on
                     start = round(on - FADE, 3)
                     lo = round(entries[0][1] + 1.5, 3)
                     if start < lo:
