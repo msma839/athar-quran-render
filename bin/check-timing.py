@@ -121,6 +121,11 @@ def main():
     b = tl['bounds']
     basm = tl.get('basmala')
     windows = [(b[i], b[i + 1]) for i in range(len(b) - 1)]
+    # compose gives the basmala its own card inside ayah 1's window: ayah 1's
+    # card starts where the basmala ends, not at the window's own start. Without
+    # this the check looks for ayah 1's card in the stretch the basmala holds.
+    if basm and windows and basm[0] <= windows[0][0] + 1e-6:
+        windows[0] = (basm[1], windows[0][1])
     tmp = tempfile.mkdtemp()
 
     cards = []      # (label, planned start, window, card image)
@@ -210,7 +215,17 @@ def main():
     for k, c in enumerate(cards):
         label, planned, win, _card, start = c[0], c[1], c[2], c[3], c[4]
         nxt = cards[k + 1][4] if k + 1 < len(cards) else windows[-1][1]
-        on = onset(rms, t, win[0], win[1])
+        a0 = win[0]
+        if k == 1 and basm:
+            # the reciter can start ayah 1 before the basmala's window ends, so
+            # a search that begins at the window would call the window's own
+            # start the onset. Look back over the silence he takes first.
+            back = max(0.0, a0 - 1.2)
+            m = (t >= back) & (t < a0)
+            seg = rms[m]
+            if len(seg) and float(seg.min()) < 0.25 * max(1e-6, float(seg.max())):
+                a0 = back
+        on = onset(rms, t, a0, win[1])
         off = None if (on is None or start is None) else round(start - on, 2)
         dur = None if (start is None or nxt is None) else round(nxt - start, 2)
         rows.append({'card': label, 'card_start': start, 'audio_onset': on,
