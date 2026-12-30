@@ -63,6 +63,18 @@ def affinity(frame, card):
     return 0.0 if denom == 0 else float((f * r).sum() / denom)
 
 
+def ink_fraction(frame, card):
+    """How much of this card's own ink is still bright in the frame (0..1)."""
+    if card is None:
+        return 0.0
+    y0, y1, x0, x1 = card['box']
+    m = card['mask']
+    f = frame[y0:y1, x0:x1].mean(axis=2)[m]
+    ink = card['ink'][m]
+    thr = max(120.0, 0.62 * float(np.median(ink)))
+    return float((f > thr).mean())
+
+
 def audio_rms(video):
     p = subprocess.run(['ffmpeg', '-v', 'error', '-i', video, '-ac', '1', '-ar', '16000',
                         '-f', 's16le', '-'], capture_output=True)
@@ -138,6 +150,23 @@ def main():
             if len(hit):
                 c.append(round(lo + (hit[0] / FPS), 2))
             else:
+                # A very short ayah (or a card that differs from the previous
+                # one only in a few letters) never wins the whole-frame match,
+                # so the crossover cannot be read. The card that leaves is still
+                # measurable: its own ink goes dark when its fade-out finishes.
+                frac = np.array([ink_fraction(f, prev) for f in ims]) if prev is not None else np.array([])
+                gone = None
+                if len(frac) and frac.max() > 0.25:
+                    base = float(frac[:max(1, len(frac) // 5)].max())
+                    if base > 0.25:
+                        below = np.where(frac < 0.5 * base)[0]
+                        if len(below):
+                            gone = round(lo + (below[0] / FPS), 2)
+                if gone is not None:
+                    c.append(gone)
+                    print('check-timing: %s — change point read from the previous card '
+                          'leaving the screen (%.2fs)' % (c[0], gone))
+                    continue
                 # Two consecutive ayahs that share a printed line and a
                 # similar translation look almost the same to a frame match,
                 # so the crossover never happens even though the card changed
