@@ -20,7 +20,7 @@ BASMALA = 'بسم الله الرحمن الرحيم'
 
 
 def srt_time(t):
-    ms = int(round(t * 1000))
+    ms = int(round(max(0.0, t) * 1000))
     h, ms = divmod(ms, 3600000)
     m, ms = divmod(ms, 60000)
     s, ms = divmod(ms, 1000)

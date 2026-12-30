@@ -481,9 +481,12 @@ def main():
         try:
             _tl = json.load(open(args.timeline, encoding='utf-8'))
             if 'bounds' in _tl:
-                _tl['bounds'] = [round(b - video_start, 3) for b in _tl['bounds']]
+                # nothing can start before the first frame of the video: the
+                # first card is at 0 by definition, so clamp the shift there
+                # (a negative bound made the .vtt start at -0:00.22).
+                _tl['bounds'] = [max(0.0, round(b - video_start, 3)) for b in _tl['bounds']]
             if _tl.get('basmala'):
-                _tl['basmala'] = [round(b - video_start, 3) for b in _tl['basmala']]
+                _tl['basmala'] = [max(0.0, round(b - video_start, 3)) for b in _tl['basmala']]
             _tl['video_start'] = video_start
             json.dump(_tl, open(args.timeline, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
             print('compose: timeline moved onto the video clock (-%.3fs)' % video_start)
