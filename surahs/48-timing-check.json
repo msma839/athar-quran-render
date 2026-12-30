@@ -1,0 +1,225 @@
+{
+ "video": "surah-48-16x9.mp4",
+ "cards": 30,
+ "offset_min": -0.76,
+ "offset_max": 0.03,
+ "median": -0.05,
+ "opening_card_at": 0.13,
+ "problems": [
+  "ayah 1: card is on screen 0.76s before its voice"
+ ],
+ "notes": [],
+ "passed": false,
+ "rows": [
+  {
+   "card": "basmala",
+   "card_start": 0.13,
+   "audio_onset": 0.12,
+   "offset": 0.01,
+   "duration": 4.95
+  },
+  {
+   "card": "ayah 1",
+   "card_start": 5.08,
+   "audio_onset": 5.84,
+   "offset": -0.76,
+   "duration": 7.77
+  },
+  {
+   "card": "ayah 2",
+   "card_start": 12.85,
+   "audio_onset": 12.82,
+   "offset": 0.03,
+   "duration": 18.32
+  },
+  {
+   "card": "ayah 3",
+   "card_start": 31.17,
+   "audio_onset": 31.2,
+   "offset": -0.03,
+   "duration": 6.32
+  },
+  {
+   "card": "ayah 4",
+   "card_start": 37.49,
+   "audio_onset": 37.56,
+   "offset": -0.07,
+   "duration": 28.27
+  },
+  {
+   "card": "ayah 5",
+   "card_start": 65.76,
+   "audio_onset": 65.86,
+   "offset": -0.1,
+   "duration": 28.19
+  },
+  {
+   "card": "ayah 6",
+   "card_start": 93.95,
+   "audio_onset": 94.02,
+   "offset": -0.07,
+   "duration": 42.21
+  },
+  {
+   "card": "ayah 7",
+   "card_start": 136.16,
+   "audio_onset": 136.28,
+   "offset": -0.12,
+   "duration": 12.33
+  },
+  {
+   "card": "ayah 8",
+   "card_start": 148.49,
+   "audio_onset": 148.52,
+   "offset": -0.03,
+   "duration": 11.86
+  },
+  {
+   "card": "ayah 9",
+   "card_start": 160.35,
+   "audio_onset": 160.34,
+   "offset": 0.01,
+   "duration": 15.2
+  },
+  {
+   "card": "ayah 10",
+   "card_start": 175.55,
+   "audio_onset": 175.56,
+   "offset": -0.01,
+   "duration": 33.64
+  },
+  {
+   "card": "ayah 11",
+   "card_start": 209.19,
+   "audio_onset": 209.24,
+   "offset": -0.05,
+   "duration": 46.05
+  },
+  {
+   "card": "ayah 12",
+   "card_start": 255.24,
+   "audio_onset": 255.28,
+   "offset": -0.04,
+   "duration": 34.27
+  },
+  {
+   "card": "ayah 13",
+   "card_start": 289.51,
+   "audio_onset": 289.5,
+   "offset": 0.01,
+   "duration": 15.48
+  },
+  {
+   "card": "ayah 14",
+   "card_start": 304.99,
+   "audio_onset": 305.04,
+   "offset": -0.05,
+   "duration": 23.89
+  },
+  {
+   "card": "ayah 15",
+   "card_start": 328.88,
+   "audio_onset": 328.92,
+   "offset": -0.04,
+   "duration": 45.19
+  },
+  {
+   "card": "ayah 16",
+   "card_start": 374.07,
+   "audio_onset": 374.14,
+   "offset": -0.07,
+   "duration": 40.44
+  },
+  {
+   "card": "ayah 17",
+   "card_start": 414.51,
+   "audio_onset": 414.6,
+   "offset": -0.09,
+   "duration": 36.14
+  },
+  {
+   "card": "ayah 18",
+   "card_start": 450.65,
+   "audio_onset": 450.7,
+   "offset": -0.05,
+   "duration": 29.92
+  },
+  {
+   "card": "ayah 19",
+   "card_start": 480.57,
+   "audio_onset": 480.66,
+   "offset": -0.09,
+   "duration": 13.19
+  },
+  {
+   "card": "ayah 20",
+   "card_start": 493.76,
+   "audio_onset": 493.84,
+   "offset": -0.08,
+   "duration": 34.81
+  },
+  {
+   "card": "ayah 21",
+   "card_start": 528.57,
+   "audio_onset": 528.62,
+   "offset": -0.05,
+   "duration": 16.82
+  },
+  {
+   "card": "ayah 22",
+   "card_start": 545.39,
+   "audio_onset": 545.42,
+   "offset": -0.03,
+   "duration": 16.2
+  },
+  {
+   "card": "ayah 23",
+   "card_start": 561.59,
+   "audio_onset": 561.68,
+   "offset": -0.09,
+   "duration": 14.71
+  },
+  {
+   "card": "ayah 24",
+   "card_start": 576.3,
+   "audio_onset": 576.42,
+   "offset": -0.12,
+   "duration": 24.67
+  },
+  {
+   "card": "ayah 25",
+   "card_start": 600.97,
+   "audio_onset": 600.94,
+   "offset": 0.03,
+   "duration": 57.3
+  },
+  {
+   "card": "ayah 26",
+   "card_start": 658.27,
+   "audio_onset": 658.26,
+   "offset": 0.01,
+   "duration": 46.0
+  },
+  {
+   "card": "ayah 27",
+   "card_start": 704.27,
+   "audio_onset": 704.34,
+   "offset": -0.07,
+   "duration": 40.28
+  },
+  {
+   "card": "ayah 28",
+   "card_start": 744.55,
+   "audio_onset": 744.6,
+   "offset": -0.05,
+   "duration": 19.48
+  },
+  {
+   "card": "ayah 29",
+   "card_start": 764.03,
+   "audio_onset": 764.12,
+   "offset": -0.09,
+   "duration": 84.59
+  }
+ ]
+}
