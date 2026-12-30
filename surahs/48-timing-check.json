@@ -1,29 +1,27 @@
 {
  "video": "surah-48-16x9.mp4",
  "cards": 30,
- "offset_min": -0.76,
+ "offset_min": -0.22,
  "offset_max": 0.03,
  "median": -0.05,
  "opening_card_at": 0.13,
- "problems": [
-  "ayah 1: card is on screen 0.76s before its voice"
- ],
+ "problems": [],
  "notes": [],
- "passed": false,
+ "passed": true,
  "rows": [
   {
    "card": "basmala",
    "card_start": 0.13,
    "audio_onset": 0.12,
    "offset": 0.01,
-   "duration": 4.95
+   "duration": 5.49
   },
   {
    "card": "ayah 1",
-   "card_start": 5.08,
+   "card_start": 5.62,
    "audio_onset": 5.84,
-   "offset": -0.76,
-   "duration": 7.77
+   "offset": -0.22,
+   "duration": 7.23
   },
   {
    "card": "ayah 2",
