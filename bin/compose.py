@@ -20,6 +20,8 @@ PLATE_CRF = 14
 LUT = ''
 SIZES = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
 LOGO = {'16x9': (132, 8, 8), '9x16': (132, 60, 60)}  # height, margin-right, margin-top
+# the badge sits in the bottom-right corner, clear of the mushaf line above it
+LOGO_BOTTOM = {'16x9': True, '9x16': False}
 FADE = 0.25
 
 
@@ -278,7 +280,8 @@ def build_chunk(args, size, chunk, entries, fps, work, idx, bg, threads=None, pl
     # videos show «أثر» next to the logo); its right edge stays where the bare
     # badge's right edge was, so the name grows leftward into empty background.
     badge_w = int(lh * float(logo_px[0]) / float(logo_px[1]))
-    fc.append('[%s][logo]overlay=%d:%d,format=yuv420p[vout]' % (last, w - lmr - badge_w, lmt))
+    logo_y = (h - lmt - lh) if LOGO_BOTTOM.get(args.size) else lmt
+    fc.append('[%s][logo]overlay=%d:%d,format=yuv420p[vout]' % (last, w - lmr - badge_w, logo_y))
 
     out = os.path.join(work, 'chunk-%02d.mp4' % idx)
     frames = int(round(dur * fps))

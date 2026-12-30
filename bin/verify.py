@@ -113,10 +113,12 @@ def main():
     lh = 132 if args.size == '16x9' else 132
     lmr = 8 if args.size == '16x9' else 60
     lmt = 8 if args.size == '16x9' else 60
-    # same placement rule as compose.py: the badge is scaled to lh and its right
-    # edge sits lmr from the frame edge.
+    bottom = args.size == '16x9'
+    # same placement rule as compose.py: the badge is scaled to lh, its right
+    # edge sits lmr from the frame edge, and on 16x9 it sits in the bottom-right
+    # corner (clear of the mushaf line) instead of the top-right one.
     badge_w = int(lh * logo.size[0] / logo.size[1])
-    logo_box = (W - lmr - badge_w, lmt, badge_w, lh)
+    logo_box = (W - lmr - badge_w, (H - lmt - lh) if bottom else lmt, badge_w, lh)
 
     failures, notes = [], []
     vid = probe(args.video, 'format=duration:stream=codec_name,width,height')
