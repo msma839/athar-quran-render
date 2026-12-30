@@ -89,7 +89,7 @@ def main():
     ap.add_argument('--cards', required=True)
     ap.add_argument('--json', default='')
     ap.add_argument('--lead-max', type=float, default=0.25)
-    ap.add_argument('--lag-max', type=float, default=0.25)
+    ap.add_argument('--lag-max', type=float, default=0.5)  # محمد: «أقل من نص ثانية عادي»
     args = ap.parse_args()
 
     tl = json.load(open(args.timeline, encoding='utf-8'))
