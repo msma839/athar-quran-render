@@ -1614,6 +1614,12 @@
    "type": "Waterfall landscape",
    "url": "https://assets.mixkit.co/videos/572/572-1080.mp4",
    "source": "https://mixkit.co/free-stock-video/"
+  },
+  {
+   "id": "528",
+   "type": "Waterfall between red rocks and trees",
+   "url": "https://assets.mixkit.co/videos/528/528-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/"
   }
  ],
  "pools": {
@@ -2064,7 +2070,8 @@
    "4305",
    "50565",
    "44616",
-   "51585"
+   "51585",
+   "528"
   ],
   "j25-45": [
    "51590",
@@ -2084,10 +2091,7 @@
    "539",
    "540",
    "569",
-   "570",
-   "571",
-   "572",
-   "5002"
+   "570"
   ]
  },
  "surahs": {
