@@ -472,7 +472,11 @@ def main():
         # after the basmala, but the reciter may already have started the ayah
         # inside that pause, so a search that begins at the cut only ever finds
         # the cut itself. Measure ayah 1 over a window that reaches back past it.
-        measure = list(windows)
+        # One window per CARD, not per ayah: a split ayah has two cards, and
+        # measuring onsets per ayah put every card after it on the next ayah's
+        # voice — one whole card late, which is how as-Saffat's and Sad's second
+        # halves drifted (Sad: correct up to ayah 24, wrong from 25 on).
+        measure = [(s0, e0) for _p, s0, e0 in entries]
         if basmala and measure:
             measure[0] = (max(0.0, measure[0][0] - 2.0), measure[0][1])
         onsets = audio_onsets(args.audio, measure)
