@@ -26,7 +26,9 @@ CHUNK=4
 WORK="work"
 KEEP=0
 BASMALA=1
-TAJWEED=1
+# The plain QPC V4 page fonts (the printed mushaf: no tajweed colours, no frame)
+# are what the channel uses now. Tajweed stays available behind --tajweed.
+TAJWEED=0
 GRADE=1
 AUDIO_URL=""
 TIMELINE_FILE=""
@@ -62,7 +64,9 @@ Options:
                        used instead of fetching and aligning everything again.
   --preset NAME        x264 preset for the encode (default veryfast; ultrafast is quicker)
   --no-basmala         do not put the basmala on screen before ayah 1
-  --no-tajweed         flat black mushaf text instead of the colour (tajweed) page fonts
+  --tajweed            the KFGQPC colour (COLR) page fonts: tajweed colours and the
+                       rule frames. Off by default: the plain printed-mushaf font.
+  --no-tajweed         force the plain printed-mushaf font (the default)
   --no-grade           no colour grade on the background (default: assets/luts/athar-soft.cube)
   --segment K/N        render only segment K of N (cards split evenly on card boundaries),
                        video only, for joining later with bin/join-segments.py
@@ -106,6 +110,7 @@ while [ $# -gt 0 ]; do
     --timeline-file) TIMELINE_FILE="${2:-}"; shift 2;;
     --keep) KEEP=1; shift;;
     --no-basmala) BASMALA=0; shift;;
+    --tajweed) TAJWEED=1; shift;;
     --no-tajweed) TAJWEED=0; shift;;
     --no-grade) GRADE=0; shift;;
     --segment) SEGMENT="${2:-}"; shift 2;;
