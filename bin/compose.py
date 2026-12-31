@@ -436,19 +436,32 @@ def main():
         if pauses is None:
             pauses = window_pauses(args.audio)
         s, e = windows[i][0], windows[i][1]
-        target = s + sp['shares'][0] * (e - s)
+        shares = sp.get('shares') or [0.5, 0.5]
         inside = [q for q in pauses if s + 0.4 < (q[0] + q[1]) / 2 < e - 0.4]
-        cut = min(inside, key=lambda q: abs((q[0] + q[1]) / 2 - target)) if inside else None
-        if cut is None:
-            print('compose: ayah %d has no pause inside its window — one card' % (i + 1))
+        cuts_t, ok = [], True
+        for j in range(len(shares) - 1):
+            target = s + shares[j] * (e - s)
+            cut = min(inside, key=lambda q: abs((q[0] + q[1]) / 2 - target)) if inside else None
+            if cut is None:
+                ok = False
+                break
+            t = round((cut[0] + cut[1]) / 2, 3)
+            if cuts_t and t <= cuts_t[-1]:
+                ok = False
+                break
+            cuts_t.append(t)
+        if not ok:
+            print('compose: ayah %d has no usable pauses inside its window — one card' % (i + 1))
             entries.append((os.path.join(args.cards, 'card-%03d.png' % i), s, e))
             continue
-        cut_t = round((cut[0] + cut[1]) / 2, 3)
-        entries.append((os.path.join(args.cards, sp['cards'][0]), s, cut_t))
-        entries.append((os.path.join(args.cards, sp['cards'][1]), cut_t, e))
-        pair_after.add(len(entries) - 2)
-        print('compose: ayah %d split at %.2fs (real pause %.2f-%.2f)'
-              % (i + 1, cut_t, cut[0], cut[1]))
+        bounds = [s] + cuts_t + [e]
+        first = len(entries)
+        for j, name in enumerate(sp['cards']):
+            entries.append((os.path.join(args.cards, name), bounds[j], bounds[j + 1]))
+        for k in range(first, len(entries) - 1):
+            pair_after.add(k)
+        print('compose: ayah %d split into %d cards at %s (real pauses)'
+              % (i + 1, len(sp['cards']), ', '.join('%.2fs' % t for t in cuts_t)))
 
     # the card changes when the reciter starts the ayah, not at the raw cut
     if args.onset_sync and len(entries) > 1:

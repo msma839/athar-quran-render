@@ -50,6 +50,7 @@ DESIGN = {
     },
 }
 
+MAX_LINES = 3  # the most mushaf lines of Arabic a single frame may carry
 OUTLINES = {'dark': (0, 0, 0, 165), 'cream': (250, 246, 236, 180)}
 MUSHAF_COLOR = (253, 243, 207, 255)
 TRANSLATION_COLOR = (255, 255, 255, 232)
@@ -127,6 +128,31 @@ def page_font(font_dir, page, cache_dir, tag='', palette=None):
             cpal.palettes = [pals[palette]] + [q for i, q in enumerate(pals) if i != palette]
     f.save(ttf)
     return ttf
+
+
+def clause_cut(words, share):
+    """Cut the translation at a clause end near the share, not mid-phrase.
+
+    sentence_cut only knows full stops; the Pickthall text runs long sentences
+    with commas, and a frame that ends "and the" reads broken. So a comma just
+    after the target is better than the bare word count.
+    """
+    n = len(words)
+    if n < 2:
+        return max(1, n)
+    cut = sentence_cut(words, share)
+    target = share * n
+    if cut < n and words[cut - 1].rstrip()[-1:] in '.?!;:':
+        return cut
+    best = None
+    for i, w in enumerate(words[:-1]):
+        if w.rstrip()[-1:] in ',،':
+            d = abs((i + 1) - target)
+            if best is None or d < best[0]:
+                best = (d, i + 1)
+    if best and best[0] <= max(3.0, 0.3 * n):
+        return best[1]
+    return cut
 
 
 def wrap(draw, text, font, max_w):
@@ -555,47 +581,86 @@ def main():
                             os.path.join(args.out, 'card-basmala.png'))
 
     split_list = [int(x) for x in args.split_ayahs.replace(' ', '').split(',') if x]
+    # محمد's rule: never more than three mushaf lines of Arabic in one frame. An
+    # ayah that runs longer is split even when nobody listed it, and the cut goes
+    # at a line that ends on a waqf mark, nearest the balanced half (2+2, 3+2),
+    # never 3+0.5.
+    WAQF = '\u06d6\u06d7\u06d8\u06d9\u06da\u06db\u06dc'
+    for entry in data['ayahs']:
+        n = len(entry['fragments'])
+        if n > MAX_LINES and entry['ayah'] not in split_list:
+            split_list.append(entry['ayah'])
+            print('cards: ayah %d needs %d lines -> splitting (max %d per frame)'
+                  % (entry['ayah'], n, MAX_LINES))
     splits = {}
     for i, entry in enumerate(data['ayahs']):
         out = os.path.join(args.out, 'card-%03d.png' % i)
         if entry['ayah'] in split_list and len(entry['fragments']) > 1:
             frags = entry['fragments']
+            n = len(frags)
             wc = []
             for f in frags:
                 line = lines_by_id['%d:%d' % (f['page'], f['line'])]
                 wc.append(sum(1 for w in line['words']
                               if w['ayah'] == entry['ayah'] and w.get('kind') == 'word'))
-            tot = sum(wc) or len(frags)
+            tot = sum(wc) or n
             words = entry['translation'].split()
-            best = None
-            acc = 0
-            for kk in range(1, len(frags)):
-                acc += wc[kk - 1]
-                share_k = acc / float(tot)
-                cut_k = sentence_cut(words, share_k)
-                cost = (2.0 * abs(share_k - cut_k / float(len(words) or 1))
-                        + 0.6 * abs(share_k - 0.5))
-                if best is None or cost < best[0]:
-                    best = (cost, kk, share_k, cut_k)
-            _, k, share, cut = best
-            parts = [dict(entry, fragments=frags[:k], translation=' '.join(words[:cut])),
-                     dict(entry, fragments=frags[k:], translation=' '.join(words[cut:]))]
-            names = []
-            for j, part in enumerate(parts):
-                name = 'card-%03d%s.png' % (i, 'ab'[j])
+            # as many frames as the three-line cap needs (8 lines -> 3+3+2)
+            nparts = max(2, -(-n // MAX_LINES))
+            cuts = []
+            at = 0
+            for part in range(nparts - 1):
+                left_parts = nparts - part
+                target = (n - at) / float(left_parts)
+                best = None
+                for kk in range(at + 1, n):
+                    if kk - at > MAX_LINES:
+                        break
+                    if n - kk > MAX_LINES * (left_parts - 1):
+                        continue
+                    cost = abs((kk - at) - target)
+                    line = lines_by_id['%d:%d' % (frags[kk - 1]['page'], frags[kk - 1]['line'])]
+                    tail = [w for w in line['words'] if w['ayah'] == entry['ayah']]
+                    if tail and any(ch in WAQF for ch in tail[-1]['text']):
+                        cost -= 0.35
+                    if best is None or cost < best[0]:
+                        best = (cost, kk)
+                if best is None:
+                    best = (0, min(at + MAX_LINES, n - 1))
+                cuts.append(best[1])
+                at = best[1]
+            bounds = [0] + cuts + [n]
+            shares, acc = [], 0
+            for b in range(len(bounds) - 1):
+                acc += sum(wc[bounds[b]:bounds[b + 1]])
+                shares.append(round(acc / float(tot), 4))
+            names, startw = [], 0
+            for j in range(len(bounds) - 1):
+                # the English follows the Arabic share, but stops at a sentence
+                # end near it rather than mid-phrase ("... and the")
+                endw = len(words) if j == len(bounds) - 2 else clause_cut(words, shares[j])
+                endw = min(len(words), max(startw + 1, endw))
+                part = dict(entry, fragments=frags[bounds[j]:bounds[j + 1]],
+                            translation=' '.join(words[startw:endw]))
+                name = 'card-%03d%s.png' % (i, 'abcdefgh'[j])
                 render_card(part, lines_by_id, args, args.size, fonts,
                             os.path.join(args.out, name))
                 names.append(name)
-            splits[str(entry['ayah'])] = {'cards': names, 'shares': [round(share, 4),
-                                                                    round(1 - share, 4)]}
-            print('cards: ayah %d split into %d frames at word %d/%d (%s)'
-                  % (entry['ayah'], len(parts), cut, len(words), ', '.join(names)))
+                startw = endw
+            splits[str(entry['ayah'])] = {'cards': names, 'shares': shares}
+            print('cards: ayah %d split into %d frames (%s lines, shares %s)'
+                  % (entry['ayah'], len(names),
+                     '+'.join(str(bounds[k + 1] - bounds[k]) for k in range(len(bounds) - 1)),
+                     ', '.join('%.2f' % v for v in shares)))
             continue
         render_card(entry, lines_by_id, args, args.size, fonts, out)
 
     if basmala and len(data['ayahs']):
+        # ayah 1 may itself be split: the basmala sits on its first frame
+        n0 = str(data['ayahs'][0]['ayah'])
+        first = splits.get(n0, {}).get('cards', ['card-000.png'])[0]
         dy = align_basmala_to_ayah(os.path.join(args.out, 'card-basmala.png'),
-                                   os.path.join(args.out, 'card-000.png'))
+                                   os.path.join(args.out, first))
         print('cards: basmala moved %+d px onto the ayah line' % dy)
 
     # background scrim: a light overall wash when the panel carries the contrast
