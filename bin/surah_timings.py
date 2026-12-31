@@ -31,7 +31,9 @@ def fetch_json(src):
         with open(src, encoding='utf-8') as f:
             return json.load(f)
     url = src if src.startswith('http') else R2 + '/' + src.lstrip('/')
-    with urllib.request.urlopen(url, timeout=60) as r:
+    # Cloudflare answers a bare urllib User-Agent with 403 on the public bucket
+    req = urllib.request.Request(url, headers={'User-Agent': 'athar-agent/1.0'})
+    with urllib.request.urlopen(req, timeout=60) as r:
         return json.loads(r.read().decode('utf-8'))
 
 
