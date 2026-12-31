@@ -1,0 +1,754 @@
+{
+ "surah": 36,
+ "slug": "ya-sin",
+ "reciter": "Abdul Basit (murattal)",
+ "ayahs": [
+  {
+   "ayah": 1,
+   "audio_start_source": 10.334,
+   "audio_end_source": 14.56,
+   "audio_start_video": 7.29,
+   "audio_end_video": 11.85,
+   "card_start": 7.2,
+   "delta": -0.09
+  },
+  {
+   "ayah": 2,
+   "audio_start_source": 14.56,
+   "audio_end_source": 18.84,
+   "audio_start_video": 11.82,
+   "audio_end_video": 16.03,
+   "card_start": 11.76,
+   "delta": -0.06
+  },
+  {
+   "ayah": 3,
+   "audio_start_source": 18.84,
+   "audio_end_source": 24.8,
+   "audio_start_video": 16.04,
+   "audio_end_video": 22.0,
+   "card_start": 15.97,
+   "delta": -0.07
+  },
+  {
+   "ayah": 4,
+   "audio_start_source": 24.8,
+   "audio_end_source": 30.72,
+   "audio_start_video": 21.88,
+   "audio_end_video": 27.74,
+   "card_start": 21.93,
+   "delta": 0.05
+  },
+  {
+   "ayah": 5,
+   "audio_start_source": 30.72,
+   "audio_end_source": 37.62,
+   "audio_start_video": 27.86,
+   "audio_end_video": 34.76,
+   "card_start": 27.79,
+   "delta": -0.07
+  },
+  {
+   "ayah": 6,
+   "audio_start_source": 37.62,
+   "audio_end_source": 51.6,
+   "audio_start_video": 34.76,
+   "audio_end_video": 49.0,
+   "card_start": 34.69,
+   "delta": -0.07
+  },
+  {
+   "ayah": 7,
+   "audio_start_source": 51.6,
+   "audio_end_source": 63.38,
+   "audio_start_video": 49.0,
+   "audio_end_video": 60.58,
+   "card_start": 48.93,
+   "delta": -0.07
+  },
+  {
+   "ayah": 8,
+   "audio_start_source": 63.38,
+   "audio_end_source": 80.08,
+   "audio_start_video": 60.62,
+   "audio_end_video": 77.39,
+   "card_start": 60.51,
+   "delta": -0.11
+  },
+  {
+   "ayah": 9,
+   "audio_start_source": 80.08,
+   "audio_end_source": 97.28,
+   "audio_start_video": 77.38,
+   "audio_end_video": 94.58,
+   "card_start": 77.28,
+   "delta": -0.1
+  },
+  {
+   "ayah": 10,
+   "audio_start_source": 97.28,
+   "audio_end_source": 112.12,
+   "audio_start_video": 94.52,
+   "audio_end_video": 109.43,
+   "card_start": 94.48,
+   "delta": -0.04
+  },
+  {
+   "ayah": 11,
+   "audio_start_source": 112.12,
+   "audio_end_source": 131.02,
+   "audio_start_video": 109.46,
+   "audio_end_video": 128.36,
+   "card_start": 109.39,
+   "delta": -0.07
+  },
+  {
+   "ayah": 12,
+   "audio_start_source": 131.02,
+   "audio_end_source": 153.44,
+   "audio_start_video": 128.36,
+   "audio_end_video": 150.58,
+   "card_start": 128.29,
+   "delta": -0.07
+  },
+  {
+   "ayah": 13,
+   "audio_start_source": 153.44,
+   "audio_end_source": 166.84,
+   "audio_start_video": 150.62,
+   "audio_end_video": 164.15,
+   "card_start": 150.51,
+   "delta": -0.11
+  },
+  {
+   "ayah": 14,
+   "audio_start_source": 166.84,
+   "audio_end_source": 190.92,
+   "audio_start_video": 164.14,
+   "audio_end_video": 188.09,
+   "card_start": 164.04,
+   "delta": -0.1
+  },
+  {
+   "ayah": 15,
+   "audio_start_source": 190.92,
+   "audio_end_source": 213.62,
+   "audio_start_video": 188.06,
+   "audio_end_video": 210.76,
+   "card_start": 187.99,
+   "delta": -0.07
+  },
+  {
+   "ayah": 16,
+   "audio_start_source": 213.62,
+   "audio_end_source": 225.04,
+   "audio_start_video": 210.74,
+   "audio_end_video": 222.16,
+   "card_start": 210.69,
+   "delta": -0.05
+  },
+  {
+   "ayah": 17,
+   "audio_start_source": 225.04,
+   "audio_end_source": 234.42,
+   "audio_start_video": 222.18,
+   "audio_end_video": 231.62,
+   "card_start": 222.11,
+   "delta": -0.07
+  },
+  {
+   "ayah": 18,
+   "audio_start_source": 234.42,
+   "audio_end_source": 257.34,
+   "audio_start_video": 231.58,
+   "audio_end_video": 254.44,
+   "card_start": 231.55,
+   "delta": -0.03
+  },
+  {
+   "ayah": 19,
+   "audio_start_source": 257.34,
+   "audio_end_source": 273.06,
+   "audio_start_video": 254.5,
+   "audio_end_video": 270.35,
+   "card_start": 254.41,
+   "delta": -0.09
+  },
+  {
+   "ayah": 20,
+   "audio_start_source": 273.06,
+   "audio_end_source": 288.82,
+   "audio_start_video": 270.3,
+   "audio_end_video": 286.39,
+   "card_start": 270.26,
+   "delta": -0.04
+  },
+  {
+   "ayah": 21,
+   "audio_start_source": 288.82,
+   "audio_end_source": 300.14,
+   "audio_start_video": 286.4,
+   "audio_end_video": 297.46,
+   "card_start": 286.35,
+   "delta": -0.05
+  },
+  {
+   "ayah": 22,
+   "audio_start_source": 300.14,
+   "audio_end_source": 311.68,
+   "audio_start_video": 297.44,
+   "audio_end_video": 309.11,
+   "card_start": 297.41,
+   "delta": -0.03
+  },
+  {
+   "ayah": 23,
+   "audio_start_source": 311.68,
+   "audio_end_source": 334.84,
+   "audio_start_video": 309.12,
+   "audio_end_video": 332.08,
+   "card_start": 309.08,
+   "delta": -0.04
+  },
+  {
+   "ayah": 24,
+   "audio_start_source": 334.84,
+   "audio_end_source": 344.98,
+   "audio_start_video": 332.18,
+   "audio_end_video": 342.19,
+   "card_start": 332.04,
+   "delta": -0.14
+  },
+  {
+   "ayah": 25,
+   "audio_start_source": 344.98,
+   "audio_end_source": 350.54,
+   "audio_start_video": 342.06,
+   "audio_end_video": 347.62,
+   "card_start": 342.05,
+   "delta": -0.01
+  },
+  {
+   "ayah": 26,
+   "audio_start_source": 350.54,
+   "audio_end_source": 365.78,
+   "audio_start_video": 347.6,
+   "audio_end_video": 363.3,
+   "card_start": 347.61,
+   "delta": 0.01
+  },
+  {
+   "ayah": 27,
+   "audio_start_source": 365.78,
+   "audio_end_source": 376.0,
+   "audio_start_video": 363.4,
+   "audio_end_video": 373.62,
+   "card_start": 363.31,
+   "delta": -0.09
+  },
+  {
+   "ayah": 28,
+   "audio_start_source": 376.0,
+   "audio_end_source": 397.72,
+   "audio_start_video": 373.6,
+   "audio_end_video": 394.99,
+   "card_start": 373.53,
+   "delta": -0.07
+  },
+  {
+   "ayah": 29,
+   "audio_start_source": 397.72,
+   "audio_end_source": 410.28,
+   "audio_start_video": 394.98,
+   "audio_end_video": 407.47,
+   "card_start": 394.92,
+   "delta": -0.06
+  },
+  {
+   "ayah": 30,
+   "audio_start_source": 410.28,
+   "audio_end_source": 425.6,
+   "audio_start_video": 407.48,
+   "audio_end_video": 422.94,
+   "card_start": 407.41,
+   "delta": -0.07
+  },
+  {
+   "ayah": 31,
+   "audio_start_source": 425.6,
+   "audio_end_source": 440.52,
+   "audio_start_video": 422.9,
+   "audio_end_video": 437.68,
+   "card_start": 422.87,
+   "delta": -0.03
+  },
+  {
+   "ayah": 32,
+   "audio_start_source": 440.52,
+   "audio_end_source": 450.78,
+   "audio_start_video": 437.66,
+   "audio_end_video": 447.99,
+   "card_start": 437.65,
+   "delta": -0.01
+  },
+  {
+   "ayah": 33,
+   "audio_start_source": 450.78,
+   "audio_end_source": 466.58,
+   "audio_start_video": 448.04,
+   "audio_end_video": 464.04,
+   "card_start": 447.98,
+   "delta": -0.06
+  },
+  {
+   "ayah": 34,
+   "audio_start_source": 466.58,
+   "audio_end_source": 477.2,
+   "audio_start_video": 464.02,
+   "audio_end_video": 474.31,
+   "card_start": 463.98,
+   "delta": -0.04
+  },
+  {
+   "ayah": 35,
+   "audio_start_source": 477.2,
+   "audio_end_source": 497.18,
+   "audio_start_video": 474.36,
+   "audio_end_video": 494.54,
+   "card_start": 474.27,
+   "delta": -0.09
+  },
+  {
+   "ayah": 36,
+   "audio_start_source": 497.18,
+   "audio_end_source": 515.74,
+   "audio_start_video": 494.52,
+   "audio_end_video": 512.88,
+   "card_start": 494.45,
+   "delta": -0.07
+  },
+  {
+   "ayah": 37,
+   "audio_start_source": 515.74,
+   "audio_end_source": 528.38,
+   "audio_start_video": 512.9,
+   "audio_end_video": 525.67,
+   "card_start": 512.81,
+   "delta": -0.09
+  },
+  {
+   "ayah": 38,
+   "audio_start_source": 528.38,
+   "audio_end_source": 540.82,
+   "audio_start_video": 525.64,
+   "audio_end_video": 538.35,
+   "card_start": 525.58,
+   "delta": -0.06
+  },
+  {
+   "ayah": 39,
+   "audio_start_source": 540.82,
+   "audio_end_source": 552.38,
+   "audio_start_video": 538.36,
+   "audio_end_video": 550.25,
+   "card_start": 538.29,
+   "delta": -0.07
+  },
+  {
+   "ayah": 40,
+   "audio_start_source": 552.38,
+   "audio_end_source": 575.14,
+   "audio_start_video": 550.26,
+   "audio_end_video": 572.35,
+   "card_start": 550.18,
+   "delta": -0.08
+  },
+  {
+   "ayah": 41,
+   "audio_start_source": 575.14,
+   "audio_end_source": 587.06,
+   "audio_start_video": 572.34,
+   "audio_end_video": 584.4,
+   "card_start": 572.27,
+   "delta": -0.07
+  },
+  {
+   "ayah": 42,
+   "audio_start_source": 587.06,
+   "audio_end_source": 595.9,
+   "audio_start_video": 584.4,
+   "audio_end_video": 593.04,
+   "card_start": 584.33,
+   "delta": -0.07
+  },
+  {
+   "ayah": 43,
+   "audio_start_source": 595.9,
+   "audio_end_source": 607.8,
+   "audio_start_video": 593.06,
+   "audio_end_video": 605.09,
+   "card_start": 592.97,
+   "delta": -0.09
+  },
+  {
+   "ayah": 44,
+   "audio_start_source": 607.8,
+   "audio_end_source": 618.2,
+   "audio_start_video": 605.1,
+   "audio_end_video": 615.43,
+   "card_start": 605.0,
+   "delta": -0.1
+  },
+  {
+   "ayah": 45,
+   "audio_start_source": 618.2,
+   "audio_end_source": 632.6,
+   "audio_start_video": 615.4,
+   "audio_end_video": 629.74,
+   "card_start": 615.33,
+   "delta": -0.07
+  },
+  {
+   "ayah": 46,
+   "audio_start_source": 632.6,
+   "audio_end_source": 648.24,
+   "audio_start_video": 629.78,
+   "audio_end_video": 645.55,
+   "card_start": 629.67,
+   "delta": -0.11
+  },
+  {
+   "ayah": 47,
+   "audio_start_source": 648.24,
+   "audio_end_source": 686.1,
+   "audio_start_video": 645.48,
+   "audio_end_video": 683.41,
+   "card_start": 645.44,
+   "delta": -0.04
+  },
+  {
+   "ayah": 48,
+   "audio_start_source": 686.1,
+   "audio_end_source": 697.34,
+   "audio_start_video": 683.46,
+   "audio_end_video": 694.5,
+   "card_start": 683.37,
+   "delta": -0.09
+  },
+  {
+   "ayah": 49,
+   "audio_start_source": 697.34,
+   "audio_end_source": 711.88,
+   "audio_start_video": 694.46,
+   "audio_end_video": 709.2,
+   "card_start": 694.41,
+   "delta": -0.05
+  },
+  {
+   "ayah": 50,
+   "audio_start_source": 711.88,
+   "audio_end_source": 726.86,
+   "audio_start_video": 709.22,
+   "audio_end_video": 724.06,
+   "card_start": 709.15,
+   "delta": -0.07
+  },
+  {
+   "ayah": 51,
+   "audio_start_source": 726.86,
+   "audio_end_source": 740.22,
+   "audio_start_video": 724.08,
+   "audio_end_video": 737.44,
+   "card_start": 723.99,
+   "delta": -0.09
+  },
+  {
+   "ayah": 52,
+   "audio_start_source": 740.22,
+   "audio_end_source": 758.04,
+   "audio_start_video": 737.32,
+   "audio_end_video": 755.14,
+   "card_start": 737.35,
+   "delta": 0.03
+  },
+  {
+   "ayah": 53,
+   "audio_start_source": 758.04,
+   "audio_end_source": 773.56,
+   "audio_start_video": 755.22,
+   "audio_end_video": 770.81,
+   "card_start": 755.17,
+   "delta": -0.05
+  },
+  {
+   "ayah": 54,
+   "audio_start_source": 773.56,
+   "audio_end_source": 789.16,
+   "audio_start_video": 770.78,
+   "audio_end_video": 786.31,
+   "card_start": 770.76,
+   "delta": -0.02
+  },
+  {
+   "ayah": 55,
+   "audio_start_source": 789.16,
+   "audio_end_source": 800.5,
+   "audio_start_video": 786.34,
+   "audio_end_video": 797.62,
+   "card_start": 786.29,
+   "delta": -0.05
+  },
+  {
+   "ayah": 56,
+   "audio_start_source": 800.5,
+   "audio_end_source": 812.24,
+   "audio_start_video": 797.68,
+   "audio_end_video": 809.42,
+   "card_start": 797.57,
+   "delta": -0.11
+  },
+  {
+   "ayah": 57,
+   "audio_start_source": 812.24,
+   "audio_end_source": 822.6,
+   "audio_start_video": 809.38,
+   "audio_end_video": 819.94,
+   "card_start": 809.31,
+   "delta": -0.07
+  },
+  {
+   "ayah": 58,
+   "audio_start_source": 822.6,
+   "audio_end_source": 831.34,
+   "audio_start_video": 819.96,
+   "audio_end_video": 828.76,
+   "card_start": 819.87,
+   "delta": -0.09
+  },
+  {
+   "ayah": 59,
+   "audio_start_source": 831.34,
+   "audio_end_source": 838.82,
+   "audio_start_video": 828.76,
+   "audio_end_video": 836.04,
+   "card_start": 828.67,
+   "delta": -0.09
+  },
+  {
+   "ayah": 60,
+   "audio_start_source": 838.82,
+   "audio_end_source": 853.66,
+   "audio_start_video": 835.94,
+   "audio_end_video": 850.78,
+   "card_start": 835.95,
+   "delta": 0.01
+  },
+  {
+   "ayah": 61,
+   "audio_start_source": 853.66,
+   "audio_end_source": 867.16,
+   "audio_start_video": 850.72,
+   "audio_end_video": 864.29,
+   "card_start": 850.79,
+   "delta": 0.07
+  },
+  {
+   "ayah": 62,
+   "audio_start_source": 867.16,
+   "audio_end_source": 880.22,
+   "audio_start_video": 864.4,
+   "audio_end_video": 877.46,
+   "card_start": 864.36,
+   "delta": -0.04
+  },
+  {
+   "ayah": 63,
+   "audio_start_source": 880.22,
+   "audio_end_source": 890.0,
+   "audio_start_video": 877.46,
+   "audio_end_video": 887.17,
+   "card_start": 877.42,
+   "delta": -0.04
+  },
+  {
+   "ayah": 64,
+   "audio_start_source": 890.0,
+   "audio_end_source": 898.034,
+   "audio_start_video": 887.26,
+   "audio_end_video": 896.1,
+   "card_start": 887.13,
+   "delta": -0.13
+  },
+  {
+   "ayah": 65,
+   "audio_start_source": 898.034,
+   "audio_end_source": 919.78,
+   "audio_start_video": 896.07,
+   "audio_end_video": 917.28,
+   "card_start": 895.97,
+   "delta": -0.1
+  },
+  {
+   "ayah": 66,
+   "audio_start_source": 919.78,
+   "audio_end_source": 936.86,
+   "audio_start_video": 917.3,
+   "audio_end_video": 934.18,
+   "card_start": 917.18,
+   "delta": -0.12
+  },
+  {
+   "ayah": 67,
+   "audio_start_source": 936.86,
+   "audio_end_source": 953.02,
+   "audio_start_video": 934.12,
+   "audio_end_video": 951.21,
+   "card_start": 934.06,
+   "delta": -0.06
+  },
+  {
+   "ayah": 68,
+   "audio_start_source": 953.02,
+   "audio_end_source": 964.92,
+   "audio_start_video": 951.28,
+   "audio_end_video": 962.32,
+   "card_start": 951.15,
+   "delta": -0.13
+  },
+  {
+   "ayah": 69,
+   "audio_start_source": 964.92,
+   "audio_end_source": 982.6,
+   "audio_start_video": 962.24,
+   "audio_end_video": 979.85,
+   "card_start": 962.19,
+   "delta": -0.05
+  },
+  {
+   "ayah": 70,
+   "audio_start_source": 982.6,
+   "audio_end_source": 995.4,
+   "audio_start_video": 979.88,
+   "audio_end_video": 992.68,
+   "card_start": 979.8,
+   "delta": -0.08
+  },
+  {
+   "ayah": 71,
+   "audio_start_source": 995.4,
+   "audio_end_source": 1013.78,
+   "audio_start_video": 992.68,
+   "audio_end_video": 1011.26,
+   "card_start": 992.6,
+   "delta": -0.08
+  },
+  {
+   "ayah": 72,
+   "audio_start_source": 1013.78,
+   "audio_end_source": 1025.3,
+   "audio_start_video": 1011.2,
+   "audio_end_video": 1022.52,
+   "card_start": 1011.18,
+   "delta": -0.02
+  },
+  {
+   "ayah": 73,
+   "audio_start_source": 1025.3,
+   "audio_end_source": 1034.1,
+   "audio_start_video": 1022.52,
+   "audio_end_video": 1031.52,
+   "card_start": 1022.5,
+   "delta": -0.02
+  },
+  {
+   "ayah": 74,
+   "audio_start_source": 1034.1,
+   "audio_end_source": 1046.26,
+   "audio_start_video": 1031.54,
+   "audio_end_video": 1043.57,
+   "card_start": 1031.5,
+   "delta": -0.04
+  },
+  {
+   "ayah": 75,
+   "audio_start_source": 1046.26,
+   "audio_end_source": 1058.28,
+   "audio_start_video": 1043.54,
+   "audio_end_video": 1055.42,
+   "card_start": 1043.53,
+   "delta": -0.01
+  },
+  {
+   "ayah": 76,
+   "audio_start_source": 1058.28,
+   "audio_end_source": 1073.18,
+   "audio_start_video": 1055.42,
+   "audio_end_video": 1070.46,
+   "card_start": 1055.41,
+   "delta": -0.01
+  },
+  {
+   "ayah": 77,
+   "audio_start_source": 1073.18,
+   "audio_end_source": 1089.4,
+   "audio_start_video": 1070.44,
+   "audio_end_video": 1086.59,
+   "card_start": 1070.45,
+   "delta": 0.01
+  },
+  {
+   "ayah": 78,
+   "audio_start_source": 1089.4,
+   "audio_end_source": 1103.48,
+   "audio_start_video": 1086.6,
+   "audio_end_video": 1100.75,
+   "card_start": 1086.6,
+   "delta": 0.0
+  },
+  {
+   "ayah": 79,
+   "audio_start_source": 1103.48,
+   "audio_end_source": 1120.3,
+   "audio_start_video": 1100.74,
+   "audio_end_video": 1118.02,
+   "card_start": 1100.75,
+   "delta": 0.01
+  },
+  {
+   "ayah": 80,
+   "audio_start_source": 1120.3,
+   "audio_end_source": 1137.72,
+   "audio_start_video": 1118.06,
+   "audio_end_video": 1134.88,
+   "card_start": 1118.03,
+   "delta": -0.03
+  },
+  {
+   "ayah": 81,
+   "audio_start_source": 1137.72,
+   "audio_end_source": 1158.0,
+   "audio_start_video": 1134.84,
+   "audio_end_video": 1155.06,
+   "card_start": 1134.85,
+   "delta": 0.01
+  },
+  {
+   "ayah": 82,
+   "audio_start_source": 1158.0,
+   "audio_end_source": 1174.834,
+   "audio_start_video": 1155.14,
+   "audio_end_video": 1172.84,
+   "card_start": 1155.07,
+   "delta": -0.07
+  },
+  {
+   "ayah": 83,
+   "audio_start_source": 1174.834,
+   "audio_end_source": 1187.187,
+   "audio_start_video": 1172.79,
+   "audio_end_video": 1186.47,
+   "card_start": 1172.77,
+   "delta": -0.02
+  }
+ ]
+}
