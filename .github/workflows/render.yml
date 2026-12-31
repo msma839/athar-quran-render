@@ -141,6 +141,20 @@ jobs:
             --logo assets/logo-badge.png --size "$SIZE" \
             --json "out/verify-$SURAH.json"
 
+      # every ayah, not a sample: the frame must match that ayah's card image
+      # inside the card's own ink mask. This is what caught Sad drifting a whole
+      # card behind the recitation after its only split ayah.
+      - name: card check (every ayah, by correlation)
+        env:
+          SURAH: ${{ matrix.surah }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -euo pipefail
+          python3 bin/check-cards.py --video "out/surah-$SURAH-$SIZE.mp4" \
+            --timeline "work/surah-$SURAH/timeline.json" \
+            --cards "work/surah-$SURAH/cards" \
+            --json "out/cards-$SURAH.json"
+
       - name: timing check (measured on the finished video)
         env:
           SURAH: ${{ matrix.surah }}
