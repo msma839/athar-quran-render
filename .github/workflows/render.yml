@@ -47,7 +47,7 @@ jobs:
   render:
     needs: prepare
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 180
     strategy:
       fail-fast: false
       max-parallel: 20
@@ -156,10 +156,12 @@ jobs:
           echo "next=$NEXT" >> "$GITHUB_OUTPUT"
           NAME=$(jq -r --arg s "$NEXT" '.[$s]' assets/surah-names.json)
           if [ -z "$NAME" ] || [ "$NAME" = "null" ]; then echo "no name for surah $NEXT"; exit 1; fi
-          JUZ=$(python3 -c "n=$NEXT; print('جزء ٢٩' if 67 <= n <= 77 else ('جزء ٣٠' if 78 <= n <= 114 else 'جزء ١'))")
-          curl -sfL --retry 5 --retry-all-errors -o bg-ident.mp4 https://assets.mixkit.co/videos/4148/4148-1080.mp4
+          # the juz line comes from assets/juz-of-surah.json: a surah with no
+          # entry there shows no juz line rather than a guessed one
+          JUZ=$(jq -r --arg s "$NEXT" '.[$s] // ""' assets/juz-of-surah.json)
+          if [ -z "$JUZ" ]; then echo "no juz line for surah $NEXT — the card opens without one"; fi
           python3 bin/ident.py --name "سورة $NAME" --number "$NEXT" --juz "$JUZ" \
-            --reciter "عاقب عزيز" --bg bg-ident.mp4 --bg-offset 2.0 --size "$SIZE" \
+            --reciter "عاقب عزيز" --bg assets/ident-bg-desert-night.mp4 --bg-offset 1.0 --size "$SIZE" \
             --out "out/ident-$NEXT.mp4" --work "work/ident-$NEXT"
 
       - name: merge the card into the end of the file
