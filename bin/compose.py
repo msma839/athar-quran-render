@@ -19,6 +19,11 @@ PLATE_PRESET = 'veryfast'
 PLATE_CRF = 14
 LUT = ''
 SIZES = {'16x9': (1920, 1080), '9x16': (1080, 1920)}
+# adaptive dim: frames darker than DIM_KNEE are left alone; above it the
+# frame is multiplied down by DIM_SLOPE per luma step (255 = no change).
+DIM_KNEE = 100
+DIM_SLOPE = 1.15
+
 LOGO = {'16x9': (132, 8, 8), '9x16': (132, 60, 60)}  # height, margin-right, margin-top
 # the badge sits in the bottom-right corner, clear of the mushaf line above it
 LOGO_BOTTOM = {'16x9': True, '9x16': False}
@@ -293,7 +298,16 @@ def build_chunk(args, size, chunk, entries, fps, work, idx, bg, threads=None, pl
     for path, _s, _e in entries:
         cmd += ['-loop', '1', '-framerate', str(fps), '-i', path]
 
-    fc = ['[0:v]setsar=1[base]', '[base][1:v]overlay=0:0[bg]']
+    # the fixed scrim cannot answer a bright sea and a dark forest at once: the
+    # cream text and the translation drown on the bright scene and the dark one
+    # needs no help. So the scrim stays for the logo corner, and a second layer
+    # dims the frame in proportion to its own brightness: nothing below the
+    # knee, growing above it, never a flat wash.
+    fc = ['[0:v]setsar=1,format=gbrp[base]', '[base][1:v]overlay=0:0[bgflat]',
+          '[bgflat]split[bgA][bgB]',
+          "[bgB]format=gray,lutyuv=y='clip(255-(val-%d)*%.2f,0,255)'[bgkeep]"
+          % (DIM_KNEE, DIM_SLOPE),
+          '[bgA][bgkeep]blend=all_mode=multiply[bg]']
     last = 'bg'
     lh, lmr, lmt = LOGO[args.size]
     for n, (_p, s, e) in enumerate(entries):

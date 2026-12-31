@@ -53,7 +53,7 @@ DESIGN = {
 OUTLINES = {'dark': (0, 0, 0, 165), 'cream': (250, 246, 236, 180)}
 MUSHAF_COLOR = (253, 243, 207, 255)
 TRANSLATION_COLOR = (255, 255, 255, 232)
-RECITER_COLOR = (227, 182, 77, 255)
+RECITER_COLOR = (255, 219, 140, 255)
 
 
 def parse_args():
@@ -71,7 +71,7 @@ def parse_args():
     p.add_argument('--outline', default='dark', choices=['none', 'dark', 'cream'],
                    help='a thin fixed-colour outline on the letters: dark (near-black), '
                         'cream, or none')
-    p.add_argument('--outline-width', type=int, default=5,
+    p.add_argument('--outline-width', type=int, default=7,
                    help='outline thickness in pixels at 1080p (odd, 3-9)')
     p.add_argument('--split-ayahs', default='',
                    help='comma-separated ayah numbers to split across frames when one '
@@ -347,7 +347,8 @@ def render_basmala_card(basmala, args, size_key, out_path):
     y += ht
     if rec_font:
         y += cfg['gap_after_tr']
-        draw_element(base, shadow, args.reciter_label, rec_font, cx, y, RECITER_COLOR, blur=8, offset=3)
+        draw_element(base, shadow, args.reciter_label, rec_font, cx, y, RECITER_COLOR, blur=8, offset=3,
+                     stroke=2, stroke_col=(0, 0, 0, 190))
 
     base.alpha_composite(shadow)
     base.save(out_path)
@@ -528,7 +529,8 @@ def render_card(entry, lines_by_id, args, size_key, fonts, out_path):
 
     if rec_font:
         y += gat
-        draw_element(base, shadow, args.reciter_label, rec_font, cx, y, RECITER_COLOR, blur=8, offset=3)
+        draw_element(base, shadow, args.reciter_label, rec_font, cx, y, RECITER_COLOR, blur=8, offset=3,
+                     stroke=2, stroke_col=(0, 0, 0, 190))
 
     base.alpha_composite(shadow)
     base.save(out_path)
