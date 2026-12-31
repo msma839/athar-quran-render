@@ -484,7 +484,7 @@ def main():
             moved = 0
             for k in range(len(entries) - 1, 0, -1):
                 path, s0, e0 = entries[k]
-                on = onsets[k - 1] if k - 1 < len(onsets) else None
+                on = onsets[k] if k < len(onsets) else None
                 if on is None:
                     continue
                 if basmala and k == 1:
