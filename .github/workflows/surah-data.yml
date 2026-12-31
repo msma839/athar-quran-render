@@ -27,7 +27,7 @@ jobs:
         env:
           SURAHS: ${{ inputs.surahs }}
         run: |
-          python3 - <<'PY'
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
           nums = [int(s) for s in os.environ["SURAHS"].replace(",", " ").split() if s.isdigit()]
           print("matrix=" + json.dumps(nums))
@@ -71,7 +71,8 @@ jobs:
           curl -sSfL -A 'athar-agent/1.0' -o "/tmp/$N.mp3" "$AUDIO"
           python3 bin/surah_timings.py --surah "$N" --slug "$SLUG" \
               --timeline "$TL" --audio "/tmp/$N.mp3" \
-              --out-dir surahs --clips-dir "out/$N"
+              --out-dir "out/$N" --clips-dir "out/$N"
+          cp "out/$N/$(printf %03d $N)-timings."* "out/$N/"
           cd "out/$N" && zip -q -r "../$N.zip" . && cd ../..
           python3 bin/upload_key.py --path "out/$N.zip" --key "surah-data/$N.zip"
 

@@ -88,6 +88,39 @@ def build(surah, slug, rows, timeline):
     return out
 
 
+def fetch_text(surah):
+    """The ayah text for the zip: Uthmani Arabic and the Pickthall translation."""
+    out = []
+    for edition in ('quran-uthmani', 'en.pickthall'):
+        url = 'https://api.alquran.cloud/v1/surah/%d/%s' % (surah, edition)
+        req = urllib.request.Request(url, headers={'User-Agent': 'athar-agent/1.0'})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            data = json.loads(r.read().decode('utf-8'))['data']
+        out.append([(a['numberInSurah'], a['text']) for a in data['ayahs']])
+    arabic, english = out
+    rows = [{'ayah': n, 'arabic': t, 'english': english[i][1]}
+            for i, (n, t) in enumerate(arabic)]
+    # the edition carries the basmala at the head of ayah 1; the cards show it on
+    # its own, so the ayah text starts after it (surah 1 keeps it: it is ayah 1)
+    if surah not in (1, 9) and rows:
+        tokens = rows[0]['arabic'].split()
+        if len(tokens) > 4 and tokens[0].startswith('بِسْمِ'):
+            rows[0]['arabic'] = ' '.join(tokens[4:])
+    return rows
+
+
+def write_text(surah, ayat, out_dir):
+    os.makedirs(out_dir, exist_ok=True)
+    stem = os.path.join(out_dir, '%03d-ayat' % surah)
+    with open(stem + '.json', 'w', encoding='utf-8') as f:
+        json.dump({'surah': surah, 'ayahs': ayat}, f, ensure_ascii=False, indent=1)
+    with open(stem + '.csv', 'w', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=['ayah', 'arabic', 'english'])
+        w.writeheader()
+        w.writerows(ayat)
+    return stem
+
+
 def write_files(surah, slug, data, out_dir):
     os.makedirs(out_dir, exist_ok=True)
     stem = os.path.join(out_dir, '%03d-timings' % surah)
@@ -134,12 +167,16 @@ def main():
     ap.add_argument('--out-dir', default='surahs')
     ap.add_argument('--clips-dir', default='', help='write NNN-AAA.mp3 clips here (skips cutting when empty)')
     ap.add_argument('--work', default='/tmp')
+    ap.add_argument('--no-text', action='store_true',
+                    help='skip the per-ayah Arabic + English file')
     args = ap.parse_args()
 
     rows = timing_rows(args.surah)
     timeline = fetch_json(args.timeline)
     data = build(args.surah, args.slug, rows, timeline)
     stem = write_files(args.surah, args.slug, data, args.out_dir)
+    if not args.no_text:
+        write_text(args.surah, fetch_text(args.surah), args.out_dir)
     worst = max(abs(d['delta']) for d in data)
     print('%s: %d ayahs, max |delta| %.2f s' % (stem, len(data), worst))
 
