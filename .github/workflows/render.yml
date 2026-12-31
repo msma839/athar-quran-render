@@ -86,8 +86,14 @@ jobs:
           SIZE: ${{ inputs.size }}
         run: |
           set -euo pipefail
+          # surahs.json carries the surahs we sourced by hand; the rest of the
+          # mushaf takes its recitation from assets/audio-urls.json
           AUDIO=$(jq -r --arg s "$SURAH" '.[$s].audio // empty' surahs.json)
-          if [ -z "$AUDIO" ]; then echo "no audio for surah $SURAH"; exit 1; fi
+          if [ -z "$AUDIO" ]; then
+            AUDIO=$(jq -r --arg s "$SURAH" '.[$s] // empty' assets/audio-urls.json)
+          fi
+          if [ -z "$AUDIO" ]; then echo "no audio for surah $SURAH in surahs.json or assets/audio-urls.json"; exit 1; fi
+          echo "audio: $AUDIO"
           mkdir -p work/bg
           curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors -o "work/bg/recitation-$SURAH" "$AUDIO"
           DUR=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "work/bg/recitation-$SURAH")
@@ -109,6 +115,10 @@ jobs:
         run: |
           set -euo pipefail
           AUDIO=$(jq -r --arg s "$SURAH" '.[$s].audio // empty' surahs.json)
+          if [ -z "$AUDIO" ]; then
+            AUDIO=$(jq -r --arg s "$SURAH" '.[$s] // empty' assets/audio-urls.json)
+          fi
+          if [ -z "$AUDIO" ]; then echo "no audio for surah $SURAH"; exit 1; fi
           TL=$(jq -r --arg s "$SURAH" '.[$s].timeline // empty' surahs.json)
           EXTRA=""
           if [ -n "$TL" ]; then EXTRA="--timeline-file $TL"; fi
