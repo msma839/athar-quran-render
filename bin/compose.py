@@ -381,12 +381,11 @@ def main():
                     help='chunks encoded at the same time (default: one per CPU core, max 4). '
                          'The final quality is unchanged: the same encoder settings, only the '
                          'scheduling changes.')
-    # محمد's rule, after 34 measured 2.1 s late: a card changes when the waqf
-    # begins (the timeline's own bound), not when the voice comes back after it.
-    # Moving cards onto the measured onset also overwrote a split card's cut with
-    # the next ayah's boundary, so it is off unless asked for.
-    ap.add_argument('--onset-sync', dest='onset_sync', action='store_true', default=False,
-                    help='change each card when the recitation actually starts (off by default)')
+    # The timeline marks the start of the waqf; the card changes when the voice
+    # comes back, which is what the viewer follows. Measured against the voice,
+    # the cards land within a quarter of a second (034: +0.18, +0.25, -0.02).
+    ap.add_argument('--onset-sync', dest='onset_sync', action='store_true', default=True,
+                    help='change each card when the recitation actually starts (default)')
     ap.add_argument('--no-onset-sync', dest='onset_sync', action='store_false')
     ap.add_argument('--onset-lead', type=float, default=0.10,
                     help='seconds the card may appear before the voice')

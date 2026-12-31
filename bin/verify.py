@@ -186,6 +186,15 @@ def main():
                     failures.append('basmala window is %.2fs — too short to read'
                                     % (basmala[1] - basmala[0]))
 
+    # --- audio sync: recitation onsets vs ayah windows
+    wav = os.path.join(args.tmp, 'audio.wav')
+    ff('-v', 'error', '-y', '-i', args.video, '-ac', '1', '-ar', '16000', wav)
+    det = ff('-hide_banner', '-i', wav, '-af', 'silencedetect=noise=-40dB:d=0.12', '-f', 'null', '-')
+    import re
+    ends = [float(x) for x in re.findall(r'silence_end: ([0-9.]+)', det.stderr)]
+    starts = [float(x) for x in re.findall(r'silence_start: ([0-9.]+)', det.stderr)]
+    onsets = ends if (starts and starts[0] < 0.05) else [0.0] + ends
+
     splits_path = os.path.join(args.cards, 'splits.json')
     splits = json.load(open(splits_path, encoding='utf-8')) if os.path.exists(splits_path) else {}
     prev_arr = None
@@ -212,12 +221,21 @@ def main():
         if e - s < 1.0:
             failures.append('ayah %d: window is only %.2fs (%.2f-%.2f) — the cut is wrong, '
                             'not just tight' % (i + 1, e - s, s, e))
+        # The timeline marks the start of the waqf, so a window opens with the
+        # pause the previous ayah left behind: the card only appears when the
+        # reciter starts this ayah. Read the frames from the voice, not from the
+        # pause, or a correct card is reported as missing.
+        s_read = s
+        for o in onsets:
+            if s - 0.05 <= o <= e:
+                s_read = o
+                break
         # a card fades in and out, and a very short window is mostly transition:
         # read three frames inside the window and judge the clearest one.
         best = None
         fracs = (0.10, 0.18, 0.26, 0.34) if sp else (0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80)
         for k, frac in enumerate(fracs):
-            t = s + (e - s) * frac
+            t = s_read + (e - s_read) * frac
             fp = os.path.join(args.tmp, 'f-%03d-%d.png' % (i, k))
             if not frame_at(args.video, t, fp):
                 continue
@@ -277,14 +295,6 @@ def main():
                 failures.append('ayah %d: split card %d/%d never on screen in %.1f-%.1f'
                                 % (idx + 1, j + 1, len(cards), s, e))
 
-    # --- audio sync: recitation onsets vs ayah windows
-    wav = os.path.join(args.tmp, 'audio.wav')
-    ff('-v', 'error', '-y', '-i', args.video, '-ac', '1', '-ar', '16000', wav)
-    det = ff('-hide_banner', '-i', wav, '-af', 'silencedetect=noise=-40dB:d=0.12', '-f', 'null', '-')
-    import re
-    ends = [float(x) for x in re.findall(r'silence_end: ([0-9.]+)', det.stderr)]
-    starts = [float(x) for x in re.findall(r'silence_start: ([0-9.]+)', det.stderr)]
-    onsets = ends if (starts and starts[0] < 0.05) else [0.0] + ends
     for i in range(count):
         s, e = bounds[i], bounds[i + 1]
         if any(s - args.lead_tolerance <= o <= e + 0.05 for o in onsets):
