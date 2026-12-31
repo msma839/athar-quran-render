@@ -1,0 +1,82 @@
+name: surah-data
+
+# Per-ayah audio clips and the single timing file for a surah, zipped and put on
+# R2 under surah-data/NNN.zip so the Telegram upload agent can file it in
+# Telegram Drive. Runs on its own, or after a render.
+
+on:
+  workflow_dispatch:
+    inputs:
+      surahs:
+        description: "surah numbers, space separated (e.g. 36 38)"
+        required: true
+      prefix:
+        description: "R2 key prefix that holds the timelines (the juz folder): juz-23"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.set.outputs.matrix }}
+    steps:
+      - id: set
+        env:
+          SURAHS: ${{ inputs.surahs }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          nums = [int(s) for s in os.environ["SURAHS"].replace(",", " ").split() if s.isdigit()]
+          print("matrix=" + json.dumps(nums))
+          PY
+
+  data:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 6
+      matrix:
+        surah: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: system deps
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg zip
+
+      - name: python deps
+        run: python3 -m pip install --quiet --disable-pip-version-check boto3
+
+      - name: timings + clips + zip
+        env:
+          SURAH: ${{ matrix.surah }}
+          PREFIX: ${{ inputs.prefix }}
+          R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
+        run: |
+          set -euo pipefail
+          N="$SURAH"
+          SLUG=$(python3 -c "import json;print(json.load(open('assets/surah-slugs.json'))['$N'])")
+          AUDIO=$(python3 -c "import json;print(json.load(open('assets/audio-urls.json'))['$N'])")
+          TL="${R2_PUBLIC_BASE%/}/$PREFIX/athar-$(printf %03d $N)-$SLUG.timeline.json"
+          echo "timeline: $TL"
+          mkdir -p "out/$N"
+          curl -sSfL -A 'athar-agent/1.0' -o "/tmp/$N.mp3" "$AUDIO"
+          python3 bin/surah_timings.py --surah "$N" --slug "$SLUG" \
+              --timeline "$TL" --audio "/tmp/$N.mp3" \
+              --out-dir surahs --clips-dir "out/$N"
+          cd "out/$N" && zip -q -r "../$N.zip" . && cd ../..
+          python3 bin/upload_key.py --path "out/$N.zip" --key "surah-data/$N.zip"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: surah-data-${{ matrix.surah }}
+          path: out/${{ matrix.surah }}.zip
+          retention-days: 14
