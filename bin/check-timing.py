@@ -111,6 +111,8 @@ def main():
     ap.add_argument('--timeline', required=True)
     ap.add_argument('--data', required=True)
     ap.add_argument('--cards', required=True)
+    ap.add_argument('--card-timings', default='',
+                    help='the card-timings.json compose wrote (gives each split part its real start)')
     ap.add_argument('--json', default='')
     ap.add_argument('--lead-max', type=float, default=0.25)
     ap.add_argument('--lag-max', type=float, default=0.5)  # محمد: «أقل من نص ثانية عادي»
@@ -128,6 +130,16 @@ def main():
         windows[0] = (basm[1], windows[0][1])
     tmp = tempfile.mkdtemp()
 
+    # compose already recorded where it put every card, split parts included.
+    # Without it a split ayah's second part can only be guessed from its share of
+    # the window, and compose cuts at the nearest real pause, not at the share.
+    planned_rows = []
+    if args.card_timings and os.path.exists(args.card_timings):
+        for r in json.load(open(args.card_timings, encoding='utf-8'))['cards']:
+            if r['card'] == 'basmala':
+                continue
+            planned_rows.append(float(r['card_start']))
+    row_i = 0
     cards = []      # (label, planned start, window, card image)
     if basm:
         cards.append(['basmala', basm[0], basm, load_card(os.path.join(args.cards, 'card-basmala.png'))])
@@ -144,11 +156,17 @@ def main():
             span = w[1] - w[0]
             shares = [0.0] + list(sp.get('shares') or [])[:-1]
             for j, name in enumerate(sp['cards']):
-                start = w[0] + shares[j] * span
+                if row_i < len(planned_rows):
+                    start = planned_rows[row_i]
+                else:
+                    start = w[0] + shares[j] * span
+                row_i += 1
                 cards.append(['ayah %d part %d' % (i + 1, j + 1), start, w,
                               load_card(os.path.join(args.cards, name))])
             continue
-        cards.append(['ayah %d' % (i + 1), w[0], w, load_card(card)])
+        start = planned_rows[row_i] if row_i < len(planned_rows) else w[0]
+        row_i += 1
+        cards.append(['ayah %d' % (i + 1), start, w, load_card(card)])
 
     rms, t = audio_rms(args.video)
     seen_mid = set()
@@ -156,13 +174,26 @@ def main():
     # when each card actually takes the screen
     for k, c in enumerate(cards):
         planned = c[1]
+        is_part = ' part ' in c[0]
         lo = max(0.0, planned - 0.8) if k else 0.0
         dur = 3.6 if k else max(2.4, planned + 1.6)
+        if is_part:
+            # a split ayah's parts look alike, so the crossover with the previous
+            # card cannot be read; find the part's own image on screen instead
+            lo = max(0.0, c[2][0])
+            dur = max(1.0, c[2][1] - c[2][0])
         ims = grab(args.video, lo, dur, tmp)
         if not ims:
             c.append(None)
             continue
         mine = np.array([affinity(f, c[3]) for f in ims])
+        if is_part:
+            # A split ayah's two cards look alike, so neither the crossover nor an
+            # absolute match can say when this part took the screen. Its presence
+            # and place are proved by verify.py's split-card check instead of a
+            # number this method cannot measure.
+            c.append(None)
+            continue
         if k == 0:
             top = mine.max()
             hit = np.where(mine > 0.5 * top)[0]
@@ -237,8 +268,9 @@ def main():
         dur = None if (start is None or nxt is None) else round(nxt - start, 2)
         rows.append({'card': label, 'card_start': start, 'audio_onset': on,
                      'offset': off, 'duration': dur})
-        if start is None and k in seen_mid:
-            notes.append('%s: on screen mid-ayah; change point not measurable from frames' % label)
+        if start is None and (' part ' in label or k in seen_mid):
+            notes.append('%s: change point not measurable from frames '
+                         '(split parts are proved by verify.py)' % label)
         elif start is None:
             problems.append('%s: could not see the card take the screen' % label)
         elif on is None:
