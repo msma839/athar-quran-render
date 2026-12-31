@@ -137,10 +137,17 @@ def main():
         card = os.path.join(args.cards, 'card-%03d.png' % i)
         sp = splits.get(str(i + 1))
         if sp and not os.path.exists(card):
-            # a split ayah's first card carries the ayah's own start; the second
-            # card sits on a real pause inside the window and verify.py proves
-            # both cards are on screen there.
-            card = os.path.join(args.cards, sp['cards'][0])
+            # A split ayah puts more than one card in one window. Each part is a
+            # card of its own here too: the check compares every card with the one
+            # before it, and skipping a part made the next ayah's crossover
+            # unreadable (Fatir ayah 13 read as "2.7 s before its voice").
+            span = w[1] - w[0]
+            shares = [0.0] + list(sp.get('shares') or [])[:-1]
+            for j, name in enumerate(sp['cards']):
+                start = w[0] + shares[j] * span
+                cards.append(['ayah %d part %d' % (i + 1, j + 1), start, w,
+                              load_card(os.path.join(args.cards, name))])
+            continue
         cards.append(['ayah %d' % (i + 1), w[0], w, load_card(card)])
 
     rms, t = audio_rms(args.video)
