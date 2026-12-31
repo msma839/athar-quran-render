@@ -120,9 +120,11 @@ def main():
         # offset would land, and the next card would be read instead
         span = max(0.0, e - start)
         best = -1.0
+        # sample across the ayah's own window: a fixed cap put every sample of a
+        # long ayah a second after the pause, before its card had even appeared
         for frac in (0.25, 0.45, 0.65):
-            t = start + min(1.4, span * frac)
-            if t >= e:
+            t = min(e - 0.1, start + span * frac)
+            if t <= start:
                 continue
             fp = frame_near(t)
             if not fp or not os.path.exists(fp):
