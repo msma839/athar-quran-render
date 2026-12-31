@@ -12,6 +12,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cards  # reuse the accepted card look: gradient scrim, shadowed text, colours
+import compose  # the ident carries the same adaptive dim as the surah frames
 from PIL import Image, ImageDraw, ImageFont
 
 LOGO = {'16x9': (132, 48, 40), '9x16': (132, 60, 60)}
@@ -163,7 +164,13 @@ def main():
 
     lh, lmr, lmt = LOGO[a.size]
     fade = min(FADE, a.seconds / 3.0)
-    fc = ['[0:v]setsar=1[base]', '[base][1:v]overlay=0:0[bg]',
+    # same adaptive dim as the surah frames, so a cut from an ident into a
+    # surah never changes the tone of the background
+    fc = ['[0:v]setsar=1,format=gbrp,split[bgA][bgB]',
+          "[bgB]format=gray,lutyuv=y='clip(255-(val-%d)*%.2f,0,255)'[bgkeep]"
+          % (compose.DIM_KNEE, compose.DIM_SLOPE),
+          '[bgA][bgkeep]blend=all_mode=multiply[dimmed]',
+          '[dimmed][1:v]overlay=0:0[bg]',
           '[2:v]format=rgba,fade=t=in:st=0:d=%.2f:alpha=1,fade=t=out:st=%.2f:d=%.2f:alpha=1[card]'
           % (fade, max(0.0, a.seconds - fade), fade),
           '[bg][card]overlay=0:0[c1]',
