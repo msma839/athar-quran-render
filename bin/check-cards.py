@@ -120,9 +120,14 @@ def main():
         # offset would land, and the next card would be read instead
         span = max(0.0, e - start)
         best = -1.0
-        # sample across the ayah's own window: a fixed cap put every sample of a
-        # long ayah a second after the pause, before its card had even appeared
-        for frac in (0.25, 0.45, 0.65):
+        # a split ayah is two cards: the first can be a fifth of the window, so a
+        # fixed 0.25/0.45/0.65 grid lands entirely on the second card and the
+        # first reads as missing. Sample inside each part's own share instead.
+        fracs = (0.25, 0.45, 0.65)
+        if sp:
+            sh = float(sp['shares'][0])
+            fracs = (sh * 0.5, sh * 0.85, min(0.95, sh + (1.0 - sh) * 0.5))
+        for frac in fracs:
             t = min(e - 0.1, start + span * frac)
             if t <= start:
                 continue
