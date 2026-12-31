@@ -206,5 +206,17 @@
  },
  "66": {
   "audio": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Chapter_66%2C_At-Tahrim_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3"
+ },
+ "33": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Chapter_33%2C_Al-Ahzab_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": "timelines/033.json"
+ },
+ "34": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/0/00/Chapter_34%2C_Saba_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": "timelines/034.json"
+ },
+ "35": {
+  "audio": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Chapter_35%2C_Fatir_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+  "timeline": "timelines/035.json"
  }
 }
