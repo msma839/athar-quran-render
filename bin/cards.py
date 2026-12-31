@@ -130,29 +130,42 @@ def page_font(font_dir, page, cache_dir, tag='', palette=None):
     return ttf
 
 
-def clause_cut(words, share):
-    """Cut the translation at a clause end near the share, not mid-phrase.
+ALIGN_TOL = 0.03
+# words a frame may not end on: they belong to the next frame's phrase
+CONNECTORS = {'and', 'or', 'of', 'the', 'a', 'an', 'to', 'for', 'with', 'but', 'unto',
+              'in', 'on', 'by', 'from', 'as', 'that', 'which', 'who', 'whom'}  # a frame's English may sit at most 3% of the ayah off its Arabic
 
-    sentence_cut only knows full stops; the Pickthall text runs long sentences
-    with commas, and a frame that ends "and the" reads broken. So a comma just
-    after the target is better than the bare word count.
+
+def aligned_cut(words, share, tol=ALIGN_TOL):
+    """Cut the translation where the Arabic share says, nudged a word or two to a
+    sentence or clause end.
+
+    The frame boundary belongs to the Arabic: the English of a frame must reach
+    the same point of the ayah, so the cut is the proportional word position and
+    the nudge is small. An earlier version searched a wide window for a comma and
+    let the English fall a whole clause behind the Arabic.
     """
     n = len(words)
     if n < 2:
         return max(1, n)
-    cut = sentence_cut(words, share)
     target = share * n
-    if cut < n and words[cut - 1].rstrip()[-1:] in '.?!;:':
-        return cut
+    plain = max(1, min(n - 1, int(round(target))))
+    window = max(1, min(3, int(round(0.02 * n)) or 1))
     best = None
-    for i, w in enumerate(words[:-1]):
-        if w.rstrip()[-1:] in ',،':
-            d = abs((i + 1) - target)
-            if best is None or d < best[0]:
-                best = (d, i + 1)
-    if best and best[0] <= max(3.0, 0.3 * n):
-        return best[1]
-    return cut
+    for i in range(max(0, plain - window - 1), min(n - 1, plain + window)):
+        w = words[i].rstrip()
+        if not w:
+            continue
+        if w[-1] in '.?!;:':
+            bonus = 0
+        elif w[-1] in ',،':
+            bonus = 0.4
+        else:
+            continue
+        d = abs((i + 1) - target) + bonus
+        if best is None or d < best[0]:
+            best = (d, i + 1)
+    return best[1] if best else plain
 
 
 def wrap(draw, text, font, max_w):
@@ -609,6 +622,7 @@ def main():
             nparts = max(2, -(-n // MAX_LINES))
             cuts = []
             at = 0
+            acc = 0  # Arabic words covered by the frames already cut
             for part in range(nparts - 1):
                 left_parts = nparts - part
                 target = (n - at) / float(left_parts)
@@ -623,35 +637,69 @@ def main():
                     tail = [w for w in line['words'] if w['ayah'] == entry['ayah']]
                     if tail and any(ch in WAQF for ch in tail[-1]['text']):
                         cost -= 0.35
+                    # prefer a cut where the translation also ends a clause, so a
+                    # frame never stops on "and the" while staying aligned
+                    acc_here = acc + sum(wc[at:kk])
+                    en_i = int(round(acc_here / float(tot) * len(words)))
+                    if 0 < en_i <= len(words):
+                        tail_en = words[en_i - 1].rstrip()
+                        if tail_en and tail_en[-1] in '.?!;:':
+                            cost -= 0.3
+                        elif tail_en and tail_en[-1] in ',،':
+                            cost -= 0.2
+                        else:
+                            cost += 0.3
                     if best is None or cost < best[0]:
                         best = (cost, kk)
                 if best is None:
                     best = (0, min(at + MAX_LINES, n - 1))
                 cuts.append(best[1])
+                acc += sum(wc[at:best[1]])
                 at = best[1]
             bounds = [0] + cuts + [n]
             shares, acc = [], 0
             for b in range(len(bounds) - 1):
                 acc += sum(wc[bounds[b]:bounds[b + 1]])
                 shares.append(round(acc / float(tot), 4))
-            names, startw = [], 0
+            names, startw, en_cuts = [], 0, []
             for j in range(len(bounds) - 1):
                 # the English follows the Arabic share, but stops at a sentence
                 # end near it rather than mid-phrase ("... and the")
-                endw = len(words) if j == len(bounds) - 2 else clause_cut(words, shares[j])
+                endw = len(words) if j == len(bounds) - 2 else aligned_cut(words, shares[j])
                 endw = min(len(words), max(startw + 1, endw))
+                # never end a frame on a bare connector: Pickthall runs long
+                # sentences, so an exact cut can land on "and the". The words move
+                # to the next frame, order untouched.
+                while (j < len(bounds) - 2 and endw - startw > 4
+                       and words[endw - 1].strip('.,;:!?').lower() in CONNECTORS):
+                    endw -= 1
                 part = dict(entry, fragments=frags[bounds[j]:bounds[j + 1]],
                             translation=' '.join(words[startw:endw]))
                 name = 'card-%03d%s.png' % (i, 'abcdefgh'[j])
                 render_card(part, lines_by_id, args, args.size, fonts,
                             os.path.join(args.out, name))
                 names.append(name)
+                en_cuts.append(endw)
                 startw = endw
-            splits[str(entry['ayah'])] = {'cards': names, 'shares': shares}
+            # the frame boundary belongs to the Arabic: the English of a frame has
+            # to reach the same point of the ayah. Checked here, not by eye.
+            en_shares = [round(c / float(len(words)), 4) for c in en_cuts]
+            diffs = [abs(a - b) for a, b in zip(shares, en_shares)]
+            splits[str(entry['ayah'])] = {'cards': names, 'shares': shares,
+                                          'en_shares': en_shares}
             print('cards: ayah %d split into %d frames (%s lines, shares %s)'
                   % (entry['ayah'], len(names),
                      '+'.join(str(bounds[k + 1] - bounds[k]) for k in range(len(bounds) - 1)),
                      ', '.join('%.2f' % v for v in shares)))
+            print('cards: ayah %d alignment ar %s | en %s (max diff %.3f, limit %.2f)'
+                  % (entry['ayah'],
+                     ' '.join('%.2f' % v for v in shares),
+                     ' '.join('%.2f' % v for v in en_shares), max(diffs), ALIGN_TOL))
+            if max(diffs) > ALIGN_TOL:
+                sys.exit('cards: ayah %d frame %d: Arabic and English are %.3f of the ayah '
+                         'apart (limit %.2f) — that frame would show the wrong part of the '
+                         'translation' % (entry['ayah'], diffs.index(max(diffs)) + 1,
+                                          max(diffs), ALIGN_TOL))
             continue
         render_card(entry, lines_by_id, args, args.size, fonts, out)
 
