@@ -26,9 +26,10 @@ CHUNK=4
 WORK="work"
 KEEP=0
 BASMALA=1
-# The plain QPC V4 page fonts (the printed mushaf: no tajweed colours, no frame)
-# are what the channel uses now. Tajweed stays available behind --tajweed.
-TAJWEED=0
+# The KFGQPC V4 colour page fonts (tajweed colours and the rule frames) are what
+# the channel uses: every published surah is tajweed. --no-tajweed gives the flat
+# printed-mushaf font back when a plain card is wanted.
+TAJWEED=1
 GRADE=1
 AUDIO_URL=""
 TIMELINE_FILE=""
@@ -65,8 +66,8 @@ Options:
   --preset NAME        x264 preset for the encode (default veryfast; ultrafast is quicker)
   --no-basmala         do not put the basmala on screen before ayah 1
   --tajweed            the KFGQPC colour (COLR) page fonts: tajweed colours and the
-                       rule frames. Off by default: the plain printed-mushaf font.
-  --no-tajweed         force the plain printed-mushaf font (the default)
+                       rule frames. On by default: every published surah uses it.
+  --no-tajweed         the flat printed-mushaf font instead of the tajweed colours
   --no-grade           no colour grade on the background (default: assets/luts/athar-soft.cube)
   --segment K/N        render only segment K of N (cards split evenly on card boundaries),
                        video only, for joining later with bin/join-segments.py
