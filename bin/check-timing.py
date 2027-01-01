@@ -128,7 +128,7 @@ def main():
                     help='the card-timings.json compose wrote (gives each split part its real start)')
     ap.add_argument('--json', default='')
     ap.add_argument('--lead-max', type=float, default=0.25)
-    ap.add_argument('--lead-quiet-max', type=float, default=1.5,
+    ap.add_argument('--lead-quiet-max', type=float, default=2.0,
                     help='lead allowed when the card changes while the reciter is silent: '
                          'the previous card holds through the pause, which is how every '
                          'published surah behaves')

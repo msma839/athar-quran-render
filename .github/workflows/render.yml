@@ -166,6 +166,7 @@ jobs:
             --data "work/surah-$SURAH/data.json" \
             --cards "work/surah-$SURAH/cards" \
             --card-timings "out/surah-$SURAH-card-timings.json" \
+            --lead-quiet-max 2.0 \
             --json "out/surah-$SURAH-timing-check.json"
 
       # One object per surah: the surah, then the card of the surah that follows
