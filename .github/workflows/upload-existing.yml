@@ -16,6 +16,9 @@ on:
       size:
         description: "16x9 or 9x16"
         default: "16x9"
+      prefix:
+        description: "key prefix on R2 (the juz folder): juz-22"
+        default: ""
 
 permissions:
   contents: read
@@ -92,9 +95,12 @@ jobs:
           R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
           SURAH: ${{ matrix.surah }}
           SIZE: ${{ inputs.size }}
+          PREFIX: ${{ inputs.prefix }}
         run: |
           set -euo pipefail
+          SLUG=$(jq -r --arg s "$SURAH" '.[$s] // ""' assets/surah-slugs.json)
           OUT=$(python3 bin/upload_r2.py --surah "$SURAH" --size "$SIZE" \
+            --prefix "$PREFIX" --slug "$SLUG" \
             --video "art/out/surah-$SURAH-$SIZE-cc.mp4" \
             --vtt "art/out/athar-juz-amma-$SURAH.vtt" \
             --verify "art/out/verify-$SURAH.json" \
