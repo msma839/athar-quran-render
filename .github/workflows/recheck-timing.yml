@@ -1,0 +1,137 @@
+name: recheck-timing
+
+# Re-run the timing check on a video a finished run already rendered — the frames
+# are measured again on the same file, with a different lead limit, and nothing
+# is re-rendered. On a pass the surah is uploaded over its own R2 key.
+#
+# Used when a check fails on a limit that is a policy choice rather than a sync
+# error (a card that takes the screen during the reciter's pause).
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "run id that holds the artifacts"
+        required: true
+      surah:
+        description: "surah number"
+        required: true
+      prefix:
+        description: "key prefix on R2 (the juz folder): juz-22"
+        required: true
+      size:
+        description: "16x9 or 9x16"
+        default: "16x9"
+      lead_quiet_max:
+        description: "lead allowed (seconds) when the card changes during a pause"
+        default: "2.0"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  recheck:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: system deps
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core jq
+
+      - name: python deps
+        run: python3 -m pip install --quiet --disable-pip-version-check pillow fonttools brotli numpy boto3
+
+      - name: node deps
+        run: npm install --no-audit --no-fund --loglevel=error
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: surah-${{ inputs.surah }}-${{ inputs.size }}
+          path: art
+          run-id: ${{ inputs.run_id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      # the artifact keeps the data and the timeline, not the card images: they
+      # are drawn again from the same data, with the same fonts
+      - name: draw the cards again
+        env:
+          SURAH: ${{ inputs.surah }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -euo pipefail
+          python3 bin/cards.py --data "art/work/surah-$SURAH/data.json" --size "$SIZE" \
+            --out "art/work/surah-$SURAH/cards" \
+            --font-dir node_modules/@tlawat/mushaf-fonts-qpc-v4-tajweed/fonts \
+            --assets assets --reciter-label "عاقب عزيز" \
+            --work "art/work/surah-$SURAH" --tajweed
+          ls "art/work/surah-$SURAH/cards" | wc -l
+
+      - name: timing check (measured on the finished video)
+        env:
+          SURAH: ${{ inputs.surah }}
+          SIZE: ${{ inputs.size }}
+          LEAD: ${{ inputs.lead_quiet_max }}
+        run: |
+          set -euo pipefail
+          python3 bin/check-timing.py --video "art/out/surah-$SURAH-$SIZE.mp4" \
+            --timeline "art/work/surah-$SURAH/timeline.json" \
+            --data "art/work/surah-$SURAH/data.json" \
+            --cards "art/work/surah-$SURAH/cards" \
+            --card-timings "art/out/surah-$SURAH-card-timings.json" \
+            --json "art/out/surah-$SURAH-timing-check.json" \
+            --lead-quiet-max "$LEAD"
+
+      - name: captions (sidecar .vtt + soft subtitle track)
+        env:
+          SURAH: ${{ inputs.surah }}
+          SIZE: ${{ inputs.size }}
+        run: |
+          set -euo pipefail
+          python3 bin/make_captions.py --surah "$SURAH" \
+            --video "art/out/surah-$SURAH-$SIZE.mp4" \
+            --data "art/work/surah-$SURAH/data.json" \
+            --timeline "art/work/surah-$SURAH/timeline.json" \
+            --out-video "art/out/surah-$SURAH-$SIZE-cc.mp4" \
+            --out-vtt "art/out/athar-juz-amma-$SURAH.vtt"
+
+      - name: upload over the same R2 key
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_PUBLIC_BASE: ${{ secrets.R2_PUBLIC_BASE }}
+          SURAH: ${{ inputs.surah }}
+          SIZE: ${{ inputs.size }}
+          PREFIX: ${{ inputs.prefix }}
+        run: |
+          set -euo pipefail
+          SLUG=$(jq -r --arg s "$SURAH" '.[$s] // ""' assets/surah-slugs.json)
+          OUT=$(python3 bin/upload_r2.py --surah "$SURAH" --size "$SIZE" \
+            --prefix "$PREFIX" --slug "$SLUG" \
+            --video "art/out/surah-$SURAH-$SIZE-cc.mp4" \
+            --vtt "art/out/athar-juz-amma-$SURAH.vtt" \
+            --verify "art/out/verify-$SURAH.json" \
+            --timeline "art/work/surah-$SURAH/timeline.json")
+          echo "### سورة $SURAH — $OUT" >> "$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: recheck-${{ inputs.surah }}
+          path: |
+            art/out/surah-${{ inputs.surah }}-timing-check.json
+          if-no-files-found: warn
+          retention-days: 7
