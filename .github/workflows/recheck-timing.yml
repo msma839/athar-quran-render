@@ -24,7 +24,7 @@ on:
         default: "16x9"
       lead_quiet_max:
         description: "lead allowed (seconds) when the card changes during a pause"
-        default: "2.0"
+        default: "2.2"
 
 permissions:
   contents: read
