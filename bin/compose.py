@@ -300,14 +300,16 @@ def build_chunk(args, size, chunk, entries, fps, work, idx, bg, threads=None, pl
 
     # the fixed scrim cannot answer a bright sea and a dark forest at once: the
     # cream text and the translation drown on the bright scene and the dark one
-    # needs no help. So the scrim stays for the logo corner, and a second layer
+    # needs no help. So the scrim stays for the logo corner, and a luma curve
     # dims the frame in proportion to its own brightness: nothing below the
     # knee, growing above it, never a flat wash.
-    fc = ['[0:v]setsar=1,format=gbrp[base]', '[base][1:v]overlay=0:0[bgflat]',
-          '[bgflat]split[bgA][bgB]',
-          "[bgB]format=gray,lutyuv=y='clip(255-(val-%d)*%.2f,0,255)'[bgkeep]"
-          % (DIM_KNEE, DIM_SLOPE),
-          '[bgA][bgkeep]blend=all_mode=multiply[bg]']
+    #
+    # It is one curve on the luma, not a multiply blend: blending a frame with a
+    # gray mask hands ffmpeg two different pixel formats, and it multiplies the
+    # chroma planes by nothing — every frame came out green (2027-01-01).
+    fc = ['[0:v]setsar=1[bg0]', '[bg0][1:v]overlay=0:0[bgflat]',
+          "[bgflat]lutyuv=y='clip(val*(255-(val-%d)*%.2f)/255,0,255)',format=gbrp[bg]"
+          % (DIM_KNEE, DIM_SLOPE)]
     last = 'bg'
     lh, lmr, lmt = LOGO[args.size]
     for n, (_p, s, e) in enumerate(entries):

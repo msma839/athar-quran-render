@@ -226,10 +226,17 @@ def main():
         # reciter starts this ayah. Read the frames from the voice, not from the
         # pause, or a correct card is reported as missing.
         s_read = s
-        for o in onsets:
-            if s - 0.05 <= o <= e:
-                s_read = o
-                break
+        # a split ayah is drawn as two cards, and its first part can open while the
+        # voice is already running (the timeline marks the start of the waqf): the
+        # first onset inside the window then belongs to the second part, and judging
+        # part one's card against part two's frames fails a correct card. A split
+        # ayah is read from the window start; its parts are proved by the split
+        # check below.
+        if not sp:
+            for o in onsets:
+                if s - 0.05 <= o <= e:
+                    s_read = o
+                    break
         # a card fades in and out, and a very short window is mostly transition:
         # read three frames inside the window and judge the clearest one.
         best = None
