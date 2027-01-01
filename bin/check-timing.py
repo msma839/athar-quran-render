@@ -102,7 +102,20 @@ def onset(rms, t, a, z, rel=0.15, thr=0.02):
     if len(seg) == 0 or seg.max() <= thr:
         return None
     limit = max(thr, rel * float(seg.max()))
-    return round(a + int(np.argmax(seg > limit)) * 0.02, 2)
+    voiced = seg > limit
+    i = int(np.argmax(voiced))
+    if voiced[0]:
+        # the window's first frame is already voiced: that is the previous
+        # ayah's voice crossing the boundary, not this ayah's onset. Skip that
+        # tail and the silence after it, and take the next voiced frame.
+        j = 0
+        while j < len(voiced) and voiced[j]:
+            j += 1
+        while j < len(voiced) and not voiced[j]:
+            j += 1
+        if j < len(voiced):
+            i = j
+    return round(a + i * 0.02, 2)
 
 
 def main():
