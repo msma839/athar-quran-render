@@ -1,12 +1,12 @@
 {
  "video": "surah-34-16x9.mp4",
  "cards": 60,
- "offset_min": -0.13,
- "offset_max": 1.14,
+ "offset_min": -1.21,
+ "offset_max": 0.03,
  "median": -0.06,
  "opening_card_at": 0.13,
  "problems": [
-  "ayah 21: card arrives 1.14s after its voice"
+  "ayah 11: card is on screen 1.21s before its voice"
  ],
  "notes": [
   "ayah 3 part 1: change point not measurable from frames (split parts are proved by verify.py)",
@@ -116,8 +116,8 @@
   {
    "card": "ayah 11",
    "card_start": 206.79,
-   "audio_onset": 206.7,
-   "offset": 0.09,
+   "audio_onset": 208.0,
+   "offset": -1.21,
    "duration": 14.68
   },
   {
@@ -186,8 +186,8 @@
   {
    "card": "ayah 21",
    "card_start": 442.22,
-   "audio_onset": 441.08,
-   "offset": 1.14,
+   "audio_onset": 442.28,
+   "offset": -0.06,
    "duration": 23.32
   },
   {
