@@ -112,10 +112,16 @@ def main():
         fx0 = int(round(x0 * sc)); fx1 = fx0 + ref.shape[1]
         s, e = bounds[i], bounds[i + 1]
         start = s
-        for o in onsets:
-            if s - 0.05 <= o <= e:
-                start = o
-                break
+        # a split ayah is drawn as two cards, and its first part can open while the
+        # voice is already running: the first onset inside the window then belongs
+        # to the second part, and sampling from it reads part two against part
+        # one's card (2027-01-01: corr 0.01 on a correct card). A split ayah is
+        # sampled from the window start, inside each part's own share.
+        if not sp:
+            for o in onsets:
+                if s - 0.05 <= o <= e:
+                    start = o
+                    break
         # sample inside the ayah's own window: a short ayah ends before a fixed
         # offset would land, and the next card would be read instead
         span = max(0.0, e - start)
