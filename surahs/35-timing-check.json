@@ -168,10 +168,10 @@
   },
   {
    "card": "ayah 14",
-   "card_start": 373.85,
+   "card_start": 373.92,
    "audio_onset": 373.98,
-   "offset": -0.13,
-   "duration": 23.37,
+   "offset": -0.06,
+   "duration": 23.3,
    "changed_in_silence": true,
    "lead_limit": 1.5
   },
