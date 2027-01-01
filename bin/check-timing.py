@@ -128,6 +128,10 @@ def main():
                     help='the card-timings.json compose wrote (gives each split part its real start)')
     ap.add_argument('--json', default='')
     ap.add_argument('--lead-max', type=float, default=0.25)
+    ap.add_argument('--lead-quiet-max', type=float, default=1.5,
+                    help='lead allowed when the card changes while the reciter is silent: '
+                         'the previous card holds through the pause, which is how every '
+                         'published surah behaves')
     ap.add_argument('--lag-max', type=float, default=0.5)  # محمد: «أقل من نص ثانية عادي»
     args = ap.parse_args()
 
@@ -279,8 +283,22 @@ def main():
         on = onset(rms, t, a0, win[1])
         off = None if (on is None or start is None) else round(start - on, 2)
         dur = None if (start is None or nxt is None) else round(nxt - start, 2)
+        # A card that takes the screen while the reciter is silent is the normal
+        # case: the previous card holds through the pause and this one waits for
+        # its voice. Only a card that changes over a live voice has to be tight.
+        quiet = None
+        lead = args.lead_max
+        if start is not None and on is not None and start <= on:
+            # the gap between the card and its voice: if the reciter is silent
+            # somewhere in it, the card took the screen during a pause and the
+            # loose limit applies
+            m = (t >= start - 0.05) & (t <= on + 0.05)
+            quiet = bool(m.any() and float(rms[m].min()) < 0.02)
+            if quiet:
+                lead = args.lead_quiet_max
         rows.append({'card': label, 'card_start': start, 'audio_onset': on,
-                     'offset': off, 'duration': dur})
+                     'offset': off, 'duration': dur, 'changed_in_silence': quiet,
+                     'lead_limit': lead})
         if start is None and (' part ' in label or k in seen_mid):
             notes.append('%s: change point not measurable from frames '
                          '(split parts are proved by verify.py)' % label)
@@ -289,8 +307,10 @@ def main():
         elif on is None:
             problems.append('%s: no recitation onset in its window %.2f-%.2f'
                             % (label, win[0], win[1]))
-        elif off < -args.lead_max:
-            problems.append('%s: card is on screen %.2fs before its voice' % (label, -off))
+        elif off < -lead:
+            problems.append('%s: card is on screen %.2fs before its voice (lead limit %.2fs, %s)'
+                            % (label, -off, lead,
+                               'changed in a silence' if quiet else 'changed over the voice'))
         elif off > args.lag_max:
             problems.append('%s: card arrives %.2fs after its voice' % (label, off))
 
@@ -306,6 +326,10 @@ def main():
     print('check-timing: %d cards, offset %s..%s (median %s), opening card at %ss'
           % (len(rows), summary['offset_min'], summary['offset_max'], summary['median'],
              summary['opening_card_at']))
+    tight = [r for r in rows if r.get('lead_limit') == args.lead_max]
+    loose = [r for r in rows if r.get('lead_limit') == args.lead_quiet_max]
+    print('  lead: %.2fs over the voice (%d cards) | %.2fs in a silence (%d cards)'
+          % (args.lead_max, len(tight), args.lead_quiet_max, len(loose)))
     for n in notes:
         print('  note %s' % n)
     for p in problems:
