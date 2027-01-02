@@ -1,0 +1,144 @@
+{
+  "status": "local two-segment source/cache/geometry preflight passed; no video render, remote CI or push",
+  "shared_preparation_receipt": {
+    "verified": true,
+    "source_sha1": "b4433a63f504c55d5818187baa24e9bbc2c04c75",
+    "source_sha256": "77368bda9e83e83454f94ee345824658deb401ee9a09a628c44f1c62317d3d3f",
+    "source_original_bytes": 170035239,
+    "decoded_source_sha256": "79d640511ea15a6ddd791fe6598673e7db6f2f219c26fe40c0fb9a046f4c36ea",
+    "decoded_source_bytes": 1499691712,
+    "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "mode": "local-pinned-preflight",
+    "files": [
+      {
+        "name": "audio/001-001-005.wav",
+        "size": 110967452,
+        "sha256": "d2c87f9999843b629316820c64fd3105dacefea11285ccc48fb4ad7fe6f6d0f8"
+      },
+      {
+        "name": "audio/002-006-013.wav",
+        "size": 134369852,
+        "sha256": "1ebc7713e2e4726c79c8826dfcdd5888a02bb46a4081bac28859a62e6f3c0083"
+      },
+      {
+        "name": "backgrounds/1704.mp4",
+        "size": 35748335,
+        "sha256": "7d2f66b0ffe245b75b176e6ac6a62d30fe7079bb20393f88c51a3303b8aa7174"
+      },
+      {
+        "name": "backgrounds/2185.mp4",
+        "size": 47981299,
+        "sha256": "fb94f3274b7a5c0cc86e22cdbcfd44db4e95462c32351a7cdb4609b650e53d03"
+      },
+      {
+        "name": "backgrounds/4433.mp4",
+        "size": 165133485,
+        "sha256": "a47988cfa6eec9466996044a46b680fca274b2b5242333dd2994b6fddbd766e9"
+      },
+      {
+        "name": "backgrounds/4695.mp4",
+        "size": 77422969,
+        "sha256": "0bf6a6df1dcaf90d926f141781fab6905d3a44f2863c3605b19a30a4052634b4"
+      }
+    ],
+    "segment_pcm_hashes": {
+      "001-001-005": "dd1899de8d83c201bc38ac06c7613c96286809abe7e799139cbf61355e643365",
+      "002-006-013": "038d07140c9f4a464993278ec1e109bf739531bf936f6593277dd17db8e28d2c"
+    }
+  },
+  "segments": {
+    "001-001-005": {
+      "source_frames": [
+        0,
+        9436
+      ],
+      "source_samples": [
+        0,
+        13870920
+      ],
+      "source_pcm_sha256": "dd1899de8d83c201bc38ac06c7613c96286809abe7e799139cbf61355e643365",
+      "cached_slice_wav_sha256": "d2c87f9999843b629316820c64fd3105dacefea11285ccc48fb4ad7fe6f6d0f8",
+      "render_cache_probe_sha256": "d2c87f9999843b629316820c64fd3105dacefea11285ccc48fb4ad7fe6f6d0f8",
+      "wav_copies_identical": true,
+      "fixture_sha256": "3925c04937840718ccf75f8c74690c9b647195eabfc5992bad7d922f9c18823a",
+      "static_centering_sha256": "373ea0835b75e1aa6abc1fae2f5047d4966fae4e62398b3d003b9db27712d770",
+      "actual_RGBA_cards_and_bbox_verified": 14,
+      "reversible_fixture_only_shifts": [],
+      "hardcuts": [
+        {
+          "index": 4,
+          "natural_repeat": "Actual repeated words 13–15 after measured140.70–142.56 pause. Previous card stays through repeat; both focused source models agree next unique first وما at149.30/149.32 (broad149.29), source audio unchanged. Exact source hardcut proof pending isolated diagnostics.",
+          "canonical_first_word": "وَمَآ",
+          "focused_first_word_source_onset": 149.3,
+          "focused_first_word_source_end": 150.1,
+          "review_evidence": "Actual repeated words 13–15 retained, next unique وما model principal149.30, tiny149.32, broad149.29, waveform and independently isolated page diagnosis. Basmala is separate visual interval; hardcut grouping accounts for opening interval offset.",
+          "source_diagnostic_sha256": "9a338be068c8cae80097b2d8850808e75f67c00a55c7e289213dfe8086fd3af7",
+          "global_ayah": 3,
+          "page": 2,
+          "expected_frame": 4479
+        }
+      ]
+    },
+    "002-006-013": {
+      "source_frames": [
+        9436,
+        20862
+      ],
+      "source_samples": [
+        13870920,
+        30667140
+      ],
+      "source_pcm_sha256": "038d07140c9f4a464993278ec1e109bf739531bf936f6593277dd17db8e28d2c",
+      "cached_slice_wav_sha256": "1ebc7713e2e4726c79c8826dfcdd5888a02bb46a4081bac28859a62e6f3c0083",
+      "render_cache_probe_sha256": "1ebc7713e2e4726c79c8826dfcdd5888a02bb46a4081bac28859a62e6f3c0083",
+      "wav_copies_identical": true,
+      "fixture_sha256": "5662a82886ffd4aeeae4d93c07d31388d34385ab5545b9690b1933b27963532e",
+      "static_centering_sha256": "2ffe9a286518f68482197afc31d9740df595acbe63ec5bdfe34881810fb8d76f",
+      "actual_RGBA_cards_and_bbox_verified": 17,
+      "reversible_fixture_only_shifts": [
+        {
+          "card": "card-005.png",
+          "dx": 20,
+          "before_bbox": [
+            140,
+            149,
+            1740,
+            934
+          ],
+          "after_bbox": [
+            160,
+            149,
+            1760,
+            934
+          ],
+          "before_rgba_sha256": "4c8b895fd0ab93026f402083adb09a12cac2c5254b21a96eeaa6a92d404e7828",
+          "after_rgba_sha256": "3909c789040f7b6ddea4d378a26648b483d3dc9ce68af293c52a45185c1aa7a7"
+        }
+      ],
+      "hardcuts": [
+        {
+          "index": 12,
+          "natural_repeat": "Actual first لأكفرن عنكم سيئاتكم repeated after pause613.68–614.90. Keep prior card through repeat. New unique ولأدخلنكم principal620.56, tiny620.68, waveform energy increases620.60 onward and midpoint620.62. One bounded precise continuous source word seam; isolate actual page before approval.",
+          "canonical_first_word": "وَلَأُدْخِلَنَّكُمْ",
+          "focused_first_word_source_onset": 620.62,
+          "focused_first_word_source_end": 623.4,
+          "review_evidence": "Actual repeated words28–30 preserved; principal620.56, tiny620.68, waveform rise620.60 onward, midpoint620.62; independent isolated actual new clause.",
+          "source_diagnostic_sha256": "8578a08af8fc56e1cb7633decddfa073aa66163b4441ba6b3a4f2b67757812e6",
+          "global_ayah": 12,
+          "page": 3,
+          "expected_frame": 9183
+        }
+      ]
+    }
+  },
+  "shared_workspace_total_bytes": 571623392,
+  "single_original_decode_remote_contract": true,
+  "both_contiguous_source_ranges_and_ayah_ranges": true,
+  "wrong_slice_negative_test_rejected_without_output": true,
+  "static_rgba_geometry_all_31_cards": true,
+  "standalone_basmala_required_for_opening_only": true,
+  "YAML_AST_and_manual_false_default_exact_branch_two_segment_matrix_verified": true,
+  "original_single_staging_manifest_sha256": "356e47fc951bf486f03061b3134abf68f2e3677b106fbbe098e401077cf83b1f",
+  "original_single_staging_unchanged": true,
+  "local_validation_mode": "already-existing pinned original and lossless decoded PCM; no network"
+}

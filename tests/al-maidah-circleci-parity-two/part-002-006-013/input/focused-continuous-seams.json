@@ -1,0 +1,21 @@
+{
+  "status": "verified",
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "timeline_sha256": "45adf99615ab8e2135f9f903838bf6e48f86fd37f5721a1c94b5203c3355d9e9",
+  "evidence_sha256": {
+    "focused-002-006-013-focused-cuts.json": "8578a08af8fc56e1cb7633decddfa073aa66163b4441ba6b3a4f2b67757812e6",
+    "focused-002-006-013-focused-extra.json": "19b658e4646bb02de79e98b2abfc6afdc35c2edc7ea093dd4627d8cb7efe6edf",
+    "focused-waveform.json": "975a7cc3f9540658eb33b111f761ad898c928b4ac910900c3d2aa9f8afda2589"
+  },
+  "seams": [
+    {
+      "index": 12,
+      "natural_repeat": "Actual first لأكفرن عنكم سيئاتكم repeated after pause613.68–614.90. Keep prior card through repeat. New unique ولأدخلنكم principal620.56, tiny620.68, waveform energy increases620.60 onward and midpoint620.62. One bounded precise continuous source word seam; isolate actual page before approval.",
+      "canonical_first_word": "وَلَأُدْخِلَنَّكُمْ",
+      "focused_first_word_source_onset": 620.62,
+      "focused_first_word_source_end": 623.4,
+      "review_evidence": "Actual repeated words28–30 preserved; principal620.56, tiny620.68, waveform rise620.60 onward, midpoint620.62; independent isolated actual new clause.",
+      "source_diagnostic_sha256": "8578a08af8fc56e1cb7633decddfa073aa66163b4441ba6b3a4f2b67757812e6"
+    }
+  ]
+}

@@ -1,0 +1,629 @@
+{
+  "bounds": [
+    0.0,
+    32.53333333333333,
+    86.13333333333334,
+    120.13333333333334,
+    148.4,
+    181.3,
+    190.53333333333333,
+    205.43333333333334,
+    219.36666666666667,
+    244.2,
+    251.8,
+    272.3,
+    306.1,
+    317.8,
+    332.03333333333336,
+    344.4,
+    370.1666666666667,
+    380.8666666666667
+  ],
+  "total": 380.8666666666667,
+  "ayah_start": 6,
+  "ayah_end": 13,
+  "surah": 5,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 6,
+      "page": 1,
+      "pages": 3,
+      "word_range": [
+        1,
+        21
+      ],
+      "expected_arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا قُمْتُمْ إِلَى ٱلصَّلَوٰةِ فَٱغْسِلُوا۟ وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى ٱلْمَرَافِقِ وَٱمْسَحُوا۟ بِرُءُوسِكُمْ وَأَرْجُلَكُمْ إِلَى ٱلْكَعْبَيْنِ وَإِن كُنتُمْ جُنُبًۭا فَٱطَّهَّرُوا۟",
+      "translation": "O ye who believe! When ye rise up for prayer, wash you faces, and your hands up to the elbows, and lightly rub your heads and (wash) your feet up to the ankles. And if ye are unclean, purify yourselves.",
+      "source_onset": 315.38,
+      "source_end": 345.98,
+      "evidence": "Independent يا أيها الذين آمنوا إذا قمتم إلى الصلاة فاغسلوا ... وإن كنتم جنبا فاطهروا. ASR phonetic variants الكعبرين/فالطهرين corrected only from authentic printed source; concentrated principal confirms ending فاطهروا and actual next وإن كنتم مرضى, genuine quiet345.98–347.16. 8578a08af8fc56e1cb7633decddfa073aa66163b4441ba6b3a4f2b67757812e6 Actual measured speech 315.38–345.98s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 82b64076e6993a8f272a24591fa41fe3e317e63674d475626cdd739b60e216f3. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          108,
+          1
+        ],
+        [
+          108,
+          2
+        ],
+        [
+          108,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        9436,
+        10412
+      ],
+      "output_card_frames": [
+        0,
+        976
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 6,
+      "page": 2,
+      "pages": 3,
+      "word_range": [
+        22,
+        46
+      ],
+      "expected_arabic": "وَإِن كُنتُم مَّرْضَىٰٓ أَوْ عَلَىٰ سَفَرٍ أَوْ جَآءَ أَحَدٌۭ مِّنكُم مِّنَ ٱلْغَآئِطِ أَوْ لَٰمَسْتُمُ ٱلنِّسَآءَ فَلَمْ تَجِدُوا۟ مَآءًۭ فَتَيَمَّمُوا۟ صَعِيدًۭا طَيِّبًۭا فَٱمْسَحُوا۟ بِوُجُوهِكُمْ وَأَيْدِيكُم مِّنْهُ",
+      "translation": "And if ye are sick or on a journey, or one of you cometh from the closet, or ye have had contact with women, and ye find not water, then go to clean, high ground and rub your faces and your hands with some of it.",
+      "source_onset": 347.16,
+      "source_end": 399.24,
+      "evidence": "Independent وإن كنتم مرضى أو على سفر ... فامسحوا بوجوهكم وأيديكم منه. Actual tayammum phrase repeated after quiet385.76–387.18, tiny concentrated source identifies both occurrences; principal identifies complete فتيمموا صعيدا طيبا phonetically. Original recording remains intact, same card through actual repeat; focused next ما يريد الله confirms quiet399.24–400.76. 8578a08af8fc56e1cb7633decddfa073aa66163b4441ba6b3a4f2b67757812e6 19b658e4646bb02de79e98b2abfc6afdc35c2edc7ea093dd4627d8cb7efe6edf Actual measured speech 347.16–399.24s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 82b64076e6993a8f272a24591fa41fe3e317e63674d475626cdd739b60e216f3. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          108,
+          4
+        ],
+        [
+          108,
+          5
+        ],
+        [
+          108,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        10412,
+        12020
+      ],
+      "output_card_frames": [
+        976,
+        2584
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 6,
+      "page": 3,
+      "pages": 3,
+      "word_range": [
+        47,
+        61
+      ],
+      "expected_arabic": "مَا يُرِيدُ ٱللَّهُ لِيَجْعَلَ عَلَيْكُم مِّنْ حَرَجٍۢ وَلَٰكِن يُرِيدُ لِيُطَهِّرَكُمْ وَلِيُتِمَّ نِعْمَتَهُۥ عَلَيْكُمْ لَعَلَّكُمْ تَشْكُرُونَ",
+      "translation": "Allah would not place a burden on you, but He would purify you and would perfect His grace upon you, that ye may give thanks.",
+      "source_onset": 400.76,
+      "source_end": 432.98,
+      "evidence": "Independent ما يريد الله ليجعل عليكم من حرج ولكن يريد ليطهركم ... لعلكم تشكرون. Isolated appends phonetic حرجا أم; concentrated principal exact correct final clause, actual source unchanged. 19b658e4646bb02de79e98b2abfc6afdc35c2edc7ea093dd4627d8cb7efe6edf Actual measured speech 400.76–432.98s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 82b64076e6993a8f272a24591fa41fe3e317e63674d475626cdd739b60e216f3. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          108,
+          6
+        ],
+        [
+          108,
+          7
+        ],
+        [
+          108,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        12020,
+        13040
+      ],
+      "output_card_frames": [
+        2584,
+        3604
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 7,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        19
+      ],
+      "expected_arabic": "وَٱذْكُرُوا۟ نِعْمَةَ ٱللَّهِ عَلَيْكُمْ وَمِيثَٰقَهُ ٱلَّذِى وَاثَقَكُم بِهِۦٓ إِذْ قُلْتُمْ سَمِعْنَا وَأَطَعْنَا وَٱتَّقُوا۟ ٱللَّهَ إِنَّ ٱللَّهَ عَلِيمٌۢ بِذَاتِ ٱلصُّدُورِ",
+      "translation": "Remember Allah's grace upon you and His covenant by which He bound you when ye said: We hear and we obey; And keep your duty to Allah. Lo! He knoweth what is in the breasts (of men).",
+      "source_onset": 434.78,
+      "source_end": 461.18,
+      "evidence": "Independent واذكروا نعمة الله عليكم وميثاقه ... إن الله عليم بذات الصدور. Full verse. Actual measured speech 434.78–461.18s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 82b64076e6993a8f272a24591fa41fe3e317e63674d475626cdd739b60e216f3. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          108,
+          9
+        ],
+        [
+          108,
+          10
+        ],
+        [
+          108,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        13040,
+        13888
+      ],
+      "output_card_frames": [
+        3604,
+        4452
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 8,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        21
+      ],
+      "expected_arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ كُونُوا۟ قَوَّٰمِينَ لِلَّهِ شُهَدَآءَ بِٱلْقِسْطِ وَلَا يَجْرِمَنَّكُمْ شَنَـَٔانُ قَوْمٍ عَلَىٰٓ أَلَّا تَعْدِلُوا۟ ٱعْدِلُوا۟ هُوَ أَقْرَبُ لِلتَّقْوَىٰ وَٱتَّقُوا۟ ٱللَّهَ",
+      "translation": "O ye who believe! Be steadfast witnesses for Allah in equity, and let not hatred of any people seduce you that ye deal not justly. Deal justly, that is nearer to your duty. Observe your duty to Allah.",
+      "source_onset": 463.02,
+      "source_end": 494.52,
+      "evidence": "Independent يا أيها الذين آمنوا كونوا قوامين لله شهداء بالقسط ... واتقوا الله; focused principal confirms اعدلوا هو أقرب للتقوى واتقوا الله, phonetic isolated errors retained. Quiet494.52–495.94. 19b658e4646bb02de79e98b2abfc6afdc35c2edc7ea093dd4627d8cb7efe6edf Actual measured speech 463.02–494.52s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 82b64076e6993a8f272a24591fa41fe3e317e63674d475626cdd739b60e216f3. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          108,
+          11
+        ],
+        [
+          108,
+          12
+        ],
+        [
+          108,
+          13
+        ]
+      ],
+      "source_card_frames": [
+        13888,
+        14875
+      ],
+      "output_card_frames": [
+        4452,
+        5439
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 8,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        22,
+        26
+      ],
+      "expected_arabic": "إِنَّ ٱللَّهَ خَبِيرٌۢ بِمَا تَعْمَلُونَ",
+      "translation": "Lo! Allah is Informed of what ye do.",
+      "source_onset": 495.94,
+      "source_end": 503.32,
+      "evidence": "Independent إن الله خبير بما تعملون, complete closing. Actual measured speech 495.94–503.32s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 82b64076e6993a8f272a24591fa41fe3e317e63674d475626cdd739b60e216f3. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          108,
+          13
+        ],
+        [
+          108,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        14875,
+        15152
+      ],
+      "output_card_frames": [
+        5439,
+        5716
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 9,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        10
+      ],
+      "expected_arabic": "وَعَدَ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ لَهُم مَّغْفِرَةٌۭ وَأَجْرٌ عَظِيمٌۭ",
+      "translation": "Allah hath promised those who believe and do good works: Theirs will be forgiveness and immense reward.",
+      "source_onset": 505.16,
+      "source_end": 518.26,
+      "evidence": "Independent وعد الله الذين آمنوا وعملوا الصالحات لهم مغفرة وأجر عظيم, full verse. Actual measured speech 505.16–518.26s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 82b64076e6993a8f272a24591fa41fe3e317e63674d475626cdd739b60e216f3. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          108,
+          14
+        ],
+        [
+          108,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        15152,
+        15599
+      ],
+      "output_card_frames": [
+        5716,
+        6163
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 10,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        7
+      ],
+      "expected_arabic": "وَٱلَّذِينَ كَفَرُوا۟ وَكَذَّبُوا۟ بِـَٔايَٰتِنَآ أُو۟لَٰٓئِكَ أَصْحَٰبُ ٱلْجَحِيمِ",
+      "translation": "And they who disbelieve and deny Our revelations, such are rightful owners of hell.",
+      "source_onset": 520.06,
+      "source_end": 531.56,
+      "evidence": "Independent والذين كفروا وكذبوا بآياتنا أولئك أصحاب الجحيم, full verse. Actual measured speech 520.06–531.56s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 82b64076e6993a8f272a24591fa41fe3e317e63674d475626cdd739b60e216f3. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          109,
+          1
+        ],
+        [
+          109,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        15599,
+        16017
+      ],
+      "output_card_frames": [
+        6163,
+        6581
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 11,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        19
+      ],
+      "expected_arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱذْكُرُوا۟ نِعْمَتَ ٱللَّهِ عَلَيْكُمْ إِذْ هَمَّ قَوْمٌ أَن يَبْسُطُوٓا۟ إِلَيْكُمْ أَيْدِيَهُمْ فَكَفَّ أَيْدِيَهُمْ عَنكُمْ وَٱتَّقُوا۟ ٱللَّهَ",
+      "translation": "O ye who believe! Remember Allah's favour unto you, how a people were minded to stretch out their hands against you but He withheld their hands from you; and keep your duty to Allah.",
+      "source_onset": 534.0,
+      "source_end": 557.92,
+      "evidence": "Independent يا أيها الذين آمنوا اذكروا نعمت الله عليكم ... فكف أيديهم عنكم واتقوا الله. Entire initial phrase, real quiet557.92–558.84. Actual measured speech 534.00–557.92s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 82b64076e6993a8f272a24591fa41fe3e317e63674d475626cdd739b60e216f3. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          109,
+          2
+        ],
+        [
+          109,
+          3
+        ],
+        [
+          109,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        16017,
+        16762
+      ],
+      "output_card_frames": [
+        6581,
+        7326
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 11,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        20,
+        23
+      ],
+      "expected_arabic": "وَعَلَى ٱللَّهِ فَلْيَتَوَكَّلِ ٱلْمُؤْمِنُونَ",
+      "translation": "In Allah let believers put their trust.",
+      "source_onset": 558.84,
+      "source_end": 564.72,
+      "evidence": "Independent وعلى الله فليتوكل المؤمنون, complete ending. Actual measured speech 558.84–564.72s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 82b64076e6993a8f272a24591fa41fe3e317e63674d475626cdd739b60e216f3. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          109,
+          4
+        ],
+        [
+          109,
+          5
+        ]
+      ],
+      "source_card_frames": [
+        16762,
+        16990
+      ],
+      "output_card_frames": [
+        7326,
+        7554
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 12,
+      "page": 1,
+      "pages": 4,
+      "word_range": [
+        1,
+        15
+      ],
+      "expected_arabic": "وَلَقَدْ أَخَذَ ٱللَّهُ مِيثَٰقَ بَنِىٓ إِسْرَٰٓءِيلَ وَبَعَثْنَا مِنْهُمُ ٱثْنَىْ عَشَرَ نَقِيبًۭا وَقَالَ ٱللَّهُ إِنِّى مَعَكُمْ",
+      "translation": "Allah made a covenant of old with the Children of Israel and We raised among them twelve chieftains, and Allah said: Lo! I am with you.",
+      "source_onset": 566.42,
+      "source_end": 585.26,
+      "evidence": "Independent ولقد أخذ الله ميثاق بني إسرائيل وبعثنا منهم اثني عشر نقيبا وقال الله إني معكم. Isolated نكيبا phonetic spelling variant; canonical glyphs unchanged. Actual measured speech 566.42–585.26s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 82b64076e6993a8f272a24591fa41fe3e317e63674d475626cdd739b60e216f3. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          109,
+          5
+        ],
+        [
+          109,
+          6
+        ],
+        [
+          109,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        16990,
+        17605
+      ],
+      "output_card_frames": [
+        7554,
+        8169
+      ]
+    },
+    {
+      "card_index": 11,
+      "global_ayah": 12,
+      "page": 2,
+      "pages": 4,
+      "word_range": [
+        16,
+        30
+      ],
+      "expected_arabic": "لَئِنْ أَقَمْتُمُ ٱلصَّلَوٰةَ وَءَاتَيْتُمُ ٱلزَّكَوٰةَ وَءَامَنتُم بِرُسُلِى وَعَزَّرْتُمُوهُمْ وَأَقْرَضْتُمُ ٱللَّهَ قَرْضًا حَسَنًۭا لَّأُكَفِّرَنَّ عَنكُمْ سَيِّـَٔاتِكُمْ",
+      "translation": "If ye establish worship and pay the poor-due, and believe in My messengers and support them, and lend unto Allah a kindly loan, surely I shall remit your sins,",
+      "source_onset": 586.94,
+      "source_end": 620.62,
+      "evidence": "Independent لئن أقمتم الصلاة وآتيتم الزكاة وآمنتم برسلي وعزرتموهم وأقرضتم الله قرضا حسنا لأكفرن عنكم سيئاتكم. True repeat of لأكفرن عنكم سيئاتكم after 613.68–614.90 pause confirmed by broad and tiny focus and isolated. Prior card remains until new ولأدخلنكم at620.62. 8578a08af8fc56e1cb7633decddfa073aa66163b4441ba6b3a4f2b67757812e6 Actual measured speech 586.94–620.62s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 82b64076e6993a8f272a24591fa41fe3e317e63674d475626cdd739b60e216f3. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          109,
+          7
+        ],
+        [
+          109,
+          8
+        ],
+        [
+          109,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        17605,
+        18619
+      ],
+      "output_card_frames": [
+        8169,
+        9183
+      ]
+    },
+    {
+      "card_index": 12,
+      "global_ayah": 12,
+      "page": 3,
+      "pages": 4,
+      "word_range": [
+        31,
+        36
+      ],
+      "expected_arabic": "وَلَأُدْخِلَنَّكُمْ جَنَّٰتٍۢ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ",
+      "translation": "and surely I shall bring you into Gardens underneath which rivers flow.",
+      "source_onset": 620.62,
+      "source_end": 630.9,
+      "evidence": "Independent ولأدخلنكم جنات تجري من تحتها الأنهار. Focus next actual word principal620.56, tiny620.68, waveform energy rises620.60–620.68, exact selected620.62. Full unique clause and measured real quiet630.90–632.44. 8578a08af8fc56e1cb7633decddfa073aa66163b4441ba6b3a4f2b67757812e6 Actual measured speech 620.62–630.90s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 82b64076e6993a8f272a24591fa41fe3e317e63674d475626cdd739b60e216f3. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          109,
+          9
+        ],
+        [
+          109,
+          10
+        ]
+      ],
+      "transition_at": 620.62,
+      "natural_repeat": "Actual first لأكفرن عنكم سيئاتكم repeated after pause613.68–614.90. Keep prior card through repeat. New unique ولأدخلنكم principal620.56, tiny620.68, waveform energy increases620.60 onward and midpoint620.62. One bounded precise continuous source word seam; isolate actual page before approval.",
+      "source_card_frames": [
+        18619,
+        18970
+      ],
+      "output_card_frames": [
+        9183,
+        9534
+      ]
+    },
+    {
+      "card_index": 13,
+      "global_ayah": 12,
+      "page": 4,
+      "pages": 4,
+      "word_range": [
+        37,
+        45
+      ],
+      "expected_arabic": "فَمَن كَفَرَ بَعْدَ ذَٰلِكَ مِنكُمْ فَقَدْ ضَلَّ سَوَآءَ ٱلسَّبِيلِ",
+      "translation": "Whoso among you disbelieveth after this will go astray from a plain road.",
+      "source_onset": 632.44,
+      "source_end": 643.98,
+      "evidence": "Independent فمن كفر بعد ذلك منكم فقد ضل سواء السبيل, complete verse closing. Actual measured speech 632.44–643.98s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 82b64076e6993a8f272a24591fa41fe3e317e63674d475626cdd739b60e216f3. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          109,
+          10
+        ],
+        [
+          109,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        18970,
+        19397
+      ],
+      "output_card_frames": [
+        9534,
+        9961
+      ]
+    },
+    {
+      "card_index": 14,
+      "global_ayah": 13,
+      "page": 1,
+      "pages": 3,
+      "word_range": [
+        1,
+        7
+      ],
+      "expected_arabic": "فَبِمَا نَقْضِهِم مِّيثَٰقَهُمْ لَعَنَّٰهُمْ وَجَعَلْنَا قُلُوبَهُمْ قَٰسِيَةًۭ",
+      "translation": "And because of their breaking their covenant, We have cursed them and made hard their hearts.",
+      "source_onset": 646.66,
+      "source_end": 657.7,
+      "evidence": "Independent فبما نقضهم ميثاقهم لعناهم وجعلنا قلوبهم قاسية, full opening; natural quiet657.70–659.04. Actual measured speech 646.66–657.70s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 82b64076e6993a8f272a24591fa41fe3e317e63674d475626cdd739b60e216f3. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          109,
+          11
+        ],
+        [
+          109,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        19397,
+        19768
+      ],
+      "output_card_frames": [
+        9961,
+        10332
+      ]
+    },
+    {
+      "card_index": 15,
+      "global_ayah": 13,
+      "page": 2,
+      "pages": 3,
+      "word_range": [
+        8,
+        25
+      ],
+      "expected_arabic": "يُحَرِّفُونَ ٱلْكَلِمَ عَن مَّوَاضِعِهِۦ وَنَسُوا۟ حَظًّۭا مِّمَّا ذُكِّرُوا۟ بِهِۦ وَلَا تَزَالُ تَطَّلِعُ عَلَىٰ خَآئِنَةٍۢ مِّنْهُمْ إِلَّا قَلِيلًۭا مِّنْهُمْ",
+      "translation": "They change words from their context and forget a part of that whereof they were admonished. Thou wilt not cease to discover treachery from all save a few of them.",
+      "source_onset": 659.04,
+      "source_end": 683.7,
+      "evidence": "Independent يحرفون الكلم عن مواضعه ... ولا تزال تطلع على خائنة منهم إلا قليلا منهم. Full source phrases, quiet683.70–684.80. Actual measured speech 659.04–683.70s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 82b64076e6993a8f272a24591fa41fe3e317e63674d475626cdd739b60e216f3. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          109,
+          12
+        ],
+        [
+          109,
+          13
+        ],
+        [
+          109,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        19768,
+        20541
+      ],
+      "output_card_frames": [
+        10332,
+        11105
+      ]
+    },
+    {
+      "card_index": 16,
+      "global_ayah": 13,
+      "page": 3,
+      "pages": 3,
+      "word_range": [
+        26,
+        32
+      ],
+      "expected_arabic": "فَٱعْفُ عَنْهُمْ وَٱصْفَحْ إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُحْسِنِينَ",
+      "translation": "But bear with them and pardon them. Lo! Allah loveth the kindly.",
+      "source_onset": 684.8,
+      "source_end": 694.18,
+      "evidence": "Independent فاعف عنهم واصفح إن الله يحب المحسنين. Focus confirms actual next ومن الذين قالوا after quiet694.18–696.64; exact midpoint at frame grid. 8578a08af8fc56e1cb7633decddfa073aa66163b4441ba6b3a4f2b67757812e6 Actual measured speech 684.80–694.18s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 82b64076e6993a8f272a24591fa41fe3e317e63674d475626cdd739b60e216f3. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          109,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        20541,
+        20862
+      ],
+      "output_card_frames": [
+        11105,
+        11426
+      ]
+    }
+  ],
+  "source_start_frame": 9436,
+  "source_end_frame": 20862,
+  "source_start_sample": 13870920,
+  "source_end_sample": 30667140,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "c9b29742b5433f4c094de133b8943c061c3e44b85350b8ccde3d0df520fea1d7"
+}

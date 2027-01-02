@@ -1,0 +1,21 @@
+{
+  "status": "verified",
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "timeline_sha256": "68aa4434cb8f77ae6268799a5a2f6ca10529391831ef5f6330a15e8a3ba554de",
+  "evidence_sha256": {
+    "focused-001-first-focused-extra.json": "2f7a93a87416ca66f5971eacd38d920ca3e855659d6450652f7344eb46579b87",
+    "focused-001-first-focused-cuts.json": "9a338be068c8cae80097b2d8850808e75f67c00a55c7e289213dfe8086fd3af7",
+    "focused-waveform.json": "15df073efe9bbd6b6e2b436b4669c1ceee55c3b178ef509aca2a6d568b1c05b9"
+  },
+  "seams": [
+    {
+      "index": 4,
+      "natural_repeat": "Actual repeated words 13–15 after measured140.70–142.56 pause. Previous card stays through repeat; both focused source models agree next unique first وما at149.30/149.32 (broad149.29), source audio unchanged. Exact source hardcut proof pending isolated diagnostics.",
+      "canonical_first_word": "وَمَآ",
+      "focused_first_word_source_onset": 149.3,
+      "focused_first_word_source_end": 150.1,
+      "review_evidence": "Actual repeated words 13–15 retained, next unique وما model principal149.30, tiny149.32, broad149.29, waveform and independently isolated page diagnosis. Basmala is separate visual interval; hardcut grouping accounts for opening interval offset.",
+      "source_diagnostic_sha256": "9a338be068c8cae80097b2d8850808e75f67c00a55c7e289213dfe8086fd3af7"
+    }
+  ]
+}

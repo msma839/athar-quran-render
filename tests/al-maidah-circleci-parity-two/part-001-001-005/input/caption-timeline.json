@@ -1,0 +1,491 @@
+{
+  "bounds": [
+    7.0,
+    37.7,
+    119.63333333333334,
+    212.13333333333333,
+    256.43333333333334,
+    314.53333333333336
+  ],
+  "total": 314.53333333333336,
+  "ayah_start": 1,
+  "ayah_end": 5,
+  "surah": 5,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 1,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        23
+      ],
+      "expected_arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ أَوْفُوا۟ بِٱلْعُقُودِ أُحِلَّتْ لَكُم بَهِيمَةُ ٱلْأَنْعَٰمِ إِلَّا مَا يُتْلَىٰ عَلَيْكُمْ غَيْرَ مُحِلِّى ٱلصَّيْدِ وَأَنتُمْ حُرُمٌ إِنَّ ٱللَّهَ يَحْكُمُ مَا يُرِيدُ",
+      "translation": "O ye who believe! Fulfil your indentures. The beast of cattle is made lawful unto you (for food) except that which is announced unto you (herein), game being unlawful when ye are on the pilgrimage. Lo! Allah ordaineth that which pleaseth Him.",
+      "source_onset": 7.1,
+      "source_end": 36.66,
+      "evidence": "Independent actual يا أيها الذين آمنوا أوفوا بالعقود through إن الله يحكم ما يريد, full verse; opening confirmed separate Basmala and first verse focus. 9a338be068c8cae80097b2d8850808e75f67c00a55c7e289213dfe8086fd3af7 Actual measured speech 7.10–36.66s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 107f6211f7e5bc2c4928eb58533768541a7b8648ba1d629f01c27dc118a9b8ec. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          106,
+          8
+        ],
+        [
+          106,
+          9
+        ],
+        [
+          106,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        210,
+        1131
+      ],
+      "output_card_frames": [
+        210,
+        1131
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 2,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        26
+      ],
+      "expected_arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تُحِلُّوا۟ شَعَٰٓئِرَ ٱللَّهِ وَلَا ٱلشَّهْرَ ٱلْحَرَامَ وَلَا ٱلْهَدْىَ وَلَا ٱلْقَلَٰٓئِدَ وَلَآ ءَآمِّينَ ٱلْبَيْتَ ٱلْحَرَامَ يَبْتَغُونَ فَضْلًۭا مِّن رَّبِّهِمْ وَرِضْوَٰنًۭا وَإِذَا حَلَلْتُمْ فَٱصْطَادُوا۟",
+      "translation": "O ye who believe! Profane not Allah's monuments nor the Sacred Month nor the offerings nor the garlands, nor those repairing to the Sacred House, seeking the grace and pleasure of their Lord. But when ye have left the sacred territory, then go hunting (if ye will).",
+      "source_onset": 37.8,
+      "source_end": 80.2,
+      "evidence": "Independent يا أيها الذين آمنوا لا تحلوا شعائر الله ... ولا القلائد ولا آمين البيت الحرام يبتغون فضلا ... وإذا حللتم فاصطادوا. Actual repeated ولا الهدي ولا القلائد after measured54.40–55.92 pause confirmed in independent tiny and broad source segments; same page visible through repetition. Model phonetic misrecognizes آمين and الحرام but consistent clause context; source unchanged. 9a338be068c8cae80097b2d8850808e75f67c00a55c7e289213dfe8086fd3af7 Actual measured speech 37.80–80.20s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 107f6211f7e5bc2c4928eb58533768541a7b8648ba1d629f01c27dc118a9b8ec. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          106,
+          10
+        ],
+        [
+          106,
+          11
+        ],
+        [
+          106,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        1131,
+        2436
+      ],
+      "output_card_frames": [
+        1131,
+        2436
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 2,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        27,
+        52
+      ],
+      "expected_arabic": "وَلَا يَجْرِمَنَّكُمْ شَنَـَٔانُ قَوْمٍ أَن صَدُّوكُمْ عَنِ ٱلْمَسْجِدِ ٱلْحَرَامِ أَن تَعْتَدُوا۟ وَتَعَاوَنُوا۟ عَلَى ٱلْبِرِّ وَٱلتَّقْوَىٰ وَلَا تَعَاوَنُوا۟ عَلَى ٱلْإِثْمِ وَٱلْعُدْوَٰنِ وَٱتَّقُوا۟ ٱللَّهَ إِنَّ ٱللَّهَ شَدِيدُ ٱلْعِقَابِ",
+      "translation": "And let not your hatred of a folk who (once) stopped your going to the inviolable place of worship seduce you to transgress; but help ye one another unto righteousness and pious duty. Help not one another unto sin and transgression, but keep your duty to Allah. Lo! Allah is severe in punishment.",
+      "source_onset": 81.3,
+      "source_end": 116.68,
+      "evidence": "Independent ولا يجرمنكم شنآن قوم ... إن الله شديد العقاب; model adds العدوَى around final clause, concentrated principal exactly confirms ولا تعاونوا على الإثم والعدوان واتقوا الله إن الله شديد العقاب. 2f7a93a87416ca66f5971eacd38d920ca3e855659d6450652f7344eb46579b87 Actual measured speech 81.30–116.68s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 107f6211f7e5bc2c4928eb58533768541a7b8648ba1d629f01c27dc118a9b8ec. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          106,
+          13
+        ],
+        [
+          106,
+          14
+        ],
+        [
+          106,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        2436,
+        3589
+      ],
+      "output_card_frames": [
+        2436,
+        3589
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 3,
+      "page": 1,
+      "pages": 5,
+      "word_range": [
+        1,
+        15
+      ],
+      "expected_arabic": "حُرِّمَتْ عَلَيْكُمُ ٱلْمَيْتَةُ وَٱلدَّمُ وَلَحْمُ ٱلْخِنزِيرِ وَمَآ أُهِلَّ لِغَيْرِ ٱللَّهِ بِهِۦ وَٱلْمُنْخَنِقَةُ وَٱلْمَوْقُوذَةُ وَٱلْمُتَرَدِّيَةُ وَٱلنَّطِيحَةُ",
+      "translation": "Forbidden unto you (for food) are carrion and blood and swineflesh, and that which hath been dedicated unto any other than Allah, and the strangled, and the dead through beating, and the dead through falling from a height, and that which hath been killed by (the goring of) horns,",
+      "source_onset": 119.74,
+      "source_end": 149.3,
+      "evidence": "Independent حرمت عليكم الميتة ... والمنخنقة والموقوذة والمتردية والنطيحة. Actual repeated words13–15 after pause140.70–142.56 verified broad and both focused source models; prior card stays through full repeat until first unique وما onset149.30. 9a338be068c8cae80097b2d8850808e75f67c00a55c7e289213dfe8086fd3af7 Actual measured speech 119.74–149.30s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 107f6211f7e5bc2c4928eb58533768541a7b8648ba1d629f01c27dc118a9b8ec. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          107,
+          1
+        ],
+        [
+          107,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        3589,
+        4479
+      ],
+      "output_card_frames": [
+        3589,
+        4479
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 3,
+      "page": 2,
+      "pages": 5,
+      "word_range": [
+        16,
+        30
+      ],
+      "expected_arabic": "وَمَآ أَكَلَ ٱلسَّبُعُ إِلَّا مَا ذَكَّيْتُمْ وَمَا ذُبِحَ عَلَى ٱلنُّصُبِ وَأَن تَسْتَقْسِمُوا۟ بِٱلْأَزْلَٰمِ ذَٰلِكُمْ فِسْقٌ",
+      "translation": "and the devoured of wild beasts, saving that which ye make lawful (by the death-stroke), and that which hath been immolated unto idols. And (forbidden is it) that ye swear by the divining arrows. This is an abomination.",
+      "source_onset": 149.3,
+      "source_end": 167.92,
+      "evidence": "Actual وما أكل السبع ... ذلكم فسق. Independent and focused principal misrecognize ذكيتم as بكيتم and ذبح as نبح, auxiliary phonetically recognizes ذكيتم and surrounding clause; full source lexical context confirms unique sequence. Exact canonical words from pinned printed text retained, no audio modification. 9a338be068c8cae80097b2d8850808e75f67c00a55c7e289213dfe8086fd3af7 2f7a93a87416ca66f5971eacd38d920ca3e855659d6450652f7344eb46579b87 Actual measured speech 149.30–167.92s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 107f6211f7e5bc2c4928eb58533768541a7b8648ba1d629f01c27dc118a9b8ec. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          107,
+          2
+        ],
+        [
+          107,
+          3
+        ],
+        [
+          107,
+          4
+        ]
+      ],
+      "transition_at": 149.3,
+      "natural_repeat": "Actual repeated words 13–15 after measured140.70–142.56 pause. Previous card stays through repeat; both focused source models agree next unique first وما at149.30/149.32 (broad149.29), source audio unchanged. Exact source hardcut proof pending isolated diagnostics.",
+      "source_card_frames": [
+        4479,
+        5063
+      ],
+      "output_card_frames": [
+        4479,
+        5063
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 3,
+      "page": 3,
+      "pages": 5,
+      "word_range": [
+        31,
+        39
+      ],
+      "expected_arabic": "ٱلْيَوْمَ يَئِسَ ٱلَّذِينَ كَفَرُوا۟ مِن دِينِكُمْ فَلَا تَخْشَوْهُمْ وَٱخْشَوْنِ",
+      "translation": "This day are those who disbelieve in despair of (ever harming) your religion; so fear them not, fear Me!",
+      "source_onset": 168.86,
+      "source_end": 180.22,
+      "evidence": "Independent اليوم يئس الذين كفروا من دينكم فلا تخشوهم واخشون, complete clause. Concentrated source confirms preceding ذلكم فسق and following اليوم phrase. 9a338be068c8cae80097b2d8850808e75f67c00a55c7e289213dfe8086fd3af7 Actual measured speech 168.86–180.22s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 107f6211f7e5bc2c4928eb58533768541a7b8648ba1d629f01c27dc118a9b8ec. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          107,
+          4
+        ],
+        [
+          107,
+          5
+        ]
+      ],
+      "source_card_frames": [
+        5063,
+        5440
+      ],
+      "output_card_frames": [
+        5063,
+        5440
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 3,
+      "page": 4,
+      "pages": 5,
+      "word_range": [
+        40,
+        50
+      ],
+      "expected_arabic": "ٱلْيَوْمَ أَكْمَلْتُ لَكُمْ دِينَكُمْ وَأَتْمَمْتُ عَلَيْكُمْ نِعْمَتِى وَرَضِيتُ لَكُمُ ٱلْإِسْلَٰمَ دِينًۭا",
+      "translation": "This day have I perfected your religion for you and completed My favour unto you, and have chosen for you as religion al-Islam.",
+      "source_onset": 181.42,
+      "source_end": 194.66,
+      "evidence": "Independent اليوم أكملت لكم دينكم وأتممت عليكم نعمتي ورضيت لكم الإسلام دينا; complete phrase and actual pause before فمن اضطر. 9a338be068c8cae80097b2d8850808e75f67c00a55c7e289213dfe8086fd3af7 Actual measured speech 181.42–194.66s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 107f6211f7e5bc2c4928eb58533768541a7b8648ba1d629f01c27dc118a9b8ec. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          107,
+          5
+        ],
+        [
+          107,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        5440,
+        5884
+      ],
+      "output_card_frames": [
+        5440,
+        5884
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 3,
+      "page": 5,
+      "pages": 5,
+      "word_range": [
+        51,
+        61
+      ],
+      "expected_arabic": "فَمَنِ ٱضْطُرَّ فِى مَخْمَصَةٍ غَيْرَ مُتَجَانِفٍۢ لِّإِثْمٍۢ فَإِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۭ",
+      "translation": "Whoso is forced by hunger, not by will, to sin: (for him) lo! Allah is Forgiving, Merciful.",
+      "source_onset": 196.24,
+      "source_end": 210.08,
+      "evidence": "Independent فمن اضطر في مخمصة غير متجانف لإثم فإن الله غفور رحيم. Complete verse closing, focus corroborates initial clause. 9a338be068c8cae80097b2d8850808e75f67c00a55c7e289213dfe8086fd3af7 Actual measured speech 196.24–210.08s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 107f6211f7e5bc2c4928eb58533768541a7b8648ba1d629f01c27dc118a9b8ec. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          107,
+          6
+        ],
+        [
+          107,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        5884,
+        6364
+      ],
+      "output_card_frames": [
+        5884,
+        6364
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 4,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        17
+      ],
+      "expected_arabic": "يَسْـَٔلُونَكَ مَاذَآ أُحِلَّ لَهُمْ قُلْ أُحِلَّ لَكُمُ ٱلطَّيِّبَٰتُ وَمَا عَلَّمْتُم مِّنَ ٱلْجَوَارِحِ مُكَلِّبِينَ تُعَلِّمُونَهُنَّ مِمَّا عَلَّمَكُمُ ٱللَّهُ",
+      "translation": "They ask thee (O Muhammad) what is made lawful for them. Say: (all) good things are made lawful for you. And those beasts and birds of prey which ye have trained as hounds are trained, ye teach them that which Allah taught you;",
+      "source_onset": 212.22,
+      "source_end": 235.08,
+      "evidence": "Independent يسألونك ماذا أحل لهم ... تعلمونهن مما علمكم الله. Full phrase and quiet235.08–237.00. Actual measured speech 212.22–235.08s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 107f6211f7e5bc2c4928eb58533768541a7b8648ba1d629f01c27dc118a9b8ec. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          107,
+          7
+        ],
+        [
+          107,
+          8
+        ],
+        [
+          107,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        6364,
+        7107
+      ],
+      "output_card_frames": [
+        6364,
+        7107
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 4,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        18,
+        31
+      ],
+      "expected_arabic": "فَكُلُوا۟ مِمَّآ أَمْسَكْنَ عَلَيْكُمْ وَٱذْكُرُوا۟ ٱسْمَ ٱللَّهِ عَلَيْهِ وَٱتَّقُوا۟ ٱللَّهَ إِنَّ ٱللَّهَ سَرِيعُ ٱلْحِسَابِ",
+      "translation": "so eat of that which they catch for you and mention Allah's name upon it, and observe your duty to Allah. Lo! Allah is swift to take account.",
+      "source_onset": 237.0,
+      "source_end": 254.56,
+      "evidence": "Independent فكلوا مما أمسكن عليكم ... إن الله سريع الحساب. Complete verse closing. Actual measured speech 237.00–254.56s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 107f6211f7e5bc2c4928eb58533768541a7b8648ba1d629f01c27dc118a9b8ec. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          107,
+          9
+        ],
+        [
+          107,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        7107,
+        7693
+      ],
+      "output_card_frames": [
+        7107,
+        7693
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 5,
+      "page": 1,
+      "pages": 3,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "ٱلْيَوْمَ أُحِلَّ لَكُمُ ٱلطَّيِّبَٰتُ وَطَعَامُ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَٰبَ حِلٌّۭ لَّكُمْ وَطَعَامُكُمْ حِلٌّۭ لَّهُمْ",
+      "translation": "This day are (all) good things made lawful for you. The food of those who have received the Scripture is lawful for you, and your food is lawful for them.",
+      "source_onset": 256.54,
+      "source_end": 271.0,
+      "evidence": "Independent اليوم أحل لكم الطيبات ... وطعامكم حل لهم, complete clause. Actual measured speech 256.54–271.00s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 107f6211f7e5bc2c4928eb58533768541a7b8648ba1d629f01c27dc118a9b8ec. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          107,
+          11
+        ],
+        [
+          107,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        7693,
+        8170
+      ],
+      "output_card_frames": [
+        7693,
+        8170
+      ]
+    },
+    {
+      "card_index": 11,
+      "global_ayah": 5,
+      "page": 2,
+      "pages": 3,
+      "word_range": [
+        14,
+        32
+      ],
+      "expected_arabic": "وَٱلْمُحْصَنَٰتُ مِنَ ٱلْمُؤْمِنَٰتِ وَٱلْمُحْصَنَٰتُ مِنَ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَٰبَ مِن قَبْلِكُمْ إِذَآ ءَاتَيْتُمُوهُنَّ أُجُورَهُنَّ مُحْصِنِينَ غَيْرَ مُسَٰفِحِينَ وَلَا مُتَّخِذِىٓ أَخْدَانٍۢ",
+      "translation": "And so are the virtuous women of the believers and the virtuous women of those who received the Scripture before you (lawful for you) when ye give them their marriage portions and live with them in honour, not in fornication, nor taking them as secret concubines.",
+      "source_onset": 272.44,
+      "source_end": 299.7,
+      "evidence": "Independent والمحصنات من المؤمنات ... ولا متخذي أخدان, complete original canonical clause. Actual measured speech 272.44–299.70s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 107f6211f7e5bc2c4928eb58533768541a7b8648ba1d629f01c27dc118a9b8ec. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          107,
+          12
+        ],
+        [
+          107,
+          13
+        ],
+        [
+          107,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        8170,
+        9039
+      ],
+      "output_card_frames": [
+        8170,
+        9039
+      ]
+    },
+    {
+      "card_index": 12,
+      "global_ayah": 5,
+      "page": 3,
+      "pages": 3,
+      "word_range": [
+        33,
+        43
+      ],
+      "expected_arabic": "وَمَن يَكْفُرْ بِٱلْإِيمَٰنِ فَقَدْ حَبِطَ عَمَلُهُۥ وَهُوَ فِى ٱلْءَاخِرَةِ مِنَ ٱلْخَٰسِرِينَ",
+      "translation": "Whoso denieth the faith, his work is vain and he will be among the losers in the Hereafter.",
+      "source_onset": 301.4,
+      "source_end": 313.66,
+      "evidence": "Independent ومن يكفر بالإيمان فقد حبط عمله وهو في الآخرة من الخاسرين. Focus independently identifies next 6 opening يا أيها الذين آمنوا إذا قمتم; source cut314.5333 lies measured silence313.66–315.38. 9a338be068c8cae80097b2d8850808e75f67c00a55c7e289213dfe8086fd3af7 Actual measured speech 301.40–313.66s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 107f6211f7e5bc2c4928eb58533768541a7b8648ba1d629f01c27dc118a9b8ec. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          107,
+          14
+        ],
+        [
+          107,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        9039,
+        9436
+      ],
+      "output_card_frames": [
+        9039,
+        9436
+      ]
+    }
+  ],
+  "source_start_frame": 0,
+  "source_end_frame": 9436,
+  "source_start_sample": 0,
+  "source_end_sample": 13870920,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "c3c41718cba87cded66730ddeb3f28067f3754952d37fc1cda4e8f2cf8fcc555",
+  "basmala": [
+    0,
+    7.0
+  ],
+  "basmala_source": {
+    "status": "verified",
+    "onset": 0.24,
+    "end": 5.6,
+    "evidence": "Actual original recorded Basmala measured .24–5.60s, independent principal exact بسم الله الرحمن الرحيم, next actual يا أيها at7.10 after measured 1.5s quiet. Canonical rendered glyph separate, no alteration. Focus diagnostic SHA 9a338be068c8cae80097b2d8850808e75f67c00a55c7e289213dfe8086fd3af7",
+    "source_card_frames": [
+      0,
+      210
+    ]
+  }
+}

@@ -1,0 +1,186 @@
+{
+  "surah": 5,
+  "segments": [
+    {
+      "segment": "001-001-005",
+      "ayah_range": [
+        1,
+        5
+      ],
+      "source_frames": [
+        0,
+        9436
+      ],
+      "source_samples": [
+        0,
+        13870920
+      ],
+      "source_raw_sha256": "dd1899de8d83c201bc38ac06c7613c96286809abe7e799139cbf61355e643365",
+      "source_pcm_sha256": "dd1899de8d83c201bc38ac06c7613c96286809abe7e799139cbf61355e643365",
+      "fixture_sha256": "3925c04937840718ccf75f8c74690c9b647195eabfc5992bad7d922f9c18823a",
+      "geometry_sha256": "373ea0835b75e1aa6abc1fae2f5047d4966fae4e62398b3d003b9db27712d770",
+      "files": {
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "fetch-source-slice.py": "c8122f0d0836adf951fac24022fcc57220ba56409f6820f7c275931f0b3a3e39",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "input/caption-timeline.json": "28553757ec315a27623bc1c4417a052cb54de4893d49607a6416e9624a1214c6",
+        "input/captions.json": "283dafb606309c96259acf439db398ff617dd6cddbf736dc2cc6900cf22412aa",
+        "input/data.json": "950d4a95639d831034715d7120e4f6229644ce81d68d29a1cdf52bf11329387f",
+        "input/fixture.json": "3925c04937840718ccf75f8c74690c9b647195eabfc5992bad7d922f9c18823a",
+        "input/focused-001-first-focused-cuts.json": "9a338be068c8cae80097b2d8850808e75f67c00a55c7e289213dfe8086fd3af7",
+        "input/focused-001-first-focused-extra.json": "2f7a93a87416ca66f5971eacd38d920ca3e855659d6450652f7344eb46579b87",
+        "input/focused-continuous-seams.json": "fb7b01471eb8a7f8e4bab19e4acfb5898edd4493cee5fd1eab2cfa9b0a37f15c",
+        "input/focused-waveform.json": "15df073efe9bbd6b6e2b436b4669c1ceee55c3b178ef509aca2a6d568b1c05b9",
+        "input/isolated-page-asr.json": "9e48f6b337597a4556b735242f428747dd286a4f2326b38b4a8ab1bac46524a3",
+        "input/source-slice-audit.json": "1aa0df5e316ce517b279e5ecd060e440b0065e2cb442af6fd3b0fa104ff783ac",
+        "input/split-boundary-review.json": "b286dae8192cc37874e945bdf8458b58e5b42545237fe2850b4c47df1d7d410a",
+        "input/timeline.json": "68aa4434cb8f77ae6268799a5a2f6ca10529391831ef5f6330a15e8a3ba554de",
+        "run-fixture.py": "062b5d117ff7f55e384aafcb6ea1c54aee6d166e4ae1a3eb88af408619badc7b",
+        "safe-opening-basmala.py": "8d5ec67a01c6364eed02be94d36f38abb63038f3e55ff96c08cd4125ab02f26b",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48"
+      },
+      "status": "reviewed-ready",
+      "frames": 9436,
+      "source_real_samples": [
+        0,
+        13870920
+      ],
+      "final_silence_padding_samples": 0,
+      "file_sha256": {
+        "run-fixture.py": "5b63dd4e2156fb717a319e7b233bbbcb65d63f8364cd6e056f93ec72ce27ccae",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "safe-opening-basmala.py": "8d5ec67a01c6364eed02be94d36f38abb63038f3e55ff96c08cd4125ab02f26b",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "fetch-source-slice.py": "a474e1bb9f2fc8a946e3ec1a29760750196998249e9a0f3cfee0a492b3b6650c",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "input/captions.json": "283dafb606309c96259acf439db398ff617dd6cddbf736dc2cc6900cf22412aa",
+        "input/caption-timeline.json": "28553757ec315a27623bc1c4417a052cb54de4893d49607a6416e9624a1214c6",
+        "input/data.json": "950d4a95639d831034715d7120e4f6229644ce81d68d29a1cdf52bf11329387f",
+        "input/focused-continuous-seams.json": "fb7b01471eb8a7f8e4bab19e4acfb5898edd4493cee5fd1eab2cfa9b0a37f15c",
+        "input/focused-001-first-focused-extra.json": "2f7a93a87416ca66f5971eacd38d920ca3e855659d6450652f7344eb46579b87",
+        "input/isolated-page-asr.json": "9e48f6b337597a4556b735242f428747dd286a4f2326b38b4a8ab1bac46524a3",
+        "input/fixture.json": "3925c04937840718ccf75f8c74690c9b647195eabfc5992bad7d922f9c18823a",
+        "input/focused-001-first-focused-cuts.json": "9a338be068c8cae80097b2d8850808e75f67c00a55c7e289213dfe8086fd3af7",
+        "input/source-slice-audit.json": "1aa0df5e316ce517b279e5ecd060e440b0065e2cb442af6fd3b0fa104ff783ac",
+        "input/timeline.json": "68aa4434cb8f77ae6268799a5a2f6ca10529391831ef5f6330a15e8a3ba554de",
+        "input/split-boundary-review.json": "b286dae8192cc37874e945bdf8458b58e5b42545237fe2850b4c47df1d7d410a",
+        "input/focused-waveform.json": "15df073efe9bbd6b6e2b436b4669c1ceee55c3b178ef509aca2a6d568b1c05b9"
+      },
+      "source_receipt_filename": "source-range.json",
+      "static_centers_passed": true,
+      "static_card_split_files_absent": true,
+      "static_centering_sha256": "373ea0835b75e1aa6abc1fae2f5047d4966fae4e62398b3d003b9db27712d770",
+      "static_basmala_sha256": "3daa77311e0f27dbb1ea9e85cc655fede610d17b51108a00f009b11653144668",
+      "continuous_seams": 1,
+      "staging_changes": {
+        "fetch-source-slice.py": {
+          "original_sha256": "c8122f0d0836adf951fac24022fcc57220ba56409f6820f7c275931f0b3a3e39",
+          "staged_sha256": "a474e1bb9f2fc8a946e3ec1a29760750196998249e9a0f3cfee0a492b3b6650c",
+          "reason": "cache-only route fail-closed; exact source/text/clock and renderer hashes unchanged"
+        },
+        "run-fixture.py": {
+          "original_sha256": "062b5d117ff7f55e384aafcb6ea1c54aee6d166e4ae1a3eb88af408619badc7b",
+          "staged_sha256": "5b63dd4e2156fb717a319e7b233bbbcb65d63f8364cd6e056f93ec72ce27ccae",
+          "reason": "cache-only route fail-closed; exact source/text/clock and renderer hashes unchanged"
+        }
+      },
+      "requires_basmala": true
+    },
+    {
+      "segment": "002-006-013",
+      "ayah_range": [
+        6,
+        13
+      ],
+      "source_frames": [
+        9436,
+        20862
+      ],
+      "source_samples": [
+        13870920,
+        30667140
+      ],
+      "source_raw_sha256": "038d07140c9f4a464993278ec1e109bf739531bf936f6593277dd17db8e28d2c",
+      "source_pcm_sha256": "038d07140c9f4a464993278ec1e109bf739531bf936f6593277dd17db8e28d2c",
+      "fixture_sha256": "5662a82886ffd4aeeae4d93c07d31388d34385ab5545b9690b1933b27963532e",
+      "geometry_sha256": "2ffe9a286518f68482197afc31d9740df595acbe63ec5bdfe34881810fb8d76f",
+      "files": {
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "center-preflight.py": "b3b7148125ac475b795f77cabdc6d48adef72a4a2aa3d9ae77c17784ad0902df",
+        "fetch-source-slice.py": "c8122f0d0836adf951fac24022fcc57220ba56409f6820f7c275931f0b3a3e39",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "input/caption-timeline.json": "1a35d8bb9649414946f13dabf088bc5cfffbb15baa66870dd0315c4eae0bba0c",
+        "input/captions.json": "fb9eadae33f66936bf390b5c279cef29bd16e050a6c753fce1b9cb1dd678cac8",
+        "input/data.json": "0e3b955250302c19ed75475889a9128bf54d58f088db27cc3453ae6fa33213fa",
+        "input/fixture.json": "5662a82886ffd4aeeae4d93c07d31388d34385ab5545b9690b1933b27963532e",
+        "input/focused-002-006-013-focused-cuts.json": "8578a08af8fc56e1cb7633decddfa073aa66163b4441ba6b3a4f2b67757812e6",
+        "input/focused-002-006-013-focused-extra.json": "19b658e4646bb02de79e98b2abfc6afdc35c2edc7ea093dd4627d8cb7efe6edf",
+        "input/focused-continuous-seams.json": "0a868017bf1816ca0c0c41215f1c20d377bbcc88cec43d698e903b4c7ae81dbf",
+        "input/focused-waveform.json": "975a7cc3f9540658eb33b111f761ad898c928b4ac910900c3d2aa9f8afda2589",
+        "input/isolated-page-asr.json": "8ad22788b13e08187c4f92794afe38821a9311b7bfe72248ca6dd778328dfc8b",
+        "input/source-slice-audit.json": "8a0ae176d2a5c13e4c195d5e224f9d6f900fc929ebaabfbb7392374c69dcbd4e",
+        "input/split-boundary-review.json": "fd9e82d3794ec2868acd22070c3430d4f0b4e7e98e07b1ad2e6faa97cc961a08",
+        "input/timeline.json": "45adf99615ab8e2135f9f903838bf6e48f86fd37f5721a1c94b5203c3355d9e9",
+        "run-fixture.py": "062b5d117ff7f55e384aafcb6ea1c54aee6d166e4ae1a3eb88af408619badc7b",
+        "safe-opening-basmala.py": "8d5ec67a01c6364eed02be94d36f38abb63038f3e55ff96c08cd4125ab02f26b",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48"
+      },
+      "status": "reviewed-ready",
+      "frames": 11426,
+      "source_real_samples": [
+        13870920,
+        30667140
+      ],
+      "final_silence_padding_samples": 0,
+      "file_sha256": {
+        "run-fixture.py": "5b63dd4e2156fb717a319e7b233bbbcb65d63f8364cd6e056f93ec72ce27ccae",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48",
+        "center-preflight.py": "b3b7148125ac475b795f77cabdc6d48adef72a4a2aa3d9ae77c17784ad0902df",
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "safe-opening-basmala.py": "8d5ec67a01c6364eed02be94d36f38abb63038f3e55ff96c08cd4125ab02f26b",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "fetch-source-slice.py": "a474e1bb9f2fc8a946e3ec1a29760750196998249e9a0f3cfee0a492b3b6650c",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "input/captions.json": "fb9eadae33f66936bf390b5c279cef29bd16e050a6c753fce1b9cb1dd678cac8",
+        "input/caption-timeline.json": "1a35d8bb9649414946f13dabf088bc5cfffbb15baa66870dd0315c4eae0bba0c",
+        "input/focused-002-006-013-focused-cuts.json": "8578a08af8fc56e1cb7633decddfa073aa66163b4441ba6b3a4f2b67757812e6",
+        "input/data.json": "0e3b955250302c19ed75475889a9128bf54d58f088db27cc3453ae6fa33213fa",
+        "input/focused-002-006-013-focused-extra.json": "19b658e4646bb02de79e98b2abfc6afdc35c2edc7ea093dd4627d8cb7efe6edf",
+        "input/focused-continuous-seams.json": "0a868017bf1816ca0c0c41215f1c20d377bbcc88cec43d698e903b4c7ae81dbf",
+        "input/isolated-page-asr.json": "8ad22788b13e08187c4f92794afe38821a9311b7bfe72248ca6dd778328dfc8b",
+        "input/fixture.json": "5662a82886ffd4aeeae4d93c07d31388d34385ab5545b9690b1933b27963532e",
+        "input/source-slice-audit.json": "8a0ae176d2a5c13e4c195d5e224f9d6f900fc929ebaabfbb7392374c69dcbd4e",
+        "input/timeline.json": "45adf99615ab8e2135f9f903838bf6e48f86fd37f5721a1c94b5203c3355d9e9",
+        "input/split-boundary-review.json": "fd9e82d3794ec2868acd22070c3430d4f0b4e7e98e07b1ad2e6faa97cc961a08",
+        "input/focused-waveform.json": "975a7cc3f9540658eb33b111f761ad898c928b4ac910900c3d2aa9f8afda2589"
+      },
+      "source_receipt_filename": "source-range.json",
+      "static_centers_passed": true,
+      "static_card_split_files_absent": true,
+      "static_centering_sha256": "2ffe9a286518f68482197afc31d9740df595acbe63ec5bdfe34881810fb8d76f",
+      "continuous_seams": 1,
+      "requires_basmala": false,
+      "staging_changes": {
+        "fetch-source-slice.py": {
+          "original_sha256": "c8122f0d0836adf951fac24022fcc57220ba56409f6820f7c275931f0b3a3e39",
+          "staged_sha256": "a474e1bb9f2fc8a946e3ec1a29760750196998249e9a0f3cfee0a492b3b6650c",
+          "reason": "cache-only route fail-closed; exact source/text/clock and renderer hashes unchanged"
+        },
+        "run-fixture.py": {
+          "original_sha256": "062b5d117ff7f55e384aafcb6ea1c54aee6d166e4ae1a3eb88af408619badc7b",
+          "staged_sha256": "5b63dd4e2156fb717a319e7b233bbbcb65d63f8364cd6e056f93ec72ce27ccae",
+          "reason": "cache-only route fail-closed; exact source/text/clock and renderer hashes unchanged"
+        }
+      }
+    }
+  ],
+  "renderer_sha256": {
+    "bin/compose.py": "977f6d3e9c353ca30c98b81524563de3d2db2b37182c5d9870b7e7e9d7fce4bd",
+    "bin/cards.py": "111e34a6dacbbe9765d0c52d05714508d36f65bbe3f9c6915a2301a314bd3b5e"
+  }
+}

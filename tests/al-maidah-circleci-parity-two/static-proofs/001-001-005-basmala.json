@@ -1,0 +1,45 @@
+{
+  "passed": true,
+  "method": "Restore original standalone Basmala using the approved renderer and exact canonical glyph; fixture-only safe vertical layout; preserve historical aligned card and native source; no glyph or timing change",
+  "historical_aligned_ink_bbox": [
+    143,
+    217,
+    1776,
+    517
+  ],
+  "historical_aligned_alpha_bbox": [
+    0,
+    82,
+    1919,
+    653
+  ],
+  "historical_aligned_rgba_sha256": "23f2a188488c9baf2f7d06f46a26dc2f7c93cbd65f8e30a77726d9925c6380ec",
+  "native_ink_bbox": [
+    143,
+    391,
+    1776,
+    691
+  ],
+  "native_alpha_bbox": [
+    0,
+    181,
+    1919,
+    902
+  ],
+  "native_rgba_sha256": "607d6d6249fa18677f63d1d5ec51e4ab68b752fd296a2fdb5733c669859ede6b",
+  "horizontal_shift": 0,
+  "final_ink_bbox": [
+    143,
+    391,
+    1776,
+    691
+  ],
+  "final_alpha_bbox": [
+    0,
+    181,
+    1919,
+    902
+  ],
+  "final_rgba_sha256": "607d6d6249fa18677f63d1d5ec51e4ab68b752fd296a2fdb5733c669859ede6b",
+  "all_native_nonzero_alpha_pixels_preserved": true
+}
