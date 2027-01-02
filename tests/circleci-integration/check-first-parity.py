@@ -11,7 +11,7 @@ def get(path):
  except urllib.error.HTTPError as e:return e.code,{}
  except (OSError,ValueError):return 0,{}
 status,me=get("/api/v2/me");assert status==200 and me.get("login")=="msma8399@gmail.com"
-p="085e017b-b869-4a64-a74b-743f845d2fd1"
+p="21fcd633-3342-4660-8734-a710b78572f5"
 status,d=get("/api/v2/pipeline/"+p);assert status==200 and d.get("id")==p
 print("PIPELINE",json.dumps({k:d.get(k) for k in ("id","number","state","created_at")}))
 status,w=get("/api/v2/pipeline/"+p+"/workflow");assert status==200
