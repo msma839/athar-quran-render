@@ -1,0 +1,17 @@
+{
+  "status": "verified",
+  "boundary": "6:19/6:20",
+  "source_frame": 12505,
+  "source_sample": 18382350,
+  "source_seconds": 416.8333333333333,
+  "measured_quiet_gap": {
+    "start": 415.24,
+    "end": 418.42,
+    "midpoint": 416.83
+  },
+  "source_center_100ms_rms": 0.00012350700853858143,
+  "source_center_100ms_peak": 0.0004108548746444285,
+  "source_center_100ms_sha256": "fc5b08352d5b45fdd5bb4235153895283b4193c7f373ca63c9ed70146bee7b5a",
+  "focused_diagnostic_sha256": "319f5f36f1073de955f11877406086bd7cce5c2e6439ff4ffca62f0932677120",
+  "review": "Independent principal exact prior تشركون and new الذين آتيناهم الكتاب recognitions, tiny corroborates phonetically, broad measured quiet 415.24–418.42; exact frame12505 inside the gap, no source alteration."
+}

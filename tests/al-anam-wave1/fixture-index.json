@@ -1,0 +1,96 @@
+{
+  "surah": 6,
+  "segments": [
+    {
+      "segment": "001-001-019",
+      "ayah_range": [
+        1,
+        19
+      ],
+      "source_frames": [
+        0,
+        12505
+      ],
+      "source_samples": [
+        0,
+        18382350
+      ],
+      "source_real_samples": [
+        0,
+        18382350
+      ],
+      "source_raw_sha256": "744662ee879117ada708a0e641a9cb9d6b39c77395d115a251eae1e4922616f6",
+      "source_pcm_sha256": "744662ee879117ada708a0e641a9cb9d6b39c77395d115a251eae1e4922616f6",
+      "fixture_sha256": "c0947e441f52248c1cf932550f343f4fc51c61385f2e806a25b6e7b1f767ab23",
+      "geometry_sha256": "3c2d4f51b81c72c285312273f067108e20ad9881958dcb46db45896f116b295c",
+      "status": "reviewed-ready",
+      "frames": 12505,
+      "final_silence_padding_samples": 0,
+      "source_receipt_filename": "source-range.json",
+      "static_centers_passed": true,
+      "static_card_split_files_absent": true,
+      "static_centering_sha256": "3c2d4f51b81c72c285312273f067108e20ad9881958dcb46db45896f116b295c",
+      "static_extra_proofs": {
+        "001-001-019-basmala-safe-position.json": "715b97cf6b15ed5f52757eb4632cbb7a74247ce0f5b8526467d9d574c88f77e1",
+        "001-001-019-exact-card023-center-correction.json": "2966311c8aa09760a573e065791da71b21a09fadcee74026d0380389eb87101c",
+        "001-001-019-native-no-loop-independent-plan.json": "139b6f361f8479a1bc07293d545c9472f5b5d19f3b20cdb508319cd2a182998d"
+      },
+      "file_sha256": {
+        "run-fixture.py": "636f7b9df4a58fcd50e84fa57a94dcee735faac3bd0e41546851597d0a087f06",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48",
+        "center-preflight.py": "cdf69e5e59db4492f4a784993cc69953be5074be3b5244fb4d9eeeb7cbdbc8cc",
+        "validate_stock_plan.py": "4643d6ff25bd5bc36a4ec4bc74d68c154d4063d1a74b8e49c24bcb036a4f37c5",
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "safe-opening-basmala.py": "234a00d3869f838c665f5e09fd127fa2be73f7866da1f08c3332d96399bef78f",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "nonloop_background_sequence.py": "e1d307ff4968255be16ad67a277a510084224073f93dea4e0e21ccb6678b39cb",
+        "fetch-source-slice.py": "f808e4167ea55a882ca72d827ccb138160d188d5e4708d2caa2de5e1fac37faa",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "input/captions.json": "69fdb0ca5cec68c5f70f5f48e080407d57d2d7926795bc5ca979bc5dad09aecb",
+        "input/caption-timeline.json": "a42562c067f87741843da5be7ca0ce4942fab01836fe9c3f055583e8c8805430",
+        "input/fresh-background-allocation.json": "6a7c3ab01733598d0cdd5603b12de9eb0d64145aebcef15299ec00a3f41d41c9",
+        "input/focused-boundary-019-020-proof.json": "0357e24d8bb47997651a659478d58671d153d69c23a5ab3a66eb744831c49a58",
+        "input/data.json": "a14475664b76df8b2317a3f87b4f2f43c126574b52f817eecc80e7ae55819d44",
+        "input/focused-continuous-seams.json": "a127e40076c70deeb249f940e8b39e005214db2056e93f81da498d09da978306",
+        "input/isolated-page-asr.json": "68ae743767c197476988ff9aaee36b4aa8f2862c2125a8c3430fffba60c1bcd7",
+        "input/fixture.json": "c0947e441f52248c1cf932550f343f4fc51c61385f2e806a25b6e7b1f767ab23",
+        "input/focused-001-focused-cuts.json": "319f5f36f1073de955f11877406086bd7cce5c2e6439ff4ffca62f0932677120",
+        "input/source-slice-audit.json": "d109ed253f102a522f2555bf01447029fc545903e7a89767cd7d77d17bf3de97",
+        "input/timeline.json": "5d18b7af573050e318389d371e21d392b8f8e8ee628e529d85a45eed49453b58",
+        "input/split-boundary-review.json": "45714e1cbe844a043e7c1f550b5e4e236047ff798de6a07f76e838ca29c53e19",
+        "input/focused-first-focused-boundary-opening.json": "2fa6e2701356f08eefe476a167565b10046f69d076b39cda966203ebdf40ac0e"
+      },
+      "continuous_seams": 1,
+      "fresh_background_ids": [
+        1942,
+        1953,
+        522
+      ],
+      "background_manifest_sha256": "59fd4fe6bd6fea1c623af1fc8f8d3ff42d6e57df34d5bbcb70bcc5207746058b",
+      "background_frames": 12505,
+      "background_loop_instances": 0,
+      "unique_background_ids": [
+        1942,
+        35680193,
+        522,
+        2791,
+        2053,
+        4075,
+        2717,
+        1953,
+        41562,
+        12995004,
+        39768,
+        281,
+        2578,
+        2206,
+        41401,
+        4164
+      ]
+    }
+  ],
+  "renderer_sha256": {
+    "bin/compose.py": "977f6d3e9c353ca30c98b81524563de3d2db2b37182c5d9870b7e7e9d7fce4bd",
+    "bin/cards.py": "111e34a6dacbbe9765d0c52d05714508d36f65bbe3f9c6915a2301a314bd3b5e"
+  }
+}

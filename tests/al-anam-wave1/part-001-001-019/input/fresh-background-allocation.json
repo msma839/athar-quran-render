@@ -1,0 +1,409 @@
+{
+  "segment": "001-001-019",
+  "curator_manifest_sha256": "cdfc4073773259e4d367cc3f459799783dde79db85c78eaad27164172201d3f4",
+  "approved_assets": [
+    {
+      "id": 1942,
+      "url": "https://assets.mixkit.co/videos/1942/1942-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/sea-waves-hitting-seashore-rocks-1942/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "Actual top-down dark sea waves breaking over rugged natural rocks; no visible people, logos or inappropriate symbols at 10/50/90% samples; silent original, no audio stream",
+      "sha256": "0b2693a9bd1f628a26880f3837a4463b59495a815081261a6345848ead45e936",
+      "bytes": 90702104,
+      "duration": 30.03,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "e4e09ee61c5606cba7cee7f9144c47770ed89a8db87db8df446eca7c5926f11c"
+    },
+    {
+      "id": 35680193,
+      "url": "https://videos.pexels.com/video-files/35680193/15120521_1920_1080_25fps.mp4",
+      "source": "https://www.pexels.com/video/serene-forest-path-in-sunlit-greenery-35680193/",
+      "licence": "Pexels License",
+      "licence_url": "https://www.pexels.com/license/",
+      "visual_review": "sunlit woodland shady path, no people/objects; actual sampled 10/50/90% frames reviewed; no visible people/symbols; stock silent",
+      "sha256": "1931810a2164028e989cb1c02c490e25c4abaeffe1f348f6ea5a7eab639dc8e2",
+      "bytes": 111180014,
+      "duration": 60.0,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "02d790534ee0ae5bc0f069318b859519a9e6f2ecf986e5d005243c26b2280745"
+    },
+    {
+      "id": 522,
+      "url": "https://assets.mixkit.co/videos/522/522-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/view-of-a-waterfall-over-red-rocks-522/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "red rocky canyon, long narrow descending waterfall: natural aerial motion; no visible people, letters, logos or inappropriate symbols in 10/50/90% actual samples; source contains no audio stream, stock audio discarded by renderer anyway",
+      "sha256": "bd906f4f7ec3b5eb54474b1dfb0e76ac25a8da928089e285868768b7f78d4a2c",
+      "bytes": 108219397,
+      "duration": 35.577208,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "73778cff44edbb74545cb745763e7731c398a2ecc56c915ca95fcb683918f150"
+    },
+    {
+      "id": 2791,
+      "url": "https://assets.mixkit.co/videos/2791/2791-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/aerial-view-of-a-green-field-with-giant-rocks-2791/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "aerial open pasture with scattered grazing animals and giant rocks, no visible people or symbols; actual sampled 10/50/90% frames inspected, no visible people, logos, or inappropriate symbols; no audio stream",
+      "sha256": "f790220c90e6013e717a6f74c23076d62b435a09b1ab00747b3930bd2056c659",
+      "bytes": 60859000,
+      "duration": 20.02,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "d510337c47897d4198596394100ff40fd35374fcf0996288ff83a79022a63e0d"
+    },
+    {
+      "id": 2053,
+      "url": "https://assets.mixkit.co/videos/2053/2053-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/desert-landscape-with-clear-blue-skies-2053/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "dry hillside scrub, blue sky, moving perspective; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "4ef08557293159bfd46203423e4b3caf06b6feb7cec607b94b5df17e08c181ad",
+      "bytes": 53498011,
+      "duration": 18.101417,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "9430adcc0823abaded9508fdf11e9ebbc8fa73f624cb14fc59645500e80d62a3"
+    },
+    {
+      "id": 4075,
+      "url": "https://assets.mixkit.co/videos/4075/4075-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/countryside-meadow-4075/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "open wildflower meadow and green trees moving gently; actual sampled 10/50/90% frames inspected, no visible people, logos, or inappropriate symbols; no audio stream",
+      "sha256": "6a3009e5b089214ed5aaca7e4d137af85e45505432fcbe52211ad18555e82e54",
+      "bytes": 75793425,
+      "duration": 23.12,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "d41f9e66f338ab2124d1e114a69b8d013b8be0bb03492950108b747c375cf148"
+    },
+    {
+      "id": 2717,
+      "url": "https://assets.mixkit.co/videos/2717/2717-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/rain-in-the-wild-2717/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "raindrops on green leaves under soft background bokeh; actual sampled 10/50/90% frames inspected, no visible people, logos, or inappropriate symbols; no audio stream",
+      "sha256": "65ddbee16faf41b3a694e668a03b0755916373a4b525e7cbad7bd13b2a509a02",
+      "bytes": 40229996,
+      "duration": 13.346667,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "95fc992f4db2ddb6f8a45b686c8211778dbe75294731763a6b25c1af437d0353"
+    },
+    {
+      "id": 1953,
+      "url": "https://assets.mixkit.co/videos/1953/1953-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/sea-waves-hitting-the-sandy-seashore-1953/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "top-down serene sea foam/waves on empty sand, no visible people or inappropriate symbols in 10/50/90% actual samples; source contains no audio stream, stock audio discarded by renderer anyway",
+      "sha256": "44f4a69015341d47f27e54517bb243ebe83ab14923e32152ebe60a4673fedc43",
+      "bytes": 152197866,
+      "duration": 50.925875,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "73778cff44edbb74545cb745763e7731c398a2ecc56c915ca95fcb683918f150"
+    },
+    {
+      "id": 41562,
+      "url": "https://assets.mixkit.co/videos/41562/41562-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/shore-of-a-calm-lake-with-sand-grass-and-rocks-41562/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "calm natural lakeshore with rocks and distant mountains; actual sampled 10/50/90% frames inspected, no visible people, logos, or inappropriate symbols; no audio stream",
+      "sha256": "deb5dcc8ee83a0ad5695e4c74fe7c910004d71d6fc77f9cc948fd44519e6eb8e",
+      "bytes": 50223962,
+      "duration": 12.387375,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "1502fcb8ffccc74b191617f7729567b5628c09e2c563648f58ec9f3f8434a6a0"
+    },
+    {
+      "id": 12995004,
+      "url": "https://videos.pexels.com/video-files/12995004/12995004-hd_1920_1080_30fps.mp4",
+      "source": "https://www.pexels.com/video/a-view-of-the-mountains-and-trees-covered-in-fog-12995004/",
+      "licence": "Pexels License",
+      "licence_url": "https://www.pexels.com/license/",
+      "visual_review": "mountain hills and dense forest draped in fog; actual sampled 10/50/90% frames reviewed; no visible people/symbols; stock silent",
+      "sha256": "d96bb2ecf8b1fbe79856db20e1f05fdb36eaff97a5e7ea2394516dfdcb4b05d4",
+      "bytes": 42037950,
+      "duration": 60.1,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "9eb0cef009535f8eb9738bf6fb8bbefd252266dcc58e5991bb776cfd0b92f2ca"
+    },
+    {
+      "id": 39768,
+      "url": "https://assets.mixkit.co/videos/39768/39768-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/night-sky-covered-with-stars-39768/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "dark star-filled clear night sky; actual sampled 10/50/90% frames inspected, no visible people, logos, or inappropriate symbols; no audio stream",
+      "sha256": "d64055e73607f272350e04b215941d0d27c516aa88294f2701d85402f01fcffd",
+      "bytes": 43234274,
+      "duration": 11.720042,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "22fe951702402dea4c172baf975aedc5bd4e684ea85f8eed211e90dbad672cb6"
+    },
+    {
+      "id": 281,
+      "url": "https://assets.mixkit.co/videos/281/281-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/time-lapse-view-of-a-mountain-281/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "distant mountain silhouettes and sunset sky; actual sampled 10/50/90% frames inspected, no visible people, logos, or inappropriate symbols; no audio stream",
+      "sha256": "85b352c3a3a5aa3f601dfb2e046e16262a1f4aae1696b0c87e06ccb5665508e4",
+      "bytes": 73994147,
+      "duration": 20.186833,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "e8a11907134a16ad66e9d1999077ed8c454d033f0ddd490aac79c19a9424f05f"
+    },
+    {
+      "id": 2578,
+      "url": "https://assets.mixkit.co/videos/2578/2578-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/bleak-winter-landscape-2578/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "winter grass and snowy misty horizon; actual sampled 10/50/90% frames inspected, no visible people, logos, or inappropriate symbols; no audio stream",
+      "sha256": "e058e13509bd5036f168e958ff731f83c72c1bff96d06653656c6b277427f668",
+      "bytes": 30371844,
+      "duration": 10.166667,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "2509d1c52b0f54a5cde290060db6684b2f611697079026c22ef5fa8fe3b85d0a"
+    },
+    {
+      "id": 2206,
+      "url": "https://assets.mixkit.co/videos/2206/2206-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/raindrops-on-green-leaves-2206/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "pine needles and suspended natural raindrops; actual sampled 10/50/90% frames inspected, no visible people, logos, or inappropriate symbols; no audio stream",
+      "sha256": "528db3405b4763d851f2f3361cf204e0926b084af927893c58a8913747dad67f",
+      "bytes": 48620272,
+      "duration": 15.348667,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "d8e241768b5e803e27c07d408a990ba2e432f818e81c9e6a36f2f3a71ab133d9"
+    },
+    {
+      "id": 41401,
+      "url": "https://assets.mixkit.co/videos/41401/41401-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/fly-over-a-huge-canyon-covered-in-vegetation-41401/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "river winding in lush mountain canyon, aerial motion; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "40d52e47ee71ee5666348243d8bf457c3f8c42fca1a2f6c7e670d3eba8843507",
+      "bytes": 94458776,
+      "duration": 27.694333,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "a26f22ef8b075007ed839d394349bd2b03e4a2b4886d764ec2f3c31f976752e9"
+    },
+    {
+      "id": 4164,
+      "url": "https://assets.mixkit.co/videos/4164/4164-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/mountain-range-4164/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "white rocky mountain cirque and moving clouds; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "57a300307da4598ad73d6cdd402bc7d5bc2985b546aa5331fa4b841fcfb6cc0e",
+      "bytes": 86804867,
+      "duration": 27.0,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "b1aa1b0c435f6a94d4f3d52981c6392903d8dd0fcf20ade4781da13f481f7c46"
+    }
+  ],
+  "source_review_status": "curator proposals; INDEPENDENT REVIEW PENDING; no push",
+  "schedule": [
+    {
+      "id": 1942,
+      "source_first_frame": 0,
+      "frames": 898,
+      "output_frames": [
+        0,
+        898
+      ],
+      "speed": 1.0
+    },
+    {
+      "id": 35680193,
+      "source_first_frame": 0,
+      "frames": 1798,
+      "output_frames": [
+        898,
+        2696
+      ],
+      "speed": 1.0
+    },
+    {
+      "id": 522,
+      "source_first_frame": 0,
+      "frames": 1065,
+      "output_frames": [
+        2696,
+        3761
+      ],
+      "speed": 1.0
+    },
+    {
+      "id": 2791,
+      "source_first_frame": 0,
+      "frames": 598,
+      "output_frames": [
+        3761,
+        4359
+      ],
+      "speed": 1.0
+    },
+    {
+      "id": 2053,
+      "source_first_frame": 0,
+      "frames": 541,
+      "output_frames": [
+        4359,
+        4900
+      ],
+      "speed": 1.0
+    },
+    {
+      "id": 4075,
+      "source_first_frame": 0,
+      "frames": 691,
+      "output_frames": [
+        4900,
+        5591
+      ],
+      "speed": 1.0
+    },
+    {
+      "id": 2717,
+      "source_first_frame": 0,
+      "frames": 398,
+      "output_frames": [
+        5591,
+        5989
+      ],
+      "speed": 1.0
+    },
+    {
+      "id": 1953,
+      "source_first_frame": 0,
+      "frames": 1525,
+      "output_frames": [
+        5989,
+        7514
+      ],
+      "speed": 1.0
+    },
+    {
+      "id": 41562,
+      "source_first_frame": 0,
+      "frames": 369,
+      "output_frames": [
+        7514,
+        7883
+      ],
+      "speed": 1.0
+    },
+    {
+      "id": 12995004,
+      "source_first_frame": 0,
+      "frames": 1801,
+      "output_frames": [
+        7883,
+        9684
+      ],
+      "speed": 1.0
+    },
+    {
+      "id": 39768,
+      "source_first_frame": 0,
+      "frames": 349,
+      "output_frames": [
+        9684,
+        10033
+      ],
+      "speed": 1.0
+    },
+    {
+      "id": 281,
+      "source_first_frame": 0,
+      "frames": 603,
+      "output_frames": [
+        10033,
+        10636
+      ],
+      "speed": 1.0
+    },
+    {
+      "id": 2578,
+      "source_first_frame": 0,
+      "frames": 303,
+      "output_frames": [
+        10636,
+        10939
+      ],
+      "speed": 1.0
+    },
+    {
+      "id": 2206,
+      "source_first_frame": 0,
+      "frames": 458,
+      "output_frames": [
+        10939,
+        11397
+      ],
+      "speed": 1.0
+    },
+    {
+      "id": 41401,
+      "source_first_frame": 0,
+      "frames": 828,
+      "output_frames": [
+        11397,
+        12225
+      ],
+      "speed": 1.0
+    },
+    {
+      "id": 4164,
+      "source_first_frame": 0,
+      "frames": 280,
+      "output_frames": [
+        12225,
+        12505
+      ],
+      "speed": 1.0
+    }
+  ]
+}

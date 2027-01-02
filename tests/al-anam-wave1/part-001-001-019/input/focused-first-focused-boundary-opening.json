@@ -1,0 +1,813 @@
+{
+  "rows": [
+    {
+      "name": "83-84-shared",
+      "model": "principal",
+      "model_sha256": "b47c0fc7cd202c24ad4c7816e29d06c7d37c3761c1dcc91690796227df01dfa0",
+      "window": [
+        2007.0,
+        2027.0
+      ],
+      "analysis_sample_range": [
+        32112000,
+        32432000
+      ],
+      "analysis_sha256": "584a6544fdbf8cfd5b45dfdc6f93a858f9a0fef62b84fad8e4813bb666b5c3f9",
+      "segments": [
+        {
+          "text": "يَا أُؤِنَّ رَبَّكَ حَكِيمٌ عَلِيمٌ وَوَهَبْنَا لَهُ إِسْحَاقَ وَيَعْقُوبَ كُلًّا هَدَيْنَا وَنُوحًا هَدَيْنَا",
+          "words": [
+            {
+              "word": "يَا",
+              "start": 2007.0,
+              "end": 2008.36,
+              "probability": 0.7818346917629242
+            },
+            {
+              "word": " أُؤِنَّ",
+              "start": 2008.36,
+              "end": 2010.08,
+              "probability": 0.9330994657107762
+            },
+            {
+              "word": " رَبَّكَ",
+              "start": 2010.08,
+              "end": 2011.02,
+              "probability": 0.9999956233160836
+            },
+            {
+              "word": " حَكِيمٌ",
+              "start": 2011.02,
+              "end": 2012.26,
+              "probability": 0.9999967614809672
+            },
+            {
+              "word": " عَلِيمٌ",
+              "start": 2012.26,
+              "end": 2013.96,
+              "probability": 0.9999945163726807
+            },
+            {
+              "word": " وَوَهَبْنَا",
+              "start": 2013.96,
+              "end": 2017.06,
+              "probability": 0.999998623674566
+            },
+            {
+              "word": " لَهُ",
+              "start": 2017.06,
+              "end": 2017.82,
+              "probability": 0.9999999701976776
+            },
+            {
+              "word": " إِسْحَاقَ",
+              "start": 2017.82,
+              "end": 2019.14,
+              "probability": 0.998970733748542
+            },
+            {
+              "word": " وَيَعْقُوبَ",
+              "start": 2019.14,
+              "end": 2021.36,
+              "probability": 0.9999794006347656
+            },
+            {
+              "word": " كُلًّا",
+              "start": 2021.36,
+              "end": 2023.0,
+              "probability": 0.9999955892562866
+            },
+            {
+              "word": " هَدَيْنَا",
+              "start": 2023.0,
+              "end": 2025.08,
+              "probability": 0.9999967283672757
+            },
+            {
+              "word": " وَنُوحًا",
+              "start": 2025.08,
+              "end": 2026.22,
+              "probability": 0.9999842643737793
+            },
+            {
+              "word": " هَدَيْنَا",
+              "start": 2026.22,
+              "end": 2026.98,
+              "probability": 0.9720047381189134
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "83-tail",
+      "model": "principal",
+      "model_sha256": "b47c0fc7cd202c24ad4c7816e29d06c7d37c3761c1dcc91690796227df01dfa0",
+      "window": [
+        2007.0,
+        2014.0
+      ],
+      "analysis_sample_range": [
+        32112000,
+        32224000
+      ],
+      "analysis_sha256": "45662f00731e1604da380d6c4dbb04423557953fdc4dc1b594d11eee0d797f3a",
+      "segments": [
+        {
+          "text": "وَلَا أُؤِنَّ رَبَّكَ حَكِيمٌ عَلِيمٌ",
+          "words": [
+            {
+              "word": "وَلَا",
+              "start": 2007.0,
+              "end": 2008.38,
+              "probability": 0.7926307559013367
+            },
+            {
+              "word": " أُؤِنَّ",
+              "start": 2008.38,
+              "end": 2010.08,
+              "probability": 0.9699371967996869
+            },
+            {
+              "word": " رَبَّكَ",
+              "start": 2010.08,
+              "end": 2011.02,
+              "probability": 0.9999960660934448
+            },
+            {
+              "word": " حَكِيمٌ",
+              "start": 2011.02,
+              "end": 2012.26,
+              "probability": 0.9999975760777792
+            },
+            {
+              "word": " عَلِيمٌ",
+              "start": 2012.26,
+              "end": 2013.9,
+              "probability": 0.9999666512012482
+            }
+          ]
+        },
+        {
+          "text": "وَالْمُسْلِمُ",
+          "words": [
+            {
+              "word": "وَالْمُسْلِمُ",
+              "start": 2013.9,
+              "end": 2013.98,
+              "probability": 0.7278349275390307
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "84-incoming",
+      "model": "principal",
+      "model_sha256": "b47c0fc7cd202c24ad4c7816e29d06c7d37c3761c1dcc91690796227df01dfa0",
+      "window": [
+        2015.2,
+        2027.0
+      ],
+      "analysis_sample_range": [
+        32243200,
+        32432000
+      ],
+      "analysis_sha256": "24cc1c0d192220d8dcfa2e4487e1245b21a7347409b595adafe16b706300fa2b",
+      "segments": [
+        {
+          "text": "وَوَهَبْنَا لَهُ إِسْحَاقَ وَيَعْقُوبَ كُلًّا هَدَيْنَا وَنُوحًا هَدَيْنِ",
+          "words": [
+            {
+              "word": "وَوَهَبْنَا",
+              "start": 2015.2,
+              "end": 2017.02,
+              "probability": 0.9999993280930952
+            },
+            {
+              "word": " لَهُ",
+              "start": 2017.02,
+              "end": 2017.82,
+              "probability": 0.9999999403953552
+            },
+            {
+              "word": " إِسْحَاقَ",
+              "start": 2017.82,
+              "end": 2019.18,
+              "probability": 0.9998948375384012
+            },
+            {
+              "word": " وَيَعْقُوبَ",
+              "start": 2019.18,
+              "end": 2021.22,
+              "probability": 0.9999961733818055
+            },
+            {
+              "word": " كُلًّا",
+              "start": 2021.22,
+              "end": 2023.0,
+              "probability": 0.9999948342641195
+            },
+            {
+              "word": " هَدَيْنَا",
+              "start": 2023.0,
+              "end": 2025.08,
+              "probability": 0.999996132320828
+            },
+            {
+              "word": " وَنُوحًا",
+              "start": 2025.08,
+              "end": 2026.22,
+              "probability": 0.9997726604342461
+            },
+            {
+              "word": " هَدَيْنِ",
+              "start": 2026.22,
+              "end": 2026.98,
+              "probability": 0.9529256150126457
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "opening-basmala",
+      "model": "principal",
+      "model_sha256": "b47c0fc7cd202c24ad4c7816e29d06c7d37c3761c1dcc91690796227df01dfa0",
+      "window": [
+        0.0,
+        5.9
+      ],
+      "analysis_sample_range": [
+        0,
+        94400
+      ],
+      "analysis_sha256": "8d7c81bf377819a46f68bc67823974bc482bb5214b618df6135064c5cca52dd1",
+      "segments": [
+        {
+          "text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
+          "words": [
+            {
+              "word": "بِسْمِ",
+              "start": 0.0,
+              "end": 0.9,
+              "probability": 0.9999197820822397
+            },
+            {
+              "word": " اللَّهِ",
+              "start": 0.9,
+              "end": 1.66,
+              "probability": 0.9999926567077637
+            },
+            {
+              "word": " الرَّحْمَنِ",
+              "start": 1.66,
+              "end": 3.02,
+              "probability": 0.9999958276748657
+            },
+            {
+              "word": " الرَّحِيمِ",
+              "start": 3.02,
+              "end": 4.64,
+              "probability": 0.9999897139413017
+            }
+          ]
+        },
+        {
+          "text": "وَالْمُسْلِمُ",
+          "words": [
+            {
+              "word": "وَالْمُسْلِمُ",
+              "start": 4.64,
+              "end": 5.88,
+              "probability": 0.7286192824443182
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "opening-ayah1",
+      "model": "principal",
+      "model_sha256": "b47c0fc7cd202c24ad4c7816e29d06c7d37c3761c1dcc91690796227df01dfa0",
+      "window": [
+        5.8,
+        24.5
+      ],
+      "analysis_sample_range": [
+        92800,
+        392000
+      ],
+      "analysis_sha256": "65ea6602562db88a42efd04a03500f485374bdec6b1f91b6e47e982fcab62f8b",
+      "segments": [
+        {
+          "text": "الْحَمْدُ لِلَّهِ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ وَجَعَلَ الظُّلُمَاتِ وَالنُّورَ ثُمَّ الَّذِينَ كَفَرُوا بِرَبِّهِمْ يَعْدِلُونَ",
+          "words": [
+            {
+              "word": "الْحَمْدُ",
+              "start": 5.8,
+              "end": 7.02,
+              "probability": 0.9999982565641403
+            },
+            {
+              "word": " لِلَّهِ",
+              "start": 7.02,
+              "end": 8.06,
+              "probability": 0.9999922173363822
+            },
+            {
+              "word": " الَّذِي",
+              "start": 8.06,
+              "end": 8.94,
+              "probability": 0.9999995430310568
+            },
+            {
+              "word": " خَلَقَ",
+              "start": 8.94,
+              "end": 9.58,
+              "probability": 0.9999978144963583
+            },
+            {
+              "word": " السَّمَاوَاتِ",
+              "start": 9.58,
+              "end": 11.18,
+              "probability": 0.9999987959861756
+            },
+            {
+              "word": " وَالْأَرْضَ",
+              "start": 11.18,
+              "end": 12.24,
+              "probability": 0.9999995350837707
+            },
+            {
+              "word": " وَجَعَلَ",
+              "start": 12.24,
+              "end": 13.12,
+              "probability": 0.9999982416629791
+            },
+            {
+              "word": " الظُّلُمَاتِ",
+              "start": 13.12,
+              "end": 14.48,
+              "probability": 0.9999405145645142
+            },
+            {
+              "word": " وَالنُّورَ",
+              "start": 14.48,
+              "end": 17.7,
+              "probability": 0.999964639544487
+            },
+            {
+              "word": " ثُمَّ",
+              "start": 17.7,
+              "end": 19.0,
+              "probability": 0.9999742269515991
+            },
+            {
+              "word": " الَّذِينَ",
+              "start": 19.0,
+              "end": 20.06,
+              "probability": 0.9999980926513672
+            },
+            {
+              "word": " كَفَرُوا",
+              "start": 20.06,
+              "end": 20.82,
+              "probability": 0.9999997445515224
+            },
+            {
+              "word": " بِرَبِّهِمْ",
+              "start": 20.82,
+              "end": 22.24,
+              "probability": 0.9999941804192283
+            },
+            {
+              "word": " يَعْدِلُونَ",
+              "start": 22.24,
+              "end": 23.92,
+              "probability": 0.9997423171997071
+            }
+          ]
+        },
+        {
+          "text": "وَالْمُسْلِمُ",
+          "words": [
+            {
+              "word": "وَالْمُسْلِمُ",
+              "start": 23.92,
+              "end": 24.48,
+              "probability": 0.7527395201226076
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "83-84-shared",
+      "model": "tiny",
+      "model_sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+      "window": [
+        2007.0,
+        2027.0
+      ],
+      "analysis_sample_range": [
+        32112000,
+        32432000
+      ],
+      "analysis_sha256": "584a6544fdbf8cfd5b45dfdc6f93a858f9a0fef62b84fad8e4813bb666b5c3f9",
+      "segments": [
+        {
+          "text": " وإن ربك حكي منعليم",
+          "words": [
+            {
+              "word": " وإن",
+              "start": 2007.0,
+              "end": 2009.4,
+              "probability": 0.3526634983718395
+            },
+            {
+              "word": " ربك",
+              "start": 2009.4,
+              "end": 2011.0,
+              "probability": 0.892075796922048
+            },
+            {
+              "word": " حكي",
+              "start": 2011.0,
+              "end": 2011.9,
+              "probability": 0.6787109772364298
+            },
+            {
+              "word": " منعليم",
+              "start": 2011.9,
+              "end": 2015.16,
+              "probability": 0.5214802861213684
+            }
+          ]
+        },
+        {
+          "text": " وهبنا له إسحات ويعقوب",
+          "words": [
+            {
+              "word": " وهبنا",
+              "start": 2015.16,
+              "end": 2016.96,
+              "probability": 0.444514662027359
+            },
+            {
+              "word": " له",
+              "start": 2016.96,
+              "end": 2017.6,
+              "probability": 0.8318145871162415
+            },
+            {
+              "word": " إسحات",
+              "start": 2017.6,
+              "end": 2019.12,
+              "probability": 0.5232645869255066
+            },
+            {
+              "word": " ويعقوب",
+              "start": 2019.12,
+              "end": 2021.54,
+              "probability": 0.5688203155994416
+            }
+          ]
+        },
+        {
+          "text": " كل النهدين",
+          "words": [
+            {
+              "word": " كل",
+              "start": 2021.54,
+              "end": 2022.6,
+              "probability": 0.3082026541233063
+            },
+            {
+              "word": " النهدين",
+              "start": 2022.6,
+              "end": 2024.64,
+              "probability": 0.6653155609965324
+            }
+          ]
+        },
+        {
+          "text": " ونهدين",
+          "words": [
+            {
+              "word": " ونهدين",
+              "start": 2024.64,
+              "end": 2026.98,
+              "probability": 0.5553288385272026
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "83-tail",
+      "model": "tiny",
+      "model_sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+      "window": [
+        2007.0,
+        2014.0
+      ],
+      "analysis_sample_range": [
+        32112000,
+        32224000
+      ],
+      "analysis_sha256": "45662f00731e1604da380d6c4dbb04423557953fdc4dc1b594d11eee0d797f3a",
+      "segments": [
+        {
+          "text": " وإن ربك حكي منالين",
+          "words": [
+            {
+              "word": " وإن",
+              "start": 2008.54,
+              "end": 2009.94,
+              "probability": 0.5587181448936462
+            },
+            {
+              "word": " ربك",
+              "start": 2009.94,
+              "end": 2011.0,
+              "probability": 0.8246528506278992
+            },
+            {
+              "word": " حكي",
+              "start": 2011.0,
+              "end": 2011.92,
+              "probability": 0.6517167488733927
+            },
+            {
+              "word": " منالين",
+              "start": 2011.92,
+              "end": 2013.94,
+              "probability": 0.5058245584368706
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "84-incoming",
+      "model": "tiny",
+      "model_sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+      "window": [
+        2015.2,
+        2027.0
+      ],
+      "analysis_sample_range": [
+        32243200,
+        32432000
+      ],
+      "analysis_sha256": "24cc1c0d192220d8dcfa2e4487e1245b21a7347409b595adafe16b706300fa2b",
+      "segments": [
+        {
+          "text": " وها بالناله إستحاط ويعقوب",
+          "words": [
+            {
+              "word": " وها",
+              "start": 2015.2,
+              "end": 2016.36,
+              "probability": 0.27807288616895676
+            },
+            {
+              "word": " بالناله",
+              "start": 2016.36,
+              "end": 2017.86,
+              "probability": 0.6017681546509266
+            },
+            {
+              "word": " إستحاط",
+              "start": 2017.86,
+              "end": 2019.12,
+              "probability": 0.5217301785945893
+            },
+            {
+              "word": " ويعقوب",
+              "start": 2019.12,
+              "end": 2021.5,
+              "probability": 0.6082404911518097
+            }
+          ]
+        },
+        {
+          "text": " كل النهدين",
+          "words": [
+            {
+              "word": " كل",
+              "start": 2021.5,
+              "end": 2022.6,
+              "probability": 0.32176893949508667
+            },
+            {
+              "word": " النهدين",
+              "start": 2022.6,
+              "end": 2024.32,
+              "probability": 0.7069597467780113
+            }
+          ]
+        },
+        {
+          "text": " ونوح النهدين",
+          "words": [
+            {
+              "word": " ونوح",
+              "start": 2024.32,
+              "end": 2026.08,
+              "probability": 0.6594852209091187
+            },
+            {
+              "word": " النهدين",
+              "start": 2026.08,
+              "end": 2026.98,
+              "probability": 0.9042366743087769
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "opening-basmala",
+      "model": "tiny",
+      "model_sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+      "window": [
+        0.0,
+        5.9
+      ],
+      "analysis_sample_range": [
+        0,
+        94400
+      ],
+      "analysis_sha256": "8d7c81bf377819a46f68bc67823974bc482bb5214b618df6135064c5cca52dd1",
+      "segments": [
+        {
+          "text": " بسم الله رح منه رحيب",
+          "words": [
+            {
+              "word": " بسم",
+              "start": 0.0,
+              "end": 0.7,
+              "probability": 0.6496054530143738
+            },
+            {
+              "word": " الله",
+              "start": 0.7,
+              "end": 1.46,
+              "probability": 0.8748467564582825
+            },
+            {
+              "word": " رح",
+              "start": 1.46,
+              "end": 2.36,
+              "probability": 0.48919373750686646
+            },
+            {
+              "word": " منه",
+              "start": 2.36,
+              "end": 3.3,
+              "probability": 0.30324794352054596
+            },
+            {
+              "word": " رحيب",
+              "start": 3.3,
+              "end": 4.88,
+              "probability": 0.706749863922596
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "opening-ayah1",
+      "model": "tiny",
+      "model_sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+      "window": [
+        5.8,
+        24.5
+      ],
+      "analysis_sample_range": [
+        92800,
+        392000
+      ],
+      "analysis_sha256": "65ea6602562db88a42efd04a03500f485374bdec6b1f91b6e47e982fcab62f8b",
+      "segments": [
+        {
+          "text": " 10. الحمد لله الذي خلق السماوات والأربوج على والمات والنور",
+          "words": [
+            {
+              "word": " 10.",
+              "start": 5.8,
+              "end": 6.02,
+              "probability": 0.036605652421712875
+            },
+            {
+              "word": " الحمد",
+              "start": 6.02,
+              "end": 7.04,
+              "probability": 0.5776820679505666
+            },
+            {
+              "word": " لله",
+              "start": 7.04,
+              "end": 7.98,
+              "probability": 0.7738209962844849
+            },
+            {
+              "word": " الذي",
+              "start": 7.98,
+              "end": 8.76,
+              "probability": 0.7711584568023682
+            },
+            {
+              "word": " خلق",
+              "start": 8.76,
+              "end": 9.52,
+              "probability": 0.8914883931477865
+            },
+            {
+              "word": " السماوات",
+              "start": 9.52,
+              "end": 11.14,
+              "probability": 0.7040842026472092
+            },
+            {
+              "word": " والأربوج",
+              "start": 11.14,
+              "end": 12.66,
+              "probability": 0.7169968605041503
+            },
+            {
+              "word": " على",
+              "start": 12.66,
+              "end": 13.08,
+              "probability": 0.6020849943161011
+            },
+            {
+              "word": " والمات",
+              "start": 13.08,
+              "end": 14.46,
+              "probability": 0.4447934404015541
+            },
+            {
+              "word": " والنور",
+              "start": 14.46,
+              "end": 16.76,
+              "probability": 0.633350133895874
+            }
+          ]
+        },
+        {
+          "text": " ثم الذي نكفروا بيراب بهم يا دلود",
+          "words": [
+            {
+              "word": " ثم",
+              "start": 16.76,
+              "end": 18.94,
+              "probability": 0.505035825073719
+            },
+            {
+              "word": " الذي",
+              "start": 18.94,
+              "end": 19.66,
+              "probability": 0.5648306608200073
+            },
+            {
+              "word": " نكفروا",
+              "start": 19.66,
+              "end": 21.04,
+              "probability": 0.6021424055099487
+            },
+            {
+              "word": " بيراب",
+              "start": 21.04,
+              "end": 21.62,
+              "probability": 0.6194301346937815
+            },
+            {
+              "word": " بهم",
+              "start": 21.62,
+              "end": 22.2,
+              "probability": 0.5256659686565399
+            },
+            {
+              "word": " يا",
+              "start": 22.2,
+              "end": 22.62,
+              "probability": 0.25406476855278015
+            },
+            {
+              "word": " دلود",
+              "start": 22.62,
+              "end": 23.84,
+              "probability": 0.5754528244336446
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "complete": true,
+  "status": "actual focused source diagnostic only"
+}

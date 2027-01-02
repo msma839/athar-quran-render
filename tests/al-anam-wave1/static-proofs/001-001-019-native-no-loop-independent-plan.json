@@ -1,0 +1,362 @@
+{
+  "status": "PASS proposed native once-only exact plan, conditional provider source SHA/capacity guard and actual final frame/source QA; no rendered result yet",
+  "passed": true,
+  "scope": "Independent plan/provenance/scene check. 13 media assets independently source-rechecked directly or previous exact source proof; 3 transient originals curator exact receipts independently matched and contact reviewed, must enforce source SHA and native capacity before render. All sixteen sampled visuals independently viewed, diverse pure nature; 25fps conversion to30fps can duplicate individual frames for cadence but is not a clip replay, no looping/no speed changes/no audio. No allocation conflicts with previous actual footage, reserved titles4149/1609 and other segments006/007.",
+  "plan_sha256": "cdfc4073773259e4d367cc3f459799783dde79db85c78eaad27164172201d3f4",
+  "target_frames": 12505,
+  "native_capacity_frames": 13033,
+  "spare_frames": 528,
+  "source_fixture_frames": [
+    0,
+    12505
+  ],
+  "asset_count": 16,
+  "independent_direct_media_or_prior_proof_count": 13,
+  "curator_transient_receipt_only_count": 3,
+  "reserved_ids_excluded": [
+    120,
+    572,
+    1085,
+    1609,
+    2794,
+    3143,
+    4149,
+    50854
+  ],
+  "historical_asset_ids_excluded": [
+    1704,
+    2185,
+    4433,
+    4695,
+    5002
+  ],
+  "schedule": [
+    {
+      "id": 1942,
+      "sha256": "0b2693a9bd1f628a26880f3837a4463b59495a815081261a6345848ead45e936",
+      "source": "https://mixkit.co/free-stock-video/sea-waves-hitting-seashore-rocks-1942/",
+      "url": "https://assets.mixkit.co/videos/1942/1942-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        0,
+        898
+      ],
+      "source_frames": [
+        0,
+        898
+      ],
+      "source_available_frames": 898,
+      "duration_s": 30.03,
+      "evidence": "previous exact independent media SHA, metadata, sampled visual and licence records",
+      "independent_direct_source_bytes_or_prior_proof": true
+    },
+    {
+      "id": 35680193,
+      "sha256": "1931810a2164028e989cb1c02c490e25c4abaeffe1f348f6ea5a7eab639dc8e2",
+      "source": "https://www.pexels.com/video/serene-forest-path-in-sunlit-greenery-35680193/",
+      "url": "https://videos.pexels.com/video-files/35680193/15120521_1920_1080_25fps.mp4",
+      "licence": "Pexels License",
+      "licence_url": "https://www.pexels.com/license/",
+      "output_frames": [
+        898,
+        2696
+      ],
+      "source_frames": [
+        0,
+        1798
+      ],
+      "source_available_frames": 1798,
+      "duration_s": 60.0,
+      "evidence": "new exact local source byte+metadata recheck, curator item licence evidence and actual representative contact personally reviewed",
+      "independent_direct_source_bytes_or_prior_proof": true
+    },
+    {
+      "id": 522,
+      "sha256": "bd906f4f7ec3b5eb54474b1dfb0e76ac25a8da928089e285868768b7f78d4a2c",
+      "source": "https://mixkit.co/free-stock-video/view-of-a-waterfall-over-red-rocks-522/",
+      "url": "https://assets.mixkit.co/videos/522/522-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        2696,
+        3761
+      ],
+      "source_frames": [
+        0,
+        1065
+      ],
+      "source_available_frames": 1065,
+      "duration_s": 35.577208,
+      "evidence": "previous exact independent media SHA, metadata, sampled visual and licence records",
+      "independent_direct_source_bytes_or_prior_proof": true
+    },
+    {
+      "id": 2791,
+      "sha256": "f790220c90e6013e717a6f74c23076d62b435a09b1ab00747b3930bd2056c659",
+      "source": "https://mixkit.co/free-stock-video/aerial-view-of-a-green-field-with-giant-rocks-2791/",
+      "url": "https://assets.mixkit.co/videos/2791/2791-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        3761,
+        4359
+      ],
+      "source_frames": [
+        0,
+        598
+      ],
+      "source_available_frames": 598,
+      "duration_s": 20.02,
+      "evidence": "previous exact independent media SHA, metadata, sampled visual and licence records",
+      "independent_direct_source_bytes_or_prior_proof": true
+    },
+    {
+      "id": 2053,
+      "sha256": "4ef08557293159bfd46203423e4b3caf06b6feb7cec607b94b5df17e08c181ad",
+      "source": "https://mixkit.co/free-stock-video/desert-landscape-with-clear-blue-skies-2053/",
+      "url": "https://assets.mixkit.co/videos/2053/2053-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        4359,
+        4900
+      ],
+      "source_frames": [
+        0,
+        541
+      ],
+      "source_available_frames": 541,
+      "duration_s": 18.101417,
+      "evidence": "new curator actual verified byte/metadata receipt; transient original not retained locally; exact contact SHA and official licence evidence independently crosschecked; actual sampled contact personally reviewed; remote must re-download and require exact byte SHA/duration before rendering",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 4075,
+      "sha256": "6a3009e5b089214ed5aaca7e4d137af85e45505432fcbe52211ad18555e82e54",
+      "source": "https://mixkit.co/free-stock-video/countryside-meadow-4075/",
+      "url": "https://assets.mixkit.co/videos/4075/4075-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        4900,
+        5591
+      ],
+      "source_frames": [
+        0,
+        691
+      ],
+      "source_available_frames": 691,
+      "duration_s": 23.12,
+      "evidence": "previous exact independent media SHA, metadata, sampled visual and licence records",
+      "independent_direct_source_bytes_or_prior_proof": true
+    },
+    {
+      "id": 2717,
+      "sha256": "65ddbee16faf41b3a694e668a03b0755916373a4b525e7cbad7bd13b2a509a02",
+      "source": "https://mixkit.co/free-stock-video/rain-in-the-wild-2717/",
+      "url": "https://assets.mixkit.co/videos/2717/2717-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        5591,
+        5989
+      ],
+      "source_frames": [
+        0,
+        398
+      ],
+      "source_available_frames": 398,
+      "duration_s": 13.346667,
+      "evidence": "previous exact independent media SHA, metadata, sampled visual and licence records",
+      "independent_direct_source_bytes_or_prior_proof": true
+    },
+    {
+      "id": 1953,
+      "sha256": "44f4a69015341d47f27e54517bb243ebe83ab14923e32152ebe60a4673fedc43",
+      "source": "https://mixkit.co/free-stock-video/sea-waves-hitting-the-sandy-seashore-1953/",
+      "url": "https://assets.mixkit.co/videos/1953/1953-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        5989,
+        7514
+      ],
+      "source_frames": [
+        0,
+        1525
+      ],
+      "source_available_frames": 1525,
+      "duration_s": 50.925875,
+      "evidence": "previous exact independent media SHA, metadata, sampled visual and licence records",
+      "independent_direct_source_bytes_or_prior_proof": true
+    },
+    {
+      "id": 41562,
+      "sha256": "deb5dcc8ee83a0ad5695e4c74fe7c910004d71d6fc77f9cc948fd44519e6eb8e",
+      "source": "https://mixkit.co/free-stock-video/shore-of-a-calm-lake-with-sand-grass-and-rocks-41562/",
+      "url": "https://assets.mixkit.co/videos/41562/41562-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        7514,
+        7883
+      ],
+      "source_frames": [
+        0,
+        369
+      ],
+      "source_available_frames": 369,
+      "duration_s": 12.387375,
+      "evidence": "previous exact independent media SHA, metadata, sampled visual and licence records",
+      "independent_direct_source_bytes_or_prior_proof": true
+    },
+    {
+      "id": 12995004,
+      "sha256": "d96bb2ecf8b1fbe79856db20e1f05fdb36eaff97a5e7ea2394516dfdcb4b05d4",
+      "source": "https://www.pexels.com/video/a-view-of-the-mountains-and-trees-covered-in-fog-12995004/",
+      "url": "https://videos.pexels.com/video-files/12995004/12995004-hd_1920_1080_30fps.mp4",
+      "licence": "Pexels License",
+      "licence_url": "https://www.pexels.com/license/",
+      "output_frames": [
+        7883,
+        9684
+      ],
+      "source_frames": [
+        0,
+        1801
+      ],
+      "source_available_frames": 1801,
+      "duration_s": 60.1,
+      "evidence": "new exact local source byte+metadata recheck, curator item licence evidence and actual representative contact personally reviewed",
+      "independent_direct_source_bytes_or_prior_proof": true
+    },
+    {
+      "id": 39768,
+      "sha256": "d64055e73607f272350e04b215941d0d27c516aa88294f2701d85402f01fcffd",
+      "source": "https://mixkit.co/free-stock-video/night-sky-covered-with-stars-39768/",
+      "url": "https://assets.mixkit.co/videos/39768/39768-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        9684,
+        10033
+      ],
+      "source_frames": [
+        0,
+        349
+      ],
+      "source_available_frames": 349,
+      "duration_s": 11.720042,
+      "evidence": "previous exact independent media SHA, metadata, sampled visual and licence records",
+      "independent_direct_source_bytes_or_prior_proof": true
+    },
+    {
+      "id": 281,
+      "sha256": "85b352c3a3a5aa3f601dfb2e046e16262a1f4aae1696b0c87e06ccb5665508e4",
+      "source": "https://mixkit.co/free-stock-video/time-lapse-view-of-a-mountain-281/",
+      "url": "https://assets.mixkit.co/videos/281/281-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        10033,
+        10636
+      ],
+      "source_frames": [
+        0,
+        603
+      ],
+      "source_available_frames": 603,
+      "duration_s": 20.186833,
+      "evidence": "previous exact independent media SHA, metadata, sampled visual and licence records",
+      "independent_direct_source_bytes_or_prior_proof": true
+    },
+    {
+      "id": 2578,
+      "sha256": "e058e13509bd5036f168e958ff731f83c72c1bff96d06653656c6b277427f668",
+      "source": "https://mixkit.co/free-stock-video/bleak-winter-landscape-2578/",
+      "url": "https://assets.mixkit.co/videos/2578/2578-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        10636,
+        10939
+      ],
+      "source_frames": [
+        0,
+        303
+      ],
+      "source_available_frames": 303,
+      "duration_s": 10.166667,
+      "evidence": "previous exact independent media SHA, metadata, sampled visual and licence records",
+      "independent_direct_source_bytes_or_prior_proof": true
+    },
+    {
+      "id": 2206,
+      "sha256": "528db3405b4763d851f2f3361cf204e0926b084af927893c58a8913747dad67f",
+      "source": "https://mixkit.co/free-stock-video/raindrops-on-green-leaves-2206/",
+      "url": "https://assets.mixkit.co/videos/2206/2206-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        10939,
+        11397
+      ],
+      "source_frames": [
+        0,
+        458
+      ],
+      "source_available_frames": 458,
+      "duration_s": 15.348667,
+      "evidence": "previous exact independent media SHA, metadata, sampled visual and licence records",
+      "independent_direct_source_bytes_or_prior_proof": true
+    },
+    {
+      "id": 41401,
+      "sha256": "40d52e47ee71ee5666348243d8bf457c3f8c42fca1a2f6c7e670d3eba8843507",
+      "source": "https://mixkit.co/free-stock-video/fly-over-a-huge-canyon-covered-in-vegetation-41401/",
+      "url": "https://assets.mixkit.co/videos/41401/41401-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        11397,
+        12225
+      ],
+      "source_frames": [
+        0,
+        828
+      ],
+      "source_available_frames": 828,
+      "duration_s": 27.694333,
+      "evidence": "new curator actual verified byte/metadata receipt; transient original not retained locally; exact contact SHA and official licence evidence independently crosschecked; actual sampled contact personally reviewed; remote must re-download and require exact byte SHA/duration before rendering",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 4164,
+      "sha256": "57a300307da4598ad73d6cdd402bc7d5bc2985b546aa5331fa4b841fcfb6cc0e",
+      "source": "https://mixkit.co/free-stock-video/mountain-range-4164/",
+      "url": "https://assets.mixkit.co/videos/4164/4164-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        12225,
+        12505
+      ],
+      "source_frames": [
+        0,
+        280
+      ],
+      "source_available_frames": 808,
+      "duration_s": 27.0,
+      "evidence": "new curator actual verified byte/metadata receipt; transient original not retained locally; exact contact SHA and official licence evidence independently crosschecked; actual sampled contact personally reviewed; remote must re-download and require exact byte SHA/duration before rendering",
+      "independent_direct_source_bytes_or_prior_proof": false
+    }
+  ],
+  "required_remote_guards": [
+    "exact SHA and byte size every downloaded source before use",
+    "native playback frame capacity >= scheduled segment length with no wrap/pingpong/stream_loop/modulo/repeat",
+    "contiguous exact output frames 12505, source_start=0 per distinct asset and final clip trim only",
+    "no source audio, preserve exact Quran original PCM and approved cards",
+    "final independent actual rendered QA incl visual stock schedule and captions"
+  ]
+}

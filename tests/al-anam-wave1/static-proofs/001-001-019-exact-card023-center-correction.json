@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "scope": "exact 6:19 page3 only; generic \u00b116 cap unchanged for all other input cards",
+  "original_rgba_sha256": "b52aef2d02891645adeaf3aa182a86af4145947cc1c493e88c152343f3d0bbc8",
+  "final_rgba_sha256": "099a2b449ed67bec67d6524eadcdfc4f1756d66be14b46c858b96a3521cafc75",
+  "before_bbox": [
+    257,
+    35,
+    1617,
+    1048
+  ],
+  "after_bbox": [
+    279,
+    35,
+    1639,
+    1048
+  ],
+  "dx": 22,
+  "exact_inverse_all_rgba_pixels": true,
+  "original_alpha_bbox": [
+    47,
+    0,
+    1873,
+    1079
+  ],
+  "left_right_22px_zero": true,
+  "center_script_sha256": "cdf69e5e59db4492f4a784993cc69953be5074be3b5244fb4d9eeeb7cbdbc8cc",
+  "canonical_fixture_sha256": "a191b914a3b8c3bd00c2efe0b966a9f3daa06be1b058c025d8944e2d460d7a57",
+  "centering_sha256": "3c2d4f51b81c72c285312273f067108e20ad9881958dcb46db45896f116b295c"
+}

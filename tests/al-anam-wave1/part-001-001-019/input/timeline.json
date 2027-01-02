@@ -1,0 +1,917 @@
+{
+  "bounds": [
+    5.933333333333334,
+    25.433333333333334,
+    46.333333333333336,
+    60.833333333333336,
+    76.53333333333333,
+    96.53333333333333,
+    145.06666666666666,
+    154.56666666666666,
+    175.33333333333334,
+    192.46666666666667,
+    205.76666666666668,
+    222.66666666666666,
+    235.93333333333334,
+    247.6,
+    257.1666666666667,
+    266.3333333333333,
+    279.5,
+    293.6666666666667,
+    309.03333333333336,
+    320.1666666666667,
+    333.76666666666665,
+    354.46666666666664,
+    366.46666666666664,
+    378.2,
+    389.0,
+    398.8666666666667,
+    416.8333333333333
+  ],
+  "total": 416.8333333333333,
+  "ayah_start": 1,
+  "ayah_end": 19,
+  "surah": 6,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 1,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "ٱلْحَمْدُ لِلَّهِ ٱلَّذِى خَلَقَ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ وَجَعَلَ ٱلظُّلُمَٰتِ وَٱلنُّورَ ثُمَّ ٱلَّذِينَ كَفَرُوا۟ بِرَبِّهِمْ يَعْدِلُونَ",
+      "translation": "Praise be to Allah, Who hath created the heavens and the earth, and hath appointed darkness and light. Yet those who disbelieve ascribe rivals unto their Lord.",
+      "source_onset": 6.02,
+      "source_end": 23.84,
+      "evidence": "Actual الحمد لله الذي خلق السماوات والأرض through ثم الذين كفروا بربهم يعدلون, exact focused opening after distinct Basmala; late والمسلم unsupported within quiet. Exact actual measured source 6.02–23.84s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          128,
+          3
+        ],
+        [
+          128,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        178,
+        763
+      ],
+      "output_card_frames": [
+        178,
+        763
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 2,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "هُوَ ٱلَّذِى خَلَقَكُم مِّن طِينٍۢ ثُمَّ قَضَىٰٓ أَجَلًۭا وَأَجَلٌۭ مُّسَمًّى عِندَهُۥ ثُمَّ أَنتُمْ تَمْتَرُونَ",
+      "translation": "He it is Who hath created you from clay, and hath decreed a term for you. A term is fixed with Him. Yet still ye doubt!",
+      "source_onset": 25.52,
+      "source_end": 44.12,
+      "evidence": "Actual هو الذي خلقكم من طين through ثم أنتم تمترون; exact canonical whole verse. End model extra والمؤمنين occurs after measured close. Exact actual measured source 25.52–44.12s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          128,
+          4
+        ],
+        [
+          128,
+          5
+        ],
+        [
+          128,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        763,
+        1390
+      ],
+      "output_card_frames": [
+        763,
+        1390
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 3,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        12
+      ],
+      "expected_arabic": "وَهُوَ ٱللَّهُ فِى ٱلسَّمَٰوَٰتِ وَفِى ٱلْأَرْضِ يَعْلَمُ سِرَّكُمْ وَجَهْرَكُمْ وَيَعْلَمُ مَا تَكْسِبُونَ",
+      "translation": "He is Allah in the heavens and in the earth. He knoweth both your secret and your utterance, and He knoweth what ye earn.",
+      "source_onset": 46.44,
+      "source_end": 58.58,
+      "evidence": "Actual وهو الله في السماوات وفي الأرض ... ويعلم ما تكسبون, complete canonical phrase, measured source pause before next. Exact actual measured source 46.44–58.58s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          128,
+          6
+        ],
+        [
+          128,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        1390,
+        1825
+      ],
+      "output_card_frames": [
+        1390,
+        1825
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 4,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        11
+      ],
+      "expected_arabic": "وَمَا تَأْتِيهِم مِّنْ ءَايَةٍۢ مِّنْ ءَايَٰتِ رَبِّهِمْ إِلَّا كَانُوا۟ عَنْهَا مُعْرِضِينَ",
+      "translation": "Never came there unto them a revelation of the revelations of Allah but they did turn away from it.",
+      "source_onset": 60.92,
+      "source_end": 73.12,
+      "evidence": "Actual وما تأتيهم من آية من آيات ربهم ... كانوا عنها معرضين; canonical complete. Exact actual measured source 60.92–73.12s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          128,
+          7
+        ],
+        [
+          128,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        1825,
+        2296
+      ],
+      "output_card_frames": [
+        1825,
+        2296
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 5,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        12
+      ],
+      "expected_arabic": "فَقَدْ كَذَّبُوا۟ بِٱلْحَقِّ لَمَّا جَآءَهُمْ فَسَوْفَ يَأْتِيهِمْ أَنۢبَٰٓؤُا۟ مَا كَانُوا۟ بِهِۦ يَسْتَهْزِءُونَ",
+      "translation": "And they denied the truth when it came unto them. But there will come unto them the tidings of that which they used to deride.",
+      "source_onset": 76.62,
+      "source_end": 93.74,
+      "evidence": "Actual فقد كذبوا بالحق لما جاءهم ... ما كانوا به يستهزئون. Model tail extra after measured vowel closure. Exact actual measured source 76.62–93.74s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          128,
+          8
+        ],
+        [
+          128,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        2296,
+        2896
+      ],
+      "output_card_frames": [
+        2296,
+        2896
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 6,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        26
+      ],
+      "expected_arabic": "أَلَمْ يَرَوْا۟ كَمْ أَهْلَكْنَا مِن قَبْلِهِم مِّن قَرْنٍۢ مَّكَّنَّٰهُمْ فِى ٱلْأَرْضِ مَا لَمْ نُمَكِّن لَّكُمْ وَأَرْسَلْنَا ٱلسَّمَآءَ عَلَيْهِم مِّدْرَارًۭا وَجَعَلْنَا ٱلْأَنْهَٰرَ تَجْرِى مِن تَحْتِهِمْ فَأَهْلَكْنَٰهُم بِذُنُوبِهِمْ",
+      "translation": "See they not how many a generation We destroyed before them, whom We had established in the earth more firmly than We have established you, and We shed on them abundant showers from the sky, and made the rivers flow beneath them. Yet we destroyed them for their sins,",
+      "source_onset": 96.62,
+      "source_end": 145.06,
+      "evidence": "Actual ألم يروا كم أهلكنا ... وأرسلنا السماء عليهم مدرارا, repeats genuine clause after119.10–120.86 pause, then وجعلنا الأنهار تجري من تحتهم فأهلكناهم بذنوبهم, tiny confirms repeated فأهلكناهم بذنوبهم after138.70–140.72 pause. Keep all original audio and this exact canonical card through both repeats. The distinct next word وأنشأنا at145.06 recognized independently by principal AND tiny exactly, energy rise145.02–145.08. Late short والأور is next-word clip/ASR error, not extra canonical text. Focus SHA 319f5f36f1073de955f11877406086bd7cce5c2e6439ff4ffca62f0932677120 Exact actual measured source 96.62–145.06s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          128,
+          10
+        ],
+        [
+          128,
+          11
+        ],
+        [
+          128,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        2896,
+        4352
+      ],
+      "output_card_frames": [
+        2896,
+        4352
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 6,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        27,
+        31
+      ],
+      "expected_arabic": "وَأَنشَأْنَا مِنۢ بَعْدِهِمْ قَرْنًا ءَاخَرِينَ",
+      "translation": "and created after them another generation.",
+      "source_onset": 145.06,
+      "source_end": 152.36,
+      "evidence": "Actual unique وأنشأنا من بعدهم قرنا آخرين, independently exact isolated and focused principal/aux; both identify onset145.06 and measured source close152.36. Hardcut exact incoming word onset, no fade over voice. Focus SHA 319f5f36f1073de955f11877406086bd7cce5c2e6439ff4ffca62f0932677120 Exact actual measured source 145.06–152.36s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          128,
+          12
+        ],
+        [
+          128,
+          13
+        ]
+      ],
+      "transition_at": 145.06,
+      "natural_repeat": "Actual reciter repeats وأرسلنا السماء عليهم مدرارا after measured119.10–120.86 pause and فأهلكناهم بذنوبهم after138.70–140.72 pause. Retain complete prior canonical card through both repeats until unique وأنشأنا first word145.06, corroborated principal and tiny; no audio removal.",
+      "source_card_frames": [
+        4352,
+        4637
+      ],
+      "output_card_frames": [
+        4352,
+        4637
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 7,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        16
+      ],
+      "expected_arabic": "وَلَوْ نَزَّلْنَا عَلَيْكَ كِتَٰبًۭا فِى قِرْطَاسٍۢ فَلَمَسُوهُ بِأَيْدِيهِمْ لَقَالَ ٱلَّذِينَ كَفَرُوٓا۟ إِنْ هَٰذَآ إِلَّا سِحْرٌۭ مُّبِينٌۭ",
+      "translation": "Had we sent down unto thee (Muhammad) (actual) writing upon parchment, so that they could feel it with their hands, those who disbelieve would have said: This is naught else than mere magic.",
+      "source_onset": 154.66,
+      "source_end": 173.32,
+      "evidence": "Actual ولو نزلنا عليك كتابا في قرطاس through إن هذا إلا سحر مبين; extra والمسلم not supported after quiet source close. Exact actual measured source 154.66–173.32s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          128,
+          13
+        ],
+        [
+          128,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        4637,
+        5260
+      ],
+      "output_card_frames": [
+        4637,
+        5260
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 8,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "وَقَالُوا۟ لَوْلَآ أُنزِلَ عَلَيْهِ مَلَكٌۭ وَلَوْ أَنزَلْنَا مَلَكًۭا لَّقُضِىَ ٱلْأَمْرُ ثُمَّ لَا يُنظَرُونَ",
+      "translation": "They say: Why hath not an angel been sent down unto him? If We sent down an angel, then the matter would be judged; no further time would be allowed them (for reflection).",
+      "source_onset": 175.42,
+      "source_end": 190.34,
+      "evidence": "Actual وقالوا لولا أنزل عليه ملك through ثم لا ينظرون; trailing model hallucinations المؤمنين والمسلم occupy after measured closure. Exact actual measured source 175.42–190.34s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          128,
+          14
+        ],
+        [
+          128,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        5260,
+        5774
+      ],
+      "output_card_frames": [
+        5260,
+        5774
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 9,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        9
+      ],
+      "expected_arabic": "وَلَوْ جَعَلْنَٰهُ مَلَكًۭا لَّجَعَلْنَٰهُ رَجُلًۭا وَلَلَبَسْنَا عَلَيْهِم مَّا يَلْبِسُونَ",
+      "translation": "Had we appointed him (Our messenger) an angel, We assuredly had made him (as) a man (that he might speak to men); and (thus) obscured for them (the truth) they (now) obscure.",
+      "source_onset": 192.56,
+      "source_end": 203.9,
+      "evidence": "Actual ولو جعلناه ملكا لجعلناه رجلا through ما يلبسون, exact canonical verse; unsupported tail. Exact actual measured source 192.56–203.90s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          129,
+          1
+        ],
+        [
+          129,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        5774,
+        6173
+      ],
+      "output_card_frames": [
+        5774,
+        6173
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 10,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "وَلَقَدِ ٱسْتُهْزِئَ بِرُسُلٍۢ مِّن قَبْلِكَ فَحَاقَ بِٱلَّذِينَ سَخِرُوا۟ مِنْهُم مَّا كَانُوا۟ بِهِۦ يَسْتَهْزِءُونَ",
+      "translation": "Messengers (of Allah) have been derided before thee, but that whereat they scoffed surrounded such of them as did deride.",
+      "source_onset": 205.88,
+      "source_end": 220.42,
+      "evidence": "Actual ولقد استهزئ برسل من قبلك through ما كانوا به يستهزئون; unsupported tail. Exact actual measured source 205.88–220.42s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          129,
+          2
+        ],
+        [
+          129,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        6173,
+        6680
+      ],
+      "output_card_frames": [
+        6173,
+        6680
+      ]
+    },
+    {
+      "card_index": 11,
+      "global_ayah": 11,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        10
+      ],
+      "expected_arabic": "قُلْ سِيرُوا۟ فِى ٱلْأَرْضِ ثُمَّ ٱنظُرُوا۟ كَيْفَ كَانَ عَٰقِبَةُ ٱلْمُكَذِّبِينَ",
+      "translation": "Say (unto the disbelievers): Travel in the land, and see the nature of the consequence for the rejecters!",
+      "source_onset": 222.76,
+      "source_end": 233.54,
+      "evidence": "Actual قل سيروا في الأرض ثم انظروا كيف كان عاقبة المكذبين, exact canonical source; unsupported tail. Exact actual measured source 222.76–233.54s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          129,
+          3
+        ],
+        [
+          129,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        6680,
+        7078
+      ],
+      "output_card_frames": [
+        6680,
+        7078
+      ]
+    },
+    {
+      "card_index": 12,
+      "global_ayah": 12,
+      "page": 1,
+      "pages": 3,
+      "word_range": [
+        1,
+        12
+      ],
+      "expected_arabic": "قُل لِّمَن مَّا فِى ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ قُل لِّلَّهِ كَتَبَ عَلَىٰ نَفْسِهِ ٱلرَّحْمَةَ",
+      "translation": "Say: Unto whom belongeth whatsoever is in the heavens and the earth? Say: Unto Allah. He hath prescribed for Himself mercy,",
+      "source_onset": 236.04,
+      "source_end": 246.34,
+      "evidence": "Actual قل لمن ما في السماوات والأرض قل لله كتب على نفسه الرحمة; isolated model renders قل لله as phonetic كل الله, principal focused continuation confirms لله followed كتب... and broad complete canonical wording. End quiet246.34–247.70. Focus SHA 319f5f36f1073de955f11877406086bd7cce5c2e6439ff4ffca62f0932677120 Exact actual measured source 236.04–246.34s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          129,
+          5
+        ],
+        [
+          129,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        7078,
+        7428
+      ],
+      "output_card_frames": [
+        7078,
+        7428
+      ]
+    },
+    {
+      "card_index": 13,
+      "global_ayah": 12,
+      "page": 2,
+      "pages": 3,
+      "word_range": [
+        13,
+        19
+      ],
+      "expected_arabic": "لَيَجْمَعَنَّكُمْ إِلَىٰ يَوْمِ ٱلْقِيَٰمَةِ لَا رَيْبَ فِيهِ",
+      "translation": "that He may bring you all together to the Day of Resurrection whereof there is no doubt.",
+      "source_onset": 247.7,
+      "source_end": 255.62,
+      "evidence": "Actual ليجمعنكم إلى يوم القيامة لا ريب فيه, exact principal focused cross, measured close255.62; isolated tail معلِمون is model corruption of final elongation, not new source words. Focus SHA 319f5f36f1073de955f11877406086bd7cce5c2e6439ff4ffca62f0932677120 Exact actual measured source 247.70–255.62s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          129,
+          6
+        ],
+        [
+          129,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        7428,
+        7715
+      ],
+      "output_card_frames": [
+        7428,
+        7715
+      ]
+    },
+    {
+      "card_index": 14,
+      "global_ayah": 12,
+      "page": 3,
+      "pages": 3,
+      "word_range": [
+        20,
+        25
+      ],
+      "expected_arabic": "ٱلَّذِينَ خَسِرُوٓا۟ أَنفُسَهُمْ فَهُمْ لَا يُؤْمِنُونَ",
+      "translation": "Those who ruin their souls will not believe.",
+      "source_onset": 257.28,
+      "source_end": 264.5,
+      "evidence": "Actual الذين خسروا أنفسهم فهم لا يؤمنون, principal focused and tiny confirm distinct new clause after measured255.62–257.28 gap; unsupported tail. Focus SHA 319f5f36f1073de955f11877406086bd7cce5c2e6439ff4ffca62f0932677120 Exact actual measured source 257.28–264.50s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          129,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        7715,
+        7990
+      ],
+      "output_card_frames": [
+        7715,
+        7990
+      ]
+    },
+    {
+      "card_index": 15,
+      "global_ayah": 13,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        9
+      ],
+      "expected_arabic": "وَلَهُۥ مَا سَكَنَ فِى ٱلَّيْلِ وَٱلنَّهَارِ وَهُوَ ٱلسَّمِيعُ ٱلْعَلِيمُ",
+      "translation": "Unto Him belongeth whatsoever resteth in the night and the day. He is the Hearer, the Knower.",
+      "source_onset": 266.44,
+      "source_end": 277.18,
+      "evidence": "Actual وله ما سكن في الليل والنهار وهو السميع العليم; complete canonical and unsupported tail. Exact actual measured source 266.44–277.18s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          129,
+          7
+        ],
+        [
+          129,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        7990,
+        8385
+      ],
+      "output_card_frames": [
+        7990,
+        8385
+      ]
+    },
+    {
+      "card_index": 16,
+      "global_ayah": 14,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        12
+      ],
+      "expected_arabic": "قُلْ أَغَيْرَ ٱللَّهِ أَتَّخِذُ وَلِيًّۭا فَاطِرِ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَهُوَ يُطْعِمُ وَلَا يُطْعَمُ",
+      "translation": "Say: Shall I choose for a protecting friend other than Allah, the Originator of the heavens and the earth, Who feedeth and is never fed?",
+      "source_onset": 279.6,
+      "source_end": 292.2,
+      "evidence": "Actual قل أغير الله أتخذ وليا فاطر السماوات والأرض وهو يطعم ولا يطعم, exact full phrase; measured gap292.20–293.76 and principal next exact قل إني, tiny phonetic corroboration. Focus SHA 319f5f36f1073de955f11877406086bd7cce5c2e6439ff4ffca62f0932677120 Exact actual measured source 279.60–292.20s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          129,
+          8
+        ],
+        [
+          129,
+          9
+        ],
+        [
+          129,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        8385,
+        8810
+      ],
+      "output_card_frames": [
+        8385,
+        8810
+      ]
+    },
+    {
+      "card_index": 17,
+      "global_ayah": 14,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        13,
+        24
+      ],
+      "expected_arabic": "قُلْ إِنِّىٓ أُمِرْتُ أَنْ أَكُونَ أَوَّلَ مَنْ أَسْلَمَ وَلَا تَكُونَنَّ مِنَ ٱلْمُشْرِكِينَ",
+      "translation": "Say: I am ordered to be the first to surrender (unto Him). And be not thou (O Muhammad) of the idolaters.",
+      "source_onset": 293.76,
+      "source_end": 305.96,
+      "evidence": "Actual قل إني أمرت أن أكون أول من أسلم ولا تكونن من المشركين, exact lexical incoming after measured quiet and complete verse. Focus SHA 319f5f36f1073de955f11877406086bd7cce5c2e6439ff4ffca62f0932677120 Exact actual measured source 293.76–305.96s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          129,
+          10
+        ],
+        [
+          129,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        8810,
+        9271
+      ],
+      "output_card_frames": [
+        8810,
+        9271
+      ]
+    },
+    {
+      "card_index": 18,
+      "global_ayah": 15,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        9
+      ],
+      "expected_arabic": "قُلْ إِنِّىٓ أَخَافُ إِنْ عَصَيْتُ رَبِّى عَذَابَ يَوْمٍ عَظِيمٍۢ",
+      "translation": "Say: I fear, if I rebel against my Lord, the retribution of an Awful Day.",
+      "source_onset": 309.12,
+      "source_end": 317.86,
+      "evidence": "Actual قل إني أخاف إن عصيت ربي عذاب يوم عظيم, exact whole source; unsupported model tail. Exact actual measured source 309.12–317.86s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          129,
+          11
+        ],
+        [
+          129,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        9271,
+        9605
+      ],
+      "output_card_frames": [
+        9271,
+        9605
+      ]
+    },
+    {
+      "card_index": 19,
+      "global_ayah": 16,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        9
+      ],
+      "expected_arabic": "مَّن يُصْرَفْ عَنْهُ يَوْمَئِذٍۢ فَقَدْ رَحِمَهُۥ وَذَٰلِكَ ٱلْفَوْزُ ٱلْمُبِينُ",
+      "translation": "He from whom (such retribution) is averted on that day, (Allah) hath in truth had mercy on him. That will be the signal triumph.",
+      "source_onset": 320.26,
+      "source_end": 331.48,
+      "evidence": "Actual من يصرف عنه يومئذ فقد رحمه وذلك الفوز المبين, isolated matches canonical, broad source window exact closing المبين then verse17; trailing معلِمون is ASR elongation error, not added text. Exact actual measured source 320.26–331.48s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          129,
+          12
+        ],
+        [
+          129,
+          13
+        ]
+      ],
+      "source_card_frames": [
+        9605,
+        10013
+      ],
+      "output_card_frames": [
+        9605,
+        10013
+      ]
+    },
+    {
+      "card_index": 20,
+      "global_ayah": 17,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        17
+      ],
+      "expected_arabic": "وَإِن يَمْسَسْكَ ٱللَّهُ بِضُرٍّۢ فَلَا كَاشِفَ لَهُۥٓ إِلَّا هُوَ وَإِن يَمْسَسْكَ بِخَيْرٍۢ فَهُوَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ",
+      "translation": "If Allah touch thee with affliction, there is none that can relieve therefrom save Him, and if He touch thee with good fortune (there is none that can impair it); for He is Able to do all things.",
+      "source_onset": 333.88,
+      "source_end": 352.22,
+      "evidence": "Actual وإن يمسسك الله بضر فلا كاشف له إلا هو وإن يمسسك بخير فهو على كل شيء قدير, entire canonical verse; unsupported tail. Exact actual measured source 333.88–352.22s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          129,
+          13
+        ],
+        [
+          129,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        10013,
+        10634
+      ],
+      "output_card_frames": [
+        10013,
+        10634
+      ]
+    },
+    {
+      "card_index": 21,
+      "global_ayah": 18,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        7
+      ],
+      "expected_arabic": "وَهُوَ ٱلْقَاهِرُ فَوْقَ عِبَادِهِۦ وَهُوَ ٱلْحَكِيمُ ٱلْخَبِيرُ",
+      "translation": "He is the Omnipotent over His slaves, and He is the Wise, the Knower.",
+      "source_onset": 354.58,
+      "source_end": 363.38,
+      "evidence": "Actual وهو القاهر فوق عباده وهو الحكيم الخبير, complete canonical and unsupported model tail. Exact actual measured source 354.58–363.38s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          129,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        10634,
+        10994
+      ],
+      "output_card_frames": [
+        10634,
+        10994
+      ]
+    },
+    {
+      "card_index": 22,
+      "global_ayah": 19,
+      "page": 1,
+      "pages": 4,
+      "word_range": [
+        1,
+        10
+      ],
+      "expected_arabic": "قُلْ أَىُّ شَىْءٍ أَكْبَرُ شَهَٰدَةًۭ قُلِ ٱللَّهُ شَهِيدٌۢ بَيْنِى وَبَيْنَكُمْ",
+      "translation": "Say (O Muhammad): What thing is of most weight in testimony? Say: Allah is Witness between me and you.",
+      "source_onset": 366.56,
+      "source_end": 377.28,
+      "evidence": "Actual قل أي شيء أكبر شهادة قل الله شهيد بيني وبينكم, exact isolated phrase and principal cross next unique وأوحي after measured377.28–378.30. Focus SHA 319f5f36f1073de955f11877406086bd7cce5c2e6439ff4ffca62f0932677120 Exact actual measured source 366.56–377.28s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          130,
+          1
+        ]
+      ],
+      "source_card_frames": [
+        10994,
+        11346
+      ],
+      "output_card_frames": [
+        10994,
+        11346
+      ]
+    },
+    {
+      "card_index": 23,
+      "global_ayah": 19,
+      "page": 2,
+      "pages": 4,
+      "word_range": [
+        11,
+        18
+      ],
+      "expected_arabic": "وَأُوحِىَ إِلَىَّ هَٰذَا ٱلْقُرْءَانُ لِأُنذِرَكُم بِهِۦ وَمَنۢ بَلَغَ",
+      "translation": "And this Qur'an hath been inspired in me, that I may warn therewith you and whomsoever it may reach.",
+      "source_onset": 378.3,
+      "source_end": 388.22,
+      "evidence": "Actual وأوحي إلي هذا القرآن لأنذركم به ومن بلغ, exact focused and isolated, measured gap388.22–389.10 before أئنكم. Focus SHA 319f5f36f1073de955f11877406086bd7cce5c2e6439ff4ffca62f0932677120 Exact actual measured source 378.30–388.22s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          130,
+          1
+        ],
+        [
+          130,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        11346,
+        11670
+      ],
+      "output_card_frames": [
+        11346,
+        11670
+      ]
+    },
+    {
+      "card_index": 24,
+      "global_ayah": 19,
+      "page": 3,
+      "pages": 4,
+      "word_range": [
+        19,
+        25
+      ],
+      "expected_arabic": "أَئِنَّكُمْ لَتَشْهَدُونَ أَنَّ مَعَ ٱللَّهِ ءَالِهَةً أُخْرَىٰ",
+      "translation": "Do ye in sooth bear witness that there are gods beside Allah?",
+      "source_onset": 389.1,
+      "source_end": 398.16,
+      "evidence": "Actual أئنكم لتشهدون أن مع الله آلهة أخرى, exact focused and isolated, gap398.16–398.98 before قل لا أشهد. Focus SHA 319f5f36f1073de955f11877406086bd7cce5c2e6439ff4ffca62f0932677120 Exact actual measured source 389.10–398.16s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          130,
+          2
+        ],
+        [
+          130,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        11670,
+        11966
+      ],
+      "output_card_frames": [
+        11670,
+        11966
+      ]
+    },
+    {
+      "card_index": 25,
+      "global_ayah": 19,
+      "page": 4,
+      "pages": 4,
+      "word_range": [
+        26,
+        37
+      ],
+      "expected_arabic": "قُل لَّآ أَشْهَدُ قُلْ إِنَّمَا هُوَ إِلَٰهٌۭ وَٰحِدٌۭ وَإِنَّنِى بَرِىٓءٌۭ مِّمَّا تُشْرِكُونَ",
+      "translation": "Say: I bear no such witness. Say: He is only One Allah. Lo! I am innocent of that which ye associate (with Him).",
+      "source_onset": 398.98,
+      "source_end": 415.24,
+      "evidence": "Actual قل لا أشهد قل إنما هو إله واحد وإني بريء مما تشركون, complete isolated verse close and focused next canonical الذين آتيناهم الكتاب after measured415.24–418.42; frame12505 exact shared cut. Focus SHA 319f5f36f1073de955f11877406086bd7cce5c2e6439ff4ffca62f0932677120 boundary SHA 0357e24d8bb47997651a659478d58671d153d69c23a5ab3a66eb744831c49a58 Exact actual measured source 398.98–415.24s. Source uninterrupted, raw independent diagnostic SHA256 853d2c222f9e7fe4e762b73bd8ea052c11534e34a08f46d6b794543e367ad7df. Timing/lexical evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          130,
+          3
+        ],
+        [
+          130,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        11966,
+        12505
+      ],
+      "output_card_frames": [
+        11966,
+        12505
+      ]
+    }
+  ],
+  "source_start_frame": 0,
+  "source_end_frame": 12505,
+  "source_start_sample": 0,
+  "source_end_sample": 18382350,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "5c82a556be6f67f98757a42d12768277ff2e64b7baedb8f4d074a99aabf74c63",
+  "basmala": [
+    0,
+    5.933333333333334
+  ],
+  "basmala_source": {
+    "onset": 0.2,
+    "end": 4.66,
+    "status": "verified",
+    "evidence": "Actual Basmala measured .20–4.66s, independently principal exact بسم الله الرحمن الرحيم with auxiliary phonetic corroboration. Next actual الحمد لله at6.02 after1.36s measured quiet; model hallucinated والمسلم in silence, no new scripted text. Focus SHA 2fa6e2701356f08eefe476a167565b10046f69d076b39cda966203ebdf40ac0e",
+    "source_card_frames": [
+      0,
+      178
+    ]
+  }
+}

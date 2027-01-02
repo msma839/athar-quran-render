@@ -1,0 +1,19 @@
+{
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "status": "verified",
+  "timeline_sha256": "5d18b7af573050e318389d371e21d392b8f8e8ee628e529d85a45eed49453b58",
+  "evidence_sha256": {
+    "focused-001-focused-cuts.json": "319f5f36f1073de955f11877406086bd7cce5c2e6439ff4ffca62f0932677120"
+  },
+  "seams": [
+    {
+      "index": 6,
+      "natural_repeat": "Actual reciter repeats وأرسلنا السماء عليهم مدرارا after measured119.10–120.86 pause and فأهلكناهم بذنوبهم after138.70–140.72 pause. Retain complete prior canonical card through both repeats until unique وأنشأنا first word145.06, corroborated principal and tiny; no audio removal.",
+      "canonical_first_word": "وَأَنشَأْنَا",
+      "focused_first_word_source_onset": 145.06,
+      "focused_first_word_source_end": 147.22,
+      "review_evidence": "Principal and tiny independently agree unique وأنشأنا first-word onset145.06 in actual focused source. Broad ASR145.04 and measured waveform rise145.02–145.08. Both preceding genuine repeated clauses retained. Exact hard-cut frame, no deletion/estimated transition.",
+      "source_diagnostic_sha256": "319f5f36f1073de955f11877406086bd7cce5c2e6439ff4ffca62f0932677120"
+    }
+  ]
+}
