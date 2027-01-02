@@ -28,7 +28,8 @@ print("V3_STEPS",json.dumps(steps,ensure_ascii=False))
 for s in steps:
  if "Render and verify only one reviewed source segment" not in str(s.get("name")):continue
  n=next((s[k] for k in ("step_num","step_number","number","index","step") if isinstance(s.get(k),int)),None)
- if n is None:n=5
+ if n is None:n=s.get("numeric_fields",{}).get("num")
+ if n!=104:raise SystemExit("Unexpected failed step number")
  for kind in ("stdout","stderr","stdout/condensed"):
   path="/api/v3/jobs/"+job+"/"+kind+"?"+urllib.parse.urlencode({"filter[execution]":0,"filter[step_num]":n})
   status,b=fetch(path)
