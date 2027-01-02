@@ -1,0 +1,95 @@
+{
+  "surah": 5,
+  "segments": [
+    {
+      "segment": "010-108-120",
+      "ayah_range": [
+        108,
+        120
+      ],
+      "source_frames": [
+        113839,
+        127525
+      ],
+      "source_samples": [
+        167343330,
+        187461750
+      ],
+      "source_raw_sha256": "9e59afa8a9a25809b2e41489034b2f94a380aa0db4206ded135a050779b51680",
+      "source_pcm_sha256": "e41d52091c1dd20d9b2ef5b489fb506300d3a6d75961ed27fdab71ad67230d10",
+      "fixture_sha256": "11edf365403d2cdcf7d5877cd8ad7c6a3785b2f8b4e9571b757eca66bf91282b",
+      "geometry_sha256": "032539917aa292008e3f9f313a0b2b352cd13b88469f3f7c603b4b84facc947a",
+      "files": {
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "fetch-source-slice.py": "c8122f0d0836adf951fac24022fcc57220ba56409f6820f7c275931f0b3a3e39",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "input/caption-timeline.json": "f6c521199e472d4bec07df348cb4ffd6b5385e1107df4f707f311ff1d5ed8418",
+        "input/captions.json": "9dd0448ec1bd042133fe0174cfb1ddd05eee8669d8a14551ce50770483c9bd13",
+        "input/data.json": "47540c40bb090225fa62ad8eb16133b39f9b0b59146837ec40af918715a9c121",
+        "input/fixture.json": "11edf365403d2cdcf7d5877cd8ad7c6a3785b2f8b4e9571b757eca66bf91282b",
+        "input/focused-010-108-120-focused-cuts.json": "1be5bfe3ffe1f43fdd3f92766c04c33990c65d534432c8bc431ef2edc14fd1de",
+        "input/focused-010-108-120-focused-extra.json": "c6f13baaa9972bbb2f1ef7f856fff243f27358caec71f8c07abb3cd582249770",
+        "input/focused-final-padding.json": "026c4820ac3ed390b4ef1bf00de9b991029c7c8e4917ca2ac4cd4bee7ea50a20",
+        "input/isolated-page-asr.json": "bcc867ab0b8fd6e9783d57cfff19829649eb5ebee34dc23f4f22105de5739773",
+        "input/source-slice-audit.json": "3f51f1d389d6bedf66438d4ff99c45028c8d3e9c3929e731b566829c1a9f0615",
+        "input/split-boundary-review.json": "9c6430bd58201b80bf55080101e8c22b5a6aad11dd62ac5f0f0f3472603b69b1",
+        "input/timeline.json": "77033851fc3fcaa3b32ca78919f433caf1f4ca45c45b82406daada5fd4da5546",
+        "run-fixture.py": "1b327f993f6f1556c5dcde5b6ce129ec3d2ca82c9cbdd4f68f24ac1aa0c31848",
+        "safe-opening-basmala.py": "8d5ec67a01c6364eed02be94d36f38abb63038f3e55ff96c08cd4125ab02f26b",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48"
+      },
+      "status": "reviewed-ready",
+      "frames": 13686,
+      "source_real_samples": [
+        167343330,
+        187461464
+      ],
+      "final_silence_padding_samples": 286,
+      "file_sha256": {
+        "run-fixture.py": "b2715c5e3ddf575d3b119992d8bf80027dc040f9f0fecd36608897f84c8874f7",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "safe-opening-basmala.py": "8d5ec67a01c6364eed02be94d36f38abb63038f3e55ff96c08cd4125ab02f26b",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "fetch-source-slice.py": "a474e1bb9f2fc8a946e3ec1a29760750196998249e9a0f3cfee0a492b3b6650c",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "input/captions.json": "9dd0448ec1bd042133fe0174cfb1ddd05eee8669d8a14551ce50770483c9bd13",
+        "input/focused-010-108-120-focused-cuts.json": "1be5bfe3ffe1f43fdd3f92766c04c33990c65d534432c8bc431ef2edc14fd1de",
+        "input/caption-timeline.json": "f6c521199e472d4bec07df348cb4ffd6b5385e1107df4f707f311ff1d5ed8418",
+        "input/focused-010-108-120-focused-extra.json": "c6f13baaa9972bbb2f1ef7f856fff243f27358caec71f8c07abb3cd582249770",
+        "input/data.json": "47540c40bb090225fa62ad8eb16133b39f9b0b59146837ec40af918715a9c121",
+        "input/isolated-page-asr.json": "bcc867ab0b8fd6e9783d57cfff19829649eb5ebee34dc23f4f22105de5739773",
+        "input/fixture.json": "11edf365403d2cdcf7d5877cd8ad7c6a3785b2f8b4e9571b757eca66bf91282b",
+        "input/source-slice-audit.json": "3f51f1d389d6bedf66438d4ff99c45028c8d3e9c3929e731b566829c1a9f0615",
+        "input/timeline.json": "77033851fc3fcaa3b32ca78919f433caf1f4ca45c45b82406daada5fd4da5546",
+        "input/split-boundary-review.json": "9c6430bd58201b80bf55080101e8c22b5a6aad11dd62ac5f0f0f3472603b69b1",
+        "input/focused-final-padding.json": "026c4820ac3ed390b4ef1bf00de9b991029c7c8e4917ca2ac4cd4bee7ea50a20"
+      },
+      "source_receipt_filename": "source-range.json",
+      "static_centers_passed": true,
+      "static_card_split_files_absent": true,
+      "static_centering_sha256": "032539917aa292008e3f9f313a0b2b352cd13b88469f3f7c603b4b84facc947a",
+      "continuous_seams": 0,
+      "requires_basmala": false,
+      "staging_changes": {
+        "fetch-source-slice.py": {
+          "original_sha256": "c8122f0d0836adf951fac24022fcc57220ba56409f6820f7c275931f0b3a3e39",
+          "staged_sha256": "a474e1bb9f2fc8a946e3ec1a29760750196998249e9a0f3cfee0a492b3b6650c",
+          "reason": "cache-only route fail-closed; exact source/text/clock and renderer hashes unchanged"
+        },
+        "run-fixture.py": {
+          "original_sha256": "1b327f993f6f1556c5dcde5b6ce129ec3d2ca82c9cbdd4f68f24ac1aa0c31848",
+          "staged_sha256": "b2715c5e3ddf575d3b119992d8bf80027dc040f9f0fecd36608897f84c8874f7",
+          "reason": "cache-only route fail-closed; exact source/text/clock and renderer hashes unchanged"
+        }
+      }
+    }
+  ],
+  "renderer_sha256": {
+    "bin/compose.py": "977f6d3e9c353ca30c98b81524563de3d2db2b37182c5d9870b7e7e9d7fce4bd",
+    "bin/cards.py": "111e34a6dacbbe9765d0c52d05714508d36f65bbe3f9c6915a2301a314bd3b5e"
+  }
+}

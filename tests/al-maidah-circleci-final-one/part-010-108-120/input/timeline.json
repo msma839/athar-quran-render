@@ -1,0 +1,731 @@
+{
+  "bounds": [
+    0.0,
+    32.43333333333333,
+    52.3,
+    75.3,
+    87.86666666666666,
+    103.83333333333333,
+    115.7,
+    141.8,
+    162.9,
+    196.43333333333334,
+    219.2,
+    257.3,
+    284.3,
+    305.23333333333335,
+    316.4,
+    341.76666666666665,
+    354.96666666666664,
+    383.2,
+    402.4,
+    438.0,
+    456.2
+  ],
+  "total": 456.2,
+  "ayah_start": 108,
+  "ayah_end": 120,
+  "surah": 5,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 108,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        22
+      ],
+      "expected_arabic": "ذَٰلِكَ أَدْنَىٰٓ أَن يَأْتُوا۟ بِٱلشَّهَٰدَةِ عَلَىٰ وَجْهِهَآ أَوْ يَخَافُوٓا۟ أَن تُرَدَّ أَيْمَٰنٌۢ بَعْدَ أَيْمَٰنِهِمْ وَٱتَّقُوا۟ ٱللَّهَ وَٱسْمَعُوا۟ وَٱللَّهُ لَا يَهْدِى ٱلْقَوْمَ ٱلْفَٰسِقِينَ",
+      "translation": "Thus it is more likely that they will bear true witness or fear that after their oaths the oaths (of others) will be taken. So be mindful of your duty (to Allah) and hearken. Allah guideth not the froward folk.",
+      "source_onset": 3795.9,
+      "source_end": 3825.32,
+      "evidence": "Actual ذلك أدنى أن يأتوا بالشهادة على وجهها ... واتقوا الله واسمعوا والله لا يهدي القوم الفاسقين. Full isolated canonical text; incoming verified previous part. Actual measured speech 3795.90–3825.32s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          125,
+          13
+        ],
+        [
+          125,
+          14
+        ],
+        [
+          125,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        113839,
+        114812
+      ],
+      "output_card_frames": [
+        0,
+        973
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 109,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        15
+      ],
+      "expected_arabic": "يَوْمَ يَجْمَعُ ٱللَّهُ ٱلرُّسُلَ فَيَقُولُ مَاذَآ أُجِبْتُمْ قَالُوا۟ لَا عِلْمَ لَنَآ إِنَّكَ أَنتَ عَلَّٰمُ ٱلْغُيُوبِ",
+      "translation": "In the day when Allah gathereth together the messengers, and saith: What was your response (from mankind)? they say: We have no knowledge. Lo! Thou, only Thou art the Knower of Things Hidden,",
+      "source_onset": 3827.16,
+      "source_end": 3845.62,
+      "evidence": "Actual يوم يجمع الله الرسل فيقول ماذا أجبتم قالوا لا علم لنا إنك أنت علام الغيوب. Complete canonical recognition. Actual measured speech 3827.16–3845.62s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          126,
+          1
+        ],
+        [
+          126,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        114812,
+        115408
+      ],
+      "output_card_frames": [
+        973,
+        1569
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 110,
+      "page": 1,
+      "pages": 5,
+      "word_range": [
+        1,
+        20
+      ],
+      "expected_arabic": "إِذْ قَالَ ٱللَّهُ يَٰعِيسَى ٱبْنَ مَرْيَمَ ٱذْكُرْ نِعْمَتِى عَلَيْكَ وَعَلَىٰ وَٰلِدَتِكَ إِذْ أَيَّدتُّكَ بِرُوحِ ٱلْقُدُسِ تُكَلِّمُ ٱلنَّاسَ فِى ٱلْمَهْدِ وَكَهْلًۭا",
+      "translation": "When Allah saith: O Jesus, son of Mary! Remember My favour unto thee and unto thy mother; how I strengthened thee with the holy Spirit, so that thou spakest unto mankind in the cradle as in maturity;",
+      "source_onset": 3847.02,
+      "source_end": 3868.76,
+      "evidence": "Actual إذ قال الله يا عيسى ابن مريم اذكر نعمتي عليك وعلى والدتك إذ أيدتك بروح القدس تكلم الناس في المهد وكهلا. Full isolated, phonetic أيتتك model variant. Next وإذ علمتك independently focused after natural quiet3868.76–3870.02. 1be5bfe3ffe1f43fdd3f92766c04c33990c65d534432c8bc431ef2edc14fd1de Actual measured speech 3847.02–3868.76s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          126,
+          2
+        ],
+        [
+          126,
+          3
+        ],
+        [
+          126,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        115408,
+        116098
+      ],
+      "output_card_frames": [
+        1569,
+        2259
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 110,
+      "page": 2,
+      "pages": 5,
+      "word_range": [
+        21,
+        26
+      ],
+      "expected_arabic": "وَإِذْ عَلَّمْتُكَ ٱلْكِتَٰبَ وَٱلْحِكْمَةَ وَٱلتَّوْرَىٰةَ وَٱلْإِنجِيلَ",
+      "translation": "and how I taught thee the Scripture and Wisdom and the Torah and the Gospel;",
+      "source_onset": 3870.02,
+      "source_end": 3881.02,
+      "evidence": "Actual وإذ علمتك الكتاب والحكمة والتوراة والإنجيل. Focused closing الإنجيل and next وإذ تخلق after true measured quiet3881.02–3882.60. Isolated extra والطير is recognition artifact, not inserted text; next actual confirms. 1be5bfe3ffe1f43fdd3f92766c04c33990c65d534432c8bc431ef2edc14fd1de c6f13baaa9972bbb2f1ef7f856fff243f27358caec71f8c07abb3cd582249770 Actual measured speech 3870.02–3881.02s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          126,
+          4
+        ],
+        [
+          126,
+          5
+        ]
+      ],
+      "source_card_frames": [
+        116098,
+        116475
+      ],
+      "output_card_frames": [
+        2259,
+        2636
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 110,
+      "page": 3,
+      "pages": 5,
+      "word_range": [
+        27,
+        38
+      ],
+      "expected_arabic": "وَإِذْ تَخْلُقُ مِنَ ٱلطِّينِ كَهَيْـَٔةِ ٱلطَّيْرِ بِإِذْنِى فَتَنفُخُ فِيهَا فَتَكُونُ طَيْرًۢا بِإِذْنِى",
+      "translation": "and how thou didst shape of clay as it were the likeness of a bird by My permission, and didst blow upon it and it was a bird by My permission,",
+      "source_onset": 3882.6,
+      "source_end": 3897.42,
+      "evidence": "Actual وإذ تخلق من الطين كهيئة الطير بإذني فتنفخ فيها فتكون طيرا بإذني. Isolated phonetic ضيرا maps طيرا in context; independent tiny focused طيرن and next وتبرئ after quiet3897.42–3898.56. 1be5bfe3ffe1f43fdd3f92766c04c33990c65d534432c8bc431ef2edc14fd1de Actual measured speech 3882.60–3897.42s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          126,
+          5
+        ],
+        [
+          126,
+          6
+        ],
+        [
+          126,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        116475,
+        116954
+      ],
+      "output_card_frames": [
+        2636,
+        3115
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 110,
+      "page": 4,
+      "pages": 5,
+      "word_range": [
+        39,
+        46
+      ],
+      "expected_arabic": "وَتُبْرِئُ ٱلْأَكْمَهَ وَٱلْأَبْرَصَ بِإِذْنِى وَإِذْ تُخْرِجُ ٱلْمَوْتَىٰ بِإِذْنِى",
+      "translation": "and thou didst heal him who was born blind and the leper by My permission; and how thou didst raise the dead by My permission;",
+      "source_onset": 3898.56,
+      "source_end": 3909.46,
+      "evidence": "Actual وتبرئ الأكمه والأبرص بإذني وإذ تخرج الموتى بإذني. Both focused sources confirm following وإذ كففت after quiet3909.46–3910.44; semantic cut before whole restrained-children clause, not after كففت. 1be5bfe3ffe1f43fdd3f92766c04c33990c65d534432c8bc431ef2edc14fd1de Actual measured speech 3898.56–3909.46s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          126,
+          7
+        ],
+        [
+          126,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        116954,
+        117310
+      ],
+      "output_card_frames": [
+        3115,
+        3471
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 110,
+      "page": 5,
+      "pages": 5,
+      "word_range": [
+        47,
+        63
+      ],
+      "expected_arabic": "وَإِذْ كَفَفْتُ بَنِىٓ إِسْرَٰٓءِيلَ عَنكَ إِذْ جِئْتَهُم بِٱلْبَيِّنَٰتِ فَقَالَ ٱلَّذِينَ كَفَرُوا۟ مِنْهُمْ إِنْ هَٰذَآ إِلَّا سِحْرٌۭ مُّبِينٌۭ",
+      "translation": "and how I restrained the Children of Israel from (harming) thee when thou camest unto them with clear proofs, and those of them who disbelieved exclaimed: This is naught else than mere magic;",
+      "source_onset": 3910.44,
+      "source_end": 3933.76,
+      "evidence": "Actual وإذ كففت بني إسرائيل عنك إذ جئتهم بالبينات فقال الذين كفروا منهم إن هذا إلا سحر مبين. Complete isolated; next 111 وإذ أوحيت after true quiet3933.76–3936.52. 1be5bfe3ffe1f43fdd3f92766c04c33990c65d534432c8bc431ef2edc14fd1de Actual measured speech 3910.44–3933.76s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          126,
+          8
+        ],
+        [
+          126,
+          9
+        ],
+        [
+          126,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        117310,
+        118093
+      ],
+      "output_card_frames": [
+        3471,
+        4254
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 111,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "وَإِذْ أَوْحَيْتُ إِلَى ٱلْحَوَارِيِّۦنَ أَنْ ءَامِنُوا۟ بِى وَبِرَسُولِى قَالُوٓا۟ ءَامَنَّا وَٱشْهَدْ بِأَنَّنَا مُسْلِمُونَ",
+      "translation": "And when I inspired the disciples, (saying): Believe in Me and in My messenger, they said: We believe. Bear witness that we have surrendered (unto Thee) \"we are muslims\".",
+      "source_onset": 3936.52,
+      "source_end": 3955.7,
+      "evidence": "Actual وإذ أوحيت إلى الحواريين أن آمنوا بي وبرسولي قالوا آمنا واشهد بأننا مسلمون. Correct actual isolated and focused opening. 1be5bfe3ffe1f43fdd3f92766c04c33990c65d534432c8bc431ef2edc14fd1de Actual measured speech 3936.52–3955.70s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          126,
+          10
+        ],
+        [
+          126,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        118093,
+        118726
+      ],
+      "output_card_frames": [
+        4254,
+        4887
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 112,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        21
+      ],
+      "expected_arabic": "إِذْ قَالَ ٱلْحَوَارِيُّونَ يَٰعِيسَى ٱبْنَ مَرْيَمَ هَلْ يَسْتَطِيعُ رَبُّكَ أَن يُنَزِّلَ عَلَيْنَا مَآئِدَةًۭ مِّنَ ٱلسَّمَآءِ قَالَ ٱتَّقُوا۟ ٱللَّهَ إِن كُنتُم مُّؤْمِنِينَ",
+      "translation": "When the disciples said: O Jesus, son of Mary! Is thy Lord able to send down for us a table spread with food from heaven? He said: Observe your duty to Allah, if ye are true believers.",
+      "source_onset": 3957.64,
+      "source_end": 3988.66,
+      "evidence": "Actual إذ قال الحواريون يا عيسى ابن مريم هل يستطيع ربك أن ينزل علينا مائدة من السماء قال اتقوا الله إن كنتم مؤمنين. Complete isolated; tail focus confirms final and immediate canonical 113. c6f13baaa9972bbb2f1ef7f856fff243f27358caec71f8c07abb3cd582249770 Actual measured speech 3957.64–3988.66s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          126,
+          12
+        ],
+        [
+          126,
+          13
+        ],
+        [
+          126,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        118726,
+        119732
+      ],
+      "output_card_frames": [
+        4887,
+        5893
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 113,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        15
+      ],
+      "expected_arabic": "قَالُوا۟ نُرِيدُ أَن نَّأْكُلَ مِنْهَا وَتَطْمَئِنَّ قُلُوبُنَا وَنَعْلَمَ أَن قَدْ صَدَقْتَنَا وَنَكُونَ عَلَيْهَا مِنَ ٱلشَّٰهِدِينَ",
+      "translation": "(They said:) We wish to eat thereof, that we may satisfy our hearts and know that thou hast spoken truth to us, and that thereof we may be witnesses.",
+      "source_onset": 3991.16,
+      "source_end": 4011.1,
+      "evidence": "Previously absent from broad alignment, independently found exact full original source at3991.16–4011.10. Principal complete focused and isolated both explicitly recognize قالوا نريد أن نأكل منها وتطمئن قلوبنا ونعلم أن قد صدقتنا ونكون عليها من الشاهدين; tiny complete focused agrees phonetic context. Canonical printed ayah included exactly once. 1be5bfe3ffe1f43fdd3f92766c04c33990c65d534432c8bc431ef2edc14fd1de Actual measured speech 3991.16–4011.10s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          126,
+          14
+        ],
+        [
+          126,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        119732,
+        120415
+      ],
+      "output_card_frames": [
+        5893,
+        6576
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 114,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        22
+      ],
+      "expected_arabic": "قَالَ عِيسَى ٱبْنُ مَرْيَمَ ٱللَّهُمَّ رَبَّنَآ أَنزِلْ عَلَيْنَا مَآئِدَةًۭ مِّنَ ٱلسَّمَآءِ تَكُونُ لَنَا عِيدًۭا لِّأَوَّلِنَا وَءَاخِرِنَا وَءَايَةًۭ مِّنكَ وَٱرْزُقْنَا وَأَنتَ خَيْرُ ٱلرَّٰزِقِينَ",
+      "translation": "Jesus, son of Mary, said: O Allah, Lord of us! Send down for us a table spread with food from heaven, that it may be a feast for us, for the first of us and for the last of us, and a sign from Thee. Give us sustenance, for Thou art the Best of Sustainers.",
+      "source_onset": 4013.94,
+      "source_end": 4050.04,
+      "evidence": "Actual قال عيسى ابن مريم اللهم ربنا أنزل علينا مائدة من السماء تكون لنا عيدا لأولنا وآخرنا وآية منك وارزقنا وأنت خير الرازقين. Principal isolated and focused split connected مريم اللهم ربنا phonetically into مريما لهم مربنا. Independent tiny opening explicitly recognizes مريم اللهم ربنا, resolving phonetic tokenization. Extra closing focused explicitly recognizes وارزقنا وأنت خير الرازقين, no actual additional نصيرا as isolated artifact. Full canonical text retained, audio unchanged. c6f13baaa9972bbb2f1ef7f856fff243f27358caec71f8c07abb3cd582249770 Actual measured speech 4013.94–4050.04s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          127,
+          1
+        ],
+        [
+          127,
+          2
+        ],
+        [
+          127,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        120415,
+        121558
+      ],
+      "output_card_frames": [
+        6576,
+        7719
+      ]
+    },
+    {
+      "card_index": 11,
+      "global_ayah": 115,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        17
+      ],
+      "expected_arabic": "قَالَ ٱللَّهُ إِنِّى مُنَزِّلُهَا عَلَيْكُمْ فَمَن يَكْفُرْ بَعْدُ مِنكُمْ فَإِنِّىٓ أُعَذِّبُهُۥ عَذَابًۭا لَّآ أُعَذِّبُهُۥٓ أَحَدًۭا مِّنَ ٱلْعَٰلَمِينَ",
+      "translation": "Allah said: Lo! I send it down for you. And whoso disbelieveth of you afterward, him surely will I punish with a punishment wherewith I have not punished any of (My) creatures.",
+      "source_onset": 4052.04,
+      "source_end": 4076.26,
+      "evidence": "Actual قال الله إني منزلها عليكم فمن يكفر بعد منكم فإني أعذبه عذابا لا أعذبه أحدا من العالمين; complete canonical isolated. Actual measured speech 4052.04–4076.26s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          127,
+          3
+        ],
+        [
+          127,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        121558,
+        122368
+      ],
+      "output_card_frames": [
+        7719,
+        8529
+      ]
+    },
+    {
+      "card_index": 12,
+      "global_ayah": 116,
+      "page": 1,
+      "pages": 3,
+      "word_range": [
+        1,
+        15
+      ],
+      "expected_arabic": "وَإِذْ قَالَ ٱللَّهُ يَٰعِيسَى ٱبْنَ مَرْيَمَ ءَأَنتَ قُلْتَ لِلنَّاسِ ٱتَّخِذُونِى وَأُمِّىَ إِلَٰهَيْنِ مِن دُونِ ٱللَّهِ",
+      "translation": "And when Allah saith: O Jesus, son of Mary! Didst thou say unto mankind: Take me and my mother for two gods beside Allah?",
+      "source_onset": 4079.02,
+      "source_end": 4098.02,
+      "evidence": "Actual وإذ قال الله يا عيسى ابن مريم أأنت قلت للناس اتخذوني وأمي إلهين من دون الله. Complete isolated. Next قال سبحانك follows quiet4098.02–4099.96, independently focused. 1be5bfe3ffe1f43fdd3f92766c04c33990c65d534432c8bc431ef2edc14fd1de Actual measured speech 4079.02–4098.02s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          127,
+          5
+        ],
+        [
+          127,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        122368,
+        122996
+      ],
+      "output_card_frames": [
+        8529,
+        9157
+      ]
+    },
+    {
+      "card_index": 13,
+      "global_ayah": 116,
+      "page": 2,
+      "pages": 3,
+      "word_range": [
+        16,
+        26
+      ],
+      "expected_arabic": "قَالَ سُبْحَٰنَكَ مَا يَكُونُ لِىٓ أَنْ أَقُولَ مَا لَيْسَ لِى بِحَقٍّ",
+      "translation": "he saith: Be glorified! It was not mine to utter that to which I had no right.",
+      "source_onset": 4099.96,
+      "source_end": 4109.66,
+      "evidence": "Actual قال سبحانك ما يكون لي أن أقول ما ليس لي بحق. Complete isolated and focused opening; next إن كنت confirmed after true quiet4109.66–4111.12. 1be5bfe3ffe1f43fdd3f92766c04c33990c65d534432c8bc431ef2edc14fd1de Actual measured speech 4099.96–4109.66s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          127,
+          6
+        ],
+        [
+          127,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        122996,
+        123331
+      ],
+      "output_card_frames": [
+        9157,
+        9492
+      ]
+    },
+    {
+      "card_index": 14,
+      "global_ayah": 116,
+      "page": 3,
+      "pages": 3,
+      "word_range": [
+        27,
+        44
+      ],
+      "expected_arabic": "إِن كُنتُ قُلْتُهُۥ فَقَدْ عَلِمْتَهُۥ تَعْلَمُ مَا فِى نَفْسِى وَلَآ أَعْلَمُ مَا فِى نَفْسِكَ إِنَّكَ أَنتَ عَلَّٰمُ ٱلْغُيُوبِ",
+      "translation": "If I used to say it, then Thou knewest it. Thou knowest what is in my mind, and I know not what is in Thy Mind. Lo! Thou, only Thou, art the Knower of Things Hidden?",
+      "source_onset": 4111.12,
+      "source_end": 4133.94,
+      "evidence": "Actual إن كنت قلته فقد علمته تعلم ما في نفسي ولا أعلم ما في نفسك إنك أنت علام الغيوب. Complete isolated. Next ما قلت follows measured quiet4133.94–4136.50 (actual prior broad model misplaced ما). Both focused models identify complete incoming ما قلت. 1be5bfe3ffe1f43fdd3f92766c04c33990c65d534432c8bc431ef2edc14fd1de Actual measured speech 4111.12–4133.94s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          127,
+          7
+        ],
+        [
+          127,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        123331,
+        124092
+      ],
+      "output_card_frames": [
+        9492,
+        10253
+      ]
+    },
+    {
+      "card_index": 15,
+      "global_ayah": 117,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        12
+      ],
+      "expected_arabic": "مَا قُلْتُ لَهُمْ إِلَّا مَآ أَمَرْتَنِى بِهِۦٓ أَنِ ٱعْبُدُوا۟ ٱللَّهَ رَبِّى وَرَبَّكُمْ",
+      "translation": "I spake unto them only that which Thou commandedst me, (saying): Worship Allah, my Lord and your Lord.",
+      "source_onset": 4136.5,
+      "source_end": 4148.38,
+      "evidence": "Actual ما قلت لهم إلا ما أمرتني به أن اعبدوا الله ربي وربكم. Exact source opening independently focused and isolated. Next وكنت follows quiet4148.38–4149.70. 1be5bfe3ffe1f43fdd3f92766c04c33990c65d534432c8bc431ef2edc14fd1de Actual measured speech 4136.50–4148.38s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          127,
+          8
+        ],
+        [
+          127,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        124092,
+        124488
+      ],
+      "output_card_frames": [
+        10253,
+        10649
+      ]
+    },
+    {
+      "card_index": 16,
+      "global_ayah": 117,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        13,
+        29
+      ],
+      "expected_arabic": "وَكُنتُ عَلَيْهِمْ شَهِيدًۭا مَّا دُمْتُ فِيهِمْ فَلَمَّا تَوَفَّيْتَنِى كُنتَ أَنتَ ٱلرَّقِيبَ عَلَيْهِمْ وَأَنتَ عَلَىٰ كُلِّ شَىْءٍۢ شَهِيدٌ",
+      "translation": "I was a witness of them while I dwelt among them, and when Thou tookest me Thou wast the Watcher over them. Thou art Witness over all things.",
+      "source_onset": 4149.7,
+      "source_end": 4175.6,
+      "evidence": "Actual وكنت عليهم شهيدا ما دمت فيهم فلما توفيتني كنت أنت الرقيب عليهم وأنت على كل شيء شهيد. Whole isolated and independently focused opening. 1be5bfe3ffe1f43fdd3f92766c04c33990c65d534432c8bc431ef2edc14fd1de Actual measured speech 4149.70–4175.60s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          127,
+          9
+        ],
+        [
+          127,
+          10
+        ],
+        [
+          127,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        124488,
+        125335
+      ],
+      "output_card_frames": [
+        10649,
+        11496
+      ]
+    },
+    {
+      "card_index": 17,
+      "global_ayah": 118,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        11
+      ],
+      "expected_arabic": "إِن تُعَذِّبْهُمْ فَإِنَّهُمْ عِبَادُكَ وَإِن تَغْفِرْ لَهُمْ فَإِنَّكَ أَنتَ ٱلْعَزِيزُ ٱلْحَكِيمُ",
+      "translation": "If Thou punish them, lo! they are Thy slaves, and if Thou forgive them (lo! they are Thy slaves). Lo! Thou, only Thou, art the Mighty, the Wise.",
+      "source_onset": 4177.94,
+      "source_end": 4194.9,
+      "evidence": "Actual إن تعذبهم فإنهم عبادك وإن تغفر لهم فإنك أنت العزيز الحكيم. Complete actual isolated. Actual measured speech 4177.94–4194.90s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          127,
+          11
+        ],
+        [
+          127,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        125335,
+        125911
+      ],
+      "output_card_frames": [
+        11496,
+        12072
+      ]
+    },
+    {
+      "card_index": 18,
+      "global_ayah": 119,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        24
+      ],
+      "expected_arabic": "قَالَ ٱللَّهُ هَٰذَا يَوْمُ يَنفَعُ ٱلصَّٰدِقِينَ صِدْقُهُمْ لَهُمْ جَنَّٰتٌۭ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ خَٰلِدِينَ فِيهَآ أَبَدًۭا رَّضِىَ ٱللَّهُ عَنْهُمْ وَرَضُوا۟ عَنْهُ ذَٰلِكَ ٱلْفَوْزُ ٱلْعَظِيمُ",
+      "translation": "Allah saith: This is a day in which their truthfulness profiteth the truthful, for theirs are Gardens underneath which rivers flow, wherein they are secure for ever, Allah taking pleasure in them and they in Him. That is the great triumph.",
+      "source_onset": 4197.12,
+      "source_end": 4230.44,
+      "evidence": "Actual قال الله هذا يوم ينفع الصادقين صدقهم ... رضي الله عنهم ورضوا عنه ذلك الفوز العظيم. Complete actual isolated, extra جميع is .06s token between ذلك والفوز, broad independently recognizes ذلك الفوز العظيم exactly; next 120 exact independently located after actual quiet4230.44–4232.72. c6f13baaa9972bbb2f1ef7f856fff243f27358caec71f8c07abb3cd582249770 Actual measured speech 4197.12–4230.44s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          127,
+          12
+        ],
+        [
+          127,
+          13
+        ],
+        [
+          127,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        125911,
+        126979
+      ],
+      "output_card_frames": [
+        12072,
+        13140
+      ]
+    },
+    {
+      "card_index": 19,
+      "global_ayah": 120,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        11
+      ],
+      "expected_arabic": "لِلَّهِ مُلْكُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَمَا فِيهِنَّ وَهُوَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۢ",
+      "translation": "Unto Allah belongeth the Sovereignty of the heavens and the earth and whatsoever is therein, and He is Able to do all things.",
+      "source_onset": 4232.72,
+      "source_end": 4249,
+      "evidence": "Previously omitted broad aligner; principal complete focused, tiny complete and isolated source recognize لله ملك السماوات والأرض وما فيهن وهو على كل شيء قدير. Last actual lexical قدير ends about4249.0s; entire original PCM through4250.826848 retained including tail. Exactly286 zero sample frames beyond EOF only to finish 30fps frame, measured last10ms near zero; no source trimming, no new spoken word. 1be5bfe3ffe1f43fdd3f92766c04c33990c65d534432c8bc431ef2edc14fd1de c6f13baaa9972bbb2f1ef7f856fff243f27358caec71f8c07abb3cd582249770 026c4820ac3ed390b4ef1bf00de9b991029c7c8e4917ca2ac4cd4bee7ea50a20 Actual measured speech 4232.72–4249.00s; raw isolated source diagnostic SHA256 31137b521a525ec2db79ef23776a2f1716b3beba7ebea44197dc6f224ee18638. Original complete audio untouched, canonical glyphs and translation preserved. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          127,
+          14
+        ],
+        [
+          127,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        126979,
+        127525
+      ],
+      "output_card_frames": [
+        13140,
+        13686
+      ]
+    }
+  ],
+  "source_start_frame": 113839,
+  "source_end_frame": 127525,
+  "source_start_sample": 167343330,
+  "source_end_sample": 187461750,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "1130a68d85cbcacc715719955a05be33bd15e20b8ed7715ff2e527f9a52a421f",
+  "source_eof_sample": 187461464,
+  "final_silence_padding_samples": 286
+}

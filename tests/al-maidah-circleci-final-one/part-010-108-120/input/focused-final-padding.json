@@ -1,0 +1,53 @@
+{
+  "source_real_samples": 187461464,
+  "final_frame_count": 127525,
+  "zero_padding_samples_each_channel": 286,
+  "padding_duration_seconds": 0.006485260770975057,
+  "last_10ms_rms": 1.8382316113729757e-08,
+  "last_10ms_peak": 1.8340951157824747e-07,
+  "rms_bins": [
+    {
+      "start": 4248.5,
+      "end": 4248.625,
+      "rms": 0.08009430766105652,
+      "peak": 0.2163875699043274
+    },
+    {
+      "start": 4249.0,
+      "end": 4249.125,
+      "rms": 0.022877469658851624,
+      "peak": 0.10870186984539032
+    },
+    {
+      "start": 4249.25,
+      "end": 4249.375,
+      "rms": 0.00888056866824627,
+      "peak": 0.02768348716199398
+    },
+    {
+      "start": 4249.5,
+      "end": 4249.625,
+      "rms": 0.006093490403145552,
+      "peak": 0.022544652223587036
+    },
+    {
+      "start": 4250.0,
+      "end": 4250.125,
+      "rms": 0.001971327466890216,
+      "peak": 0.007222943007946014
+    },
+    {
+      "start": 4250.5,
+      "end": 4250.625,
+      "rms": 0.0010168928420171142,
+      "peak": 0.0031563967932015657
+    },
+    {
+      "start": 4250.7,
+      "end": 4250.825,
+      "rms": 0.0006457028212025762,
+      "peak": 0.0026714145205914974
+    }
+  ],
+  "note": "Full measured final lexical \u0642\u062f\u064a\u0631 until about4249s confirmed independent source recognition. All exact original PCM samples through actual EOF4250.826848 retained; only 286 zero samples/channel added beyond original EOF to finish 30fps frame. No clipping, silence trimming, or added recitation."
+}
