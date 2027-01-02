@@ -1,0 +1,21 @@
+{
+  "status": "verified",
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "timeline_sha256": "56cc755bd38340a2199a7e2d6f04bdd15d09fae1522f6c86342940b062550b68",
+  "evidence_sha256": {
+    "focused-waveform.json": "d83a97a9d0c092873056bc31e79bf2584ef9220659a14901cfd55976eb56b7d0",
+    "focused-011-116-131-focused-cuts.json": "6ec0b33d2f4eaeb7382b48836d91dc11e21fded52a79b677283365d002cbd16f",
+    "focused-011-116-131-focused-extra.json": "9389c16221baaa174527526da83309e95970a47064c642e2789b2c5eb55ca3b9"
+  },
+  "seams": [
+    {
+      "index": 13,
+      "natural_repeat": "Actual reciter repeats وترغبون before أن تنكحوهن after quiet4203.60–4204.60; prior card stays through repeat. Three concentrated principal windows identify next unique والمستضعفين onset4210.78/4210.80/4210.80, broad4210.75; waveform dip4210.80–4210.82 followed energy rise4210.86. Auxiliary coarse estimates retained but not used for exact onset. Entire original source unchanged.",
+      "canonical_first_word": "وَٱلْمُسْتَضْعَفِينَ",
+      "focused_first_word_source_onset": 4210.8,
+      "focused_first_word_source_end": 4213.32,
+      "review_evidence": "Actual isolated first page includes repeat and second page starts canonical والمستضعفين; source untouched, independently focused principal and waveform evidence agree.",
+      "source_diagnostic_sha256": "9389c16221baaa174527526da83309e95970a47064c642e2789b2c5eb55ca3b9"
+    }
+  ]
+}

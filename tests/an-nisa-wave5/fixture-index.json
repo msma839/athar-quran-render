@@ -1,0 +1,155 @@
+{
+  "surah": 4,
+  "segments": [
+    {
+      "segment": "011-116-131",
+      "ayah_range": [
+        116,
+        131
+      ],
+      "source_frames": [
+        118133,
+        130746
+      ],
+      "source_samples": [
+        173655510,
+        192196620
+      ],
+      "source_raw_sha256": "bb4e05be4e4fa0fdf4c11506b1a88c87237f827be4d84d50c2172e8d51f3f421",
+      "source_pcm_sha256": "bb4e05be4e4fa0fdf4c11506b1a88c87237f827be4d84d50c2172e8d51f3f421",
+      "fixture_sha256": "398d95e6a3f5f8c8251a2619a682a28fd4ed35016e9703a2db91b84032fc4efc",
+      "geometry_sha256": "303ce05f9f4300a74df2df8445f13f29c894345fb53aa69dbe64ca7a1d951f8d",
+      "files": {
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "fetch-source-slice.py": "f44f99ea4447efd3845fbd54bfa51cb579ec32fae1214c84a55a810f93d08b06",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "input/caption-timeline.json": "27c77461248596bd33b5156c25317b7a6d89e33b5e86df59b64a1602031e74a2",
+        "input/captions.json": "5b88a2ed03caae06bbc73280aff26a0ed0d6ab7eb743a5e3065764506ea05384",
+        "input/data.json": "57e869a0aa1ae1cb28ee49dfd0342431db337a24b77b92dd3a260a2cf6fd4db9",
+        "input/fixture.json": "398d95e6a3f5f8c8251a2619a682a28fd4ed35016e9703a2db91b84032fc4efc",
+        "input/focused-011-116-131-focused-cuts.json": "6ec0b33d2f4eaeb7382b48836d91dc11e21fded52a79b677283365d002cbd16f",
+        "input/focused-011-116-131-focused-extra.json": "9389c16221baaa174527526da83309e95970a47064c642e2789b2c5eb55ca3b9",
+        "input/focused-continuous-seams.json": "b0f0fc9cf9c7aa42c4439ac1cf36cb1d111858d099aceb3e5683b9eb2885c25f",
+        "input/focused-waveform.json": "d83a97a9d0c092873056bc31e79bf2584ef9220659a14901cfd55976eb56b7d0",
+        "input/isolated-page-asr.json": "35c0051f3cfe7ba9d641eeb355a1495fdb5b48b734f7db528617d2bfd3e67208",
+        "input/source-slice-audit.json": "762a521d83b9a181f9f8b4c1ffe8ea49fa3d13dea6ca48fa4f940b4859549db5",
+        "input/split-boundary-review.json": "75ef802e308283a5daaa68ac690512b1f95eb737bc9fd6f80080b5256f6483d7",
+        "input/timeline.json": "56cc755bd38340a2199a7e2d6f04bdd15d09fae1522f6c86342940b062550b68",
+        "run-fixture.py": "e0baa0f0fd82be789b421d4fa58aeda5b153a4d8fa296b69b7aee39a2f10f25d",
+        "safe-opening-basmala.py": "8203c87acb99fecaec2431a726cba0de44514672e64eaac30fdd96ae6eae077e",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48"
+      },
+      "status": "reviewed-ready",
+      "frames": 12613,
+      "source_real_samples": [
+        173655510,
+        192196620
+      ],
+      "source_receipt_filename": "source-range.json",
+      "final_silence_padding_samples": 0,
+      "static_centers_passed": true,
+      "static_card_split_files_absent": true,
+      "static_centering_sha256": "303ce05f9f4300a74df2df8445f13f29c894345fb53aa69dbe64ca7a1d951f8d",
+      "file_sha256": {
+        "run-fixture.py": "e0baa0f0fd82be789b421d4fa58aeda5b153a4d8fa296b69b7aee39a2f10f25d",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "safe-opening-basmala.py": "8203c87acb99fecaec2431a726cba0de44514672e64eaac30fdd96ae6eae077e",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "fetch-source-slice.py": "f44f99ea4447efd3845fbd54bfa51cb579ec32fae1214c84a55a810f93d08b06",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "input/captions.json": "5b88a2ed03caae06bbc73280aff26a0ed0d6ab7eb743a5e3065764506ea05384",
+        "input/caption-timeline.json": "27c77461248596bd33b5156c25317b7a6d89e33b5e86df59b64a1602031e74a2",
+        "input/data.json": "57e869a0aa1ae1cb28ee49dfd0342431db337a24b77b92dd3a260a2cf6fd4db9",
+        "input/focused-continuous-seams.json": "b0f0fc9cf9c7aa42c4439ac1cf36cb1d111858d099aceb3e5683b9eb2885c25f",
+        "input/isolated-page-asr.json": "35c0051f3cfe7ba9d641eeb355a1495fdb5b48b734f7db528617d2bfd3e67208",
+        "input/fixture.json": "398d95e6a3f5f8c8251a2619a682a28fd4ed35016e9703a2db91b84032fc4efc",
+        "input/focused-011-116-131-focused-cuts.json": "6ec0b33d2f4eaeb7382b48836d91dc11e21fded52a79b677283365d002cbd16f",
+        "input/focused-011-116-131-focused-extra.json": "9389c16221baaa174527526da83309e95970a47064c642e2789b2c5eb55ca3b9",
+        "input/source-slice-audit.json": "762a521d83b9a181f9f8b4c1ffe8ea49fa3d13dea6ca48fa4f940b4859549db5",
+        "input/timeline.json": "56cc755bd38340a2199a7e2d6f04bdd15d09fae1522f6c86342940b062550b68",
+        "input/split-boundary-review.json": "75ef802e308283a5daaa68ac690512b1f95eb737bc9fd6f80080b5256f6483d7",
+        "input/focused-waveform.json": "d83a97a9d0c092873056bc31e79bf2584ef9220659a14901cfd55976eb56b7d0"
+      },
+      "continuous_seams": 1
+    },
+    {
+      "segment": "012-132-147",
+      "ayah_range": [
+        132,
+        147
+      ],
+      "source_frames": [
+        130746,
+        143342
+      ],
+      "source_samples": [
+        192196620,
+        210712740
+      ],
+      "source_raw_sha256": "c7f56d584749895b952f6093e9fc682aa7d28f7f0e6282e881bbd69d004c972c",
+      "source_pcm_sha256": "c7f56d584749895b952f6093e9fc682aa7d28f7f0e6282e881bbd69d004c972c",
+      "fixture_sha256": "0b259ba676109e8c499ca5a0c7bc7100e78bb3cdf5f53706dce3e9dfdb740d57",
+      "geometry_sha256": "9bc669a60783c8b7306c24dbdb0197b1cbb1e4a9a62831c5c5205f7d25eec869",
+      "files": {
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "fetch-source-slice.py": "f44f99ea4447efd3845fbd54bfa51cb579ec32fae1214c84a55a810f93d08b06",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "input/caption-timeline.json": "164d7d34f84eb774c9f377fa9a52ad23a71f50509987fc83e485b0a4f5846ee1",
+        "input/captions.json": "3a41fa386963e769fb0ba4009f12a5ad0cfcf3a2497c3bdd55cbc7e1efc1d6c0",
+        "input/data.json": "a252e63b5fbaa095b69ee44b8506d7c9da4164cf1eeab172ee19bb70d18a41f6",
+        "input/fixture.json": "0b259ba676109e8c499ca5a0c7bc7100e78bb3cdf5f53706dce3e9dfdb740d57",
+        "input/focused-012-132-147-focused-cuts.json": "7cbe46cb817337833ae8349e1da02e938ba4a8c87e44ecb68ef57151ea5f4c27",
+        "input/focused-012-132-147-focused-extra.json": "b2c86446e7207aa498f454130ba387e3b7608efd12ca7ada7f0dbdedaacbef2f",
+        "input/isolated-page-asr.json": "099520fb886289d6295a6abc1677b921293743bf06b22f4f0a51f96cf8aff3ff",
+        "input/source-slice-audit.json": "3334ab6e594922d2ec7b79b208499fbbe9cea1f7de9a1a100ffa20a7f3105c2d",
+        "input/split-boundary-review.json": "cd1d9f1fb186418fa767d0d20aa0b1408bae2fb6738034a1bcaa679ca609db81",
+        "input/timeline.json": "61685b354058528f50ae9f7b632ef7a15a2e6e9d98527ac9403aee51354ea705",
+        "run-fixture.py": "80f66c155cd9f5dc465cb00a272a57c75fc0fc826884d84574dfcd2c450f3bc9",
+        "safe-opening-basmala.py": "8203c87acb99fecaec2431a726cba0de44514672e64eaac30fdd96ae6eae077e",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48"
+      },
+      "status": "reviewed-ready",
+      "frames": 12596,
+      "source_real_samples": [
+        192196620,
+        210712740
+      ],
+      "source_receipt_filename": "source-range.json",
+      "final_silence_padding_samples": 0,
+      "static_centers_passed": true,
+      "static_card_split_files_absent": true,
+      "static_centering_sha256": "9bc669a60783c8b7306c24dbdb0197b1cbb1e4a9a62831c5c5205f7d25eec869",
+      "file_sha256": {
+        "run-fixture.py": "80f66c155cd9f5dc465cb00a272a57c75fc0fc826884d84574dfcd2c450f3bc9",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "safe-opening-basmala.py": "8203c87acb99fecaec2431a726cba0de44514672e64eaac30fdd96ae6eae077e",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "fetch-source-slice.py": "f44f99ea4447efd3845fbd54bfa51cb579ec32fae1214c84a55a810f93d08b06",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "input/captions.json": "3a41fa386963e769fb0ba4009f12a5ad0cfcf3a2497c3bdd55cbc7e1efc1d6c0",
+        "input/caption-timeline.json": "164d7d34f84eb774c9f377fa9a52ad23a71f50509987fc83e485b0a4f5846ee1",
+        "input/data.json": "a252e63b5fbaa095b69ee44b8506d7c9da4164cf1eeab172ee19bb70d18a41f6",
+        "input/focused-012-132-147-focused-extra.json": "b2c86446e7207aa498f454130ba387e3b7608efd12ca7ada7f0dbdedaacbef2f",
+        "input/isolated-page-asr.json": "099520fb886289d6295a6abc1677b921293743bf06b22f4f0a51f96cf8aff3ff",
+        "input/fixture.json": "0b259ba676109e8c499ca5a0c7bc7100e78bb3cdf5f53706dce3e9dfdb740d57",
+        "input/source-slice-audit.json": "3334ab6e594922d2ec7b79b208499fbbe9cea1f7de9a1a100ffa20a7f3105c2d",
+        "input/timeline.json": "61685b354058528f50ae9f7b632ef7a15a2e6e9d98527ac9403aee51354ea705",
+        "input/focused-012-132-147-focused-cuts.json": "7cbe46cb817337833ae8349e1da02e938ba4a8c87e44ecb68ef57151ea5f4c27",
+        "input/split-boundary-review.json": "cd1d9f1fb186418fa767d0d20aa0b1408bae2fb6738034a1bcaa679ca609db81"
+      },
+      "continuous_seams": 0
+    }
+  ],
+  "renderer_sha256": {
+    "bin/compose.py": "977f6d3e9c353ca30c98b81524563de3d2db2b37182c5d9870b7e7e9d7fce4bd",
+    "bin/cards.py": "111e34a6dacbbe9765d0c52d05714508d36f65bbe3f9c6915a2301a314bd3b5e"
+  }
+}
