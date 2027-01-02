@@ -19,7 +19,7 @@ def find(v):
  if isinstance(v,dict):
   if "name" in v and ("exit_code" in v or "step_num" in v or "step_number" in v):
    s={k:v.get(k) for k in ("name","status","exit_code","step_num","step_number","number","index","step") if k in v}
-   steps.append(s)
+   s["keys"]=sorted(v.keys()); s["numeric_fields"]={k:x for k,x in v.items() if isinstance(x,int) and not isinstance(x,bool)}; steps.append(s)
   for x in v.values():find(x)
  elif isinstance(v,list):
   for x in v:find(x)
@@ -28,8 +28,8 @@ print("V3_STEPS",json.dumps(steps,ensure_ascii=False))
 for s in steps:
  if "Render and verify only one reviewed source segment" not in str(s.get("name")):continue
  n=next((s[k] for k in ("step_num","step_number","number","index","step") if isinstance(s.get(k),int)),None)
- if n is None:continue
- for kind in ("stdout","stderr"):
+ if n is None:n=5
+ for kind in ("stdout","stderr","stdout/condensed"):
   path="/api/v3/jobs/"+job+"/"+kind+"?"+urllib.parse.urlencode({"filter[execution]":0,"filter[step_num]":n})
   status,b=fetch(path)
   print("OUTPUT_STATUS",kind,n,status)
