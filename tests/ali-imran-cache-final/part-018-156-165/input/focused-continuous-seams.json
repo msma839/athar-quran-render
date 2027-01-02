@@ -1,0 +1,31 @@
+{
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "status": "verified",
+  "timeline_sha256": "ceb3f3e0fd2f26edd654bdbe1be3c77b8f8355fec69a27595fc27ce76be127e8",
+  "evidence_sha256": {
+    "focused-018-156-full-speech.json": "797e155175db39af76f2b67532360057e353dd8c507f18e0d3b822e5a6d7b827",
+    "focused-018-164-full-speech.json": "d7147a48b9d1ffb802f6a9cf959583153d31a2aa991da1d3e32e4ef0c4942790",
+    "focused-013-015-017-018-word-cuts.json": "17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea",
+    "focused-018-164-first-word15.json": "4060c77e00ad078f20faa513a8142741bad677538529de445eb78c19c23a4223"
+  },
+  "seams": [
+    {
+      "index": 1,
+      "focused_first_word_source_onset": 3935.46,
+      "focused_first_word_source_end": 3935.88,
+      "canonical_first_word": "لَّوْ",
+      "natural_repeat": "The reader repeats أو كانوا غزى after genuine0.98s pause, then unique لو continuously at3935.46 in two overlapping actual source micro windows. Keep first card until exact source word onset.",
+      "review_evidence": "Two independent overlapping actual source micro snippets recognize unique لو at3935.46–3935.86/.88, preceding repeated أو كانوا غزى documented full actual speech.",
+      "source_diagnostic_sha256": "17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea"
+    },
+    {
+      "index": 12,
+      "focused_first_word_source_onset": 4110.96,
+      "focused_first_word_source_end": 4112.92,
+      "canonical_first_word": "وَيُزَكِّيهِمْ",
+      "natural_repeat": "First actual canonical ويزكيهم word15 recognized onset4110.94 and4110.98 in focused overlapping source snippets; broad full run estimated early. After actual quiet pause reader repeats ويزكيهم ويعلمهم الكتاب والحكمة; maintain next card through repeat. QPC geometry verified first14 spans3 fragments, rest2; later word19 split would exceed3 and rejected.",
+      "review_evidence": "Independent focused actual first occurrence of ويزكيهم at4110.94/4110.98 and ends4112.88/.92, exact chosen4110.96; actual previous full speech recognizer also establishes phrase, following repeated clause stays same card. Later word19 split rejected due4 original printed fragments.",
+      "source_diagnostic_sha256": "4060c77e00ad078f20faa513a8142741bad677538529de445eb78c19c23a4223"
+    }
+  ]
+}

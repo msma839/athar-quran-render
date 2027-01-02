@@ -1,0 +1,375 @@
+{
+  "bounds": [
+    0.0,
+    21.966666666666665,
+    40.0,
+    71.7,
+    82.7,
+    98.8,
+    130.73333333333332,
+    153.36666666666667,
+    162.7,
+    179.63333333333333,
+    197.46666666666667
+  ],
+  "total": 197.46666666666667,
+  "ayah_start": 195,
+  "ayah_end": 200,
+  "surah": 3,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 195,
+      "page": 1,
+      "pages": 3,
+      "word_range": [
+        1,
+        16
+      ],
+      "expected_arabic": "فَٱسْتَجَابَ لَهُمْ رَبُّهُمْ أَنِّى لَآ أُضِيعُ عَمَلَ عَٰمِلٍۢ مِّنكُم مِّن ذَكَرٍ أَوْ أُنثَىٰ بَعْضُكُم مِّنۢ بَعْضٍۢ",
+      "translation": "And their Lord hath heard them (and He saith): Lo! I suffer not the work of any worker, male or female, to be lost. Ye proceed one from another.",
+      "source_onset": 4880.96,
+      "source_end": 4899.38,
+      "evidence": "Independent actual opening فاستجاب لهم ربهم and ending بعضكم من بعض; complete first semantic translation clause and genuine2.22s quiet before next. Actual original source voice 4880.96–4899.38s; independent actual page diagnostic SHA256 13b726f67276490337d253010622d6be2e332b1a2b8d4b12e2dff73498fae263; focused full source SHA 050e1def7772a353c2e33d04bb20824cddabb89899b8b9bea75f5cfa417a99e2; overlapping actual word micro SHA 13a21d7c426d550f83be1965a88281ad58e28ecb05230a074cac974823f09617. Original canonical words/translation order preserved, model artifacts retained, no altered source voice.",
+      "printed_fragments": [
+        [
+          76,
+          1
+        ],
+        [
+          76,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        146386,
+        147045
+      ],
+      "output_card_frames": [
+        0,
+        659
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 195,
+      "page": 2,
+      "pages": 3,
+      "word_range": [
+        17,
+        29
+      ],
+      "expected_arabic": "فَٱلَّذِينَ هَاجَرُوا۟ وَأُخْرِجُوا۟ مِن دِيَٰرِهِمْ وَأُوذُوا۟ فِى سَبِيلِى وَقَٰتَلُوا۟ وَقُتِلُوا۟ لَأُكَفِّرَنَّ عَنْهُمْ سَيِّـَٔاتِهِمْ",
+      "translation": "So those who fled and were driven forth from their homes and suffered damage for My cause, and fought and were slain, verily I shall remit their evil deeds from them",
+      "source_onset": 4901.6,
+      "source_end": 4919.54,
+      "evidence": "Independent actual opening فالذين هاجروا and ending لأكفرن عنهم سيئاتهم; actual first occurrence next word ولأدخلنهم starts4919.54/.56 per two focused micro windows, hardcut before this first occurrence. Actual original source voice 4901.60–4919.54s; independent actual page diagnostic SHA256 13b726f67276490337d253010622d6be2e332b1a2b8d4b12e2dff73498fae263; focused full source SHA 050e1def7772a353c2e33d04bb20824cddabb89899b8b9bea75f5cfa417a99e2; overlapping actual word micro SHA 13a21d7c426d550f83be1965a88281ad58e28ecb05230a074cac974823f09617. Original canonical words/translation order preserved, model artifacts retained, no altered source voice.",
+      "printed_fragments": [
+        [
+          76,
+          2
+        ],
+        [
+          76,
+          3
+        ],
+        [
+          76,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        147045,
+        147586
+      ],
+      "output_card_frames": [
+        659,
+        1200
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 195,
+      "page": 3,
+      "pages": 3,
+      "word_range": [
+        30,
+        43
+      ],
+      "expected_arabic": "وَلَأُدْخِلَنَّهُمْ جَنَّٰتٍۢ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ ثَوَابًۭا مِّنْ عِندِ ٱللَّهِ وَٱللَّهُ عِندَهُۥ حُسْنُ ٱلثَّوَابِ",
+      "translation": "and verily I shall bring them into Gardens underneath which rivers flow - A reward from Allah. And with Allah is the fairest of rewards.",
+      "source_onset": 4919.54,
+      "source_end": 4948.44,
+      "evidence": "Independent full source span separately proves initial ولأدخلنهم before pause, natural word repeated after genuine pause and continues جنات ... والله عنده حسن الثواب. Isolated model collapsed first occurrence into repeat but separate full/micro actual audio confirms it; new card holds through first occurrence and repeat. Source interval includes every spoken sample. Actual original source voice 4919.54–4948.44s; independent actual page diagnostic SHA256 13b726f67276490337d253010622d6be2e332b1a2b8d4b12e2dff73498fae263; focused full source SHA 050e1def7772a353c2e33d04bb20824cddabb89899b8b9bea75f5cfa417a99e2; overlapping actual word micro SHA 13a21d7c426d550f83be1965a88281ad58e28ecb05230a074cac974823f09617. Original canonical words/translation order preserved, model artifacts retained, no altered source voice.",
+      "printed_fragments": [
+        [
+          76,
+          4
+        ],
+        [
+          76,
+          5
+        ],
+        [
+          76,
+          6
+        ]
+      ],
+      "transition_at": 4919.54,
+      "natural_repeat": "First actual canonical ولأدخلنهم recognized at4919.54–4919.56 in two independent focused micro source windows, ends4922.60 before genuine pause; reader repeats same word at4924.08 then completes Gardens clause. Switch exactly first occurrence and hold new card through repeat.",
+      "source_card_frames": [
+        147586,
+        148537
+      ],
+      "output_card_frames": [
+        1200,
+        2151
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 196,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        7
+      ],
+      "expected_arabic": "لَا يَغُرَّنَّكَ تَقَلُّبُ ٱلَّذِينَ كَفَرُوا۟ فِى ٱلْبِلَٰدِ",
+      "translation": "Let not the vicissitude (of the success) of those who disbelieve, in the land, deceive thee (O Muhammad).",
+      "source_onset": 4951.32,
+      "source_end": 4960.02,
+      "evidence": "Opening لا يغرنك تقلب الذين كفروا ending في البلاد; actual independent full phrase. Actual original source voice 4951.32–4960.02s; independent actual page diagnostic SHA256 13b726f67276490337d253010622d6be2e332b1a2b8d4b12e2dff73498fae263; focused full source SHA 050e1def7772a353c2e33d04bb20824cddabb89899b8b9bea75f5cfa417a99e2; overlapping actual word micro SHA 13a21d7c426d550f83be1965a88281ad58e28ecb05230a074cac974823f09617. Original canonical words/translation order preserved, model artifacts retained, no altered source voice.",
+      "printed_fragments": [
+        [
+          76,
+          6
+        ],
+        [
+          76,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        148537,
+        148867
+      ],
+      "output_card_frames": [
+        2151,
+        2481
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 197,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        7
+      ],
+      "expected_arabic": "مَتَٰعٌۭ قَلِيلٌۭ ثُمَّ مَأْوَىٰهُمْ جَهَنَّمُ وَبِئْسَ ٱلْمِهَادُ",
+      "translation": "It is but a brief comfort. And afterward their habitation will be hell, an ill abode.",
+      "source_onset": 4962.34,
+      "source_end": 4975.82,
+      "evidence": "Opening متاع قليل ثم مأواهم جهنم ending وبئس المهاد; actual whole first phrase. Actual original source voice 4962.34–4975.82s; independent actual page diagnostic SHA256 13b726f67276490337d253010622d6be2e332b1a2b8d4b12e2dff73498fae263; focused full source SHA 050e1def7772a353c2e33d04bb20824cddabb89899b8b9bea75f5cfa417a99e2; overlapping actual word micro SHA 13a21d7c426d550f83be1965a88281ad58e28ecb05230a074cac974823f09617. Original canonical words/translation order preserved, model artifacts retained, no altered source voice.",
+      "printed_fragments": [
+        [
+          76,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        148867,
+        149350
+      ],
+      "output_card_frames": [
+        2481,
+        2964
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 198,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        21
+      ],
+      "expected_arabic": "لَٰكِنِ ٱلَّذِينَ ٱتَّقَوْا۟ رَبَّهُمْ لَهُمْ جَنَّٰتٌۭ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ خَٰلِدِينَ فِيهَا نُزُلًۭا مِّنْ عِندِ ٱللَّهِ وَمَا عِندَ ٱللَّهِ خَيْرٌۭ لِّلْأَبْرَارِ",
+      "translation": "But those who keep their duty to their Lord, for them are Gardens underneath which rivers flow, wherein they will be safe for ever. A gift of welcome from their Lord. That which Allah hath in store is better for the righteous.",
+      "source_onset": 4978.42,
+      "source_end": 5007.1,
+      "evidence": "Opening لكن الذين اتقوا ربهم ending وما عند الله خير للأبرار; full independent first speech matches. Actual original source voice 4978.42–5007.10s; independent actual page diagnostic SHA256 13b726f67276490337d253010622d6be2e332b1a2b8d4b12e2dff73498fae263; focused full source SHA 050e1def7772a353c2e33d04bb20824cddabb89899b8b9bea75f5cfa417a99e2; overlapping actual word micro SHA 13a21d7c426d550f83be1965a88281ad58e28ecb05230a074cac974823f09617. Original canonical words/translation order preserved, model artifacts retained, no altered source voice.",
+      "printed_fragments": [
+        [
+          76,
+          8
+        ],
+        [
+          76,
+          9
+        ],
+        [
+          76,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        149350,
+        150308
+      ],
+      "output_card_frames": [
+        2964,
+        3922
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 199,
+      "page": 1,
+      "pages": 3,
+      "word_range": [
+        1,
+        15
+      ],
+      "expected_arabic": "وَإِنَّ مِنْ أَهْلِ ٱلْكِتَٰبِ لَمَن يُؤْمِنُ بِٱللَّهِ وَمَآ أُنزِلَ إِلَيْكُمْ وَمَآ أُنزِلَ إِلَيْهِمْ خَٰشِعِينَ لِلَّهِ",
+      "translation": "And lo! of the People of the Scripture there are some who believe in Allah and that which is revealed unto you and that which was revealed unto them, humbling themselves before Allah.",
+      "source_onset": 5010.38,
+      "source_end": 5032.9,
+      "evidence": "First source run begins وإن من أهل الكتاب and ends خاشعين لله; same phrase naturally repeats after actual1.82s quiet, hold first canonical card through repeat. Full independent source spans identify actual words despite isolated decoding seam hallucination بالله. Actual original source voice 5010.38–5032.90s; independent actual page diagnostic SHA256 13b726f67276490337d253010622d6be2e332b1a2b8d4b12e2dff73498fae263; focused full source SHA 050e1def7772a353c2e33d04bb20824cddabb89899b8b9bea75f5cfa417a99e2; overlapping actual word micro SHA 13a21d7c426d550f83be1965a88281ad58e28ecb05230a074cac974823f09617. Original canonical words/translation order preserved, model artifacts retained, no altered source voice.",
+      "printed_fragments": [
+        [
+          76,
+          10
+        ],
+        [
+          76,
+          11
+        ],
+        [
+          76,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        150308,
+        150987
+      ],
+      "output_card_frames": [
+        3922,
+        4601
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 199,
+      "page": 2,
+      "pages": 3,
+      "word_range": [
+        16,
+        21
+      ],
+      "expected_arabic": "لَا يَشْتَرُونَ بِـَٔايَٰتِ ٱللَّهِ ثَمَنًۭا قَلِيلًا",
+      "translation": "They purchase not a trifling gain at the price of the revelations of Allah.",
+      "source_onset": 5032.9,
+      "source_end": 5040.4,
+      "evidence": "Two independent actual overlapping micro word windows identify first unique continuous لا onset5032.90/.92. Isolated complete page لا يشترون بآيات الله ثمنا قليلا verified; hardcut no fade at exact source frame. Actual original source voice 5032.90–5040.40s; independent actual page diagnostic SHA256 13b726f67276490337d253010622d6be2e332b1a2b8d4b12e2dff73498fae263; focused full source SHA 050e1def7772a353c2e33d04bb20824cddabb89899b8b9bea75f5cfa417a99e2; overlapping actual word micro SHA 13a21d7c426d550f83be1965a88281ad58e28ecb05230a074cac974823f09617. Original canonical words/translation order preserved, model artifacts retained, no altered source voice.",
+      "printed_fragments": [
+        [
+          76,
+          12
+        ],
+        [
+          76,
+          13
+        ]
+      ],
+      "transition_at": 5032.9,
+      "natural_repeat": "Reader repeats خاشعين لله after1.82s genuine quiet, keep previous canonical page through repeat; unique continuous لا begins5032.90–5032.92 in overlapping real source micro windows, hardcut exact nearest frame.",
+      "source_card_frames": [
+        150987,
+        151267
+      ],
+      "output_card_frames": [
+        4601,
+        4881
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 199,
+      "page": 3,
+      "pages": 3,
+      "word_range": [
+        22,
+        30
+      ],
+      "expected_arabic": "أُو۟لَٰٓئِكَ لَهُمْ أَجْرُهُمْ عِندَ رَبِّهِمْ إِنَّ ٱللَّهَ سَرِيعُ ٱلْحِسَابِ",
+      "translation": "Verily their reward is with their Lord. Lo! Allah is swift to take account.",
+      "source_onset": 5042.32,
+      "source_end": 5056.9,
+      "evidence": "Independent actual opening أولئك لهم أجرهم عند ربهم and ending إن الله سريع الحساب; true preceding1.92s quiet and internal pause retained, complete canonical translation. Actual original source voice 5042.32–5056.90s; independent actual page diagnostic SHA256 13b726f67276490337d253010622d6be2e332b1a2b8d4b12e2dff73498fae263; focused full source SHA 050e1def7772a353c2e33d04bb20824cddabb89899b8b9bea75f5cfa417a99e2; overlapping actual word micro SHA 13a21d7c426d550f83be1965a88281ad58e28ecb05230a074cac974823f09617. Original canonical words/translation order preserved, model artifacts retained, no altered source voice.",
+      "printed_fragments": [
+        [
+          76,
+          13
+        ],
+        [
+          76,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        151267,
+        151775
+      ],
+      "output_card_frames": [
+        4881,
+        5389
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 200,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        10
+      ],
+      "expected_arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱصْبِرُوا۟ وَصَابِرُوا۟ وَرَابِطُوا۟ وَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تُفْلِحُونَ",
+      "translation": "O ye who believe! Endure, outdo all others in endurance, be ready, and observe your duty to Allah, in order that ye may succeed.",
+      "source_onset": 5059.26,
+      "source_end": 5074.56,
+      "evidence": "FINAL ACTUAL independently recognized exact full Quran verse يا أيها الذين آمنوا اصبروا وصابروا ورابطوا واتقوا الله لعلكم تفلحون. Broad model tail recognized this but aligner did not emit row; independent isolated actual speech confirms measured start5059.26 and end5074.56 (recognizer tail5074.74), source EOF5076.966848 follows genuine silence. Original final fractional frame alone padded 1462 exact silent samples, no omitted speech or other source alterations. Actual original source voice 5059.26–5074.56s; independent actual page diagnostic SHA256 13b726f67276490337d253010622d6be2e332b1a2b8d4b12e2dff73498fae263; focused full source SHA 050e1def7772a353c2e33d04bb20824cddabb89899b8b9bea75f5cfa417a99e2; overlapping actual word micro SHA 13a21d7c426d550f83be1965a88281ad58e28ecb05230a074cac974823f09617. Original canonical words/translation order preserved, model artifacts retained, no altered source voice.",
+      "printed_fragments": [
+        [
+          76,
+          14
+        ],
+        [
+          76,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        151775,
+        152310
+      ],
+      "output_card_frames": [
+        5389,
+        5924
+      ]
+    }
+  ],
+  "source_start_frame": 146386,
+  "source_end_frame": 152310,
+  "source_start_sample": 215187420,
+  "source_end_sample": 223895700,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "e8fa019287efad394ed01d5394ffcb7f98eaf958c6fe7cd72f14c977ef4f3476",
+  "source_eof_sample": 223894238,
+  "final_silence_padding_samples": 1462
+}

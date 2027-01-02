@@ -1,0 +1,29 @@
+{
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "status": "verified",
+  "timeline_sha256": "1c73aa92f93ac34b37fbf3b9f82b1395e891829479cf432d8518b0e6a95b4a03",
+  "evidence_sha256": {
+    "focused-022-full-speech.json": "050e1def7772a353c2e33d04bb20824cddabb89899b8b9bea75f5cfa417a99e2",
+    "focused-022-word-cuts.json": "13a21d7c426d550f83be1965a88281ad58e28ecb05230a074cac974823f09617"
+  },
+  "seams": [
+    {
+      "index": 2,
+      "focused_first_word_source_onset": 4919.54,
+      "focused_first_word_source_end": 4922.6,
+      "canonical_first_word": "وَلَأُدْخِلَنَّهُمْ",
+      "natural_repeat": "First actual canonical ولأدخلنهم recognized at4919.54–4919.56 in two independent focused micro source windows, ends4922.60 before genuine pause; reader repeats same word at4924.08 then completes Gardens clause. Switch exactly first occurrence and hold new card through repeat.",
+      "review_evidence": "Both actual overlapping source micro windows identify first occurrence ولأدخلنهم at4919.56/4919.54–4922.60, before natural genuine pause and word repeats. Switch first occurrence, hold next card through natural repeat.",
+      "source_diagnostic_sha256": "13a21d7c426d550f83be1965a88281ad58e28ecb05230a074cac974823f09617"
+    },
+    {
+      "index": 7,
+      "focused_first_word_source_onset": 5032.9,
+      "focused_first_word_source_end": 5033.42,
+      "canonical_first_word": "لَا",
+      "natural_repeat": "Reader repeats خاشعين لله after1.82s genuine quiet, keep previous canonical page through repeat; unique continuous لا begins5032.90–5032.92 in overlapping real source micro windows, hardcut exact nearest frame.",
+      "review_evidence": "Both actual overlapping source micro windows identify first new لا onset5032.90/.92–5033.42/.44 after actual repeated خاشعين لله. Exact nearest source frame hardcut.",
+      "source_diagnostic_sha256": "13a21d7c426d550f83be1965a88281ad58e28ecb05230a074cac974823f09617"
+    }
+  ]
+}

@@ -1,0 +1,575 @@
+{
+  "bounds": [
+    0.0,
+    25.9,
+    70.36666666666666,
+    107.26666666666667,
+    136.9,
+    149.66666666666666,
+    187.83333333333334,
+    205.36666666666667,
+    237.5,
+    270.53333333333336,
+    301.53333333333336
+  ],
+  "total": 301.53333333333336,
+  "ayah_start": 178,
+  "ayah_end": 187,
+  "surah": 3,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 178,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        17
+      ],
+      "expected_arabic": "وَلَا يَحْسَبَنَّ ٱلَّذِينَ كَفَرُوٓا۟ أَنَّمَا نُمْلِى لَهُمْ خَيْرٌۭ لِّأَنفُسِهِمْ إِنَّمَا نُمْلِى لَهُمْ لِيَزْدَادُوٓا۟ إِثْمًۭا وَلَهُمْ عَذَابٌۭ مُّهِينٌۭ",
+      "translation": "And let not those who disbelieve imagine that the rein We give them bodeth good unto their souls. We only give them rein that they may grow in sinfulness. And theirs will be a shameful doom.",
+      "source_onset": 4407.18,
+      "source_end": 4429.68,
+      "evidence": "Actual complete independent phrase ولا يحسبن الذين كفروا ... ولهم عذاب مهين ends4429.70; measured4429.68. Earlier candidate4424.86 would omit spoken ending and is rejected. Genuine next verse starts4431.76. Original measured source voice 4407.18–4429.68s; independently rerun actual page diagnostic SHA256 92b9fd696f4ee73b3902d48dbfde71266be7ab15fc34291de45bfc843517319f. Original canonical text and complete translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          73,
+          7
+        ],
+        [
+          73,
+          8
+        ],
+        [
+          73,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        132173,
+        132950
+      ],
+      "output_card_frames": [
+        0,
+        777
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 179,
+      "page": 1,
+      "pages": 3,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "مَّا كَانَ ٱللَّهُ لِيَذَرَ ٱلْمُؤْمِنِينَ عَلَىٰ مَآ أَنتُمْ عَلَيْهِ حَتَّىٰ يَمِيزَ ٱلْخَبِيثَ مِنَ ٱلطَّيِّبِ",
+      "translation": "It is not (the purpose) of Allah to leave you in your present state till He shall separate the wicked from the good.",
+      "source_onset": 4431.76,
+      "source_end": 4445.14,
+      "evidence": "Opening ما كان الله ليذر المؤمنين and ending حتى يميز الخبيث من الطيب; actual first speech correct despite model ليبرى orthography. True1.28s quiet before new clause. Original measured source voice 4431.76–4445.14s; independently rerun actual page diagnostic SHA256 92b9fd696f4ee73b3902d48dbfde71266be7ab15fc34291de45bfc843517319f. Original canonical text and complete translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          73,
+          9
+        ],
+        [
+          73,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        132950,
+        133390
+      ],
+      "output_card_frames": [
+        777,
+        1217
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 179,
+      "page": 2,
+      "pages": 3,
+      "word_range": [
+        15,
+        27
+      ],
+      "expected_arabic": "وَمَا كَانَ ٱللَّهُ لِيُطْلِعَكُمْ عَلَى ٱلْغَيْبِ وَلَٰكِنَّ ٱللَّهَ يَجْتَبِى مِن رُّسُلِهِۦ مَن يَشَآءُ",
+      "translation": "And it is not (the purpose of) Allah to let you know the Unseen. But Allah chooseth of His messengers whom He will, (to receive knowledge thereof).",
+      "source_onset": 4446.42,
+      "source_end": 4460.52,
+      "evidence": "Independent actual opening وما كان الله ليطلعكم على الغيب and ending من رسله من يشاء; genuine1.58s quiet before next original clause. English matches And it is not ... Original measured source voice 4446.42–4460.52s; independently rerun actual page diagnostic SHA256 92b9fd696f4ee73b3902d48dbfde71266be7ab15fc34291de45bfc843517319f. Original canonical text and complete translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          73,
+          10
+        ],
+        [
+          73,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        133390,
+        133860
+      ],
+      "output_card_frames": [
+        1217,
+        1687
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 179,
+      "page": 3,
+      "pages": 3,
+      "word_range": [
+        28,
+        36
+      ],
+      "expected_arabic": "فَـَٔامِنُوا۟ بِٱللَّهِ وَرُسُلِهِۦ وَإِن تُؤْمِنُوا۟ وَتَتَّقُوا۟ فَلَكُمْ أَجْرٌ عَظِيمٌۭ",
+      "translation": "So believe in Allah and His messengers. If ye believe and ward off (evil), yours will be a vast reward.",
+      "source_onset": 4462.1,
+      "source_end": 4473.66,
+      "evidence": "Independent actual opening فآمنوا بالله ورسله and ending فلكم أجر عظيم; English starts So believe. Complete source phrase. Original measured source voice 4462.10–4473.66s; independently rerun actual page diagnostic SHA256 92b9fd696f4ee73b3902d48dbfde71266be7ab15fc34291de45bfc843517319f. Original canonical text and complete translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          73,
+          11
+        ],
+        [
+          73,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        133860,
+        134284
+      ],
+      "output_card_frames": [
+        1687,
+        2111
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 180,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        16
+      ],
+      "expected_arabic": "وَلَا يَحْسَبَنَّ ٱلَّذِينَ يَبْخَلُونَ بِمَآ ءَاتَىٰهُمُ ٱللَّهُ مِن فَضْلِهِۦ هُوَ خَيْرًۭا لَّهُم بَلْ هُوَ شَرٌّۭ لَّهُمْ",
+      "translation": "And let not those who hoard up that which Allah hath bestowed upon them of His bounty think that it is better for them. Nay, it is worse for them.",
+      "source_onset": 4476.22,
+      "source_end": 4492.16,
+      "evidence": "Opening ولا يحسبن الذين يبخلون and ending بل هو شر لهم; whole actual phrase with true1.28s pause. Original measured source voice 4476.22–4492.16s; independently rerun actual page diagnostic SHA256 92b9fd696f4ee73b3902d48dbfde71266be7ab15fc34291de45bfc843517319f. Original canonical text and complete translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          73,
+          12
+        ],
+        [
+          73,
+          13
+        ],
+        [
+          73,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        134284,
+        134800
+      ],
+      "output_card_frames": [
+        2111,
+        2627
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 180,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        17,
+        30
+      ],
+      "expected_arabic": "سَيُطَوَّقُونَ مَا بَخِلُوا۟ بِهِۦ يَوْمَ ٱلْقِيَٰمَةِ وَلِلَّهِ مِيرَٰثُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَٱللَّهُ بِمَا تَعْمَلُونَ خَبِيرٌۭ",
+      "translation": "That which they hoard will be their collar on the Day of Resurrection. Allah's is the heritage of the heavens and the earth, and Allah is Informed of what ye do.",
+      "source_onset": 4493.44,
+      "source_end": 4511.4,
+      "evidence": "Independent actual new clause سيطوقون ما بخلوا and ending والله بما تعملون خبير; full source phrase retained including true internal breaths. Original measured source voice 4493.44–4511.40s; independently rerun actual page diagnostic SHA256 92b9fd696f4ee73b3902d48dbfde71266be7ab15fc34291de45bfc843517319f. Original canonical text and complete translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          73,
+          14
+        ],
+        [
+          73,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        134800,
+        135391
+      ],
+      "output_card_frames": [
+        2627,
+        3218
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 181,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        22
+      ],
+      "expected_arabic": "لَّقَدْ سَمِعَ ٱللَّهُ قَوْلَ ٱلَّذِينَ قَالُوٓا۟ إِنَّ ٱللَّهَ فَقِيرٌۭ وَنَحْنُ أَغْنِيَآءُ سَنَكْتُبُ مَا قَالُوا۟ وَقَتْلَهُمُ ٱلْأَنۢبِيَآءَ بِغَيْرِ حَقٍّۢ وَنَقُولُ ذُوقُوا۟ عَذَابَ ٱلْحَرِيقِ",
+      "translation": "Verily Allah heard the saying of those who said, (when asked for contributions to the war): \"Allah, forsooth, is poor, and we are rich!\" We shall record their saying with their slaying of the prophets wrongfully and We shall say: Taste ye the punishment of burning!",
+      "source_onset": 4513.14,
+      "source_end": 4540.78,
+      "evidence": "Opening لقد سمع الله قول الذين قالوا and ending ذوقوا عذاب الحريق; actual whole first speech. Original measured source voice 4513.14–4540.78s; independently rerun actual page diagnostic SHA256 92b9fd696f4ee73b3902d48dbfde71266be7ab15fc34291de45bfc843517319f. Original canonical text and complete translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          74,
+          1
+        ],
+        [
+          74,
+          2
+        ],
+        [
+          74,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        135391,
+        136280
+      ],
+      "output_card_frames": [
+        3218,
+        4107
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 182,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        9
+      ],
+      "expected_arabic": "ذَٰلِكَ بِمَا قَدَّمَتْ أَيْدِيكُمْ وَأَنَّ ٱللَّهَ لَيْسَ بِظَلَّامٍۢ لِّلْعَبِيدِ",
+      "translation": "This is on account of that which your own hands have sent before (you to the judgment). Allah is no oppressor of (His) bondmen.",
+      "source_onset": 4542.76,
+      "source_end": 4553.3,
+      "evidence": "Opening ذلك بما قدمت أيديكم and ending ليس بظلام للعبيد; full actual phrase. Original measured source voice 4542.76–4553.30s; independently rerun actual page diagnostic SHA256 92b9fd696f4ee73b3902d48dbfde71266be7ab15fc34291de45bfc843517319f. Original canonical text and complete translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          74,
+          3
+        ],
+        [
+          74,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        136280,
+        136663
+      ],
+      "output_card_frames": [
+        4107,
+        4490
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 183,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "ٱلَّذِينَ قَالُوٓا۟ إِنَّ ٱللَّهَ عَهِدَ إِلَيْنَآ أَلَّا نُؤْمِنَ لِرَسُولٍ حَتَّىٰ يَأْتِيَنَا بِقُرْبَانٍۢ تَأْكُلُهُ ٱلنَّارُ",
+      "translation": "(The same are) those who say: Lo! Allah hath charged us that we believe not in any messenger until he bring us an offering which fire (from heaven) shall devour.",
+      "source_onset": 4555.54,
+      "source_end": 4573.08,
+      "evidence": "Opening الذين قالوا إن الله عهد إلينا and ending تأكله النار; genuine1.44s pause before original next clause. Original measured source voice 4555.54–4573.08s; independently rerun actual page diagnostic SHA256 92b9fd696f4ee73b3902d48dbfde71266be7ab15fc34291de45bfc843517319f. Original canonical text and complete translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          74,
+          4
+        ],
+        [
+          74,
+          5
+        ],
+        [
+          74,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        136663,
+        137233
+      ],
+      "output_card_frames": [
+        4490,
+        5060
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 183,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        15,
+        28
+      ],
+      "expected_arabic": "قُلْ قَدْ جَآءَكُمْ رُسُلٌۭ مِّن قَبْلِى بِٱلْبَيِّنَٰتِ وَبِٱلَّذِى قُلْتُمْ فَلِمَ قَتَلْتُمُوهُمْ إِن كُنتُمْ صَٰدِقِينَ",
+      "translation": "Say (unto them, O Muhammad): Messengers came unto you before me with miracles, and with that (very miracle) which ye describe. Why then did ye slay them? (Answer that) if ye are truthful!",
+      "source_onset": 4574.52,
+      "source_end": 4592.1,
+      "evidence": "Independent actual opening قل قد جاءكم رسل and ending إن كنتم صادقين; previous canonical clause complete, English starts Say (unto them...). Original measured source voice 4574.52–4592.10s; independently rerun actual page diagnostic SHA256 92b9fd696f4ee73b3902d48dbfde71266be7ab15fc34291de45bfc843517319f. Original canonical text and complete translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          74,
+          6
+        ],
+        [
+          74,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        137233,
+        137808
+      ],
+      "output_card_frames": [
+        5060,
+        5635
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 184,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        12
+      ],
+      "expected_arabic": "فَإِن كَذَّبُوكَ فَقَدْ كُذِّبَ رُسُلٌۭ مِّن قَبْلِكَ جَآءُو بِٱلْبَيِّنَٰتِ وَٱلزُّبُرِ وَٱلْكِتَٰبِ ٱلْمُنِيرِ",
+      "translation": "And if they deny thee, even so did they deny messengers who were before thee, who came with miracles and with the Psalms and with the Scripture giving light.",
+      "source_onset": 4593.7,
+      "source_end": 4609.18,
+      "evidence": "Opening فإن كذبوك and ending والكتاب المنير; actual complete first phrase. Original measured source voice 4593.70–4609.18s; independently rerun actual page diagnostic SHA256 92b9fd696f4ee73b3902d48dbfde71266be7ab15fc34291de45bfc843517319f. Original canonical text and complete translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          74,
+          8
+        ],
+        [
+          74,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        137808,
+        138334
+      ],
+      "output_card_frames": [
+        5635,
+        6161
+      ]
+    },
+    {
+      "card_index": 11,
+      "global_ayah": 185,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        9
+      ],
+      "expected_arabic": "كُلُّ نَفْسٍۢ ذَآئِقَةُ ٱلْمَوْتِ وَإِنَّمَا تُوَفَّوْنَ أُجُورَكُمْ يَوْمَ ٱلْقِيَٰمَةِ",
+      "translation": "Every soul will taste of death. And ye will be paid on the Day of Resurrection only that which ye have fairly earned.",
+      "source_onset": 4611.22,
+      "source_end": 4624.56,
+      "evidence": "Opening كل نفس ذائقة الموت and ending أجوركم يوم القيامة; independently recognized authentic first clause, actual0.86s quiet before next. Original measured source voice 4611.22–4624.56s; independently rerun actual page diagnostic SHA256 92b9fd696f4ee73b3902d48dbfde71266be7ab15fc34291de45bfc843517319f. Original canonical text and complete translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          74,
+          9
+        ],
+        [
+          74,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        138334,
+        138760
+      ],
+      "output_card_frames": [
+        6161,
+        6587
+      ]
+    },
+    {
+      "card_index": 12,
+      "global_ayah": 185,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        10,
+        23
+      ],
+      "expected_arabic": "فَمَن زُحْزِحَ عَنِ ٱلنَّارِ وَأُدْخِلَ ٱلْجَنَّةَ فَقَدْ فَازَ وَمَا ٱلْحَيَوٰةُ ٱلدُّنْيَآ إِلَّا مَتَٰعُ ٱلْغُرُورِ",
+      "translation": "Whoso is removed from the Fire and is made to enter paradise, he indeed is triumphant. The life of this world is but comfort of illusion.",
+      "source_onset": 4625.42,
+      "source_end": 4641,
+      "evidence": "Opening فمن زحزح عن النار and ending متاع الغرور; independent actual complete final clause; English starts Whoso is removed. Original measured source voice 4625.42–4641.00s; independently rerun actual page diagnostic SHA256 92b9fd696f4ee73b3902d48dbfde71266be7ab15fc34291de45bfc843517319f. Original canonical text and complete translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          74,
+          11
+        ],
+        [
+          74,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        138760,
+        139298
+      ],
+      "output_card_frames": [
+        6587,
+        7125
+      ]
+    },
+    {
+      "card_index": 13,
+      "global_ayah": 186,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        16
+      ],
+      "expected_arabic": "لَتُبْلَوُنَّ فِىٓ أَمْوَٰلِكُمْ وَأَنفُسِكُمْ وَلَتَسْمَعُنَّ مِنَ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَٰبَ مِن قَبْلِكُمْ وَمِنَ ٱلَّذِينَ أَشْرَكُوٓا۟ أَذًۭى كَثِيرًۭا",
+      "translation": "Assuredly ye will be tried in your property and in your persons, and ye will hear much wrong from those who were given the Scripture before you, and from the idolaters.",
+      "source_onset": 4643.36,
+      "source_end": 4663.66,
+      "evidence": "Opening لتبلون في أموالكم and ending أذى كثيرا; actual full first canonical clause, genuine1.68s quiet before next. Original measured source voice 4643.36–4663.66s; independently rerun actual page diagnostic SHA256 92b9fd696f4ee73b3902d48dbfde71266be7ab15fc34291de45bfc843517319f. Original canonical text and complete translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          74,
+          12
+        ],
+        [
+          74,
+          13
+        ],
+        [
+          74,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        139298,
+        139957
+      ],
+      "output_card_frames": [
+        7125,
+        7784
+      ]
+    },
+    {
+      "card_index": 14,
+      "global_ayah": 186,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        17,
+        24
+      ],
+      "expected_arabic": "وَإِن تَصْبِرُوا۟ وَتَتَّقُوا۟ فَإِنَّ ذَٰلِكَ مِنْ عَزْمِ ٱلْأُمُورِ",
+      "translation": "But if ye persevere and ward off (evil), then that is of the steadfast heart of things.",
+      "source_onset": 4665.34,
+      "source_end": 4674.26,
+      "evidence": "Independent actual opening وإن تصبروا وتتقوا and ending من عزم الأمور; English starts But if ye persevere. Original measured source voice 4665.34–4674.26s; independently rerun actual page diagnostic SHA256 92b9fd696f4ee73b3902d48dbfde71266be7ab15fc34291de45bfc843517319f. Original canonical text and complete translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          74,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        139957,
+        140289
+      ],
+      "output_card_frames": [
+        7784,
+        8116
+      ]
+    },
+    {
+      "card_index": 15,
+      "global_ayah": 187,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        21
+      ],
+      "expected_arabic": "وَإِذْ أَخَذَ ٱللَّهُ مِيثَٰقَ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَٰبَ لَتُبَيِّنُنَّهُۥ لِلنَّاسِ وَلَا تَكْتُمُونَهُۥ فَنَبَذُوهُ وَرَآءَ ظُهُورِهِمْ وَٱشْتَرَوْا۟ بِهِۦ ثَمَنًۭا قَلِيلًۭا فَبِئْسَ مَا يَشْتَرُونَ",
+      "translation": "And (remember) when Allah laid a charge on those who had received the Scripture (He said): Ye are to expound it to mankind and not to hide it. But they flung it behind their backs and bought thereby a little gain. Verily evil is that which they have gained thereby.",
+      "source_onset": 4676.4,
+      "source_end": 4706.48,
+      "evidence": "Opening وإذ أخذ الله ميثاق الذين and ending فبئس ما يشترون; actual full first phrase, trailing model artifact retained. Original measured source voice 4676.40–4706.48s; independently rerun actual page diagnostic SHA256 92b9fd696f4ee73b3902d48dbfde71266be7ab15fc34291de45bfc843517319f. Original canonical text and complete translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          75,
+          1
+        ],
+        [
+          75,
+          2
+        ],
+        [
+          75,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        140289,
+        141219
+      ],
+      "output_card_frames": [
+        8116,
+        9046
+      ]
+    }
+  ],
+  "source_start_frame": 132173,
+  "source_end_frame": 141219,
+  "source_start_sample": 194294310,
+  "source_end_sample": 207591930,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "62786186ca7b3f723a20c7af7ded41238344869522a6f62896df69c73f1a1397"
+}

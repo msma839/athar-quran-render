@@ -1,0 +1,271 @@
+{
+  "bounds": [
+    0.0,
+    30.4,
+    46.63333333333333,
+    64.66666666666667,
+    102.16666666666667,
+    120.66666666666667,
+    153.36666666666667,
+    172.23333333333332
+  ],
+  "total": 172.23333333333332,
+  "ayah_start": 188,
+  "ayah_end": 194,
+  "surah": 3,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 188,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        20
+      ],
+      "expected_arabic": "لَا تَحْسَبَنَّ ٱلَّذِينَ يَفْرَحُونَ بِمَآ أَتَوا۟ وَّيُحِبُّونَ أَن يُحْمَدُوا۟ بِمَا لَمْ يَفْعَلُوا۟ فَلَا تَحْسَبَنَّهُم بِمَفَازَةٍۢ مِّنَ ٱلْعَذَابِ وَلَهُمْ عَذَابٌ أَلِيمٌۭ",
+      "translation": "Think not that those who exult in what they have given, and love to be praised for what they have not done - Think not, they are in safety from the doom. A painful doom is theirs.",
+      "source_onset": 4708.1,
+      "source_end": 4736.42,
+      "evidence": "Opening لا تحسبن الذين يفرحون and ending ولهم عذاب أليم; actual independent full original verse. Actual original measured voice 4708.10–4736.42s; independent actual raw diagnostic SHA256 e1d4e22d501a83f9941a6107b25a9a1d6cddde2012bde553cdaaa5d318aae103; original complete canonical words and translation preserved, raw recognizer artifacts retained. No source alteration.",
+      "printed_fragments": [
+        [
+          75,
+          3
+        ],
+        [
+          75,
+          4
+        ],
+        [
+          75,
+          5
+        ]
+      ],
+      "source_card_frames": [
+        141219,
+        142131
+      ],
+      "output_card_frames": [
+        0,
+        912
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 189,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        9
+      ],
+      "expected_arabic": "وَلِلَّهِ مُلْكُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌ",
+      "translation": "Unto Allah belongeth the Sovereignty of the heavens and the earth. Allah is Able to do all things.",
+      "source_onset": 4737.8,
+      "source_end": 4750.74,
+      "evidence": "Opening ولله ملك السماوات والأرض and ending والله على كل شيء قدير; actual first speech. Actual original measured voice 4737.80–4750.74s; independent actual raw diagnostic SHA256 e1d4e22d501a83f9941a6107b25a9a1d6cddde2012bde553cdaaa5d318aae103; original complete canonical words and translation preserved, raw recognizer artifacts retained. No source alteration.",
+      "printed_fragments": [
+        [
+          75,
+          5
+        ],
+        [
+          75,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        142131,
+        142618
+      ],
+      "output_card_frames": [
+        912,
+        1399
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 190,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        11
+      ],
+      "expected_arabic": "إِنَّ فِى خَلْقِ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ وَٱخْتِلَٰفِ ٱلَّيْلِ وَٱلنَّهَارِ لَءَايَٰتٍۢ لِّأُو۟لِى ٱلْأَلْبَٰبِ",
+      "translation": "Lo! In the creation of the heavens and the earth and (in) the difference of night and day are tokens (of His Sovereignty) for men of understanding,",
+      "source_onset": 4754.02,
+      "source_end": 4769.4,
+      "evidence": "Opening إن في خلق السماوات والأرض and ending لآيات لأولي الألباب; actual complete first phrase. Actual original measured voice 4754.02–4769.40s; independent actual raw diagnostic SHA256 e1d4e22d501a83f9941a6107b25a9a1d6cddde2012bde553cdaaa5d318aae103; original complete canonical words and translation preserved, raw recognizer artifacts retained. No source alteration.",
+      "printed_fragments": [
+        [
+          75,
+          6
+        ],
+        [
+          75,
+          7
+        ],
+        [
+          75,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        142618,
+        143159
+      ],
+      "output_card_frames": [
+        1399,
+        1940
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 191,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        21
+      ],
+      "expected_arabic": "ٱلَّذِينَ يَذْكُرُونَ ٱللَّهَ قِيَٰمًۭا وَقُعُودًۭا وَعَلَىٰ جُنُوبِهِمْ وَيَتَفَكَّرُونَ فِى خَلْقِ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ رَبَّنَا مَا خَلَقْتَ هَٰذَا بَٰطِلًۭا سُبْحَٰنَكَ فَقِنَا عَذَابَ ٱلنَّارِ",
+      "translation": "Such as remember Allah, standing, sitting, and reclining, and consider the creation of the heavens and the earth, (and say): Our Lord! Thou createdst not this in vain. Glory be to Thee! Preserve us from the doom of Fire.",
+      "source_onset": 4772.06,
+      "source_end": 4807.5,
+      "evidence": "Opening الذين يذكرون الله قياما and final actual phrase عذاب النار independently isolated in second decoder segment; model misrecognized preceding سبحانك فقنا into split سبحانا/وما نكفقنا, broad source canonical alignment1.000 supports exact authentic whole verse. Entire unchanged original verse displayed continuously; no omitted source voice. Actual original measured voice 4772.06–4807.50s; independent actual raw diagnostic SHA256 e1d4e22d501a83f9941a6107b25a9a1d6cddde2012bde553cdaaa5d318aae103; original complete canonical words and translation preserved, raw recognizer artifacts retained. No source alteration.",
+      "printed_fragments": [
+        [
+          75,
+          8
+        ],
+        [
+          75,
+          9
+        ],
+        [
+          75,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        143159,
+        144284
+      ],
+      "output_card_frames": [
+        1940,
+        3065
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 192,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        11
+      ],
+      "expected_arabic": "رَبَّنَآ إِنَّكَ مَن تُدْخِلِ ٱلنَّارَ فَقَدْ أَخْزَيْتَهُۥ وَمَا لِلظَّٰلِمِينَ مِنْ أَنصَارٍۢ",
+      "translation": "Our Lord! Whom Thou causest to enter the Fire: him indeed Thou hast confounded. For evil-doers there will be no helpers.",
+      "source_onset": 4809.56,
+      "source_end": 4825.12,
+      "evidence": "Opening ربنا إنك من تدخل النار and ending وما للظالمين من أنصار; independently actual full phrase. Actual original measured voice 4809.56–4825.12s; independent actual raw diagnostic SHA256 e1d4e22d501a83f9941a6107b25a9a1d6cddde2012bde553cdaaa5d318aae103; original complete canonical words and translation preserved, raw recognizer artifacts retained. No source alteration.",
+      "printed_fragments": [
+        [
+          75,
+          11
+        ],
+        [
+          75,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        144284,
+        144839
+      ],
+      "output_card_frames": [
+        3065,
+        3620
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 193,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        20
+      ],
+      "expected_arabic": "رَّبَّنَآ إِنَّنَا سَمِعْنَا مُنَادِيًۭا يُنَادِى لِلْإِيمَٰنِ أَنْ ءَامِنُوا۟ بِرَبِّكُمْ فَـَٔامَنَّا رَبَّنَا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَكَفِّرْ عَنَّا سَيِّـَٔاتِنَا وَتَوَفَّنَا مَعَ ٱلْأَبْرَارِ",
+      "translation": "Our Lord! Lo! we have heard a crier calling unto Faith: \"Believe ye in your Lord!\" So we believed. Our Lord! Therefor forgive us our sins, and remit from us our evil deeds, and make us die the death of the righteous.",
+      "source_onset": 4828.08,
+      "source_end": 4858.4,
+      "evidence": "Opening ربنا إننا سمعنا مناديا and ending وتوفنا مع الأبرار; first actual phrase whole; extra model tail والطور retained separately. Actual source end4858.40 then genuine2.38s silence. Actual original measured voice 4828.08–4858.40s; independent actual raw diagnostic SHA256 e1d4e22d501a83f9941a6107b25a9a1d6cddde2012bde553cdaaa5d318aae103; original complete canonical words and translation preserved, raw recognizer artifacts retained. No source alteration.",
+      "printed_fragments": [
+        [
+          75,
+          12
+        ],
+        [
+          75,
+          13
+        ],
+        [
+          75,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        144839,
+        145820
+      ],
+      "output_card_frames": [
+        3620,
+        4601
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 194,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "رَبَّنَا وَءَاتِنَا مَا وَعَدتَّنَا عَلَىٰ رُسُلِكَ وَلَا تُخْزِنَا يَوْمَ ٱلْقِيَٰمَةِ إِنَّكَ لَا تُخْلِفُ ٱلْمِيعَادَ",
+      "translation": "Our Lord! And give us that which Thou hast promised to us by Thy messengers. Confound us not upon the Day of Resurrection. Lo! Thou breakest not the tryst.",
+      "source_onset": 4860.78,
+      "source_end": 4878.08,
+      "evidence": "Opening ربنا وآتنا ما وعدتنا and ending إنك لا تخلف الميعاد; actual independent full speech. Actual next195 starts4880.96 after measured current end4878.08, exact source cut146386. Actual original measured voice 4860.78–4878.08s; independent actual raw diagnostic SHA256 e1d4e22d501a83f9941a6107b25a9a1d6cddde2012bde553cdaaa5d318aae103; original complete canonical words and translation preserved, raw recognizer artifacts retained. No source alteration.",
+      "printed_fragments": [
+        [
+          75,
+          14
+        ],
+        [
+          75,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        145820,
+        146386
+      ],
+      "output_card_frames": [
+        4601,
+        5167
+      ]
+    }
+  ],
+  "source_start_frame": 141219,
+  "source_end_frame": 146386,
+  "source_start_sample": 207591930,
+  "source_end_sample": 215187420,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "2e42aec22d2aab2096bd2c2e440baf5ea68c24f785737bdae6c1ef5515acb040"
+}

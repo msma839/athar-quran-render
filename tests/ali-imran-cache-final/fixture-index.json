@@ -1,0 +1,264 @@
+{
+  "schema": "athar-reviewed-ci-eligible/1",
+  "surah": 3,
+  "segments": [
+    {
+      "segment": "018-156-165",
+      "status": "reviewed-ready",
+      "frames": 7312,
+      "source_pcm_sha256": "923566a07a78ed90b69c54a98011dc73e43a1ecff654ceda8c5797d2d638abb3",
+      "source_raw_sha256": "923566a07a78ed90b69c54a98011dc73e43a1ecff654ceda8c5797d2d638abb3",
+      "source_samples": [
+        172694130,
+        183442770
+      ],
+      "source_real_samples": [
+        172694130,
+        183442770
+      ],
+      "final_silence_padding_samples": 0,
+      "file_sha256": {
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "fetch-source-slice.py": "85fe40ce7ed13df6d38452a806c439a6a2d58a41b6c43c43556f3bbfcd4d2f50",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "input/caption-timeline.json": "d29c7a8ff72b47a7a9bd3894a4fde5957d0faca0c73f5d9bc03899dff5f42f30",
+        "input/captions.json": "6608d21b119848d4f5880dc90f7d6377fd5a2798386f87c0390ae4939d4c0e55",
+        "input/data.json": "b70ed9ae45631991c967da72b616413178747fd9433cf88a396d6136f52672f8",
+        "input/fixture.json": "f7078460b04360c5121e9ea09abadeb1ff47e8eb5244ff88311ba55fbf14b15a",
+        "input/focused-013-015-017-018-word-cuts.json": "17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea",
+        "input/focused-018-156-full-speech.json": "797e155175db39af76f2b67532360057e353dd8c507f18e0d3b822e5a6d7b827",
+        "input/focused-018-164-first-word15.json": "4060c77e00ad078f20faa513a8142741bad677538529de445eb78c19c23a4223",
+        "input/focused-018-164-full-speech.json": "d7147a48b9d1ffb802f6a9cf959583153d31a2aa991da1d3e32e4ef0c4942790",
+        "input/focused-continuous-seams.json": "db65e5cfeae7d8301b6385fc15bc930b5c4112c1726840caaa6c0fe1aa6ca309",
+        "input/isolated-page-asr.json": "84e027be2f383ef181569e03568191a6a69e2523600e49732f9dcb3a1436744a",
+        "input/source-slice-audit.json": "e4abb45c228dd456e4e40983c49ed1c9b8075a4b425e093904579da37cb16205",
+        "input/split-boundary-review.json": "a97728c94fc2106c68dc3a6228bb871445c946b8a19dfcd4e00c56847797368f",
+        "input/timeline.json": "ceb3f3e0fd2f26edd654bdbe1be3c77b8f8355fec69a27595fc27ce76be127e8",
+        "run-fixture.py": "3da13996e63c5727e98dd7c8f28106268d34e024d486eb4a78e10f337f7fbc0d",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48"
+      },
+      "source_receipt_filename": "source-range.json",
+      "source_frames": [
+        117479,
+        124791
+      ],
+      "duration_seconds": 243.73333333333332,
+      "static_card_count": 14,
+      "static_centering_sha256": "976e255f77e4da3e3cc189cae7edefe2d34ac060250af93aa6b55ba4211b7f4a",
+      "static_centering_path": "part-018-156-165/preflight/centering.json",
+      "static_centers_passed": true,
+      "static_card_split_files_absent": true,
+      "fixture_relative_dir": "ci-ready/part-018-156-165",
+      "driver_sha256": "3da13996e63c5727e98dd7c8f28106268d34e024d486eb4a78e10f337f7fbc0d",
+      "continuous_seams": 2,
+      "review_spec_sha256": "7926410e18b5d6c0109b69ab98019007ff6fea68364c30801b01df90e64bf8e9",
+      "state_note": "reviewed source timing / real static card geometry only; requires actual full render verification before acceptance"
+    },
+    {
+      "segment": "019-166-177",
+      "status": "reviewed-ready",
+      "frames": 7382,
+      "source_pcm_sha256": "ea6655fb3e9acc3f08c51079037ae78c332a1c9dce9eeb5b3d588877d4c00213",
+      "source_raw_sha256": "ea6655fb3e9acc3f08c51079037ae78c332a1c9dce9eeb5b3d588877d4c00213",
+      "source_samples": [
+        183442770,
+        194294310
+      ],
+      "source_real_samples": [
+        183442770,
+        194294310
+      ],
+      "final_silence_padding_samples": 0,
+      "file_sha256": {
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "fetch-source-slice.py": "85fe40ce7ed13df6d38452a806c439a6a2d58a41b6c43c43556f3bbfcd4d2f50",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "input/caption-timeline.json": "29e91f61bbc298f7493b9f38dc369d555bc349ff5a068d6be0a6a8540378e479",
+        "input/captions.json": "16fc8123f09407c1d34868a6f92d8ff3562fb79f29b66fc14684acf71f41911e",
+        "input/data.json": "0424febb1fa6508411e1b3d711a63343e086468a609a56f2c765a90d4f457146",
+        "input/fixture.json": "f9568f1c7d7044ce21be2b6a6f912437dbf5ca97c3f187465e241616c16b2713",
+        "input/isolated-page-asr.json": "d639a57b4f815161dfbb3ef28230deba06860ffbe161abbfeed80dc6f7c7f0dc",
+        "input/source-slice-audit.json": "488c79f5e0c034a3a71ca8084f14861fb3e679c9965139660e58caa33186e3c1",
+        "input/split-boundary-review.json": "42d927042c572966db567767b103fc45e01c20b16ce6936d7e93e9701e148fce",
+        "input/timeline.json": "8bf6cdeb90adb209b6b26320b4846abfd781d91a14ccd052054d094b37169265",
+        "run-fixture.py": "add8b66abe482c11c5c96fef279e58e598609efd1311416219982827e3752b2b",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48"
+      },
+      "source_receipt_filename": "source-range.json",
+      "source_frames": [
+        124791,
+        132173
+      ],
+      "duration_seconds": 246.06666666666666,
+      "static_card_count": 13,
+      "static_centering_sha256": "b004cf88b13ba7d9e0f43ca3bad2987c4640a1d0d215a94b2c36c7298e6b5770",
+      "static_centering_path": "part-019-166-177/preflight/centering.json",
+      "static_centers_passed": true,
+      "static_card_split_files_absent": true,
+      "fixture_relative_dir": "ci-ready/part-019-166-177",
+      "driver_sha256": "add8b66abe482c11c5c96fef279e58e598609efd1311416219982827e3752b2b",
+      "continuous_seams": 0,
+      "review_spec_sha256": "cf88443d14285f0b3dfb30248937b102ddd277d323e4f226c5d11d37e7fa6350",
+      "state_note": "reviewed source timing / real static card geometry only; requires actual full render verification before acceptance"
+    },
+    {
+      "segment": "020-178-187",
+      "status": "reviewed-ready",
+      "frames": 9046,
+      "source_pcm_sha256": "9b2467fe031d69ae44f3548fba18f58dcee280dda406c59f634b3552d88726f1",
+      "source_raw_sha256": "9b2467fe031d69ae44f3548fba18f58dcee280dda406c59f634b3552d88726f1",
+      "source_samples": [
+        194294310,
+        207591930
+      ],
+      "source_real_samples": [
+        194294310,
+        207591930
+      ],
+      "final_silence_padding_samples": 0,
+      "file_sha256": {
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "fetch-source-slice.py": "85fe40ce7ed13df6d38452a806c439a6a2d58a41b6c43c43556f3bbfcd4d2f50",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "input/caption-timeline.json": "0ee50ab4f9e0d30c287982e1237995add412189d6a0cf88589762a6dbff08850",
+        "input/captions.json": "195f87cb108afaa428132026e63853070749e1f6bef393a847a8c7b137d17c1d",
+        "input/data.json": "96107030d05911c7cf6b7a13bd40c370cac608374031eabf0729ea4ae83cb771",
+        "input/fixture.json": "d3d24865b4ffe598aa1454257e345a8a56e9dd332cfcf63ad9cbdf72c3bf9137",
+        "input/isolated-page-asr.json": "3f9d49c63520b21f4b6ea40682a62e605756d9bf21fd5e3f377a059964a3cfa2",
+        "input/source-slice-audit.json": "d596ad6082d712667416b91600012847d88d130737b63a9f6729276f331e900b",
+        "input/split-boundary-review.json": "c81605faac68cac4156bcc2be25156065ff5cb83df4fbcffc5be315690446c46",
+        "input/timeline.json": "59aef24c6500d45c961d1c0da12e932e19a168cca3a6e1e8ffef4ca6cc09cbd0",
+        "run-fixture.py": "add8b66abe482c11c5c96fef279e58e598609efd1311416219982827e3752b2b",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48"
+      },
+      "source_receipt_filename": "source-range.json",
+      "source_frames": [
+        132173,
+        141219
+      ],
+      "duration_seconds": 301.53333333333336,
+      "static_card_count": 16,
+      "static_centering_sha256": "a7e7920d5f160266d2e06930a72f772972340bd5df5e4da8d16b46b97dfee3af",
+      "static_centering_path": "part-020-178-187/preflight/centering.json",
+      "static_centers_passed": true,
+      "static_card_split_files_absent": true,
+      "fixture_relative_dir": "ci-ready/part-020-178-187",
+      "driver_sha256": "add8b66abe482c11c5c96fef279e58e598609efd1311416219982827e3752b2b",
+      "continuous_seams": 0,
+      "review_spec_sha256": "62786186ca7b3f723a20c7af7ded41238344869522a6f62896df69c73f1a1397",
+      "state_note": "reviewed source timing / real static card geometry only; requires actual full render verification before acceptance"
+    },
+    {
+      "segment": "021-188-194",
+      "status": "reviewed-ready",
+      "frames": 5167,
+      "source_pcm_sha256": "696598e0876037549338b7dc30e4eeba1ef256f2b9cd73ebe00e2431573e9d9f",
+      "source_raw_sha256": "696598e0876037549338b7dc30e4eeba1ef256f2b9cd73ebe00e2431573e9d9f",
+      "source_samples": [
+        207591930,
+        215187420
+      ],
+      "source_real_samples": [
+        207591930,
+        215187420
+      ],
+      "final_silence_padding_samples": 0,
+      "file_sha256": {
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "fetch-source-slice.py": "85fe40ce7ed13df6d38452a806c439a6a2d58a41b6c43c43556f3bbfcd4d2f50",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "input/caption-timeline.json": "1f0468c2114456280909de46bd8c956699153251f0bc80ea854a3e45284ae6c3",
+        "input/captions.json": "61e03748a8401f37d35d9b4340548f0c9dd754ac88d867d8c3d3a83e6767c79b",
+        "input/data.json": "8162519ee80f0b883fa9c4b3cd1938a58227f69b3af7c49627d6451eb0719584",
+        "input/fixture.json": "8ac52cb12130c90fe05821f90268f9be17a8cb95c28a456fd3afdc2a4c3de90f",
+        "input/isolated-page-asr.json": "32069cb7f8d447f087f5fb377835c11705915ac6f80db473c0483e37e0d7b2ed",
+        "input/source-slice-audit.json": "1974f2cad8f8f28469823c83b5c8b22f9f33fd7074fac5e346ffdece43cc73af",
+        "input/split-boundary-review.json": "40acd0f0937d22ebd3566f7a42d02a9c5dbb854f712e11199838ecb90e763313",
+        "input/timeline.json": "1f0468c2114456280909de46bd8c956699153251f0bc80ea854a3e45284ae6c3",
+        "run-fixture.py": "add8b66abe482c11c5c96fef279e58e598609efd1311416219982827e3752b2b",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48"
+      },
+      "source_receipt_filename": "source-range.json",
+      "source_frames": [
+        141219,
+        146386
+      ],
+      "duration_seconds": 172.23333333333332,
+      "static_card_count": 7,
+      "static_centering_sha256": "d2db6ab1a4bb23956a7ff9d5da20af625148963031db035ca9dc53dfce34e0ff",
+      "static_centering_path": "part-021-188-194/preflight/centering.json",
+      "static_centers_passed": true,
+      "static_card_split_files_absent": true,
+      "fixture_relative_dir": "ci-ready/part-021-188-194",
+      "driver_sha256": "add8b66abe482c11c5c96fef279e58e598609efd1311416219982827e3752b2b",
+      "continuous_seams": 0,
+      "review_spec_sha256": "2e42aec22d2aab2096bd2c2e440baf5ea68c24f785737bdae6c1ef5515acb040",
+      "state_note": "reviewed source timing / real static card geometry only; requires actual full render verification before acceptance"
+    },
+    {
+      "segment": "022-195-200",
+      "status": "reviewed-ready",
+      "frames": 5924,
+      "source_pcm_sha256": "bce4f57d7d1152488c7acf3561fbce13a278976590487259890c510850be1fe7",
+      "source_raw_sha256": "e97700205052b5ea747c221a3a8e1caca9ba387641d1e458ab12cb2db6d7c2a6",
+      "source_samples": [
+        215187420,
+        223895700
+      ],
+      "source_real_samples": [
+        215187420,
+        223894238
+      ],
+      "final_silence_padding_samples": 1462,
+      "file_sha256": {
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "fetch-source-slice.py": "85fe40ce7ed13df6d38452a806c439a6a2d58a41b6c43c43556f3bbfcd4d2f50",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "input/caption-timeline.json": "90716e503318c52d91b255b8a6dbc204f5494480ecaf355db264b18d2625b36c",
+        "input/captions.json": "9dc607d155764d534c41290a309b6e4c41273cc72c10726a38aa0fc702a61058",
+        "input/data.json": "a3aa513100b7221ac17a52af0bb2e7ae548773287be3bb1630201b4f61c54900",
+        "input/fixture.json": "003afc52b39188db98df8bcceb8a66add0fb4d5634ea2d708f5847d4f4b20441",
+        "input/focused-022-full-speech.json": "050e1def7772a353c2e33d04bb20824cddabb89899b8b9bea75f5cfa417a99e2",
+        "input/focused-022-word-cuts.json": "13a21d7c426d550f83be1965a88281ad58e28ecb05230a074cac974823f09617",
+        "input/focused-continuous-seams.json": "60fac0f14815f8bf8561575d2774a15191c3daf20caf4133a593f1d029a46584",
+        "input/isolated-page-asr.json": "362d6872cdd731ec8398b522e40f556cb24118a9f1474d062a0273f376f6c24f",
+        "input/source-slice-audit.json": "57eae09bb1750572733039d9ae9221b19ddd40182a97bebd9a1925acb9687d6c",
+        "input/split-boundary-review.json": "0a85f9ca0e31b023251c5813ad82dadb61e6ade7236ae013e0aa06cffc910344",
+        "input/timeline.json": "1c73aa92f93ac34b37fbf3b9f82b1395e891829479cf432d8518b0e6a95b4a03",
+        "run-fixture.py": "3da13996e63c5727e98dd7c8f28106268d34e024d486eb4a78e10f337f7fbc0d",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48"
+      },
+      "source_receipt_filename": "source-range.json",
+      "source_frames": [
+        146386,
+        152310
+      ],
+      "duration_seconds": 197.46666666666667,
+      "static_card_count": 10,
+      "static_centering_sha256": "995548db8358fb22e97100f257fe2abd1706e1cd14ee6e6faa4175a3384d36d9",
+      "static_centering_path": "part-022-195-200/preflight/centering.json",
+      "static_centers_passed": true,
+      "static_card_split_files_absent": true,
+      "fixture_relative_dir": "ci-ready/part-022-195-200",
+      "driver_sha256": "3da13996e63c5727e98dd7c8f28106268d34e024d486eb4a78e10f337f7fbc0d",
+      "continuous_seams": 2,
+      "review_spec_sha256": "e8fa019287efad394ed01d5394ffcb7f98eaf958c6fe7cd72f14c977ef4f3476",
+      "state_note": "reviewed source timing / real static card geometry only; requires actual full render verification before acceptance"
+    }
+  ],
+  "renderer_sha256": {
+    "bin/cards.py": "111e34a6dacbbe9765d0c52d05714508d36f65bbe3f9c6915a2301a314bd3b5e",
+    "bin/compose.py": "977f6d3e9c353ca30c98b81524563de3d2db2b37182c5d9870b7e7e9d7fce4bd"
+  },
+  "note": "Eligibility for independent actual CI tests only; no deployment/job launch/acceptance by this index."
+}

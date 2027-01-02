@@ -1,0 +1,475 @@
+{
+  "bounds": [
+    0.0,
+    12.066666666666666,
+    30.433333333333334,
+    51.166666666666664,
+    70.26666666666667,
+    87.76666666666667,
+    109.4,
+    124.13333333333334,
+    142.46666666666667,
+    163.46666666666667,
+    185.06666666666666,
+    203.73333333333332,
+    231.16666666666666,
+    246.06666666666666
+  ],
+  "total": 246.06666666666666,
+  "ayah_start": 166,
+  "ayah_end": 177,
+  "surah": 3,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 166,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        9
+      ],
+      "expected_arabic": "وَمَآ أَصَٰبَكُمْ يَوْمَ ٱلْتَقَى ٱلْجَمْعَانِ فَبِإِذْنِ ٱللَّهِ وَلِيَعْلَمَ ٱلْمُؤْمِنِينَ",
+      "translation": "That which befell you, on the day when the two armies met, was by permission of Allah; that He might know the true believers;",
+      "source_onset": 4160.72,
+      "source_end": 4170.58,
+      "evidence": "Opening وما أصابكم يوم التقى الجمعان and ending وليعلم المؤمنين; independent actual whole source phrase. Actual original source interval 4160.72–4170.58s; independent raw diagnostic SHA256 667d34fd83ccaefbcc3c724d5358190b9547681e5e7602ef8bd7d6d7b53ab601; original complete Quran text and translation preserved, raw recognizer artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          72,
+          1
+        ]
+      ],
+      "source_card_frames": [
+        124791,
+        125153
+      ],
+      "output_card_frames": [
+        0,
+        362
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 167,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        17
+      ],
+      "expected_arabic": "وَلِيَعْلَمَ ٱلَّذِينَ نَافَقُوا۟ وَقِيلَ لَهُمْ تَعَالَوْا۟ قَٰتِلُوا۟ فِى سَبِيلِ ٱللَّهِ أَوِ ٱدْفَعُوا۟ قَالُوا۟ لَوْ نَعْلَمُ قِتَالًۭا لَّٱتَّبَعْنَٰكُمْ",
+      "translation": "And that He might know the hypocrites, unto whom it was said: Come, fight in the way of Allah, or defend yourselves. They answered: If we knew aught of fighting we would follow you.",
+      "source_onset": 4171.86,
+      "source_end": 4188.86,
+      "evidence": "Opening وليعلم الذين نافقوا and ending لو نعلم قتالا لاتبعناكم; actual first speech, minor model consonant typo نافكوا; true1.36s silence before next clause. Actual original source interval 4171.86–4188.86s; independent raw diagnostic SHA256 667d34fd83ccaefbcc3c724d5358190b9547681e5e7602ef8bd7d6d7b53ab601; original complete Quran text and translation preserved, raw recognizer artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          72,
+          2
+        ],
+        [
+          72,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        125153,
+        125704
+      ],
+      "output_card_frames": [
+        362,
+        913
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 167,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        18,
+        33
+      ],
+      "expected_arabic": "هُمْ لِلْكُفْرِ يَوْمَئِذٍ أَقْرَبُ مِنْهُمْ لِلْإِيمَٰنِ يَقُولُونَ بِأَفْوَٰهِهِم مَّا لَيْسَ فِى قُلُوبِهِمْ وَٱللَّهُ أَعْلَمُ بِمَا يَكْتُمُونَ",
+      "translation": "On that day they were nearer disbelief than faith. They utter with their mouths a thing which is not in their hearts. Allah is Best Aware of what they hide.",
+      "source_onset": 4190.22,
+      "source_end": 4209.36,
+      "evidence": "Independent actual source new opening هم للكفر يومئذ and ending والله أعلم بما يكتمون; English starts On that day, complete canonical second clause after actual quiet. Actual original source interval 4190.22–4209.36s; independent raw diagnostic SHA256 667d34fd83ccaefbcc3c724d5358190b9547681e5e7602ef8bd7d6d7b53ab601; original complete Quran text and translation preserved, raw recognizer artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          72,
+          3
+        ],
+        [
+          72,
+          4
+        ],
+        [
+          72,
+          5
+        ]
+      ],
+      "source_card_frames": [
+        125704,
+        126326
+      ],
+      "output_card_frames": [
+        913,
+        1535
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 168,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        16
+      ],
+      "expected_arabic": "ٱلَّذِينَ قَالُوا۟ لِإِخْوَٰنِهِمْ وَقَعَدُوا۟ لَوْ أَطَاعُونَا مَا قُتِلُوا۟ قُلْ فَٱدْرَءُوا۟ عَنْ أَنفُسِكُمُ ٱلْمَوْتَ إِن كُنتُمْ صَٰدِقِينَ",
+      "translation": "Those who, while they sat at home, said of their brethren (who were fighting for the cause of Allah): If they had been guided by us they would not have been slain. Say (unto them, O Muhammad): Then avert death from yourselves if ye are truthful.",
+      "source_onset": 4210.98,
+      "source_end": 4228.52,
+      "evidence": "Opening الذين قالوا لإخوانهم and ending إن كنتم صادقين; actual whole first phrase. Actual original source interval 4210.98–4228.52s; independent raw diagnostic SHA256 667d34fd83ccaefbcc3c724d5358190b9547681e5e7602ef8bd7d6d7b53ab601; original complete Quran text and translation preserved, raw recognizer artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          72,
+          5
+        ],
+        [
+          72,
+          6
+        ],
+        [
+          72,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        126326,
+        126899
+      ],
+      "output_card_frames": [
+        1535,
+        2108
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 169,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "وَلَا تَحْسَبَنَّ ٱلَّذِينَ قُتِلُوا۟ فِى سَبِيلِ ٱللَّهِ أَمْوَٰتًۢا بَلْ أَحْيَآءٌ عِندَ رَبِّهِمْ يُرْزَقُونَ",
+      "translation": "Think not of those, who are slain in the way of Allah, as dead. Nay, they are living. With their Lord they have provision.",
+      "source_onset": 4230.06,
+      "source_end": 4245.48,
+      "evidence": "Opening ولا تحسبن الذين قتلوا and ending عند ربهم يرزقون; actual first speech matches. Actual original source interval 4230.06–4245.48s; independent raw diagnostic SHA256 667d34fd83ccaefbcc3c724d5358190b9547681e5e7602ef8bd7d6d7b53ab601; original complete Quran text and translation preserved, raw recognizer artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          72,
+          7
+        ],
+        [
+          72,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        126899,
+        127424
+      ],
+      "output_card_frames": [
+        2108,
+        2633
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 170,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        19
+      ],
+      "expected_arabic": "فَرِحِينَ بِمَآ ءَاتَىٰهُمُ ٱللَّهُ مِن فَضْلِهِۦ وَيَسْتَبْشِرُونَ بِٱلَّذِينَ لَمْ يَلْحَقُوا۟ بِهِم مِّنْ خَلْفِهِمْ أَلَّا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ",
+      "translation": "Jubilant (are they) because of that which Allah hath bestowed upon them of His bounty, rejoicing for the sake of those who have not joined them but are left behind: That there shall no fear come upon them neither shall they grieve.",
+      "source_onset": 4247.58,
+      "source_end": 4267.14,
+      "evidence": "Opening فرحين بما آتاهم الله and ending لا خوف عليهم ولا هم يحزنون; actual full phrase. Actual original source interval 4247.58–4267.14s; independent raw diagnostic SHA256 667d34fd83ccaefbcc3c724d5358190b9547681e5e7602ef8bd7d6d7b53ab601; original complete Quran text and translation preserved, raw recognizer artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          72,
+          8
+        ],
+        [
+          72,
+          9
+        ],
+        [
+          72,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        127424,
+        128073
+      ],
+      "output_card_frames": [
+        2633,
+        3282
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 171,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        11
+      ],
+      "expected_arabic": "يَسْتَبْشِرُونَ بِنِعْمَةٍۢ مِّنَ ٱللَّهِ وَفَضْلٍۢ وَأَنَّ ٱللَّهَ لَا يُضِيعُ أَجْرَ ٱلْمُؤْمِنِينَ",
+      "translation": "They rejoice because of favour from Allah and kindness, and that Allah wasteth not the wage of the believers.",
+      "source_onset": 4269.2,
+      "source_end": 4281.82,
+      "evidence": "Broad source lexical match0.830, independently actual isolated full authentic phrase يستبشرون بنعمة من الله وفضل وأن الله لا يضيع أجر المؤمنين confirms complete source verse. Measured start4269.20/end4281.82, no gap. Actual original source interval 4269.20–4281.82s; independent raw diagnostic SHA256 667d34fd83ccaefbcc3c724d5358190b9547681e5e7602ef8bd7d6d7b53ab601; original complete Quran text and translation preserved, raw recognizer artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          72,
+          10
+        ],
+        [
+          72,
+          11
+        ],
+        [
+          72,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        128073,
+        128515
+      ],
+      "output_card_frames": [
+        3282,
+        3724
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 172,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        15
+      ],
+      "expected_arabic": "ٱلَّذِينَ ٱسْتَجَابُوا۟ لِلَّهِ وَٱلرَّسُولِ مِنۢ بَعْدِ مَآ أَصَابَهُمُ ٱلْقَرْحُ لِلَّذِينَ أَحْسَنُوا۟ مِنْهُمْ وَٱتَّقَوْا۟ أَجْرٌ عَظِيمٌ",
+      "translation": "As for those who heard the call of Allah and His messenger after the harm befell them (in the fight); for such of them as do right and ward off (evil), there is great reward.",
+      "source_onset": 4283.92,
+      "source_end": 4299.98,
+      "evidence": "Opening الذين استجابوا لله والرسول and ending أجر عظيم; independent actual first speech. Actual original source interval 4283.92–4299.98s; independent raw diagnostic SHA256 667d34fd83ccaefbcc3c724d5358190b9547681e5e7602ef8bd7d6d7b53ab601; original complete Quran text and translation preserved, raw recognizer artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          72,
+          12
+        ],
+        [
+          72,
+          13
+        ]
+      ],
+      "source_card_frames": [
+        128515,
+        129065
+      ],
+      "output_card_frames": [
+        3724,
+        4274
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 173,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        17
+      ],
+      "expected_arabic": "ٱلَّذِينَ قَالَ لَهُمُ ٱلنَّاسُ إِنَّ ٱلنَّاسَ قَدْ جَمَعُوا۟ لَكُمْ فَٱخْشَوْهُمْ فَزَادَهُمْ إِيمَٰنًۭا وَقَالُوا۟ حَسْبُنَا ٱللَّهُ وَنِعْمَ ٱلْوَكِيلُ",
+      "translation": "Those unto whom men said: Lo! the people have gathered against you, therefor fear them. (The threat of danger) but increased the faith of them and they cried: Allah is Sufficient for us! Most Excellent is He in Whom we trust!",
+      "source_onset": 4302.26,
+      "source_end": 4320.88,
+      "evidence": "Opening الذين قال لهم الناس and ending حسبنا الله ونعم الوكيل; actual complete original verse. Actual original source interval 4302.26–4320.88s; independent raw diagnostic SHA256 667d34fd83ccaefbcc3c724d5358190b9547681e5e7602ef8bd7d6d7b53ab601; original complete Quran text and translation preserved, raw recognizer artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          72,
+          14
+        ],
+        [
+          72,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        129065,
+        129695
+      ],
+      "output_card_frames": [
+        4274,
+        4904
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 174,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        15
+      ],
+      "expected_arabic": "فَٱنقَلَبُوا۟ بِنِعْمَةٍۢ مِّنَ ٱللَّهِ وَفَضْلٍۢ لَّمْ يَمْسَسْهُمْ سُوٓءٌۭ وَٱتَّبَعُوا۟ رِضْوَٰنَ ٱللَّهِ وَٱللَّهُ ذُو فَضْلٍ عَظِيمٍ",
+      "translation": "So they returned with grace and favour from Allah, and no harm touched them. They followed the good pleasure of Allah, and Allah is of Infinite Bounty.",
+      "source_onset": 4323.26,
+      "source_end": 4341.96,
+      "evidence": "Opening فانقلبوا بنعمة من الله and ending والله ذو فضل عظيم; actual full speech. Actual original source interval 4323.26–4341.96s; independent raw diagnostic SHA256 667d34fd83ccaefbcc3c724d5358190b9547681e5e7602ef8bd7d6d7b53ab601; original complete Quran text and translation preserved, raw recognizer artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          73,
+          1
+        ],
+        [
+          73,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        129695,
+        130343
+      ],
+      "output_card_frames": [
+        4904,
+        5552
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 175,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        11
+      ],
+      "expected_arabic": "إِنَّمَا ذَٰلِكُمُ ٱلشَّيْطَٰنُ يُخَوِّفُ أَوْلِيَآءَهُۥ فَلَا تَخَافُوهُمْ وَخَافُونِ إِن كُنتُم مُّؤْمِنِينَ",
+      "translation": "It is only the devil who would make (men) fear his partisans. Fear them not; fear Me, if ye are true believers.",
+      "source_onset": 4344.86,
+      "source_end": 4361.3,
+      "evidence": "Opening إنما ذلكم الشيطان and ending وخافون إن كنتم مؤمنين; actual full phrase. Actual original source interval 4344.86–4361.30s; independent raw diagnostic SHA256 667d34fd83ccaefbcc3c724d5358190b9547681e5e7602ef8bd7d6d7b53ab601; original complete Quran text and translation preserved, raw recognizer artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          73,
+          2
+        ],
+        [
+          73,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        130343,
+        130903
+      ],
+      "output_card_frames": [
+        5552,
+        6112
+      ]
+    },
+    {
+      "card_index": 11,
+      "global_ayah": 176,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        22
+      ],
+      "expected_arabic": "وَلَا يَحْزُنكَ ٱلَّذِينَ يُسَٰرِعُونَ فِى ٱلْكُفْرِ إِنَّهُمْ لَن يَضُرُّوا۟ ٱللَّهَ شَيْـًۭٔا يُرِيدُ ٱللَّهُ أَلَّا يَجْعَلَ لَهُمْ حَظًّۭا فِى ٱلْءَاخِرَةِ وَلَهُمْ عَذَابٌ عَظِيمٌ",
+      "translation": "Let not their conduct grieve thee, who run easily to disbelief, for lo! they injure Allah not at all. It is Allah's Will to assign them no portion in the Hereafter, and theirs will be an awful doom.",
+      "source_onset": 4363.54,
+      "source_end": 4389.14,
+      "evidence": "Broad source lexical match0.686, independent actual isolated full authentic verse recognized with opening ولا يحزنك الذين يسارعون في الكفر and ending ولهم عذاب عظيم. Actual complete phrase resolves broad omission, measured ends4389.14. Actual original source interval 4363.54–4389.14s; independent raw diagnostic SHA256 667d34fd83ccaefbcc3c724d5358190b9547681e5e7602ef8bd7d6d7b53ab601; original complete Quran text and translation preserved, raw recognizer artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          73,
+          4
+        ],
+        [
+          73,
+          5
+        ],
+        [
+          73,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        130903,
+        131726
+      ],
+      "output_card_frames": [
+        6112,
+        6935
+      ]
+    },
+    {
+      "card_index": 12,
+      "global_ayah": 177,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        12
+      ],
+      "expected_arabic": "إِنَّ ٱلَّذِينَ ٱشْتَرَوُا۟ ٱلْكُفْرَ بِٱلْإِيمَٰنِ لَن يَضُرُّوا۟ ٱللَّهَ شَيْـًۭٔا وَلَهُمْ عَذَابٌ أَلِيمٌۭ",
+      "translation": "Those who purchase disbelief at the price of faith harm Allah not at all, but theirs will be a painful doom.",
+      "source_onset": 4390.98,
+      "source_end": 4404.34,
+      "evidence": "Opening إن الذين اشتروا الكفر بالإيمان and ending ولهم عذاب أليم; actual whole first speech. Actual original source interval 4390.98–4404.34s; independent raw diagnostic SHA256 667d34fd83ccaefbcc3c724d5358190b9547681e5e7602ef8bd7d6d7b53ab601; original complete Quran text and translation preserved, raw recognizer artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          73,
+          6
+        ],
+        [
+          73,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        131726,
+        132173
+      ],
+      "output_card_frames": [
+        6935,
+        7382
+      ]
+    }
+  ],
+  "source_start_frame": 124791,
+  "source_end_frame": 132173,
+  "source_start_sample": 183442770,
+  "source_end_sample": 194294310,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "cf88443d14285f0b3dfb30248937b102ddd277d323e4f226c5d11d37e7fa6350"
+}

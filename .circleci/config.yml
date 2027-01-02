@@ -4,6 +4,26 @@ parameters:
     type: boolean
     default: false
 jobs:
+  prepare_inputs:
+    docker:
+      - image: python:3.12-trixie@sha256:389e902ef17f72e4f0675962b09a07e584f26fab3d15f927926cade9dfcfa6c4
+    resource_class: medium
+    steps:
+      - checkout
+      - run:
+          name: Prepare exact source and licensed backgrounds once
+          no_output_timeout: 12m
+          command: |
+            set -euo pipefail
+            apt-get update -qq
+            DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg curl ca-certificates
+            python3 tests/ali-imran-cache-final/prepare-inputs.py out/ci-input
+      - persist_to_workspace:
+          root: out/ci-input
+          paths:
+            - audio
+            - backgrounds
+            - source-manifest.json
   render_reviewed_segment:
     parameters:
       segment:
@@ -14,13 +34,17 @@ jobs:
     environment:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
+      ATHAR_ALI_PREP_CACHE: /tmp/athar-ci-input/audio
+      ATHAR_BACKGROUND_CACHE: /tmp/athar-ci-input/backgrounds
     steps:
       - checkout
+      - attach_workspace:
+          at: /tmp/athar-ci-input
       - run:
           name: Check approved source and fixture
           command: |
             set -euo pipefail
-            python3 tests/ali-imran-circleci/validate-fixtures.py '<< parameters.segment >>'
+            python3 tests/ali-imran-cache-final/validate-fixtures.py '<< parameters.segment >>'
       - run:
           name: Install approved renderer dependencies
           command: |
@@ -37,29 +61,50 @@ jobs:
             mkdir -p /tmp/athar-clock-probe
             ffmpeg -v error -y -f lavfi -i 'color=c=black:s=1920x1080:r=30:d=1' -c:v libx264 -preset ultrafast -threads 2 -pix_fmt yuv420p -video_track_timescale 15360 /tmp/athar-clock-probe/raw.mp4
             ffmpeg -v error -y -i /tmp/athar-clock-probe/raw.mp4 -map 0:v -an -c:v copy -bsf:v 'setts=pts=round(PTS/512)*512:dts=round(DTS/512)*512:duration=512' -video_track_timescale 15360 /tmp/athar-clock-probe/remux.mp4
-            python3 tests/ali-imran-circleci/part-001-001-006/verify-clock.py --video /tmp/athar-clock-probe/remux.mp4 --frames 30 --compare /tmp/athar-clock-probe/raw.mp4 --out /tmp/athar-clock-probe/proof.json
+            python3 tests/ali-imran-cache-final/part-<< parameters.segment >>/verify-clock.py --video /tmp/athar-clock-probe/remux.mp4 --frames 30 --compare /tmp/athar-clock-probe/raw.mp4 --out /tmp/athar-clock-probe/proof.json
       - run:
           name: Render and verify only one reviewed source segment
           no_output_timeout: 20m
           command: |
             set -euo pipefail
-            python3 'tests/ali-imran-circleci/part-<< parameters.segment >>/run-fixture.py' --jobs 2 --threads 2 --out 'out/ci-<< parameters.segment >>'
+            python3 'tests/ali-imran-cache-final/part-<< parameters.segment >>/run-fixture.py' --jobs 2 --threads 2 --out 'out/ci-<< parameters.segment >>'
       - run:
           name: Collect verified deliverables only
           command: |
             set -euo pipefail
-            python3 tests/ali-imran-circleci/collect-verified.py '<< parameters.segment >>' 'out/ci-<< parameters.segment >>' '/tmp/athar-reviewed'
+            python3 tests/ali-imran-cache-final/collect-verified.py '<< parameters.segment >>' 'out/ci-<< parameters.segment >>' '/tmp/athar-reviewed'
       - store_artifacts:
           path: /tmp/athar-reviewed
           destination: verified-ali-imran
+      - run:
+          name: Retain bounded failure-only diagnostic evidence
+          when: on_fail
+          command: |
+            set -eu
+            mkdir -p /tmp/athar-diagnostic
+            d='out/ci-<< parameters.segment >>'
+            if [ -d "$d" ]; then
+              find "$d" -maxdepth 1 -type f \( -name '*.json' -o -name '*.srt' -o -name '*.vtt' \) -exec cp {} /tmp/athar-diagnostic/ \;
+              for pattern in '*-1080p-review.mp4' '*-body.mp4' 'video-only.mp4' 'video-only-raw.mp4'; do
+                f=$(find "$d" -maxdepth 1 -type f -name "$pattern" -print -quit)
+                if [ -n "$f" ]; then cp "$f" /tmp/athar-diagnostic/; break; fi
+              done
+            fi
+            echo 'Diagnostic only; no final approval' > /tmp/athar-diagnostic/NOT-APPROVED.txt
+      - store_artifacts:
+          path: /tmp/athar-diagnostic
+          destination: diagnostic-only
 workflows:
-  reviewed_ali_imran_render:
+  reviewed_ali_imran_cache_final:
     when:
       and:
         - << pipeline.parameters.render >>
-        - equal: ['test/ali-imran-circleci-20270102', << pipeline.git.branch >>]
+        - equal: ['test/ali-imran-circleci-cache-final-20270102', << pipeline.git.branch >>]
     jobs:
+      - prepare_inputs
       - render_reviewed_segment:
+          requires:
+            - prepare_inputs
           matrix:
             parameters:
-              segment: ["001-001-006"]
+              segment: ["018-156-165", "019-166-177", "020-178-187", "021-188-194", "022-195-200"]

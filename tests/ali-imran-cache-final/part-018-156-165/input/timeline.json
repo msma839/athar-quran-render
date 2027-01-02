@@ -1,0 +1,509 @@
+{
+  "bounds": [
+    0.0,
+    19.5,
+    32.7,
+    42.96666666666667,
+    60.96666666666667,
+    69.3,
+    85.26666666666667,
+    104.63333333333334,
+    127.66666666666667,
+    150.2,
+    168.13333333333333,
+    180.4,
+    195.0,
+    217.56666666666666,
+    243.73333333333332
+  ],
+  "total": 243.73333333333332,
+  "ayah_start": 156,
+  "ayah_end": 165,
+  "surah": 3,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 156,
+      "page": 1,
+      "pages": 3,
+      "word_range": [
+        1,
+        16
+      ],
+      "expected_arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَكُونُوا۟ كَٱلَّذِينَ كَفَرُوا۟ وَقَالُوا۟ لِإِخْوَٰنِهِمْ إِذَا ضَرَبُوا۟ فِى ٱلْأَرْضِ أَوْ كَانُوا۟ غُزًّۭى",
+      "translation": "O ye who believe! Be not as those who disbelieved and said of their brethren who went abroad in the land or were fighting in the field:",
+      "source_onset": 3916.92,
+      "source_end": 3935.46,
+      "evidence": "Actual opening يا أيها الذين آمنوا لا تكونوا and first clause through أو كانوا غزى. Reader naturally repeats this last phrase after true0.98s quiet; independently micro verifies new unique لو at3935.46. First card remains until exact new source word, model includes first syllable next token due padded clip, actual source micro resolves. Actual original source interval 3916.92–3935.46s; independent raw page diagnostic SHA256 d867d5d1077e90d8b292744f8fa6ec975ed6e0dbff5a161d0bfe0873bbad16a7; focused156 full SHA 797e155175db39af76f2b67532360057e353dd8c507f18e0d3b822e5a6d7b827, focused164 full SHA d7147a48b9d1ffb802f6a9cf959583153d31a2aa991da1d3e32e4ef0c4942790, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea, focused first word164 SHA 4060c77e00ad078f20faa513a8142741bad677538529de445eb78c19c23a4223. Original complete canonical text and translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          70,
+          10
+        ],
+        [
+          70,
+          11
+        ],
+        [
+          70,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        117479,
+        118064
+      ],
+      "output_card_frames": [
+        0,
+        585
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 156,
+      "page": 2,
+      "pages": 3,
+      "word_range": [
+        17,
+        29
+      ],
+      "expected_arabic": "لَّوْ كَانُوا۟ عِندَنَا مَا مَاتُوا۟ وَمَا قُتِلُوا۟ لِيَجْعَلَ ٱللَّهُ ذَٰلِكَ حَسْرَةًۭ فِى قُلُوبِهِمْ",
+      "translation": "If they had been (here) with us they would not have died or been killed: that Allah may make it anguish in their hearts.",
+      "source_onset": 3935.46,
+      "source_end": 3947.42,
+      "evidence": "Actual independent source begins لو كانوا عندنا, ends حسرة في قلوبهم; two focused actual word windows agree لو start3935.46–3935.86/.88. Exact hardcut across continuous voice, English starts If they had been. Actual original source interval 3935.46–3947.42s; independent raw page diagnostic SHA256 d867d5d1077e90d8b292744f8fa6ec975ed6e0dbff5a161d0bfe0873bbad16a7; focused156 full SHA 797e155175db39af76f2b67532360057e353dd8c507f18e0d3b822e5a6d7b827, focused164 full SHA d7147a48b9d1ffb802f6a9cf959583153d31a2aa991da1d3e32e4ef0c4942790, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea, focused first word164 SHA 4060c77e00ad078f20faa513a8142741bad677538529de445eb78c19c23a4223. Original complete canonical text and translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          70,
+          12
+        ],
+        [
+          70,
+          13
+        ]
+      ],
+      "transition_at": 3935.46,
+      "natural_repeat": "The reader repeats أو كانوا غزى after genuine0.98s pause, then unique لو continuously at3935.46 in two overlapping actual source micro windows. Keep first card until exact source word onset.",
+      "source_card_frames": [
+        118064,
+        118460
+      ],
+      "output_card_frames": [
+        585,
+        981
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 156,
+      "page": 3,
+      "pages": 3,
+      "word_range": [
+        30,
+        36
+      ],
+      "expected_arabic": "وَٱللَّهُ يُحْىِۦ وَيُمِيتُ وَٱللَّهُ بِمَا تَعْمَلُونَ بَصِيرٌۭ",
+      "translation": "Allah giveth life and causeth death; and Allah is Seer of what ye do.",
+      "source_onset": 3948.78,
+      "source_end": 3957.3,
+      "evidence": "Independent actual source begins والله يحيي ويميت and ends والله بما تعملون بصير; true1.36s quiet before new clause, internal pause retained. English starts Allah giveth life. Actual original source interval 3948.78–3957.30s; independent raw page diagnostic SHA256 d867d5d1077e90d8b292744f8fa6ec975ed6e0dbff5a161d0bfe0873bbad16a7; focused156 full SHA 797e155175db39af76f2b67532360057e353dd8c507f18e0d3b822e5a6d7b827, focused164 full SHA d7147a48b9d1ffb802f6a9cf959583153d31a2aa991da1d3e32e4ef0c4942790, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea, focused first word164 SHA 4060c77e00ad078f20faa513a8142741bad677538529de445eb78c19c23a4223. Original complete canonical text and translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          70,
+          13
+        ],
+        [
+          70,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        118460,
+        118768
+      ],
+      "output_card_frames": [
+        981,
+        1289
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 157,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "وَلَئِن قُتِلْتُمْ فِى سَبِيلِ ٱللَّهِ أَوْ مُتُّمْ لَمَغْفِرَةٌۭ مِّنَ ٱللَّهِ وَرَحْمَةٌ خَيْرٌۭ مِّمَّا يَجْمَعُونَ",
+      "translation": "And what though ye be slain in Allah's way or die therein? Surely pardon from Allah and mercy are better than all that they amass.",
+      "source_onset": 3959.02,
+      "source_end": 3974.12,
+      "evidence": "Opening ولئن قتلتم في سبيل الله and ending خير مما يجمعون; actual whole speech. Actual original source interval 3959.02–3974.12s; independent raw page diagnostic SHA256 d867d5d1077e90d8b292744f8fa6ec975ed6e0dbff5a161d0bfe0873bbad16a7; focused156 full SHA 797e155175db39af76f2b67532360057e353dd8c507f18e0d3b822e5a6d7b827, focused164 full SHA d7147a48b9d1ffb802f6a9cf959583153d31a2aa991da1d3e32e4ef0c4942790, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea, focused first word164 SHA 4060c77e00ad078f20faa513a8142741bad677538529de445eb78c19c23a4223. Original complete canonical text and translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          70,
+          14
+        ],
+        [
+          70,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        118768,
+        119308
+      ],
+      "output_card_frames": [
+        1289,
+        1829
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 158,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        7
+      ],
+      "expected_arabic": "وَلَئِن مُّتُّمْ أَوْ قُتِلْتُمْ لَإِلَى ٱللَّهِ تُحْشَرُونَ",
+      "translation": "What though ye be slain or die, when unto Allah ye are gathered?",
+      "source_onset": 3977.04,
+      "source_end": 3983.98,
+      "evidence": "Opening ولئن متم أو قتلتم and ending لإلى الله تحشرون; actual first speech. Actual original source interval 3977.04–3983.98s; independent raw page diagnostic SHA256 d867d5d1077e90d8b292744f8fa6ec975ed6e0dbff5a161d0bfe0873bbad16a7; focused156 full SHA 797e155175db39af76f2b67532360057e353dd8c507f18e0d3b822e5a6d7b827, focused164 full SHA d7147a48b9d1ffb802f6a9cf959583153d31a2aa991da1d3e32e4ef0c4942790, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea, focused first word164 SHA 4060c77e00ad078f20faa513a8142741bad677538529de445eb78c19c23a4223. Original complete canonical text and translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          71,
+          1
+        ]
+      ],
+      "source_card_frames": [
+        119308,
+        119558
+      ],
+      "output_card_frames": [
+        1829,
+        2079
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 159,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "فَبِمَا رَحْمَةٍۢ مِّنَ ٱللَّهِ لِنتَ لَهُمْ وَلَوْ كُنتَ فَظًّا غَلِيظَ ٱلْقَلْبِ لَٱنفَضُّوا۟ مِنْ حَوْلِكَ",
+      "translation": "It was by the mercy of Allah that thou wast lenient with them (O Muhammad), for if thou hadst been stern and fierce of heart they would have dispersed from round about thee.",
+      "source_onset": 3985.36,
+      "source_end": 4000.2,
+      "evidence": "Opening فبما رحمة من الله and ending لانفضوا من حولك; independently actual full first clause, genuine1.12s quiet before original new clause. Actual original source interval 3985.36–4000.20s; independent raw page diagnostic SHA256 d867d5d1077e90d8b292744f8fa6ec975ed6e0dbff5a161d0bfe0873bbad16a7; focused156 full SHA 797e155175db39af76f2b67532360057e353dd8c507f18e0d3b822e5a6d7b827, focused164 full SHA d7147a48b9d1ffb802f6a9cf959583153d31a2aa991da1d3e32e4ef0c4942790, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea, focused first word164 SHA 4060c77e00ad078f20faa513a8142741bad677538529de445eb78c19c23a4223. Original complete canonical text and translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          71,
+          1
+        ],
+        [
+          71,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        119558,
+        120037
+      ],
+      "output_card_frames": [
+        2079,
+        2558
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 159,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        15,
+        30
+      ],
+      "expected_arabic": "فَٱعْفُ عَنْهُمْ وَٱسْتَغْفِرْ لَهُمْ وَشَاوِرْهُمْ فِى ٱلْأَمْرِ فَإِذَا عَزَمْتَ فَتَوَكَّلْ عَلَى ٱللَّهِ إِنَّ ٱللَّهَ يُحِبُّ ٱلْمُتَوَكِّلِينَ",
+      "translation": "So pardon them and ask forgiveness for them and consult with them upon the conduct of affairs. And when thou art resolved, then put thy trust in Allah. Lo! Allah loveth those who put their trust (in Him).",
+      "source_onset": 4001.32,
+      "source_end": 4019.06,
+      "evidence": "Actual independent opening فاعف عنهم and ending إن الله يحب المتوكلين; true new source onset4001.32, English begins So pardon them. Actual original source interval 4001.32–4019.06s; independent raw page diagnostic SHA256 d867d5d1077e90d8b292744f8fa6ec975ed6e0dbff5a161d0bfe0873bbad16a7; focused156 full SHA 797e155175db39af76f2b67532360057e353dd8c507f18e0d3b822e5a6d7b827, focused164 full SHA d7147a48b9d1ffb802f6a9cf959583153d31a2aa991da1d3e32e4ef0c4942790, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea, focused first word164 SHA 4060c77e00ad078f20faa513a8142741bad677538529de445eb78c19c23a4223. Original complete canonical text and translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          71,
+          3
+        ],
+        [
+          71,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        120037,
+        120618
+      ],
+      "output_card_frames": [
+        2558,
+        3139
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 160,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        18
+      ],
+      "expected_arabic": "إِن يَنصُرْكُمُ ٱللَّهُ فَلَا غَالِبَ لَكُمْ وَإِن يَخْذُلْكُمْ فَمَن ذَا ٱلَّذِى يَنصُرُكُم مِّنۢ بَعْدِهِۦ وَعَلَى ٱللَّهِ فَلْيَتَوَكَّلِ ٱلْمُؤْمِنُونَ",
+      "translation": "If Allah is your helper none can overcome you, and if He withdraw His help from you, who is there who can help you after Him? In Allah let believers put their trust.",
+      "source_onset": 4020.7,
+      "source_end": 4042.2,
+      "evidence": "Opening إن ينصركم الله and ending وعلى الله فليتوكل المؤمنون; actual first speech. Actual original source interval 4020.70–4042.20s; independent raw page diagnostic SHA256 d867d5d1077e90d8b292744f8fa6ec975ed6e0dbff5a161d0bfe0873bbad16a7; focused156 full SHA 797e155175db39af76f2b67532360057e353dd8c507f18e0d3b822e5a6d7b827, focused164 full SHA d7147a48b9d1ffb802f6a9cf959583153d31a2aa991da1d3e32e4ef0c4942790, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea, focused first word164 SHA 4060c77e00ad078f20faa513a8142741bad677538529de445eb78c19c23a4223. Original complete canonical text and translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          71,
+          4
+        ],
+        [
+          71,
+          5
+        ],
+        [
+          71,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        120618,
+        121309
+      ],
+      "output_card_frames": [
+        3139,
+        3830
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 161,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        21
+      ],
+      "expected_arabic": "وَمَا كَانَ لِنَبِىٍّ أَن يَغُلَّ وَمَن يَغْلُلْ يَأْتِ بِمَا غَلَّ يَوْمَ ٱلْقِيَٰمَةِ ثُمَّ تُوَفَّىٰ كُلُّ نَفْسٍۢ مَّا كَسَبَتْ وَهُمْ لَا يُظْلَمُونَ",
+      "translation": "It is not for any prophet to embezzle. Whoso embezzleth will bring what he embezzled with him on the Day of Resurrection. Then every soul will be paid in full what it hath earned; and they will not be wronged.",
+      "source_onset": 4043.72,
+      "source_end": 4064.82,
+      "evidence": "Opening وما كان لنبي أن يغل and ending وهم لا يظلمون; actual whole canonical opening/end recognized, minor orthographic model typo يوُل. Actual original source interval 4043.72–4064.82s; independent raw page diagnostic SHA256 d867d5d1077e90d8b292744f8fa6ec975ed6e0dbff5a161d0bfe0873bbad16a7; focused156 full SHA 797e155175db39af76f2b67532360057e353dd8c507f18e0d3b822e5a6d7b827, focused164 full SHA d7147a48b9d1ffb802f6a9cf959583153d31a2aa991da1d3e32e4ef0c4942790, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea, focused first word164 SHA 4060c77e00ad078f20faa513a8142741bad677538529de445eb78c19c23a4223. Original complete canonical text and translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          71,
+          6
+        ],
+        [
+          71,
+          7
+        ],
+        [
+          71,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        121309,
+        121985
+      ],
+      "output_card_frames": [
+        3830,
+        4506
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 162,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "أَفَمَنِ ٱتَّبَعَ رِضْوَٰنَ ٱللَّهِ كَمَنۢ بَآءَ بِسَخَطٍۢ مِّنَ ٱللَّهِ وَمَأْوَىٰهُ جَهَنَّمُ وَبِئْسَ ٱلْمَصِيرُ",
+      "translation": "Is one who followeth the pleasure of Allah as one who hath earned condemnation from Allah, whose habitation is the Fire, a hapless journey's end?",
+      "source_onset": 4066.26,
+      "source_end": 4083.04,
+      "evidence": "Opening أفمن اتبع رضوان الله and ending وبئس المصير; actual independently ends4083.06 (measured4083.04); genuine next verse onset4084.20, earlier alternate4080.88 wrong internal phrase. Actual original source interval 4066.26–4083.04s; independent raw page diagnostic SHA256 d867d5d1077e90d8b292744f8fa6ec975ed6e0dbff5a161d0bfe0873bbad16a7; focused156 full SHA 797e155175db39af76f2b67532360057e353dd8c507f18e0d3b822e5a6d7b827, focused164 full SHA d7147a48b9d1ffb802f6a9cf959583153d31a2aa991da1d3e32e4ef0c4942790, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea, focused first word164 SHA 4060c77e00ad078f20faa513a8142741bad677538529de445eb78c19c23a4223. Original complete canonical text and translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          71,
+          8
+        ],
+        [
+          71,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        121985,
+        122523
+      ],
+      "output_card_frames": [
+        4506,
+        5044
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 163,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        8
+      ],
+      "expected_arabic": "هُمْ دَرَجَٰتٌ عِندَ ٱللَّهِ وَٱللَّهُ بَصِيرٌۢ بِمَا يَعْمَلُونَ",
+      "translation": "There are degrees (of grace and reprobation) with Allah, and Allah is Seer of what they do.",
+      "source_onset": 4084.2,
+      "source_end": 4094.68,
+      "evidence": "Independent actual opening هم درجات and ending والله بصير بما يعملون; measured4084.20 after preceding true1.16s silence; isolated model typo د الله but broad canonical context correct. Entire unchanged verse displayed. Actual original source interval 4084.20–4094.68s; independent raw page diagnostic SHA256 d867d5d1077e90d8b292744f8fa6ec975ed6e0dbff5a161d0bfe0873bbad16a7; focused156 full SHA 797e155175db39af76f2b67532360057e353dd8c507f18e0d3b822e5a6d7b827, focused164 full SHA d7147a48b9d1ffb802f6a9cf959583153d31a2aa991da1d3e32e4ef0c4942790, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea, focused first word164 SHA 4060c77e00ad078f20faa513a8142741bad677538529de445eb78c19c23a4223. Original complete canonical text and translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          71,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        122523,
+        122891
+      ],
+      "output_card_frames": [
+        5044,
+        5412
+      ]
+    },
+    {
+      "card_index": 11,
+      "global_ayah": 164,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "لَقَدْ مَنَّ ٱللَّهُ عَلَى ٱلْمُؤْمِنِينَ إِذْ بَعَثَ فِيهِمْ رَسُولًۭا مِّنْ أَنفُسِهِمْ يَتْلُوا۟ عَلَيْهِمْ ءَايَٰتِهِۦ",
+      "translation": "Allah verily hath shown grace to the believers by sending unto them a messenger of their own who reciteth unto them His revelations,",
+      "source_onset": 4096.48,
+      "source_end": 4110.96,
+      "evidence": "Actual independent first phrase لقد من الله على المؤمنين and ending يتلو عليهم آياته. New canonical ويزكيهم first occurrence focused actual word onset4110.94/.98 (choose4110.96); reject later word19 cut because would span4 printed fragments. Model ويل in padded clip retained; no source omission. Actual original source interval 4096.48–4110.96s; independent raw page diagnostic SHA256 d867d5d1077e90d8b292744f8fa6ec975ed6e0dbff5a161d0bfe0873bbad16a7; focused156 full SHA 797e155175db39af76f2b67532360057e353dd8c507f18e0d3b822e5a6d7b827, focused164 full SHA d7147a48b9d1ffb802f6a9cf959583153d31a2aa991da1d3e32e4ef0c4942790, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea, focused first word164 SHA 4060c77e00ad078f20faa513a8142741bad677538529de445eb78c19c23a4223. Original complete canonical text and translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          71,
+          10
+        ],
+        [
+          71,
+          11
+        ],
+        [
+          71,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        122891,
+        123329
+      ],
+      "output_card_frames": [
+        5412,
+        5850
+      ]
+    },
+    {
+      "card_index": 12,
+      "global_ayah": 164,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        15,
+        25
+      ],
+      "expected_arabic": "وَيُزَكِّيهِمْ وَيُعَلِّمُهُمُ ٱلْكِتَٰبَ وَٱلْحِكْمَةَ وَإِن كَانُوا۟ مِن قَبْلُ لَفِى ضَلَٰلٍۢ مُّبِينٍ",
+      "translation": "and causeth them to grow, and teacheth them the Scripture and wisdom; although before (he came to them) they were in flagrant error.",
+      "source_onset": 4110.96,
+      "source_end": 4132.04,
+      "evidence": "Independent actual first occurrence canonical ويزكيهم followed by ويعلمهم الكتاب والحكمة then true pause and natural repetition same phrase. Hold next canonical page throughout first occurrence and repeat. Focused micro actual new first word onset4110.94/.98, clean cut4110.96 exact. Final authentic وإن كانوا ... ضلال مبين recognized. Actual original source interval 4110.96–4132.04s; independent raw page diagnostic SHA256 d867d5d1077e90d8b292744f8fa6ec975ed6e0dbff5a161d0bfe0873bbad16a7; focused156 full SHA 797e155175db39af76f2b67532360057e353dd8c507f18e0d3b822e5a6d7b827, focused164 full SHA d7147a48b9d1ffb802f6a9cf959583153d31a2aa991da1d3e32e4ef0c4942790, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea, focused first word164 SHA 4060c77e00ad078f20faa513a8142741bad677538529de445eb78c19c23a4223. Original complete canonical text and translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          71,
+          12
+        ],
+        [
+          71,
+          13
+        ]
+      ],
+      "transition_at": 4110.96,
+      "natural_repeat": "First actual canonical ويزكيهم word15 recognized onset4110.94 and4110.98 in focused overlapping source snippets; broad full run estimated early. After actual quiet pause reader repeats ويزكيهم ويعلمهم الكتاب والحكمة; maintain next card through repeat. QPC geometry verified first14 spans3 fragments, rest2; later word19 split would exceed3 and rejected.",
+      "source_card_frames": [
+        123329,
+        124006
+      ],
+      "output_card_frames": [
+        5850,
+        6527
+      ]
+    },
+    {
+      "card_index": 13,
+      "global_ayah": 165,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        20
+      ],
+      "expected_arabic": "أَوَلَمَّآ أَصَٰبَتْكُم مُّصِيبَةٌۭ قَدْ أَصَبْتُم مِّثْلَيْهَا قُلْتُمْ أَنَّىٰ هَٰذَا قُلْ هُوَ مِنْ عِندِ أَنفُسِكُمْ إِنَّ ٱللَّهَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ",
+      "translation": "And was it so, when a disaster smote you, though ye had smitten (them with a disaster) twice (as great), that ye said: How is this? Say (unto them, O Muhammad): It is from yourselves. Lo! Allah is Able to do all things.",
+      "source_onset": 4133.62,
+      "source_end": 4158.7,
+      "evidence": "Actual independent opening أولما أصابتكم مصيبة and ending إن الله على كل شيء قدير; whole original verse recognized. Actual original source interval 4133.62–4158.70s; independent raw page diagnostic SHA256 d867d5d1077e90d8b292744f8fa6ec975ed6e0dbff5a161d0bfe0873bbad16a7; focused156 full SHA 797e155175db39af76f2b67532360057e353dd8c507f18e0d3b822e5a6d7b827, focused164 full SHA d7147a48b9d1ffb802f6a9cf959583153d31a2aa991da1d3e32e4ef0c4942790, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea, focused first word164 SHA 4060c77e00ad078f20faa513a8142741bad677538529de445eb78c19c23a4223. Original complete canonical text and translation preserved, raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          71,
+          13
+        ],
+        [
+          71,
+          14
+        ],
+        [
+          71,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        124006,
+        124791
+      ],
+      "output_card_frames": [
+        6527,
+        7312
+      ]
+    }
+  ],
+  "source_start_frame": 117479,
+  "source_end_frame": 124791,
+  "source_start_sample": 172694130,
+  "source_end_sample": 183442770,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "7926410e18b5d6c0109b69ab98019007ff6fea68364c30801b01df90e64bf8e9"
+}
