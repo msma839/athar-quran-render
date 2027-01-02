@@ -3,7 +3,7 @@
 import os,json,urllib.request,urllib.error,urllib.parse,hashlib,sys,pathlib
 token=os.environ.get("CIRCLECI_ATHAR_TOKEN");assert token
 slug="circleci/9X9WANbkrk3gmUcYKtWbxz/QEPaqUrg54w5kzMxW2xZCm"
-jobs={"018-156-165":[23,"f9b8bdd3-fec4-44ed-8212-818864e157e1"],"019-166-177":[25,"bfae7e2a-5a19-43ea-8cb9-0bd40a2e65bb"],"021-188-194":[26,"57211dfd-cdec-4bca-8e6c-5ad21e85d15d"],"022-195-200":[24,"530c47af-02e2-47b5-babd-41c2d0fd4e91"]}
+jobs={"020-178-187":[27,"83704e34-4ab3-423e-b8f6-576b0ddd8e76"]}
 seg=sys.argv[1];num,jid=jobs[seg]
 class NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*a,**k):return None

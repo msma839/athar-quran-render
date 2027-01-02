@@ -16,7 +16,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        segment: ["018-156-165","019-166-177","021-188-194","022-195-200"]
+        segment: ["020-178-187"]
     steps:
       - uses: actions/checkout@v4
         with:
