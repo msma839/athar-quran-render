@@ -1,0 +1,25 @@
+name: Trigger final reviewed Aal-Imran cached matrix
+on:
+  push:
+    branches: [test/athar-circleci-token-check-20270102]
+    paths:
+      - '.github/workflows/circleci-final-matrix.yml'
+      - 'tests/circleci-integration/trigger-final-matrix.py'
+permissions:
+  contents: read
+concurrency:
+  group: athar-circleci-final-matrix
+  cancel-in-progress: false
+jobs:
+  trigger:
+    if: github.ref == 'refs/heads/test/athar-circleci-token-check-20270102'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Trigger five distinct final verified source fixtures once
+        env:
+          CIRCLECI_ATHAR_TOKEN: ${{ secrets.CIRCLECI_ATHAR_TOKEN }}
+        run: python3 tests/circleci-integration/trigger-final-matrix.py
