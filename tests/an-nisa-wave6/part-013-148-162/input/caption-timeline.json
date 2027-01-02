@@ -1,0 +1,687 @@
+{
+  "bounds": [
+    0.0,
+    16.4,
+    33.733333333333334,
+    66.06666666666666,
+    80.36666666666666,
+    104.0,
+    153.66666666666666,
+    176.4,
+    206.66666666666666,
+    215.16666666666666,
+    253.36666666666667,
+    264.26666666666665,
+    283.5,
+    301.5,
+    321.2,
+    358.4
+  ],
+  "total": 358.4,
+  "ayah_start": 148,
+  "ayah_end": 162,
+  "surah": 4,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 148,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "لَّا يُحِبُّ ٱللَّهُ ٱلْجَهْرَ بِٱلسُّوٓءِ مِنَ ٱلْقَوْلِ إِلَّا مَن ظُلِمَ وَكَانَ ٱللَّهُ سَمِيعًا عَلِيمًا",
+      "translation": "Allah loveth not the utterance of harsh speech save by one who hath been wronged. Allah is ever Hearer, Knower.",
+      "source_onset": 4778.86,
+      "source_end": 4793.6,
+      "evidence": "Independent لا يحب الله الجهر بالسوء من القول إلا من ظلم وكان الله سميعا عليما. Actual measured speech 4778.86–4793.60s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 de20a69775f4e71f737bc017ad74c6f24b72d4386eb7a20109a0d00387638c6e. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          102,
+          1
+        ],
+        [
+          102,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        143342,
+        143834
+      ],
+      "output_card_frames": [
+        0,
+        492
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 149,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "إِن تُبْدُوا۟ خَيْرًا أَوْ تُخْفُوهُ أَوْ تَعْفُوا۟ عَن سُوٓءٍۢ فَإِنَّ ٱللَّهَ كَانَ عَفُوًّۭا قَدِيرًا",
+      "translation": "If ye do good openly or keep it secret, or forgive evil, lo! Allah is ever Forgiving, Powerful.",
+      "source_onset": 4794.56,
+      "source_end": 4810.8,
+      "evidence": "Independent إن تبدوا خيرا أو تخفوه أو تعفوا عن سوء فإن الله كان عفوا قديرا. Actual source focused confirms closing قديرا, measured final speech4810.80; broad candidate end drift corrected. 3e7aafc95e2e12cf2e324dcb5b91ad59656c6783fcdb43029c4fc961875d1488 Actual measured speech 4794.56–4810.80s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 de20a69775f4e71f737bc017ad74c6f24b72d4386eb7a20109a0d00387638c6e. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          102,
+          2
+        ],
+        [
+          102,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        143834,
+        144354
+      ],
+      "output_card_frames": [
+        492,
+        1012
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 150,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        11
+      ],
+      "expected_arabic": "إِنَّ ٱلَّذِينَ يَكْفُرُونَ بِٱللَّهِ وَرُسُلِهِۦ وَيُرِيدُونَ أَن يُفَرِّقُوا۟ بَيْنَ ٱللَّهِ وَرُسُلِهِۦ",
+      "translation": "Lo! those who disbelieve in Allah and His messengers, and seek to make distinction between Allah and His messengers,",
+      "source_onset": 4811.9,
+      "source_end": 4827.66,
+      "evidence": "Independent إن الذين يكفرون بالله ورسله ويريدون أن يفرقوا بين الله ورسله; focused initial true onset4811.90 after quiet4810.80–4811.90. Next ويقولون confirmed at actual following measured run4828.98, first page tail ASR hallucination not actual speech in 1.32s pause. Cross focused phrase evidence. 3e7aafc95e2e12cf2e324dcb5b91ad59656c6783fcdb43029c4fc961875d1488 a6c188020085c3001eb806896c1b679920daea6be8e506d8d16775b48a2a4d5e Actual measured speech 4811.90–4827.66s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 de20a69775f4e71f737bc017ad74c6f24b72d4386eb7a20109a0d00387638c6e. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          102,
+          3
+        ],
+        [
+          102,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        144354,
+        144866
+      ],
+      "output_card_frames": [
+        1012,
+        1524
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 150,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        12,
+        22
+      ],
+      "expected_arabic": "وَيَقُولُونَ نُؤْمِنُ بِبَعْضٍۢ وَنَكْفُرُ بِبَعْضٍۢ وَيُرِيدُونَ أَن يَتَّخِذُوا۟ بَيْنَ ذَٰلِكَ سَبِيلًا",
+      "translation": "and say: We believe in some and disbelieve in others, and seek to choose a way in between;",
+      "source_onset": 4828.98,
+      "source_end": 4842.96,
+      "evidence": "Independent ويقولون نؤمن ببعض ونكفر ببعض ويريدون أن يتخذوا بين ذلك سبيلا. Full second clause. Actual measured speech 4828.98–4842.96s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 de20a69775f4e71f737bc017ad74c6f24b72d4386eb7a20109a0d00387638c6e. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          102,
+          4
+        ],
+        [
+          102,
+          5
+        ],
+        [
+          102,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        144866,
+        145324
+      ],
+      "output_card_frames": [
+        1524,
+        1982
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 151,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        8
+      ],
+      "expected_arabic": "أُو۟لَٰٓئِكَ هُمُ ٱلْكَٰفِرُونَ حَقًّۭا وَأَعْتَدْنَا لِلْكَٰفِرِينَ عَذَابًۭا مُّهِينًۭا",
+      "translation": "Such are disbelievers in truth; and for disbelievers We prepare a shameful doom.",
+      "source_onset": 4844.24,
+      "source_end": 4857.24,
+      "evidence": "Independent أولئك هم الكافرون حقا وأعتدنا للكافرين عذابا مهينا. Actual measured speech 4844.24–4857.24s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 de20a69775f4e71f737bc017ad74c6f24b72d4386eb7a20109a0d00387638c6e. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          102,
+          6
+        ],
+        [
+          102,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        145324,
+        145753
+      ],
+      "output_card_frames": [
+        1982,
+        2411
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 152,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        17
+      ],
+      "expected_arabic": "وَٱلَّذِينَ ءَامَنُوا۟ بِٱللَّهِ وَرُسُلِهِۦ وَلَمْ يُفَرِّقُوا۟ بَيْنَ أَحَدٍۢ مِّنْهُمْ أُو۟لَٰٓئِكَ سَوْفَ يُؤْتِيهِمْ أُجُورَهُمْ وَكَانَ ٱللَّهُ غَفُورًۭا رَّحِيمًۭا",
+      "translation": "But those who believe in Allah and His messengers and make no distinction between any of them, unto them Allah will give their wages; and Allah was ever Forgiving, Merciful.",
+      "source_onset": 4858.54,
+      "source_end": 4880.6,
+      "evidence": "Independent والذين آمنوا بالله ورسله ولم يفرقوا بين أحد منهم ... وكان الله غفورا رحيما. Actual measured speech 4858.54–4880.60s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 de20a69775f4e71f737bc017ad74c6f24b72d4386eb7a20109a0d00387638c6e. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          102,
+          7
+        ],
+        [
+          102,
+          8
+        ],
+        [
+          102,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        145753,
+        146462
+      ],
+      "output_card_frames": [
+        2411,
+        3120
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 153,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        22
+      ],
+      "expected_arabic": "يَسْـَٔلُكَ أَهْلُ ٱلْكِتَٰبِ أَن تُنَزِّلَ عَلَيْهِمْ كِتَٰبًۭا مِّنَ ٱلسَّمَآءِ فَقَدْ سَأَلُوا۟ مُوسَىٰٓ أَكْبَرَ مِن ذَٰلِكَ فَقَالُوٓا۟ أَرِنَا ٱللَّهَ جَهْرَةًۭ فَأَخَذَتْهُمُ ٱلصَّٰعِقَةُ بِظُلْمِهِمْ",
+      "translation": "The people of the Scripture ask of thee that thou shouldst cause an (actual) Book to descend upon them from heaven. They asked a greater thing of Moses aforetime, for they said: Show us Allah plainly. The storm of lightning seized them for their wickedness.",
+      "source_onset": 4882.18,
+      "source_end": 4908.78,
+      "evidence": "Independent يسألك أهل الكتاب ... فأخذتهم الصاعقة بظلمهم. Actual following ثم اتخذوا recognized principal focused. 3e7aafc95e2e12cf2e324dcb5b91ad59656c6783fcdb43029c4fc961875d1488 Actual measured speech 4882.18–4908.78s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 de20a69775f4e71f737bc017ad74c6f24b72d4386eb7a20109a0d00387638c6e. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          102,
+          9
+        ],
+        [
+          102,
+          10
+        ],
+        [
+          102,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        146462,
+        147297
+      ],
+      "output_card_frames": [
+        3120,
+        3955
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 153,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        23,
+        37
+      ],
+      "expected_arabic": "ثُمَّ ٱتَّخَذُوا۟ ٱلْعِجْلَ مِنۢ بَعْدِ مَا جَآءَتْهُمُ ٱلْبَيِّنَٰتُ فَعَفَوْنَا عَن ذَٰلِكَ وَءَاتَيْنَا مُوسَىٰ سُلْطَٰنًۭا مُّبِينًۭا",
+      "translation": "Then (even) after that) they chose the calf (for worship) after clear proofs (of Allah's Sovereignty) had come unto them. And We forgave them that! And We bestowed on Moses evident authority.",
+      "source_onset": 4910.0,
+      "source_end": 4930.2,
+      "evidence": "Independent ثم اتخذوا العجل من بعد ما جاءتهم البينات فعفونا عن ذلك وآتينا موسى سلطانا مبينا. Actual measured speech 4910.00–4930.20s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 de20a69775f4e71f737bc017ad74c6f24b72d4386eb7a20109a0d00387638c6e. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          102,
+          12
+        ],
+        [
+          102,
+          13
+        ]
+      ],
+      "source_card_frames": [
+        147297,
+        147952
+      ],
+      "output_card_frames": [
+        3955,
+        4610
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 154,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        19
+      ],
+      "expected_arabic": "وَرَفَعْنَا فَوْقَهُمُ ٱلطُّورَ بِمِيثَٰقِهِمْ وَقُلْنَا لَهُمُ ٱدْخُلُوا۟ ٱلْبَابَ سُجَّدًۭا وَقُلْنَا لَهُمْ لَا تَعْدُوا۟ فِى ٱلسَّبْتِ وَأَخَذْنَا مِنْهُم مِّيثَٰقًا غَلِيظًۭا",
+      "translation": "And We caused the Mount to tower above them at (the taking of) their covenant: and We bade them: Enter the gate, prostrate! and We bode them: Transgress not the Sabbath! and We took from them a firm covenant.",
+      "source_onset": 4931.82,
+      "source_end": 4953.3,
+      "evidence": "Independent ورفعنا فوقهم الطور بميثاقهم ... وأخذنا منهم ميثاقا غليظا. Both different windows give phonetic وكلا/وكلنا in first وقلنا, second exact وقلنا; surrounding unique phrases corroborate complete verse, pinned canonical glyphs only. a6c188020085c3001eb806896c1b679920daea6be8e506d8d16775b48a2a4d5e Actual measured speech 4931.82–4953.30s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 de20a69775f4e71f737bc017ad74c6f24b72d4386eb7a20109a0d00387638c6e. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          102,
+          13
+        ],
+        [
+          102,
+          14
+        ],
+        [
+          102,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        147952,
+        148634
+      ],
+      "output_card_frames": [
+        4610,
+        5292
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 155,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        22
+      ],
+      "expected_arabic": "فَبِمَا نَقْضِهِم مِّيثَٰقَهُمْ وَكُفْرِهِم بِـَٔايَٰتِ ٱللَّهِ وَقَتْلِهِمُ ٱلْأَنۢبِيَآءَ بِغَيْرِ حَقٍّۢ وَقَوْلِهِمْ قُلُوبُنَا غُلْفٌۢ بَلْ طَبَعَ ٱللَّهُ عَلَيْهَا بِكُفْرِهِمْ فَلَا يُؤْمِنُونَ إِلَّا قَلِيلًۭا",
+      "translation": "Then because of their breaking of their covenant, and their disbelieving in the revelations of Allah, and their slaying of the prophets wrongfully, and their saying: Our hearts are hardened - Nay, but Allah set a seal upon them for their disbelief, so that they believe not save a few -",
+      "source_onset": 4954.58,
+      "source_end": 4983.82,
+      "evidence": "Independent فبما نقضهم ميثاقهم ... وقولهم قلوبنا غلف بل طبع الله عليها بكفرهم فلا يؤمنون إلا قليلا. Isolated ASR merges قلوبنا غلف into قلوبناهم; two independent concentrated principal windows recognize قلوبنا هل بل by phonetic approximation and exact surrounding words. Source presence and measured interval established, canonical word غلف from pinned Mushaf, ASR not a spelling or tajweed authority; original audio unmodified. a6c188020085c3001eb806896c1b679920daea6be8e506d8d16775b48a2a4d5e a19d4f72a1f175b7e00a8d2cdb8e4623e309cdac427e6b91a10379bdb1d1832f Actual measured speech 4954.58–4983.82s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 de20a69775f4e71f737bc017ad74c6f24b72d4386eb7a20109a0d00387638c6e. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          103,
+          1
+        ],
+        [
+          103,
+          2
+        ],
+        [
+          103,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        148634,
+        149542
+      ],
+      "output_card_frames": [
+        5292,
+        6200
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 156,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        6
+      ],
+      "expected_arabic": "وَبِكُفْرِهِمْ وَقَوْلِهِمْ عَلَىٰ مَرْيَمَ بُهْتَٰنًا عَظِيمًۭا",
+      "translation": "And because of their disbelief and of their speaking against Mary a tremendous calumny;",
+      "source_onset": 4984.82,
+      "source_end": 4992.2,
+      "evidence": "Independent وبكفرهم وقولهم على مريم بهتانا عظيما. Actual measured speech 4984.82–4992.20s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 de20a69775f4e71f737bc017ad74c6f24b72d4386eb7a20109a0d00387638c6e. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          103,
+          3
+        ],
+        [
+          103,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        149542,
+        149797
+      ],
+      "output_card_frames": [
+        6200,
+        6455
+      ]
+    },
+    {
+      "card_index": 11,
+      "global_ayah": 157,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        16
+      ],
+      "expected_arabic": "وَقَوْلِهِمْ إِنَّا قَتَلْنَا ٱلْمَسِيحَ عِيسَى ٱبْنَ مَرْيَمَ رَسُولَ ٱللَّهِ وَمَا قَتَلُوهُ وَمَا صَلَبُوهُ وَلَٰكِن شُبِّهَ لَهُمْ",
+      "translation": "And because of their saying: We slew the Messiah, Jesus son of Mary, Allah's messenger - they slew him not nor crucified him, but it appeared so unto them;",
+      "source_onset": 4993.34,
+      "source_end": 5009.64,
+      "evidence": "Independent وقولهم إنا قتلنا المسيح ... ولكن شبه لهم. Actual measured speech 4993.34–5009.64s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 de20a69775f4e71f737bc017ad74c6f24b72d4386eb7a20109a0d00387638c6e. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          103,
+          4
+        ],
+        [
+          103,
+          5
+        ]
+      ],
+      "source_card_frames": [
+        149797,
+        150316
+      ],
+      "output_card_frames": [
+        6455,
+        6974
+      ]
+    },
+    {
+      "card_index": 12,
+      "global_ayah": 157,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        17,
+        34
+      ],
+      "expected_arabic": "وَإِنَّ ٱلَّذِينَ ٱخْتَلَفُوا۟ فِيهِ لَفِى شَكٍّۢ مِّنْهُ مَا لَهُم بِهِۦ مِنْ عِلْمٍ إِلَّا ٱتِّبَاعَ ٱلظَّنِّ وَمَا قَتَلُوهُ يَقِينًۢا",
+      "translation": "and lo! those who disagree concerning it are in doubt thereof; they have no knowledge thereof save pursuit of a conjecture; they slew him not for certain.",
+      "source_onset": 5010.64,
+      "source_end": 5030.3,
+      "evidence": "Independent وإن الذين اختلفوا فيه ... وما قتلوه يقينا. Actual following phrase confirmed focused at measured seam. 3e7aafc95e2e12cf2e324dcb5b91ad59656c6783fcdb43029c4fc961875d1488 Actual measured speech 5010.64–5030.30s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 de20a69775f4e71f737bc017ad74c6f24b72d4386eb7a20109a0d00387638c6e. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          103,
+          5
+        ],
+        [
+          103,
+          6
+        ],
+        [
+          103,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        150316,
+        150943
+      ],
+      "output_card_frames": [
+        6974,
+        7601
+      ]
+    },
+    {
+      "card_index": 13,
+      "global_ayah": 158,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        8
+      ],
+      "expected_arabic": "بَل رَّفَعَهُ ٱللَّهُ إِلَيْهِ وَكَانَ ٱللَّهُ عَزِيزًا حَكِيمًۭا",
+      "translation": "But Allah took him up unto Himself. Allah was ever Mighty, Wise.",
+      "source_onset": 5031.54,
+      "source_end": 5040.94,
+      "evidence": "Independent بل رفعه الله إليه وكان الله عزيزا حكيما. Actual measured speech 5031.54–5040.94s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 de20a69775f4e71f737bc017ad74c6f24b72d4386eb7a20109a0d00387638c6e. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          103,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        150943,
+        151270
+      ],
+      "output_card_frames": [
+        7601,
+        7928
+      ]
+    },
+    {
+      "card_index": 14,
+      "global_ayah": 159,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "وَإِن مِّنْ أَهْلِ ٱلْكِتَٰبِ إِلَّا لَيُؤْمِنَنَّ بِهِۦ قَبْلَ مَوْتِهِۦ وَيَوْمَ ٱلْقِيَٰمَةِ يَكُونُ عَلَيْهِمْ شَهِيدًۭا",
+      "translation": "There is not one of the People of the Scripture but will believe in him before his death, and on the Day of Resurrection he will be a witness against them -",
+      "source_onset": 5042.44,
+      "source_end": 5058.28,
+      "evidence": "Independent وإن من أهل الكتاب إلا ليؤمنن به قبل موته ويوم القيامة يكون عليهم شهيدا. Actual measured speech 5042.44–5058.28s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 de20a69775f4e71f737bc017ad74c6f24b72d4386eb7a20109a0d00387638c6e. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          103,
+          8
+        ],
+        [
+          103,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        151270,
+        151847
+      ],
+      "output_card_frames": [
+        7928,
+        8505
+      ]
+    },
+    {
+      "card_index": 15,
+      "global_ayah": 160,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "فَبِظُلْمٍۢ مِّنَ ٱلَّذِينَ هَادُوا۟ حَرَّمْنَا عَلَيْهِمْ طَيِّبَٰتٍ أُحِلَّتْ لَهُمْ وَبِصَدِّهِمْ عَن سَبِيلِ ٱللَّهِ كَثِيرًۭا",
+      "translation": "Because of the wrongdoing of the Jews We forbade them good things which were (before) made lawful unto them, and because of their much hindering from Allah's way,",
+      "source_onset": 5061.66,
+      "source_end": 5078.18,
+      "evidence": "Independent فبظلم من الذين هادوا ... وبصدهم عن سبيل الله كثيرا. Actual measured speech 5061.66–5078.18s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 de20a69775f4e71f737bc017ad74c6f24b72d4386eb7a20109a0d00387638c6e. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          103,
+          9
+        ],
+        [
+          103,
+          10
+        ],
+        [
+          103,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        151847,
+        152387
+      ],
+      "output_card_frames": [
+        8505,
+        9045
+      ]
+    },
+    {
+      "card_index": 16,
+      "global_ayah": 161,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "وَأَخْذِهِمُ ٱلرِّبَوٰا۟ وَقَدْ نُهُوا۟ عَنْهُ وَأَكْلِهِمْ أَمْوَٰلَ ٱلنَّاسِ بِٱلْبَٰطِلِ وَأَعْتَدْنَا لِلْكَٰفِرِينَ مِنْهُمْ عَذَابًا أَلِيمًۭا",
+      "translation": "And of their taking usury when they were forbidden it, and of their devouring people's wealth by false pretences, We have prepared for those of them who disbelieve a painful doom.",
+      "source_onset": 5079.68,
+      "source_end": 5097.68,
+      "evidence": "Independent وأخذهم الربا وقد نهوا عنه ... وأعتدنا للكافرين منهم عذابا أليما. Actual measured speech 5079.68–5097.68s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 de20a69775f4e71f737bc017ad74c6f24b72d4386eb7a20109a0d00387638c6e. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          103,
+          11
+        ],
+        [
+          103,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        152387,
+        152978
+      ],
+      "output_card_frames": [
+        9045,
+        9636
+      ]
+    },
+    {
+      "card_index": 17,
+      "global_ayah": 162,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        16
+      ],
+      "expected_arabic": "لَّٰكِنِ ٱلرَّٰسِخُونَ فِى ٱلْعِلْمِ مِنْهُمْ وَٱلْمُؤْمِنُونَ يُؤْمِنُونَ بِمَآ أُنزِلَ إِلَيْكَ وَمَآ أُنزِلَ مِن قَبْلِكَ وَٱلْمُقِيمِينَ ٱلصَّلَوٰةَ",
+      "translation": "But those of them who are firm in knowledge and the believers believe in that which is revealed unto thee, and that which was revealed before thee, especially the diligent in prayer",
+      "source_onset": 5099.38,
+      "source_end": 5119.78,
+      "evidence": "Independent لكن الراسخون في العلم ... والمقيمين الصلاة, full preceding clause. Actual measured speech 5099.38–5119.78s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 de20a69775f4e71f737bc017ad74c6f24b72d4386eb7a20109a0d00387638c6e. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          103,
+          12
+        ],
+        [
+          103,
+          13
+        ],
+        [
+          103,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        152978,
+        153622
+      ],
+      "output_card_frames": [
+        9636,
+        10280
+      ]
+    },
+    {
+      "card_index": 18,
+      "global_ayah": 162,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        17,
+        26
+      ],
+      "expected_arabic": "وَٱلْمُؤْتُونَ ٱلزَّكَوٰةَ وَٱلْمُؤْمِنُونَ بِٱللَّهِ وَٱلْيَوْمِ ٱلْءَاخِرِ أُو۟لَٰٓئِكَ سَنُؤْتِيهِمْ أَجْرًا عَظِيمًا",
+      "translation": "and those who pay the poor-due, the believers in Allah and the Last Day. Upon these We shall bestow immense reward.",
+      "source_onset": 5120.84,
+      "source_end": 5135.9,
+      "evidence": "Independent والمؤتون الزكاة والمؤمنون بالله واليوم الآخر أولئك سنؤتيهم أجرا عظيما, focused actual following verse إنا أوحينا after measured quiet5135.90–5137.00. 3e7aafc95e2e12cf2e324dcb5b91ad59656c6783fcdb43029c4fc961875d1488 Actual measured speech 5120.84–5135.90s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 de20a69775f4e71f737bc017ad74c6f24b72d4386eb7a20109a0d00387638c6e. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          103,
+          14
+        ],
+        [
+          103,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        153622,
+        154094
+      ],
+      "output_card_frames": [
+        10280,
+        10752
+      ]
+    }
+  ],
+  "source_start_frame": 143342,
+  "source_end_frame": 154094,
+  "source_start_sample": 210712740,
+  "source_end_sample": 226518180,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "6c7d89ee6c7e718db05bce8feb52e0e4d869f65f1314b0d99e8ff2acabeaa8ff"
+}
