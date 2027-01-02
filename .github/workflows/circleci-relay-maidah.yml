@@ -1,0 +1,33 @@
+name: Relay verified Al-Maidah CI proof artifacts
+on:
+  push:
+    branches: [test/athar-circleci-token-check-20270102]
+    paths:
+      - '.github/workflows/circleci-relay-maidah.yml'
+      - 'tests/circleci-integration/relay-maidah.py'
+permissions:
+  contents: read
+jobs:
+  relay:
+    if: github.ref == 'refs/heads/test/athar-circleci-token-check-20270102'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        segment: ["001-001-005","002-006-013","003-014-026"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Transfer exact manifest-verified files only
+        env:
+          CIRCLECI_ATHAR_TOKEN: ${{ secrets.CIRCLECI_ATHAR_TOKEN }}
+        run: python3 tests/circleci-integration/relay-maidah.py '${{ matrix.segment }}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: al-maidah-circleci-${{ matrix.segment }}
+          path: /tmp/athar-relay/
+          retention-days: 1
+          if-no-files-found: error
