@@ -1,0 +1,22 @@
+name: Check CircleCI first parity status
+on:
+  push:
+    branches: [test/athar-circleci-token-check-20270102]
+    paths:
+      - '.github/workflows/circleci-check-first.yml'
+      - 'tests/circleci-integration/check-first-parity.py'
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.ref == 'refs/heads/test/athar-circleci-token-check-20270102'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read only first pipeline status
+        env:
+          CIRCLECI_ATHAR_TOKEN: ${{ secrets.CIRCLECI_ATHAR_TOKEN }}
+        run: python3 tests/circleci-integration/check-first-parity.py
