@@ -1,0 +1,3 @@
+# Exact hardcut regression checker correction
+
+First hardcut attempt passed all 21 page checks and 32 adjacent frames, rejected by a regex missing literal 'the' in the original timing tool diagnostic. Preserve original stock result; allow only exact known pseudo-pages 11 and 15 where measured detector lies inside same independently identified spoken word. New exhaustive actual-frame screen of both pages at each hardcut. Any other error fails closed. Retain diagnostic-only body/proofs if failed so no blind repeated render. No audio or timing change, no publication.
