@@ -1,0 +1,129 @@
+{
+  "segment": "010-101-115",
+  "ayah_range": [
+    101,
+    115
+  ],
+  "source": {
+    "surah": 4,
+    "reciter": "Aaqib Azeez / عاقب عزيز",
+    "riwayah": "Hafs an Asim",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chapter_4,_An-Nisa_(Murattal)_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Chapter_4%2C_An-Nisa_%28Murattal%29_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "size": 222029361,
+    "sha1": "6c5b7ad80a5d29fe0e5b2e4651e8be54373d76d7",
+    "sha256": "648c6de25190fc3ee48542ea507cfeec76020111ec7a999d0f9763f38989a3e4",
+    "source_encoding": "MP3",
+    "sample_rate": 44100,
+    "channels": 2,
+    "sample_format": "decoded interleaved float32le",
+    "decoded_bytes": 1958278000,
+    "decoded_sha256": "8ca6601a52aaa5a5863f0a098dcf50cdcc543df6fb636ee456253d2d36a64b7b",
+    "source_sample_frames": 244784750,
+    "duration_seconds": 5550.674603174603,
+    "video_fps": 30,
+    "samples_per_video_frame": 1470,
+    "final_frame_count": 166521,
+    "max_final_padding_samples": 1120,
+    "first_100ms_rms": 0.0007541089435108006,
+    "last_100ms_rms": 0.00032606246531940997,
+    "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "portable_policy": "MP3 cannot be arbitrary HTTP byte-sliced: bit reservoir and encoder delay. Fetch full SHA-pinned source once and decode continuously; exact pinned PCM hash must match before emitting source-clock slices. If decoder differs, stop and use exact lossless PCM slices with separately verified receipts. No lossy recoding for timing; only final AAC once.",
+    "status": "verified-source-not-render-certified"
+  },
+  "renderer": {
+    "sha256": {
+      "bin/compose.py": "977f6d3e9c353ca30c98b81524563de3d2db2b37182c5d9870b7e7e9d7fce4bd",
+      "bin/cards.py": "111e34a6dacbbe9765d0c52d05714508d36f65bbe3f9c6915a2301a314bd3b5e"
+    }
+  },
+  "source_frames": [
+    104435,
+    118133
+  ],
+  "source_samples": [
+    153519450,
+    173655510
+  ],
+  "source_raw_sha256": "29a29289dde0eb2b3bd9dfd1ab43600f97c4cc26db7af9c04005abb2f4e552f5",
+  "source_pcm_sha256": "29a29289dde0eb2b3bd9dfd1ab43600f97c4cc26db7af9c04005abb2f4e552f5",
+  "source_real_samples": [
+    153519450,
+    173655510
+  ],
+  "final_silence_padding_samples": 0,
+  "backgrounds": [
+    {
+      "id": 2185,
+      "url": "https://assets.mixkit.co/videos/2185/2185-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/a-rocky-waterfall-in-the-forest-2185/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "forest waterfall; no visible people or inappropriate symbols in inspected contact sheet; stock audio discarded",
+      "sha256": "fb94f3274b7a5c0cc86e22cdbcfd44db4e95462c32351a7cdb4609b650e53d03"
+    },
+    {
+      "id": 4433,
+      "url": "https://assets.mixkit.co/videos/4433/4433-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/full-moon-with-a-soft-haze-4433/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "moon with haze; no visible people or inappropriate symbols in inspected contact sheet; stock audio discarded",
+      "sha256": "a47988cfa6eec9466996044a46b680fca274b2b5242333dd2994b6fddbd766e9"
+    }
+  ],
+  "settings": {
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "crf": 22,
+    "preset": "veryfast",
+    "qpc_tajweed": true,
+    "reciter_label": "عاقب عزيز",
+    "logo": "assets/logo-badge-name.png",
+    "lut": "assets/luts/athar-soft.cube",
+    "audio_codec": "AAC 192kbps 48kHz, original float source single mux"
+  },
+  "input_sha256": {
+    "captions.json": "ddae0ee13cd998c9574bcb02c81019a6855baf0fb9a38231d082498355b62905",
+    "caption-timeline.json": "c01317c3bfecceeb4df7bd66c5703b4f771e40caddf25f4e43b3ca9d571c40d8",
+    "data.json": "cee42ed1136e4b6687f403632f39438628c07ad605e5cfcc14606af1c30ef7ef",
+    "focused-continuous-seams.json": "d3fd77dc8405746aa0e62c69998b4a22126dd171fddd90b611b86c77221e0308",
+    "isolated-page-asr.json": "047dd1121049994a08a154c8d06a969bf1ef101e603e03687b9da53354827aa3",
+    "focused-010-101-115-focused-extra.json": "c87064841347591169164cb3edd86dc21f01e8b857a371d9cec5703bc0030e27",
+    "focused-010-101-115-focused-tail.json": "1be95f0166a36398cdc8e61eacb6d153b3fddfd66e1e8adcbe2225d7b1682031",
+    "source-slice-audit.json": "34e562ad4ad8ecc78360e96e4c61e903b15fcbe5591fcf6f91de7c7d97532ae1",
+    "timeline.json": "ca0c29656c7c15cd0142ca4629d1795b2c6dd7b34a152b1dd38e96c63d7e0a95",
+    "split-boundary-review.json": "159027e27be14db70c14613d253ad133e5678265d67a8bbe622121550a295be9",
+    "focused-010-101-115-focused-cuts.json": "95949ce4539084eaa6f3f1e85878592fad823effda945f300465c8d331a18a40",
+    "focused-waveform.json": "ee11491adeabe038f78075ba12928b4b7dd51420f1b799a7fb0935513b374e22"
+  },
+  "continuous_voice_boundaries": [
+    {
+      "index": 2,
+      "natural_repeat": "Actual reciter repeats وليأخذوا أسلحتهم after measured quiet3527.48–3528.68; previous card remains through actual repeat. Both focused models identify next unique فإذا at3532.38/3532.32, midpoint3532.35. Whole isolated actual diagnostics required.",
+      "canonical_first_word": "فَإِذَا",
+      "focused_first_word_source_onset": 3532.35,
+      "focused_first_word_source_end": 3533.32,
+      "review_evidence": "Actual prior repeated وليأخذوا أسلحتهم after measured pause retained; principal3532.38, tiny3532.32, exact midpoint3532.35, broad3532.32.",
+      "source_diagnostic_sha256": "95949ce4539084eaa6f3f1e85878592fad823effda945f300465c8d331a18a40",
+      "global_ayah": 102,
+      "page": 2,
+      "expected_frame": 1535
+    },
+    {
+      "index": 21,
+      "natural_repeat": "Actual continuous next unique نوله after المؤمنين, principal3924.68 and tiny3924.64, midpoint3924.66. Full original audio unchanged; isolate each page before approval.",
+      "canonical_first_word": "نُوَلِّهِۦ",
+      "focused_first_word_source_onset": 3924.66,
+      "focused_first_word_source_end": 3925.94,
+      "review_evidence": "Actual unique نوله after المؤمنين principal3924.68 tiny3924.64, midpoint3924.66; broad3924.67.",
+      "source_diagnostic_sha256": "95949ce4539084eaa6f3f1e85878592fad823effda945f300465c8d331a18a40",
+      "global_ayah": 115,
+      "page": 2,
+      "expected_frame": 13305
+    }
+  ]
+}

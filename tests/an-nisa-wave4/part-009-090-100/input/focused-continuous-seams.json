@@ -1,0 +1,24 @@
+{
+  "status": "verified",
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "timeline_sha256": "951a8eaa9ce7a5a842c3e7dd939d65e5380d75b9bc64de1ae364c935d942f1c5",
+  "evidence_sha256": {
+    "focused-009-090-100-focused-cuts.json": "48e67611d5f124441ba48ed40f45526ac3583a379042661b816ab846c1dfd9e3",
+    "focused-revision-009-090-100-draft.json": "d02b03d810bf675aaaccd301b861de4154c391d0fb1701f1a1790276c15f82a6",
+    "focused-revision-009-094-corrected-subset-isolated.json": "8978029a3f81277731fd984d20fe940942a0fe8bb059e4ca8ba0877aa1330552",
+    "focused-waveform.json": "1e7afdd35057b3d0cd6170841abd3144a50ef587f5d80f4df926f5ccef2ab90c",
+    "focused-revision-009-090-100-isolated.json": "655ac83528a033cdc6652c607f0288a59c2ef191fc4e50dff4e19bd3858f89c2",
+    "focused-009-090-100-focused-short.json": "cc97d5f5c3bdd7cf0893d5b398108d72c85e90e799adedf03540d01e30570720"
+  },
+  "seams": [
+    {
+      "index": 10,
+      "natural_repeat": "Actual reciter repeats فتبيّنوا ولا تقولوا لمن ألقى إليكم السلام لست مؤمنًا after quiet3265.82–3266.96, then next unique تبتغون; two focused principal windows agree exact3277.60, auxiliary coarse timing lower confidence, 10ms waveform low RMS3277.60 then consonant energy rise3277.65–3277.68. Prior card remains through entire actual repeat. Exact original audio unchanged.",
+      "canonical_first_word": "تَبْتَغُونَ",
+      "focused_first_word_source_onset": 3277.6,
+      "focused_first_word_source_end": 3279.14,
+      "review_evidence": "Original failed candidate rejected; actual three focused principal windows identify تبتغون at3277.60,3277.60,3277.58 with source waveform trough3277.60 and energy rise3277.65. Corrected both isolated pages preserve true repeat on prior card. Auxiliary coarse phonetic timing not used for onset.",
+      "source_diagnostic_sha256": "cc97d5f5c3bdd7cf0893d5b398108d72c85e90e799adedf03540d01e30570720"
+    }
+  ]
+}

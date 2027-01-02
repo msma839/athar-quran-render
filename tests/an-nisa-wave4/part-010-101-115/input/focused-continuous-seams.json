@@ -1,0 +1,31 @@
+{
+  "status": "verified",
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "timeline_sha256": "ca0c29656c7c15cd0142ca4629d1795b2c6dd7b34a152b1dd38e96c63d7e0a95",
+  "evidence_sha256": {
+    "focused-010-101-115-focused-extra.json": "c87064841347591169164cb3edd86dc21f01e8b857a371d9cec5703bc0030e27",
+    "focused-010-101-115-focused-tail.json": "1be95f0166a36398cdc8e61eacb6d153b3fddfd66e1e8adcbe2225d7b1682031",
+    "focused-010-101-115-focused-cuts.json": "95949ce4539084eaa6f3f1e85878592fad823effda945f300465c8d331a18a40",
+    "focused-waveform.json": "ee11491adeabe038f78075ba12928b4b7dd51420f1b799a7fb0935513b374e22"
+  },
+  "seams": [
+    {
+      "index": 2,
+      "natural_repeat": "Actual reciter repeats وليأخذوا أسلحتهم after measured quiet3527.48–3528.68; previous card remains through actual repeat. Both focused models identify next unique فإذا at3532.38/3532.32, midpoint3532.35. Whole isolated actual diagnostics required.",
+      "canonical_first_word": "فَإِذَا",
+      "focused_first_word_source_onset": 3532.35,
+      "focused_first_word_source_end": 3533.32,
+      "review_evidence": "Actual prior repeated وليأخذوا أسلحتهم after measured pause retained; principal3532.38, tiny3532.32, exact midpoint3532.35, broad3532.32.",
+      "source_diagnostic_sha256": "95949ce4539084eaa6f3f1e85878592fad823effda945f300465c8d331a18a40"
+    },
+    {
+      "index": 21,
+      "natural_repeat": "Actual continuous next unique نوله after المؤمنين, principal3924.68 and tiny3924.64, midpoint3924.66. Full original audio unchanged; isolate each page before approval.",
+      "canonical_first_word": "نُوَلِّهِۦ",
+      "focused_first_word_source_onset": 3924.66,
+      "focused_first_word_source_end": 3925.94,
+      "review_evidence": "Actual unique نوله after المؤمنين principal3924.68 tiny3924.64, midpoint3924.66; broad3924.67.",
+      "source_diagnostic_sha256": "95949ce4539084eaa6f3f1e85878592fad823effda945f300465c8d331a18a40"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+name: An-Nisa reviewed wave 4 renderer parity
+on:
+  push:
+    branches: [test/an-nisa-render-matrix-20270102]
+    paths:
+      - '.github/workflows/an-nisa-wave4.yml'
+      - 'tests/an-nisa-wave4/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: athar-an-nisa-wave4-parity
+  cancel-in-progress: false
+jobs:
+  reviewed-next:
+    strategy:
+      fail-fast: false
+      matrix:
+        segment: ["009-090-100", "010-101-115"]
+    if: github.ref == 'refs/heads/test/an-nisa-render-matrix-20270102'
+    runs-on: ubuntu-latest
+    container:
+      image: python:3.12-trixie@sha256:389e902ef17f72e4f0675962b09a07e584f26fab3d15f927926cade9dfcfa6c4
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore exact prepared source
+        id: src-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: out/nisa-source
+          key: nisa-exact-source-pcm-8ca6601a52aaa5a5863f0a098dcf50cdcc543df6fb636ee456253d2d36a64b7b
+          fail-on-cache-miss: true
+      - name: Check exact reviewed fixture
+        run: python3 tests/an-nisa-wave4/validate-fixtures.py '${{ matrix.segment }}' 
+      - name: Install exact-capable renderer dependencies and test packet clock
+        run: |
+          set -euo pipefail
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core nodejs npm ca-certificates curl
+          ffmpeg -version > /tmp/athar-ffmpeg-version.txt
+          head -n 1 /tmp/athar-ffmpeg-version.txt
+          ffmpeg -hide_banner -h bsf=setts >/tmp/athar-setts-help.txt 2>&1
+          grep -q -- '-duration' /tmp/athar-setts-help.txt
+          python3 -m pip install --disable-pip-version-check pillow fonttools brotli numpy
+          npm ci --no-audit --no-fund --loglevel=error
+          mkdir -p out/clock-probe
+          ffmpeg -v error -y -f lavfi -i 'color=c=black:s=1920x1080:r=30:d=1' -c:v libx264 -preset ultrafast -threads 2 -pix_fmt yuv420p -video_track_timescale 15360 out/clock-probe/raw.mp4
+          ffmpeg -v error -y -i out/clock-probe/raw.mp4 -map 0:v -an -c:v copy -bsf:v 'setts=pts=round(PTS/512)*512:dts=round(DTS/512)*512:duration=512' -video_track_timescale 15360 out/clock-probe/remux.mp4
+          python3 tests/an-nisa-wave4/part-${{ matrix.segment }}/verify-clock.py --video out/clock-probe/remux.mp4 --frames 30 --compare out/clock-probe/raw.mp4 --out out/clock-probe/proof.json
+      - name: Render exact reviewed source and verify complete frame lattice
+        run: |
+          test -f out/nisa-source/source-f32le.pcm
+          export ATHAR_NISA_SOURCE_CACHE=out/nisa-source ATHAR_NISA_SOURCE_PCM_CACHE=out/nisa-source/source-f32le.pcm
+          python3 tests/an-nisa-wave4/part-${{ matrix.segment }}/run-fixture.py --jobs 2 --threads 2 --out out/an-nisa-next
+      - name: Collect verified deliverables only
+        run: python3 tests/an-nisa-wave4/collect-verified.py ${{ matrix.segment }} out/an-nisa-next out/an-nisa-verified
+      - uses: actions/upload-artifact@v4
+        with:
+          name: an-nisa-reviewed-${{ matrix.segment }}
+          path: out/an-nisa-verified/
+          retention-days: 1
+          if-no-files-found: error
+      - name: Preserve failure-only bounded diagnostic evidence
+        if: failure()
+        run: |
+          mkdir -p out/an-nisa-diagnostic
+          d=out/an-nisa-next
+          if [ -d "$d" ]; then
+            find "$d" -maxdepth 1 -type f \( -name '*.json' -o -name '*.srt' -o -name '*.vtt' \) -exec cp {} out/an-nisa-diagnostic/ \;
+            for pattern in '*-1080p-review.mp4' '*-body.mp4' 'video-only.mp4' 'video-only-raw.mp4'; do
+              f=$(find "$d" -maxdepth 1 -type f -name "$pattern" -print -quit)
+              if [ -n "$f" ]; then cp "$f" out/an-nisa-diagnostic/; break; fi
+            done
+          fi
+          printf 'Diagnostic only, no final approval\n' >out/an-nisa-diagnostic/NOT-APPROVED.txt
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: an-nisa-${{ matrix.segment }}-diagnostic-only
+          path: out/an-nisa-diagnostic/
+          retention-days: 1
+          if-no-files-found: warn

@@ -1,0 +1,253 @@
+{
+  "status": "candidate",
+  "segment_id": "009-090-100",
+  "source_start_frame": 90892,
+  "source_end_frame": 104435,
+  "verses": [
+    {
+      "ayah": 90,
+      "pages": [
+        {
+          "word_start": 1,
+          "word_end": 17,
+          "onset": 3030.24,
+          "end": 3056.66,
+          "translation": "Except those who seek refuge with a people between whom and you there is a covenant, or (those who) come unto you because their hearts forbid them to make war on you or make war on their own folk.",
+          "expected_arabic": "إِلَّا ٱلَّذِينَ يَصِلُونَ إِلَىٰ قَوْمٍۭ بَيْنَكُمْ وَبَيْنَهُم مِّيثَٰقٌ أَوْ جَآءُوكُمْ حَصِرَتْ صُدُورُهُمْ أَن يُقَٰتِلُوكُمْ أَوْ يُقَٰتِلُوا۟ قَوْمَهُمْ",
+          "status": "candidate"
+        },
+        {
+          "word_start": 18,
+          "word_end": 36,
+          "onset": 3057.46,
+          "end": 3082.92,
+          "translation": "Had Allah willed He could have given them power over you so that assuredly they would have fought you. So, if they hold aloof from you and wage not war against you and offer you peace, Allah alloweth you no way against them.",
+          "expected_arabic": "وَلَوْ شَآءَ ٱللَّهُ لَسَلَّطَهُمْ عَلَيْكُمْ فَلَقَٰتَلُوكُمْ فَإِنِ ٱعْتَزَلُوكُمْ فَلَمْ يُقَٰتِلُوكُمْ وَأَلْقَوْا۟ إِلَيْكُمُ ٱلسَّلَمَ فَمَا جَعَلَ ٱللَّهُ لَكُمْ عَلَيْهِمْ سَبِيلًۭا",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "ayah": 91,
+      "pages": [
+        {
+          "word_start": 1,
+          "word_end": 14,
+          "onset": 3084.08,
+          "end": 3100.98,
+          "translation": "Ye will find others who desire that they should have security from you, and security from their own folk. So often as they are returned to hostility they are plunged therein.",
+          "expected_arabic": "سَتَجِدُونَ ءَاخَرِينَ يُرِيدُونَ أَن يَأْمَنُوكُمْ وَيَأْمَنُوا۟ قَوْمَهُمْ كُلَّ مَا رُدُّوٓا۟ إِلَى ٱلْفِتْنَةِ أُرْكِسُوا۟ فِيهَا",
+          "status": "candidate"
+        },
+        {
+          "word_start": 15,
+          "word_end": 32,
+          "onset": 3102.02,
+          "end": 3129.24,
+          "translation": "If they keep not aloof from you nor offer you peace nor hold their hands, then take them and kill them wherever ye find them. Against such We have given you clear warrant.",
+          "expected_arabic": "فَإِن لَّمْ يَعْتَزِلُوكُمْ وَيُلْقُوٓا۟ إِلَيْكُمُ ٱلسَّلَمَ وَيَكُفُّوٓا۟ أَيْدِيَهُمْ فَخُذُوهُمْ وَٱقْتُلُوهُمْ حَيْثُ ثَقِفْتُمُوهُمْ وَأُو۟لَٰٓئِكُمْ جَعَلْنَا لَكُمْ عَلَيْهِمْ سُلْطَٰنًۭا مُّبِينًۭا",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "ayah": 92,
+      "pages": [
+        {
+          "word_start": 1,
+          "word_end": 22,
+          "onset": 3130.96,
+          "end": 3159.9,
+          "translation": "It is not for a believer to kill a believer unless (it be) by mistake. He who hath killed a believer by mistake must set free a believing slave, and pay the blood-money to the family of the slain, unless they remit it as a charity.",
+          "expected_arabic": "وَمَا كَانَ لِمُؤْمِنٍ أَن يَقْتُلَ مُؤْمِنًا إِلَّا خَطَـًۭٔا وَمَن قَتَلَ مُؤْمِنًا خَطَـًۭٔا فَتَحْرِيرُ رَقَبَةٍۢ مُّؤْمِنَةٍۢ وَدِيَةٌۭ مُّسَلَّمَةٌ إِلَىٰٓ أَهْلِهِۦٓ إِلَّآ أَن يَصَّدَّقُوا۟",
+          "status": "candidate"
+        },
+        {
+          "word_start": 23,
+          "word_end": 33,
+          "onset": 3160.96,
+          "end": 3174.2,
+          "translation": "If he (the victim) be of a people hostile unto you, and he is a believer, then (the penance is) to set free a believing slave.",
+          "expected_arabic": "فَإِن كَانَ مِن قَوْمٍ عَدُوٍّۢ لَّكُمْ وَهُوَ مُؤْمِنٌۭ فَتَحْرِيرُ رَقَبَةٍۢ مُّؤْمِنَةٍۢ",
+          "status": "candidate"
+        },
+        {
+          "word_start": 34,
+          "word_end": 47,
+          "onset": 3175.56,
+          "end": 3195.22,
+          "translation": "And if he cometh of a folk between whom and you there is a covenant, then the blood-money must be paid unto his folk and (also) a believing slave must be set free.",
+          "expected_arabic": "وَإِن كَانَ مِن قَوْمٍۭ بَيْنَكُمْ وَبَيْنَهُم مِّيثَٰقٌۭ فَدِيَةٌۭ مُّسَلَّمَةٌ إِلَىٰٓ أَهْلِهِۦ وَتَحْرِيرُ رَقَبَةٍۢ مُّؤْمِنَةٍۢ",
+          "status": "candidate"
+        },
+        {
+          "word_start": 48,
+          "word_end": 60,
+          "onset": 3196.46,
+          "end": 3212.7,
+          "translation": "And whoso hath not the wherewithal must fast two consecutive months. A penance from Allah. Allah is Knower, Wise.",
+          "expected_arabic": "فَمَن لَّمْ يَجِدْ فَصِيَامُ شَهْرَيْنِ مُتَتَابِعَيْنِ تَوْبَةًۭ مِّنَ ٱللَّهِ وَكَانَ ٱللَّهُ عَلِيمًا حَكِيمًۭا",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "ayah": 93,
+      "pages": [
+        {
+          "word_start": 1,
+          "word_end": 16,
+          "onset": 3214.22,
+          "end": 3246.24,
+          "translation": "Whoso slayeth a believer of set purpose, his reward is hell for ever. Allah is wroth against him and He hath cursed him and prepared for him an awful doom.",
+          "expected_arabic": "وَمَن يَقْتُلْ مُؤْمِنًۭا مُّتَعَمِّدًۭا فَجَزَآؤُهُۥ جَهَنَّمُ خَٰلِدًۭا فِيهَا وَغَضِبَ ٱللَّهُ عَلَيْهِ وَلَعَنَهُۥ وَأَعَدَّ لَهُۥ عَذَابًا عَظِيمًۭا",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "ayah": 94,
+      "pages": [
+        {
+          "word_start": 1,
+          "word_end": 17,
+          "onset": 3247.38,
+          "end": 3265.82,
+          "translation": "O ye who believe! When ye go forth (to fight) in the way of Allah, be careful to discriminate, and say not unto one who offereth you peace: \"Thou art not a believer,\"",
+          "expected_arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا ضَرَبْتُمْ فِى سَبِيلِ ٱللَّهِ فَتَبَيَّنُوا۟ وَلَا تَقُولُوا۟ لِمَنْ أَلْقَىٰٓ إِلَيْكُمُ ٱلسَّلَٰمَ لَسْتَ مُؤْمِنًۭا",
+          "status": "candidate"
+        },
+        {
+          "word_start": 18,
+          "word_end": 25,
+          "onset": 3266.96,
+          "end": 3287.34,
+          "translation": "seeking the chance profits of this life (so that ye may despoil him). With Allah are plenteous spoils.",
+          "expected_arabic": "تَبْتَغُونَ عَرَضَ ٱلْحَيَوٰةِ ٱلدُّنْيَا فَعِندَ ٱللَّهِ مَغَانِمُ كَثِيرَةٌۭ",
+          "status": "candidate"
+        },
+        {
+          "word_start": 26,
+          "word_end": 39,
+          "onset": 3288.5,
+          "end": 3306.68,
+          "translation": "Even thus (as he now is) were ye before; but Allah hath since then been gracious unto you. Therefore take care to discriminate. Allah is ever Informed of what ye do.",
+          "expected_arabic": "كَذَٰلِكَ كُنتُم مِّن قَبْلُ فَمَنَّ ٱللَّهُ عَلَيْكُمْ فَتَبَيَّنُوٓا۟ إِنَّ ٱللَّهَ كَانَ بِمَا تَعْمَلُونَ خَبِيرًۭا",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "ayah": 95,
+      "pages": [
+        {
+          "word_start": 1,
+          "word_end": 14,
+          "onset": 3307.76,
+          "end": 3324.76,
+          "translation": "Those of the believers who sit still, other than those who have a (disabling) hurt, are not on an equality with those who strive in the way of Allah with their wealth and lives.",
+          "expected_arabic": "لَّا يَسْتَوِى ٱلْقَٰعِدُونَ مِنَ ٱلْمُؤْمِنِينَ غَيْرُ أُو۟لِى ٱلضَّرَرِ وَٱلْمُجَٰهِدُونَ فِى سَبِيلِ ٱللَّهِ بِأَمْوَٰلِهِمْ وَأَنفُسِهِمْ",
+          "status": "candidate"
+        },
+        {
+          "word_start": 15,
+          "word_end": 33,
+          "onset": 3325.7,
+          "end": 3352.54,
+          "translation": "Allah hath conferred on those who strive with their wealth and lives a rank above the sedentary. Unto each Allah hath promised good, but He hath bestowed on those who strive a great reward above the sedentary;",
+          "expected_arabic": "فَضَّلَ ٱللَّهُ ٱلْمُجَٰهِدِينَ بِأَمْوَٰلِهِمْ وَأَنفُسِهِمْ عَلَى ٱلْقَٰعِدِينَ دَرَجَةًۭ وَكُلًّۭا وَعَدَ ٱللَّهُ ٱلْحُسْنَىٰ وَفَضَّلَ ٱللَّهُ ٱلْمُجَٰهِدِينَ عَلَى ٱلْقَٰعِدِينَ أَجْرًا عَظِيمًۭا",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "ayah": 96,
+      "pages": [
+        {
+          "word_start": 1,
+          "word_end": 8,
+          "onset": 3353.94,
+          "end": 3365.62,
+          "translation": "Degrees of rank from Him, and forgiveness and mercy. Allah is ever Forgiving, Merciful.",
+          "expected_arabic": "دَرَجَٰتٍۢ مِّنْهُ وَمَغْفِرَةًۭ وَرَحْمَةًۭ وَكَانَ ٱللَّهُ غَفُورًۭا رَّحِيمًا",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "ayah": 97,
+      "pages": [
+        {
+          "word_start": 1,
+          "word_end": 14,
+          "onset": 3366.76,
+          "end": 3387.38,
+          "translation": "Lo! as for those whom the angels take (in death) while they wrong themselves, (the angels) will ask: In what were ye engaged? They will say: We were oppressed in the land.",
+          "expected_arabic": "إِنَّ ٱلَّذِينَ تَوَفَّىٰهُمُ ٱلْمَلَٰٓئِكَةُ ظَالِمِىٓ أَنفُسِهِمْ قَالُوا۟ فِيمَ كُنتُمْ قَالُوا۟ كُنَّا مُسْتَضْعَفِينَ فِى ٱلْأَرْضِ",
+          "status": "candidate"
+        },
+        {
+          "word_start": 15,
+          "word_end": 27,
+          "onset": 3388.68,
+          "end": 3409.36,
+          "translation": "(The angels) will say: Was not Allah's earth spacious that ye could have migrated therein? As for such, their habitation will be hell, an evil journey's end;",
+          "expected_arabic": "قَالُوٓا۟ أَلَمْ تَكُنْ أَرْضُ ٱللَّهِ وَٰسِعَةًۭ فَتُهَاجِرُوا۟ فِيهَا فَأُو۟لَٰٓئِكَ مَأْوَىٰهُمْ جَهَنَّمُ وَسَآءَتْ مَصِيرًا",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "ayah": 98,
+      "pages": [
+        {
+          "word_start": 1,
+          "word_end": 12,
+          "onset": 3410.34,
+          "end": 3428.14,
+          "translation": "Except the feeble among men, and the women, and the children, who are unable to devise a plan and are not shown a way.",
+          "expected_arabic": "إِلَّا ٱلْمُسْتَضْعَفِينَ مِنَ ٱلرِّجَالِ وَٱلنِّسَآءِ وَٱلْوِلْدَٰنِ لَا يَسْتَطِيعُونَ حِيلَةًۭ وَلَا يَهْتَدُونَ سَبِيلًۭا",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "ayah": 99,
+      "pages": [
+        {
+          "word_start": 1,
+          "word_end": 10,
+          "onset": 3429.1,
+          "end": 3442.18,
+          "translation": "As for such, it may be that Allah will pardon them. Allah is ever Clement, Forgiving.",
+          "expected_arabic": "فَأُو۟لَٰٓئِكَ عَسَى ٱللَّهُ أَن يَعْفُوَ عَنْهُمْ وَكَانَ ٱللَّهُ عَفُوًّا غَفُورًۭا",
+          "status": "candidate"
+        }
+      ]
+    },
+    {
+      "ayah": 100,
+      "pages": [
+        {
+          "word_start": 1,
+          "word_end": 11,
+          "onset": 3443.26,
+          "end": 3455.1,
+          "translation": "Whoso migrateth for the cause of Allah will find much refuge and abundance in the earth,",
+          "expected_arabic": "وَمَن يُهَاجِرْ فِى سَبِيلِ ٱللَّهِ يَجِدْ فِى ٱلْأَرْضِ مُرَٰغَمًۭا كَثِيرًۭا وَسَعَةًۭ",
+          "status": "candidate"
+        },
+        {
+          "word_start": 12,
+          "word_end": 31,
+          "onset": 3456.38,
+          "end": 3480.62,
+          "translation": "and whoso forsaketh his home, a fugitive unto Allah and His messenger, and death overtaketh him, his reward is then incumbent on Allah. Allah is ever Forgiving, Merciful.",
+          "expected_arabic": "وَمَن يَخْرُجْ مِنۢ بَيْتِهِۦ مُهَاجِرًا إِلَى ٱللَّهِ وَرَسُولِهِۦ ثُمَّ يُدْرِكْهُ ٱلْمَوْتُ فَقَدْ وَقَعَ أَجْرُهُۥ عَلَى ٱللَّهِ وَكَانَ ٱللَّهُ غَفُورًۭا رَّحِيمًۭا",
+          "status": "candidate"
+        }
+      ]
+    }
+  ],
+  "note": "Measured source candidate only; independent isolated page diagnostics required before approval."
+}
