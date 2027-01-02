@@ -168,6 +168,46 @@ def aligned_cut(words, share, tol=ALIGN_TOL):
     return best[1] if best else plain
 
 
+def aligned_cut_near(words, share):
+    """The translation cut for a split frame, kept on the Arabic's point.
+
+    `aligned_cut` nudges the cut to a sentence or clause end, which can leave
+    the English a whole clause behind the Arabic. When that nudge costs more
+    than ALIGN_TOL of the ayah, the nearest word inside the tolerance wins
+    instead — a mid-phrase cut shows the right part of the translation, a
+    clause-end cut that is 5% late shows the wrong one. A connector is never
+    a cut point either way.
+    """
+    n = len(words)
+    if n < 2:
+        return max(1, n)
+    best = aligned_cut(words, share)
+    if abs(best / float(n) - share) <= ALIGN_TOL:
+        return best
+    target = share * n
+    lo = max(1, int(target - ALIGN_TOL * n) - 1)
+    hi = min(n - 1, int(target + ALIGN_TOL * n) + 1)
+    cands = []
+    for i in range(lo, hi + 1):
+        w = words[i - 1].rstrip()
+        if not w or w.strip('.,;:!?').lower() in CONNECTORS:
+            continue
+        diff = abs(i / float(n) - share)
+        if diff > ALIGN_TOL:
+            continue
+        if w[-1] in '.?!;:':
+            rank = 0
+        elif w[-1] in ',،':
+            rank = 1
+        else:
+            rank = 2
+        cands.append((rank, diff, i))
+    if cands:
+        cands.sort()
+        return cands[0][2]
+    return best
+
+
 def wrap(draw, text, font, max_w):
     words = text.split()
     lines, cur = [], ''
@@ -665,7 +705,7 @@ def main():
             for j in range(len(bounds) - 1):
                 # the English follows the Arabic share, but stops at a sentence
                 # end near it rather than mid-phrase ("... and the")
-                endw = len(words) if j == len(bounds) - 2 else aligned_cut(words, shares[j])
+                endw = len(words) if j == len(bounds) - 2 else aligned_cut_near(words, shares[j])
                 endw = min(len(words), max(startw + 1, endw))
                 # never end a frame on a bare connector: Pickthall runs long
                 # sentences, so an exact cut can land on "and the". The words move
@@ -696,10 +736,20 @@ def main():
                      ' '.join('%.2f' % v for v in shares),
                      ' '.join('%.2f' % v for v in en_shares), max(diffs), ALIGN_TOL))
             if max(diffs) > ALIGN_TOL:
-                sys.exit('cards: ayah %d frame %d: Arabic and English are %.3f of the ayah '
-                         'apart (limit %.2f) — that frame would show the wrong part of the '
-                         'translation' % (entry['ayah'], diffs.index(max(diffs)) + 1,
-                                          max(diffs), ALIGN_TOL))
+                # no cut keeps the translation on the Arabic's point: one card at
+                # the smaller scale is better than a card showing the wrong part
+                # of the translation, and a warning is better than a dead render
+                print('cards: ayah %d cannot be split with the translation on the Arabic '
+                      '(best %.3f, limit %.2f) — one card at the smaller scale'
+                      % (entry['ayah'], max(diffs), ALIGN_TOL))
+                for nm in names:
+                    try:
+                        os.unlink(os.path.join(args.out, nm))
+                    except OSError:
+                        pass
+                splits.pop(str(entry['ayah']), None)
+                render_card(entry, lines_by_id, args, args.size, fonts, out)
+                continue
             continue
         render_card(entry, lines_by_id, args, args.size, fonts, out)
 
