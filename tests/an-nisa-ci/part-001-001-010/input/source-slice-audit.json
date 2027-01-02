@@ -1,0 +1,18 @@
+{
+  "source_real_samples": [
+    0,
+    14946960
+  ],
+  "source_samples": [
+    0,
+    14946960
+  ],
+  "source_raw_sha256": "c08649cde2819caee1da74c2935331a182c8322112d960f7093d1b0f0ed138d8",
+  "source_pcm_sha256": "c08649cde2819caee1da74c2935331a182c8322112d960f7093d1b0f0ed138d8",
+  "final_silence_padding_samples": 0,
+  "codec": "pcm_f32le",
+  "decoded_pcm_byte_range": [
+    0,
+    119575679
+  ]
+}
