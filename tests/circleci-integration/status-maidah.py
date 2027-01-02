@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Trigger exactly one final reviewed Al-Maidah 010 fixture with source cache."""
+"""Read-only status of exact Al-Maidah known workflows after relay005/008 success."""
 import os,json,urllib.request,urllib.parse,urllib.error
 token=os.environ.get("CIRCLECI_ATHAR_TOKEN")
 assert token, "Missing token"
