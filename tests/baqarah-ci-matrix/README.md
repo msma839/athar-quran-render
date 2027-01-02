@@ -1,0 +1,1 @@
+Eight independently reviewed Al-Baqarah ranges, project CI output only. Source audio and licensed natural videos are pre-fetched once and hash-checked in each job. Review artifacts retain original audio and captions; no publishing or production settings. Each output is independently locally verified and archived only if accepted.

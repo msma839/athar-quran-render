@@ -1,0 +1,82 @@
+[
+  {
+    "segment": "011-113-123",
+    "frames": 8825,
+    "source_pcm_sha256": "f3528e52e1ce9acd24a4bece222861f41960e3eb2389793dafcd8b6f06d26737",
+    "backgrounds": [
+      1704,
+      2185
+    ],
+    "folder": "part-011-113-123"
+  },
+  {
+    "segment": "012-124-141",
+    "frames": 15248,
+    "source_pcm_sha256": "188d10ce42ac67017eee180d0683781f387ee20038ead44d40bd59030efe0637",
+    "backgrounds": [
+      5002,
+      4695
+    ],
+    "folder": "part-012-124-141"
+  },
+  {
+    "segment": "013-142-157",
+    "frames": 13272,
+    "source_pcm_sha256": "7805832ef17dc83f4d24a96f2833a819ca3ce9c768b5e88a0ed0520f28505f7e",
+    "backgrounds": [
+      1704,
+      5002
+    ],
+    "folder": "part-013-142-157"
+  },
+  {
+    "segment": "014-158-167",
+    "frames": 8119,
+    "source_pcm_sha256": "9ebf289bb8fd4aef62f1513ae3af09be98bd51e0f57be0beb17628d329467326",
+    "backgrounds": [
+      2185,
+      4433
+    ],
+    "folder": "part-014-158-167"
+  },
+  {
+    "segment": "015-168-176",
+    "frames": 6166,
+    "source_pcm_sha256": "b4d14b317e479054b780de823cd48fc5a7c4fec752a1827c3be3e8c884cee1a4",
+    "backgrounds": [
+      4433,
+      4695
+    ],
+    "folder": "part-015-168-176"
+  },
+  {
+    "segment": "016-177-177",
+    "frames": 2474,
+    "source_pcm_sha256": "57befe9066e7280c519f605be8ca0931da093c2e3c2865b816df3ce3290488d3",
+    "backgrounds": [
+      1704,
+      2185
+    ],
+    "folder": "part-016-177-177"
+  },
+  {
+    "segment": "017-178-189",
+    "frames": 11401,
+    "source_pcm_sha256": "311fce30a91cb0454328912d5aba127587a6b998647c2338e93a55a3311731f0",
+    "backgrounds": [
+      5002,
+      4695
+    ],
+    "folder": "part-017-178-189"
+  },
+  {
+    "segment": "018-190-203",
+    "frames": 11952,
+    "source_pcm_sha256": "5c4345b9166cc0c02710090f00a150454f90f6a6e21078c5c7f72657e0f9f8d8",
+    "backgrounds": [
+      1704,
+      5002
+    ],
+    "folder": "part-018-190-203"
+  }
+]

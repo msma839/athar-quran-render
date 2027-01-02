@@ -1,0 +1,32 @@
+[
+  {
+    "name": "background-1704.mp4",
+    "url": "https://assets.mixkit.co/videos/1704/1704-1080.mp4",
+    "sha256": "7d2f66b0ffe245b75b176e6ac6a62d30fe7079bb20393f88c51a3303b8aa7174"
+  },
+  {
+    "name": "background-2185.mp4",
+    "url": "https://assets.mixkit.co/videos/2185/2185-1080.mp4",
+    "sha256": "fb94f3274b7a5c0cc86e22cdbcfd44db4e95462c32351a7cdb4609b650e53d03"
+  },
+  {
+    "name": "source.mp3",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Chapter_2%2C_Al-Baqarah_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "sha256": "897dafc7f83528ef9d2003f0d3455969a8f2ccd367b2fd56ed8ad623b2dfcd00"
+  },
+  {
+    "name": "background-5002.mp4",
+    "url": "https://assets.mixkit.co/videos/5002/5002-1080.mp4",
+    "sha256": "63a497c06c5a81512a4683958971ce9dd82772f28bf95118b95f12e4dc8df5d7"
+  },
+  {
+    "name": "background-4695.mp4",
+    "url": "https://assets.mixkit.co/videos/4695/4695-1080.mp4",
+    "sha256": "0bf6a6df1dcaf90d926f141781fab6905d3a44f2863c3605b19a30a4052634b4"
+  },
+  {
+    "name": "background-4433.mp4",
+    "url": "https://assets.mixkit.co/videos/4433/4433-1080.mp4",
+    "sha256": "a47988cfa6eec9466996044a46b680fca274b2b5242333dd2994b6fddbd766e9"
+  }
+]
