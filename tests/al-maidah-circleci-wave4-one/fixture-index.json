@@ -1,0 +1,97 @@
+{
+  "surah": 5,
+  "segments": [
+    {
+      "segment": "009-095-107",
+      "ayah_range": [
+        95,
+        107
+      ],
+      "source_frames": [
+        99550,
+        113839
+      ],
+      "source_samples": [
+        146338500,
+        167343330
+      ],
+      "source_raw_sha256": "e56f5dc8280c8d1ca536ced9584946e603f81bb44a617f2e1f6eb363dea797a7",
+      "source_pcm_sha256": "e56f5dc8280c8d1ca536ced9584946e603f81bb44a617f2e1f6eb363dea797a7",
+      "fixture_sha256": "49cf34d3e75b1b66ffd7c1d525a079be243d86b72382f65f23b02394d1342301",
+      "geometry_sha256": "3b0e535c80e27e743a23bde8cfa00c27241662ee397c5ddb14ff96717142a9f7",
+      "files": {
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "fetch-source-slice.py": "c8122f0d0836adf951fac24022fcc57220ba56409f6820f7c275931f0b3a3e39",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "input/caption-timeline.json": "7e935d69a184768130fc70089b2dec70a861882b9bb780752707a2b49312f81c",
+        "input/captions.json": "ba7250863802d771b645e0f36d89bb67b06853194aecd52b4c2163f0c82ad779",
+        "input/data.json": "dca94449a2ca7eaac378aeaf1f7820f724d2ffdbbfdf5d3c1854f72860b66cc8",
+        "input/fixture.json": "49cf34d3e75b1b66ffd7c1d525a079be243d86b72382f65f23b02394d1342301",
+        "input/focused-009-095-107-focused-cuts.json": "46775b005e0aa54d2bda6d9a70f461b71cf52217e91cf84b2a7ddfb77cb619a1",
+        "input/focused-009-095-107-focused-extra.json": "e325d5bf70fa95ca62698705b12b73096836602440df50ae90b8fb9bfaeb2a32",
+        "input/focused-continuous-seams.json": "2da9da9156d6c4b239224ec6ea2e15dd4e049969962cf15a790f4197f4d8f518",
+        "input/focused-waveform.json": "b3d7f23e19eaf3c630329144c2508af0410eece121e60f3281a07b490b16f366",
+        "input/isolated-page-asr.json": "498d037a3909e915837bfe7860d480112fc501b3bbb386be30488dcbe3e59bf4",
+        "input/source-slice-audit.json": "590879f986dfc3c38b9f09b7bde69b30db78a3cc2ba8925c4d1e6ffa19a3ee41",
+        "input/split-boundary-review.json": "f2af90afe2abda901420c5dd184a1892e424c6d7067e4d1f5b713e2f98079572",
+        "input/timeline.json": "0d52ca29c9bcd6bced293fb17b03092208dc4237105c3c6fa3bb177cf9a74c9d",
+        "run-fixture.py": "062b5d117ff7f55e384aafcb6ea1c54aee6d166e4ae1a3eb88af408619badc7b",
+        "safe-opening-basmala.py": "8d5ec67a01c6364eed02be94d36f38abb63038f3e55ff96c08cd4125ab02f26b",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48"
+      },
+      "status": "reviewed-ready",
+      "frames": 14289,
+      "source_real_samples": [
+        146338500,
+        167343330
+      ],
+      "final_silence_padding_samples": 0,
+      "file_sha256": {
+        "run-fixture.py": "5b63dd4e2156fb717a319e7b233bbbcb65d63f8364cd6e056f93ec72ce27ccae",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "safe-opening-basmala.py": "8d5ec67a01c6364eed02be94d36f38abb63038f3e55ff96c08cd4125ab02f26b",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "fetch-source-slice.py": "a474e1bb9f2fc8a946e3ec1a29760750196998249e9a0f3cfee0a492b3b6650c",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "input/captions.json": "ba7250863802d771b645e0f36d89bb67b06853194aecd52b4c2163f0c82ad779",
+        "input/caption-timeline.json": "7e935d69a184768130fc70089b2dec70a861882b9bb780752707a2b49312f81c",
+        "input/data.json": "dca94449a2ca7eaac378aeaf1f7820f724d2ffdbbfdf5d3c1854f72860b66cc8",
+        "input/focused-009-095-107-focused-cuts.json": "46775b005e0aa54d2bda6d9a70f461b71cf52217e91cf84b2a7ddfb77cb619a1",
+        "input/focused-continuous-seams.json": "2da9da9156d6c4b239224ec6ea2e15dd4e049969962cf15a790f4197f4d8f518",
+        "input/isolated-page-asr.json": "498d037a3909e915837bfe7860d480112fc501b3bbb386be30488dcbe3e59bf4",
+        "input/fixture.json": "49cf34d3e75b1b66ffd7c1d525a079be243d86b72382f65f23b02394d1342301",
+        "input/focused-009-095-107-focused-extra.json": "e325d5bf70fa95ca62698705b12b73096836602440df50ae90b8fb9bfaeb2a32",
+        "input/source-slice-audit.json": "590879f986dfc3c38b9f09b7bde69b30db78a3cc2ba8925c4d1e6ffa19a3ee41",
+        "input/timeline.json": "0d52ca29c9bcd6bced293fb17b03092208dc4237105c3c6fa3bb177cf9a74c9d",
+        "input/split-boundary-review.json": "f2af90afe2abda901420c5dd184a1892e424c6d7067e4d1f5b713e2f98079572",
+        "input/focused-waveform.json": "b3d7f23e19eaf3c630329144c2508af0410eece121e60f3281a07b490b16f366"
+      },
+      "source_receipt_filename": "source-range.json",
+      "static_centers_passed": true,
+      "static_card_split_files_absent": true,
+      "static_centering_sha256": "3b0e535c80e27e743a23bde8cfa00c27241662ee397c5ddb14ff96717142a9f7",
+      "continuous_seams": 3,
+      "requires_basmala": false,
+      "staging_changes": {
+        "fetch-source-slice.py": {
+          "original_sha256": "c8122f0d0836adf951fac24022fcc57220ba56409f6820f7c275931f0b3a3e39",
+          "staged_sha256": "a474e1bb9f2fc8a946e3ec1a29760750196998249e9a0f3cfee0a492b3b6650c",
+          "reason": "cache-only route fail-closed; exact source/text/clock and renderer hashes unchanged"
+        },
+        "run-fixture.py": {
+          "original_sha256": "062b5d117ff7f55e384aafcb6ea1c54aee6d166e4ae1a3eb88af408619badc7b",
+          "staged_sha256": "5b63dd4e2156fb717a319e7b233bbbcb65d63f8364cd6e056f93ec72ce27ccae",
+          "reason": "cache-only route fail-closed; exact source/text/clock and renderer hashes unchanged"
+        }
+      }
+    }
+  ],
+  "renderer_sha256": {
+    "bin/compose.py": "977f6d3e9c353ca30c98b81524563de3d2db2b37182c5d9870b7e7e9d7fce4bd",
+    "bin/cards.py": "111e34a6dacbbe9765d0c52d05714508d36f65bbe3f9c6915a2301a314bd3b5e"
+  }
+}

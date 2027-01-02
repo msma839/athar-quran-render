@@ -1,0 +1,39 @@
+{
+  "status": "verified",
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "timeline_sha256": "0d52ca29c9bcd6bced293fb17b03092208dc4237105c3c6fa3bb177cf9a74c9d",
+  "evidence_sha256": {
+    "focused-009-095-107-focused-cuts.json": "46775b005e0aa54d2bda6d9a70f461b71cf52217e91cf84b2a7ddfb77cb619a1",
+    "focused-009-095-107-focused-extra.json": "e325d5bf70fa95ca62698705b12b73096836602440df50ae90b8fb9bfaeb2a32",
+    "focused-waveform.json": "b3d7f23e19eaf3c630329144c2508af0410eece121e60f3281a07b490b16f366"
+  },
+  "seams": [
+    {
+      "index": 2,
+      "natural_repeat": "Actual reciter reprises بالغ الكعبة after quiet3363.54–3364.92. Whole repeated phrase remains on outgoing card. Incoming unique أو كفارة independently focused principal3367.26/.28 midpoint3367.27; exact original PCM unchanged.",
+      "canonical_first_word": "أَوْ",
+      "focused_first_word_source_onset": 3367.27,
+      "focused_first_word_source_end": 3367.8,
+      "review_evidence": "Principal tight and original focused 3367.28/.26 identify unique أو كفارة after repeated بالغ الكعبة; isolated outgoing actual phrase explicitly twice, incoming canonical source corroborated focused despite phonetic clipped وزئه. Whole repeated phrase stays on outgoing card, no printed duplication or fade.",
+      "source_diagnostic_sha256": "e325d5bf70fa95ca62698705b12b73096836602440df50ae90b8fb9bfaeb2a32"
+    },
+    {
+      "index": 15,
+      "natural_repeat": "Actual reciter reprises اثنان ذوا عدل منكم after quiet3682.60–3684.04. Entire repeated phrase stays on outgoing card; focused principal new أو آخران onset3689.14/.16 midpoint3689.15; auxiliary recognizes reprise. Exact original audio unchanged.",
+      "canonical_first_word": "أَوْ",
+      "focused_first_word_source_onset": 3689.15,
+      "focused_first_word_source_end": 3689.64,
+      "review_evidence": "Principal tight and offset 3689.14/.16 identify unique أو آخران after repeated اثنان ذوا عدل منكم. Tiny prior focused explicitly both instances; isolated first card actual repeat both instances despite phonetic splitting, incoming isolated begins أو آخران. No fade over speech.",
+      "source_diagnostic_sha256": "e325d5bf70fa95ca62698705b12b73096836602440df50ae90b8fb9bfaeb2a32"
+    },
+    {
+      "index": 18,
+      "natural_repeat": "Actual repeated oath phrase فيقسمان بالله لشهادتنا أحق من شهادتهما remains wholly on incoming second card. First lexical فيقسمان follows الأوليان; principal twice 3763.58, broad3763.54; exact midpoint 3763.56, source untouched, hardcut.",
+      "canonical_first_word": "فَيُقْسِمَانِ",
+      "focused_first_word_source_onset": 3763.56,
+      "focused_first_word_source_end": 3765.56,
+      "review_evidence": "Two independent principal focused windows identify فيقسمان onset3763.58, broad3763.54, tiny3763.46 and measured waveform minimum near3763.58; bounded principal/broad midpoint3763.56. Isolated first page ends الأوليان, second starts فيقسمان; actual entire oath repeated stays on same incoming card. No fade or source edit.",
+      "source_diagnostic_sha256": "46775b005e0aa54d2bda6d9a70f461b71cf52217e91cf84b2a7ddfb77cb619a1"
+    }
+  ]
+}

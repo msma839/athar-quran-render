@@ -1,0 +1,60 @@
+{
+  "status": "local exact distinct wave4 single source/static fixture preflight passed; no CI launch",
+  "shared_preparation_receipt": {
+    "verified": true,
+    "source_sha1": "b4433a63f504c55d5818187baa24e9bbc2c04c75",
+    "source_sha256": "77368bda9e83e83454f94ee345824658deb401ee9a09a628c44f1c62317d3d3f",
+    "source_original_bytes": 170035239,
+    "decoded_source_sha256": "79d640511ea15a6ddd791fe6598673e7db6f2f219c26fe40c0fb9a046f4c36ea",
+    "decoded_source_bytes": 1499691712,
+    "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "mode": "local-pinned-preflight",
+    "persistent_original_cache": {
+      "enabled": false,
+      "restored_exact": false,
+      "retention_days": 1,
+      "content": "original MP3 only; PCM continuously decoded and independently hash-verified every preparation"
+    },
+    "files": [
+      {
+        "name": "audio/009-095-107.wav",
+        "size": 168038732,
+        "sha256": "ad5d867e935d33d280ce2f8876c88de2ed693e69d9027dd297868c7f2550c3bf"
+      },
+      {
+        "name": "backgrounds/1704.mp4",
+        "size": 35748335,
+        "sha256": "7d2f66b0ffe245b75b176e6ac6a62d30fe7079bb20393f88c51a3303b8aa7174"
+      },
+      {
+        "name": "backgrounds/5002.mp4",
+        "size": 59015309,
+        "sha256": "63a497c06c5a81512a4683958971ce9dd82772f28bf95118b95f12e4dc8df5d7"
+      }
+    ],
+    "segment_pcm_hashes": {
+      "009-095-107": "e56f5dc8280c8d1ca536ced9584946e603f81bb44a617f2e1f6eb363dea797a7"
+    }
+  },
+  "segments": {
+    "009-095-107": {
+      "frames": 14289,
+      "source_frames": [
+        99550,
+        113839
+      ],
+      "source_samples": [
+        146338500,
+        167343330
+      ],
+      "source_pcm_sha256": "e56f5dc8280c8d1ca536ced9584946e603f81bb44a617f2e1f6eb363dea797a7",
+      "fixture_sha256": "49cf34d3e75b1b66ffd7c1d525a079be243d86b72382f65f23b02394d1342301",
+      "geometry_sha256": "3b0e535c80e27e743a23bde8cfa00c27241662ee397c5ddb14ff96717142a9f7",
+      "static_card_count": 19,
+      "hardcut_count": 3,
+      "slice_wav_sha256": "ad5d867e935d33d280ce2f8876c88de2ed693e69d9027dd297868c7f2550c3bf"
+    }
+  },
+  "identical_immutable_original_cache_key": "athar-maidah-original-mp3-v1-77368bda9e83e83454f94ee345824658deb401ee9a09a628c44f1c62317d3d3f-79d640511ea15a6ddd791fe6598673e7db6f2f219c26fe40c0fb9a046f4c36ea",
+  "cache_algorithm_prior_proof_sha256": "7728318d10794876765a96525d8c26a71f1909d82d34af50459ebcf30a737010"
+}

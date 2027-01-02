@@ -1,0 +1,140 @@
+{
+  "segment": "009-095-107",
+  "ayah_range": [
+    95,
+    107
+  ],
+  "source": {
+    "surah": 5,
+    "reciter": "Aaqib Azeez / عاقب عزيز",
+    "riwayah": "Hafs an Asim",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chapter_5,_Al-Ma%27idah_(Murattal)_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Chapter_5%2C_Al-Ma%27idah_%28Murattal%29_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "size": 170035239,
+    "sha1": "b4433a63f504c55d5818187baa24e9bbc2c04c75",
+    "sha256": "77368bda9e83e83454f94ee345824658deb401ee9a09a628c44f1c62317d3d3f",
+    "source_encoding": "MP3",
+    "sample_rate": 44100,
+    "channels": 2,
+    "sample_format": "decoded interleaved float32le",
+    "decoded_bytes": 1499691712,
+    "decoded_sha256": "79d640511ea15a6ddd791fe6598673e7db6f2f219c26fe40c0fb9a046f4c36ea",
+    "source_sample_frames": 187461464,
+    "duration_seconds": 4250.826848072562,
+    "video_fps": 30,
+    "samples_per_video_frame": 1470,
+    "final_frame_count": 127525,
+    "max_final_padding_samples": 286,
+    "first_100ms_rms": 0.0004318520659580827,
+    "last_100ms_rms": 0.0005804729298688471,
+    "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "portable_policy": "MP3 cannot be arbitrary HTTP byte-sliced: bit reservoir and encoder delay. Fetch full SHA-pinned source once and decode continuously; exact pinned PCM hash must match before emitting source-clock slices. If decoder differs, stop and use exact lossless PCM slices with separately verified receipts. No lossy recoding for timing; only final AAC once.",
+    "status": "verified-source-not-render-certified"
+  },
+  "renderer": {
+    "sha256": {
+      "bin/compose.py": "977f6d3e9c353ca30c98b81524563de3d2db2b37182c5d9870b7e7e9d7fce4bd",
+      "bin/cards.py": "111e34a6dacbbe9765d0c52d05714508d36f65bbe3f9c6915a2301a314bd3b5e"
+    }
+  },
+  "source_frames": [
+    99550,
+    113839
+  ],
+  "source_samples": [
+    146338500,
+    167343330
+  ],
+  "source_raw_sha256": "e56f5dc8280c8d1ca536ced9584946e603f81bb44a617f2e1f6eb363dea797a7",
+  "source_pcm_sha256": "e56f5dc8280c8d1ca536ced9584946e603f81bb44a617f2e1f6eb363dea797a7",
+  "source_real_samples": [
+    146338500,
+    167343330
+  ],
+  "final_silence_padding_samples": 0,
+  "backgrounds": [
+    {
+      "id": 1704,
+      "url": "https://assets.mixkit.co/videos/1704/1704-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/night-sky-with-stars-at-a-calm-lake-time-lapse-1704/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "night sky reflected on a lake; no visible people or inappropriate symbols in inspected contact sheet; stock audio discarded",
+      "sha256": "7d2f66b0ffe245b75b176e6ac6a62d30fe7079bb20393f88c51a3303b8aa7174"
+    },
+    {
+      "id": 5002,
+      "url": "https://assets.mixkit.co/videos/5002/5002-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/landscape-of-a-lake-during-a-red-sunset-5002/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "sunset lake and mountains; no visible people or inappropriate symbols in inspected contact sheet; stock audio discarded",
+      "sha256": "63a497c06c5a81512a4683958971ce9dd82772f28bf95118b95f12e4dc8df5d7"
+    }
+  ],
+  "settings": {
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "crf": 22,
+    "preset": "veryfast",
+    "qpc_tajweed": true,
+    "reciter_label": "عاقب عزيز",
+    "logo": "assets/logo-badge-name.png",
+    "lut": "assets/luts/athar-soft.cube",
+    "audio_codec": "AAC 192kbps 48kHz, original float source single mux"
+  },
+  "input_sha256": {
+    "captions.json": "ba7250863802d771b645e0f36d89bb67b06853194aecd52b4c2163f0c82ad779",
+    "caption-timeline.json": "7e935d69a184768130fc70089b2dec70a861882b9bb780752707a2b49312f81c",
+    "data.json": "dca94449a2ca7eaac378aeaf1f7820f724d2ffdbbfdf5d3c1854f72860b66cc8",
+    "focused-009-095-107-focused-cuts.json": "46775b005e0aa54d2bda6d9a70f461b71cf52217e91cf84b2a7ddfb77cb619a1",
+    "focused-continuous-seams.json": "2da9da9156d6c4b239224ec6ea2e15dd4e049969962cf15a790f4197f4d8f518",
+    "isolated-page-asr.json": "498d037a3909e915837bfe7860d480112fc501b3bbb386be30488dcbe3e59bf4",
+    "focused-009-095-107-focused-extra.json": "e325d5bf70fa95ca62698705b12b73096836602440df50ae90b8fb9bfaeb2a32",
+    "source-slice-audit.json": "590879f986dfc3c38b9f09b7bde69b30db78a3cc2ba8925c4d1e6ffa19a3ee41",
+    "timeline.json": "0d52ca29c9bcd6bced293fb17b03092208dc4237105c3c6fa3bb177cf9a74c9d",
+    "split-boundary-review.json": "f2af90afe2abda901420c5dd184a1892e424c6d7067e4d1f5b713e2f98079572",
+    "focused-waveform.json": "b3d7f23e19eaf3c630329144c2508af0410eece121e60f3281a07b490b16f366"
+  },
+  "continuous_voice_boundaries": [
+    {
+      "index": 2,
+      "natural_repeat": "Actual reciter reprises بالغ الكعبة after quiet3363.54–3364.92. Whole repeated phrase remains on outgoing card. Incoming unique أو كفارة independently focused principal3367.26/.28 midpoint3367.27; exact original PCM unchanged.",
+      "canonical_first_word": "أَوْ",
+      "focused_first_word_source_onset": 3367.27,
+      "focused_first_word_source_end": 3367.8,
+      "review_evidence": "Principal tight and original focused 3367.28/.26 identify unique أو كفارة after repeated بالغ الكعبة; isolated outgoing actual phrase explicitly twice, incoming canonical source corroborated focused despite phonetic clipped وزئه. Whole repeated phrase stays on outgoing card, no printed duplication or fade.",
+      "source_diagnostic_sha256": "e325d5bf70fa95ca62698705b12b73096836602440df50ae90b8fb9bfaeb2a32",
+      "global_ayah": 95,
+      "page": 3,
+      "expected_frame": 1468
+    },
+    {
+      "index": 15,
+      "natural_repeat": "Actual reciter reprises اثنان ذوا عدل منكم after quiet3682.60–3684.04. Entire repeated phrase stays on outgoing card; focused principal new أو آخران onset3689.14/.16 midpoint3689.15; auxiliary recognizes reprise. Exact original audio unchanged.",
+      "canonical_first_word": "أَوْ",
+      "focused_first_word_source_onset": 3689.15,
+      "focused_first_word_source_end": 3689.64,
+      "review_evidence": "Principal tight and offset 3689.14/.16 identify unique أو آخران after repeated اثنان ذوا عدل منكم. Tiny prior focused explicitly both instances; isolated first card actual repeat both instances despite phonetic splitting, incoming isolated begins أو آخران. No fade over speech.",
+      "source_diagnostic_sha256": "e325d5bf70fa95ca62698705b12b73096836602440df50ae90b8fb9bfaeb2a32",
+      "global_ayah": 106,
+      "page": 2,
+      "expected_frame": 11124
+    },
+    {
+      "index": 18,
+      "natural_repeat": "Actual repeated oath phrase فيقسمان بالله لشهادتنا أحق من شهادتهما remains wholly on incoming second card. First lexical فيقسمان follows الأوليان; principal twice 3763.58, broad3763.54; exact midpoint 3763.56, source untouched, hardcut.",
+      "canonical_first_word": "فَيُقْسِمَانِ",
+      "focused_first_word_source_onset": 3763.56,
+      "focused_first_word_source_end": 3765.56,
+      "review_evidence": "Two independent principal focused windows identify فيقسمان onset3763.58, broad3763.54, tiny3763.46 and measured waveform minimum near3763.58; bounded principal/broad midpoint3763.56. Isolated first page ends الأوليان, second starts فيقسمان; actual entire oath repeated stays on same incoming card. No fade or source edit.",
+      "source_diagnostic_sha256": "46775b005e0aa54d2bda6d9a70f461b71cf52217e91cf84b2a7ddfb77cb619a1",
+      "global_ayah": 107,
+      "page": 2,
+      "expected_frame": 13357
+    }
+  ]
+}
