@@ -1,0 +1,29 @@
+name: Prepare CircleCI GitHub authorization handoff
+on:
+  push:
+    branches: [test/athar-circleci-token-check-20270102]
+    paths:
+      - '.github/workflows/circleci-provider-setup.yml'
+      - 'tests/circleci-integration/setup-provider.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  prepare-auth:
+    if: github.ref == 'refs/heads/test/athar-circleci-token-check-20270102'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare one authorized provider handoff securely
+        env:
+          CIRCLECI_ATHAR_TOKEN: ${{ secrets.CIRCLECI_ATHAR_TOKEN }}
+        run: python3 tests/circleci-integration/setup-provider.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: encrypted-circleci-provider-handoff
+          path: /tmp/circleci-handoff/authorize.cms
+          retention-days: 1
+          if-no-files-found: warn
