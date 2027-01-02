@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "diagnostic_sha256": "9051de2594e240172bf9ce61408afffdfb7879c7262965a88bcdbb189a846263",
+  "timeline_sha256": "62e68ae1a9e6ca4a06f37bf1bd6d1c84c700e53b0f88b56d856e3625070c7c55",
+  "manual_review": "Four isolated split snippets for 105 and 109 were examined. Both start/end canonical phrases match, including والله يختص and فاعفوا; no repeat leakage. All 11 page diagnostics complete."
+}

@@ -1,0 +1,60 @@
+name: Baqarah renderer parity test (104–112)
+on:
+  push:
+    branches:
+      - test/baqarah-render-parity-20270102
+    paths:
+      - '.github/workflows/baqarah-render-parity.yml'
+      - 'tests/baqarah-ci-010/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: baqarah-render-parity-010
+  cancel-in-progress: false
+jobs:
+  renderer-parity:
+    if: github.ref == 'refs/heads/test/baqarah-render-parity-20270102'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install renderer dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python -m pip install --disable-pip-version-check pillow fonttools brotli numpy
+          npm ci --no-audit --no-fund --loglevel=error
+          ffmpeg -version | head -1
+      - name: Render and verify approved source-clock fixture
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+        run: |
+          python3 tests/baqarah-ci-010/run-fixture.py --jobs 2 --threads 2 --out out/baqarah-ci-010
+      - name: Save verification artifact only (no publishing)
+        uses: actions/upload-artifact@v4
+        with:
+          name: baqarah-ci-010
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            out/baqarah-ci-010/baqarah-104-112-body.mp4
+            out/baqarah-ci-010/athar-surah-002-104-112-1080p-review.mp4
+            out/baqarah-ci-010/athar-surah-002-104-112-timings.json
+            out/baqarah-ci-010/athar-surah-002-104-112.srt
+            out/baqarah-ci-010/athar-surah-002-104-112.vtt
+            out/baqarah-ci-010/verify.json
+            out/baqarah-ci-010/check-pages.json
+            out/baqarah-ci-010/check-timing.json
+            out/baqarah-ci-010/audio-integrity.json
+            out/baqarah-ci-010/part-010-104-112/card-timings.json
+            out/baqarah-ci-010/part-010-104-112/cards/card-*.png
