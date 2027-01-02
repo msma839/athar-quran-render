@@ -23,3 +23,4 @@ for p in ["66f38fb7-287c-46a8-9caf-0ff1707f157d","f2c3d67a-7137-40bf-b1c8-e2030d
   for job in j.get("items",[]):
    print("JOB",json.dumps({k:job.get(k) for k in ("id","job_number","name","status","started_at","stopped_at","type")}))
  
+# Checkpoint refresh after interrupted session 16:13 Cairo.
