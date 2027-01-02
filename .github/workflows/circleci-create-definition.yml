@@ -1,0 +1,23 @@
+name: Configure manual CircleCI Athar pipeline
+on:
+  push:
+    branches: [test/athar-circleci-token-check-20270102]
+    paths:
+      - '.github/workflows/circleci-create-definition.yml'
+      - 'tests/circleci-integration/create-definition.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  configure-definition:
+    if: github.ref == 'refs/heads/test/athar-circleci-token-check-20270102'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Create manual-only exact repository pipeline definition
+        env:
+          CIRCLECI_ATHAR_TOKEN: ${{ secrets.CIRCLECI_ATHAR_TOKEN }}
+        run: python3 tests/circleci-integration/create-definition.py
