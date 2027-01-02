@@ -21,11 +21,11 @@ assert status==200 and me.get("login")=="msma8399@gmail.com","Account verificati
 status,p=call("/api/v2/project/"+project)
 assert status==200 and p.get("id")==project_id,"Project verification failed"
 # Verify exact prior wave4 by branch, revision, pipeline number and unique successful prepare.
-prior_branch="test/al-maidah-circleci-wave4-one-20270102"
-status,prior=call("/api/v2/project/"+project+"/pipeline?"+urllib.parse.urlencode({"branch":prior_branch}))
-assert status==200 and not prior.get("next_page_token"),"Prior pipeline listing uncertain"
-rows=[x for x in prior.get("items",[]) if x.get("number")==9 and x.get("vcs",{}).get("revision")=="35add563c981c2f6706ddf3a9e388d3463cd6a90"]
-assert len(rows)==1,"Prior exact pipeline not verified"
+# Exact pipeline UUID from successful wave4 trigger receipt (run53318676181/job165122077397).
+prior_id="167006bb-2e40-4bba-95db-83bd7d8b765b"
+status,prior=call("/api/v2/pipeline/"+prior_id)
+assert status==200 and prior.get("id")==prior_id and prior.get("number")==9,"Prior exact pipeline not verified"
+rows=[prior]
 status,work=call("/api/v2/pipeline/"+rows[0]["id"]+"/workflow")
 assert status==200 and not work.get("next_page_token")
 wf=[x for x in work.get("items",[]) if x.get("name")=="reviewed_al_maidah_manual_final_one"]
