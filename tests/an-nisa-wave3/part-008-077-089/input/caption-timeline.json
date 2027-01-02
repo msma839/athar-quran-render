@@ -1,0 +1,631 @@
+{
+  "bounds": [
+    0.0,
+    68.4,
+    120.6,
+    146.46666666666667,
+    161.13333333333333,
+    194.93333333333334,
+    211.4,
+    250.0,
+    278.0,
+    308.3333333333333,
+    328.6333333333333,
+    348.3333333333333,
+    374.23333333333335,
+    414.4
+  ],
+  "total": 414.4,
+  "ayah_start": 77,
+  "ayah_end": 89,
+  "surah": 4,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 77,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        26
+      ],
+      "expected_arabic": "أَلَمْ تَرَ إِلَى ٱلَّذِينَ قِيلَ لَهُمْ كُفُّوٓا۟ أَيْدِيَكُمْ وَأَقِيمُوا۟ ٱلصَّلَوٰةَ وَءَاتُوا۟ ٱلزَّكَوٰةَ فَلَمَّا كُتِبَ عَلَيْهِمُ ٱلْقِتَالُ إِذَا فَرِيقٌۭ مِّنْهُمْ يَخْشَوْنَ ٱلنَّاسَ كَخَشْيَةِ ٱللَّهِ أَوْ أَشَدَّ خَشْيَةًۭ",
+      "translation": "Hast thou not seen those unto whom it was said: Withhold your hands, establish worship and pay the poordue, but when fighting was prescribed for them behold! a party of them fear mankind even as their fear of Allah or with greater fear,",
+      "source_onset": 2615.98,
+      "source_end": 2652.88,
+      "evidence": "Independent ألم تر إلى الذين قيل لهم كفوا أيديكم ... إذا فريق منهم يخشون الناس كخشية الله أو أشد خشية. ASR extra يخرجون model artifact clarified concentrated principal exactly recognizes يخشون الناس, full phrase. b128f7e5acff4e447543bccc0e2d116c73e4feafd78d170f2186649abdd5f486 Actual measured speech 2615.98–2652.88s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 ca6f0bdc2607351b16db103aa069b41950ebb77d3f81eaa696937652a958305b. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          90,
+          6
+        ],
+        [
+          90,
+          7
+        ],
+        [
+          90,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        78460,
+        79622
+      ],
+      "output_card_frames": [
+        0,
+        1162
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 77,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        27,
+        48
+      ],
+      "expected_arabic": "وَقَالُوا۟ رَبَّنَا لِمَ كَتَبْتَ عَلَيْنَا ٱلْقِتَالَ لَوْلَآ أَخَّرْتَنَآ إِلَىٰٓ أَجَلٍۢ قَرِيبٍۢ قُلْ مَتَٰعُ ٱلدُّنْيَا قَلِيلٌۭ وَٱلْءَاخِرَةُ خَيْرٌۭ لِّمَنِ ٱتَّقَىٰ وَلَا تُظْلَمُونَ فَتِيلًا",
+      "translation": "and say: Our Lord! Why hast Thou ordained fighting for us? If only Thou wouldst give us respite yet a while! Say (unto them, O Muhammad): The comfort of this world is scant; the Hereafter will be better for him who wardeth off (evil); and ye will not be wronged the down upon a date-stone.",
+      "source_onset": 2654.18,
+      "source_end": 2681.82,
+      "evidence": "Independent وقالوا ربنا لم كتبت علينا القتال ... قل متاع الدنيا قليل ... ولا تظلمون فتيلا. Full clause ending. Actual measured speech 2654.18–2681.82s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 ca6f0bdc2607351b16db103aa069b41950ebb77d3f81eaa696937652a958305b. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          90,
+          8
+        ],
+        [
+          90,
+          9
+        ],
+        [
+          90,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        79622,
+        80512
+      ],
+      "output_card_frames": [
+        1162,
+        2052
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 78,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        17
+      ],
+      "expected_arabic": "أَيْنَمَا تَكُونُوا۟ يُدْرِككُّمُ ٱلْمَوْتُ وَلَوْ كُنتُمْ فِى بُرُوجٍۢ مُّشَيَّدَةٍۢ وَإِن تُصِبْهُمْ حَسَنَةٌۭ يَقُولُوا۟ هَٰذِهِۦ مِنْ عِندِ ٱللَّهِ",
+      "translation": "Wheresoever ye may be, death will overtake you, even though ye were in lofty towers. Yet if a happy thing befalleth them they say: This is from Allah;",
+      "source_onset": 2683.82,
+      "source_end": 2706.34,
+      "evidence": "Independent أينما تكونوا يدرككم الموت ولو كنتم في بروج مشيدة وإن تصبهم حسنة يقولوا هذه من عند الله. Complete first clause and actual quiet. Actual measured speech 2683.82–2706.34s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 ca6f0bdc2607351b16db103aa069b41950ebb77d3f81eaa696937652a958305b. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          90,
+          10
+        ],
+        [
+          90,
+          11
+        ],
+        [
+          90,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        80512,
+        81224
+      ],
+      "output_card_frames": [
+        2052,
+        2764
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 78,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        18,
+        36
+      ],
+      "expected_arabic": "وَإِن تُصِبْهُمْ سَيِّئَةٌۭ يَقُولُوا۟ هَٰذِهِۦ مِنْ عِندِكَ قُلْ كُلٌّۭ مِّنْ عِندِ ٱللَّهِ فَمَالِ هَٰٓؤُلَآءِ ٱلْقَوْمِ لَا يَكَادُونَ يَفْقَهُونَ حَدِيثًۭا",
+      "translation": "and if an evil thing befalleth them they say: This is of thy doing (O Muhammad). Say (unto them): All is from Allah. What is amiss with these people that they come not nigh to understand a happening?",
+      "source_onset": 2707.56,
+      "source_end": 2734.62,
+      "evidence": "Independent وإن تصبهم سيئة يقولوا هذه من عندك قل كل من عند الله ... لا يكادون يفقهون حديثا. Complete rest of verse. Actual measured speech 2707.56–2734.62s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 ca6f0bdc2607351b16db103aa069b41950ebb77d3f81eaa696937652a958305b. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          90,
+          12
+        ],
+        [
+          90,
+          13
+        ],
+        [
+          90,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        81224,
+        82078
+      ],
+      "output_card_frames": [
+        2764,
+        3618
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 79,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        18
+      ],
+      "expected_arabic": "مَّآ أَصَابَكَ مِنْ حَسَنَةٍۢ فَمِنَ ٱللَّهِ وَمَآ أَصَابَكَ مِن سَيِّئَةٍۢ فَمِن نَّفْسِكَ وَأَرْسَلْنَٰكَ لِلنَّاسِ رَسُولًۭا وَكَفَىٰ بِٱللَّهِ شَهِيدًۭا",
+      "translation": "Whatever of good befalleth thee (O man) it is from Allah, and whatever of ill befalleth thee it is from thyself. We have sent thee (Muhammad) as a messenger unto mankind and Allah is sufficient as Witness.",
+      "source_onset": 2736.02,
+      "source_end": 2760.1,
+      "evidence": "Independent ما أصابك من حسنة فمن الله وما أصابك من سيئة فمن نفسك ... وكفى بالله شهيدا, full verse. Actual measured speech 2736.02–2760.10s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 ca6f0bdc2607351b16db103aa069b41950ebb77d3f81eaa696937652a958305b. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          90,
+          14
+        ],
+        [
+          90,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        82078,
+        82854
+      ],
+      "output_card_frames": [
+        3618,
+        4394
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 80,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        12
+      ],
+      "expected_arabic": "مَّن يُطِعِ ٱلرَّسُولَ فَقَدْ أَطَاعَ ٱللَّهَ وَمَن تَوَلَّىٰ فَمَآ أَرْسَلْنَٰكَ عَلَيْهِمْ حَفِيظًۭا",
+      "translation": "Whoso obeyeth the messenger hath obeyed Allah, and whoso turneth away: We have not sent thee as a warder over them.",
+      "source_onset": 2761.9,
+      "source_end": 2775.3,
+      "evidence": "Independent من يطع الرسول فقد أطاع الله ومن تولى فما أرسلناك عليهم حفيظا, full verse. Actual measured speech 2761.90–2775.30s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 ca6f0bdc2607351b16db103aa069b41950ebb77d3f81eaa696937652a958305b. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          91,
+          1
+        ],
+        [
+          91,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        82854,
+        83294
+      ],
+      "output_card_frames": [
+        4394,
+        4834
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 81,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        24
+      ],
+      "expected_arabic": "وَيَقُولُونَ طَاعَةٌۭ فَإِذَا بَرَزُوا۟ مِنْ عِندِكَ بَيَّتَ طَآئِفَةٌۭ مِّنْهُمْ غَيْرَ ٱلَّذِى تَقُولُ وَٱللَّهُ يَكْتُبُ مَا يُبَيِّتُونَ فَأَعْرِضْ عَنْهُمْ وَتَوَكَّلْ عَلَى ٱللَّهِ وَكَفَىٰ بِٱللَّهِ وَكِيلًا",
+      "translation": "And they say: (It is) obedience; but when they have gone forth from thee a party of them spend the night in planning other than what thou sayest. Allah recordeth what they plan by night. So oppose them and put thy trust in Allah. Allah is sufficient as Trustee.",
+      "source_onset": 2776.56,
+      "source_end": 2809.32,
+      "evidence": "Independent ويقولون طاعة فإذا برزوا من عندك بيت طائفة منهم غير الذي تقول ... فأعرض عنهم وتوكل على الله وكفى بالله وكيلا. Page detector inserts نصيرا and spells تقول phonetically تكون; broad and both focused models corroborate actual closing phrase exactly, source unchanged. b128f7e5acff4e447543bccc0e2d116c73e4feafd78d170f2186649abdd5f486 Actual measured speech 2776.56–2809.32s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 ca6f0bdc2607351b16db103aa069b41950ebb77d3f81eaa696937652a958305b. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          91,
+          2
+        ],
+        [
+          91,
+          3
+        ],
+        [
+          91,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        83294,
+        84308
+      ],
+      "output_card_frames": [
+        4834,
+        5848
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 82,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "أَفَلَا يَتَدَبَّرُونَ ٱلْقُرْءَانَ وَلَوْ كَانَ مِنْ عِندِ غَيْرِ ٱللَّهِ لَوَجَدُوا۟ فِيهِ ٱخْتِلَٰفًۭا كَثِيرًۭا",
+      "translation": "Will they not then ponder on the Qur'an? If it had been from other than Allah they would have found therein much incongruity.",
+      "source_onset": 2810.36,
+      "source_end": 2825.56,
+      "evidence": "Independent أفلا يتدبرون القرآن ولو كان من عند غير الله لوجدوا فيه اختلافا كثيرا, isolated phonetic omission of عند and insertion بغير, canonical full verse context identified. Actual measured speech 2810.36–2825.56s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 ca6f0bdc2607351b16db103aa069b41950ebb77d3f81eaa696937652a958305b. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          91,
+          5
+        ],
+        [
+          91,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        84308,
+        84802
+      ],
+      "output_card_frames": [
+        5848,
+        6342
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 83,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        21
+      ],
+      "expected_arabic": "وَإِذَا جَآءَهُمْ أَمْرٌۭ مِّنَ ٱلْأَمْنِ أَوِ ٱلْخَوْفِ أَذَاعُوا۟ بِهِۦ وَلَوْ رَدُّوهُ إِلَى ٱلرَّسُولِ وَإِلَىٰٓ أُو۟لِى ٱلْأَمْرِ مِنْهُمْ لَعَلِمَهُ ٱلَّذِينَ يَسْتَنۢبِطُونَهُۥ مِنْهُمْ",
+      "translation": "And if any tidings, whether of safety or fear, come unto them, they noise it abroad, whereas if they had referred it to the messenger and to such of them as are in authority, those among them who are able to think out the matter would have known it.",
+      "source_onset": 2826.84,
+      "source_end": 2851.0,
+      "evidence": "Independent وإذا جاءهم أمر من الأمن أو الخوف أذاعوا به ... لعلمه الذين يستنبطونه منهم. Complete lexical first clause. Actual measured speech 2826.84–2851.00s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 ca6f0bdc2607351b16db103aa069b41950ebb77d3f81eaa696937652a958305b. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          91,
+          6
+        ],
+        [
+          91,
+          7
+        ],
+        [
+          91,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        84802,
+        85565
+      ],
+      "output_card_frames": [
+        6342,
+        7105
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 83,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        22,
+        30
+      ],
+      "expected_arabic": "وَلَوْلَا فَضْلُ ٱللَّهِ عَلَيْكُمْ وَرَحْمَتُهُۥ لَٱتَّبَعْتُمُ ٱلشَّيْطَٰنَ إِلَّا قَلِيلًۭا",
+      "translation": "If it had not been for the grace of Allah upon you and His mercy ye would have followed Satan, save a few (of you).",
+      "source_onset": 2852.28,
+      "source_end": 2864.26,
+      "evidence": "Independent ولولا فضل الله عليكم ورحمته لاتبعتم الشيطان إلا قليلا, complete ending. Actual measured speech 2852.28–2864.26s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 ca6f0bdc2607351b16db103aa069b41950ebb77d3f81eaa696937652a958305b. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          91,
+          8
+        ],
+        [
+          91,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        85565,
+        85960
+      ],
+      "output_card_frames": [
+        7105,
+        7500
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 84,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        22
+      ],
+      "expected_arabic": "فَقَٰتِلْ فِى سَبِيلِ ٱللَّهِ لَا تُكَلَّفُ إِلَّا نَفْسَكَ وَحَرِّضِ ٱلْمُؤْمِنِينَ عَسَى ٱللَّهُ أَن يَكُفَّ بَأْسَ ٱلَّذِينَ كَفَرُوا۟ وَٱللَّهُ أَشَدُّ بَأْسًۭا وَأَشَدُّ تَنكِيلًۭا",
+      "translation": "So fight (O Muhammad) in the way of Allah Thou art not taxed (with the responsibility for anyone) except thyself - and urge on the believers. Peradventure Allah will restrain the might of those who disbelieve. Allah is stronger in might and stronger in inflicting punishment.",
+      "source_onset": 2865.44,
+      "source_end": 2892.3,
+      "evidence": "Independent فقاتل في سبيل الله لا تكلف إلا نفسك وحرض المؤمنين ... والله أشد بأسا وأشد تنكيلا, complete verse. Actual measured speech 2865.44–2892.30s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 ca6f0bdc2607351b16db103aa069b41950ebb77d3f81eaa696937652a958305b. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          91,
+          10
+        ],
+        [
+          91,
+          11
+        ],
+        [
+          91,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        85960,
+        86800
+      ],
+      "output_card_frames": [
+        7500,
+        8340
+      ]
+    },
+    {
+      "card_index": 11,
+      "global_ayah": 85,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        22
+      ],
+      "expected_arabic": "مَّن يَشْفَعْ شَفَٰعَةً حَسَنَةًۭ يَكُن لَّهُۥ نَصِيبٌۭ مِّنْهَا وَمَن يَشْفَعْ شَفَٰعَةًۭ سَيِّئَةًۭ يَكُن لَّهُۥ كِفْلٌۭ مِّنْهَا وَكَانَ ٱللَّهُ عَلَىٰ كُلِّ شَىْءٍۢ مُّقِيتًۭا",
+      "translation": "Whoso interveneth in a good cause will have the reward thereof, and whoso interveneth in an evil cause will bear the consequence thereof. Allah overseeth all things.",
+      "source_onset": 2893.42,
+      "source_end": 2922.4,
+      "evidence": "Independent من يشفع شفاعة حسنة يكن له نصيب منها ومن يشفع شفاعة سيئة يكن له كفل منها ... وكان الله على كل شيء مقيتا, complete verse. Actual measured speech 2893.42–2922.40s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 ca6f0bdc2607351b16db103aa069b41950ebb77d3f81eaa696937652a958305b. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          91,
+          12
+        ],
+        [
+          91,
+          13
+        ],
+        [
+          91,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        86800,
+        87710
+      ],
+      "output_card_frames": [
+        8340,
+        9250
+      ]
+    },
+    {
+      "card_index": 12,
+      "global_ayah": 86,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        15
+      ],
+      "expected_arabic": "وَإِذَا حُيِّيتُم بِتَحِيَّةٍۢ فَحَيُّوا۟ بِأَحْسَنَ مِنْهَآ أَوْ رُدُّوهَآ إِنَّ ٱللَّهَ كَانَ عَلَىٰ كُلِّ شَىْءٍ حَسِيبًا",
+      "translation": "When ye are greeted with a greeting, greet ye with a better than it or return it. Lo! Allah taketh count of all things.",
+      "source_onset": 2923.76,
+      "source_end": 2942.88,
+      "evidence": "Independent وإذا حييتم بتحية فحيوا بأحسن منها أو ردوها إن الله كان على كل شيء حسيبا, complete verse. Actual measured speech 2923.76–2942.88s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 ca6f0bdc2607351b16db103aa069b41950ebb77d3f81eaa696937652a958305b. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          91,
+          14
+        ],
+        [
+          91,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        87710,
+        88319
+      ],
+      "output_card_frames": [
+        9250,
+        9859
+      ]
+    },
+    {
+      "card_index": 13,
+      "global_ayah": 87,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        17
+      ],
+      "expected_arabic": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ لَيَجْمَعَنَّكُمْ إِلَىٰ يَوْمِ ٱلْقِيَٰمَةِ لَا رَيْبَ فِيهِ وَمَنْ أَصْدَقُ مِنَ ٱللَّهِ حَدِيثًۭا",
+      "translation": "Allah! There is no Allah save Him. He gathereth you all unto a Day of Resurrection whereof there is no doubt. Who is more true in statement than Allah?",
+      "source_onset": 2944.08,
+      "source_end": 2962.8,
+      "evidence": "Independent الله لا إله إلا هو ليجمعنكم إلى يوم القيامة لا ريب فيه ومن أصدق من الله حديثا, complete verse. Actual measured speech 2944.08–2962.80s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 ca6f0bdc2607351b16db103aa069b41950ebb77d3f81eaa696937652a958305b. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          92,
+          1
+        ],
+        [
+          92,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        88319,
+        88910
+      ],
+      "output_card_frames": [
+        9859,
+        10450
+      ]
+    },
+    {
+      "card_index": 14,
+      "global_ayah": 88,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        22
+      ],
+      "expected_arabic": "فَمَا لَكُمْ فِى ٱلْمُنَٰفِقِينَ فِئَتَيْنِ وَٱللَّهُ أَرْكَسَهُم بِمَا كَسَبُوٓا۟ أَتُرِيدُونَ أَن تَهْدُوا۟ مَنْ أَضَلَّ ٱللَّهُ وَمَن يُضْلِلِ ٱللَّهُ فَلَن تَجِدَ لَهُۥ سَبِيلًۭا",
+      "translation": "What aileth you that ye are become two parties regarding the hypocrites, when Allah cast them back (to disbelief) because of what they earned? Seek ye to guide him whom Allah hath sent astray? He whom Allah sendeth astray, for him thou (O MUhammad) canst not find a road.",
+      "source_onset": 2963.76,
+      "source_end": 2988.44,
+      "evidence": "Independent فما لكم في المنافقين فئتين والله أركسهم بما كسبوا ... ومن يضلل الله فلن تجد له سبيلا, complete verse. Actual measured speech 2963.76–2988.44s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 ca6f0bdc2607351b16db103aa069b41950ebb77d3f81eaa696937652a958305b. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          92,
+          2
+        ],
+        [
+          92,
+          3
+        ],
+        [
+          92,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        88910,
+        89687
+      ],
+      "output_card_frames": [
+        10450,
+        11227
+      ]
+    },
+    {
+      "card_index": 15,
+      "global_ayah": 89,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        16
+      ],
+      "expected_arabic": "وَدُّوا۟ لَوْ تَكْفُرُونَ كَمَا كَفَرُوا۟ فَتَكُونُونَ سَوَآءًۭ فَلَا تَتَّخِذُوا۟ مِنْهُمْ أَوْلِيَآءَ حَتَّىٰ يُهَاجِرُوا۟ فِى سَبِيلِ ٱللَّهِ",
+      "translation": "They long that ye should disbelieve even as they disbelieve, that ye may be upon a level (with them). So choose not friends from them till they forsake their homes in the way of Allah;",
+      "source_onset": 2989.66,
+      "source_end": 3012.58,
+      "evidence": "Independent ودوا لو تكفرون كما كفروا فتكونون سواء فلا تتخذوا ... حتى يهاجروا في سبيل الله. Full opening phrase. Actual measured speech 2989.66–3012.58s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 ca6f0bdc2607351b16db103aa069b41950ebb77d3f81eaa696937652a958305b. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          92,
+          4
+        ],
+        [
+          92,
+          5
+        ],
+        [
+          92,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        89687,
+        90398
+      ],
+      "output_card_frames": [
+        11227,
+        11938
+      ]
+    },
+    {
+      "card_index": 16,
+      "global_ayah": 89,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        17,
+        28
+      ],
+      "expected_arabic": "فَإِن تَوَلَّوْا۟ فَخُذُوهُمْ وَٱقْتُلُوهُمْ حَيْثُ وَجَدتُّمُوهُمْ وَلَا تَتَّخِذُوا۟ مِنْهُمْ وَلِيًّۭا وَلَا نَصِيرًا",
+      "translation": "if they turn back (to enmity) then take them and kill them wherever ye find them, and choose no friend nor helper from among them,",
+      "source_onset": 3013.38,
+      "source_end": 3029.26,
+      "evidence": "Independent فإن تولوا ... ولا تتخذوا منهم وليا ولا نصيرا. Next focused models identify actual إلا الذين يصلون after measured quiet3029.26–3030.24, exact midpoint frame chosen. b128f7e5acff4e447543bccc0e2d116c73e4feafd78d170f2186649abdd5f486 Actual measured speech 3013.38–3029.26s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 ca6f0bdc2607351b16db103aa069b41950ebb77d3f81eaa696937652a958305b. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          92,
+          6
+        ],
+        [
+          92,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        90398,
+        90892
+      ],
+      "output_card_frames": [
+        11938,
+        12432
+      ]
+    }
+  ],
+  "source_start_frame": 78460,
+  "source_end_frame": 90892,
+  "source_start_sample": 115336200,
+  "source_end_sample": 133611240,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "ce583bd4fe32d87a148f68674c9beec7c015ea51676756bdf6add297bb102906"
+}

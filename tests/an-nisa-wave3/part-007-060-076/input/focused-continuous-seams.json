@@ -1,0 +1,23 @@
+{
+  "status": "verified",
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "timeline_sha256": "2887e5528bc096917f1ccca230a08839574c5f5402cc1a9328822e4ad0cb66fb",
+  "evidence_sha256": {
+    "focused-007-060-076-focused-repeat.json": "b7956d93cf6f3e35ea14c959dff3357f485d79936820db1e91902cdcc8045354",
+    "focused-007-060-076-focused-tail.json": "198cec77893ec4a1c18cbd27558f6fa2930f6a3e170d9202488eca1b10922952",
+    "focused-007-060-076-focused-extra.json": "471f87ceb7f0b49162d1d568ae51d3020ec817f970eec8fe6e1115dcb1b5a66f",
+    "focused-007-060-076-focused-cuts.json": "0bdae452139612f5766a8cf083bb5dc119ab4a0f321f7c017b3e6184d379dca9",
+    "focused-waveform.json": "65cea2d86be7b49f5f473a84cdf1de7aec28d08b3bb9f0a8f74c46867f948176"
+  },
+  "seams": [
+    {
+      "index": 1,
+      "natural_repeat": "No repeat at seam; actual continuous next canonical ويريد onset principal2217.68, tiny2217.62 (mean2217.65), broad2217.57. Previous card remains through به; independently corroborated lexical boundary, whole isolated diagnostics pending.",
+      "canonical_first_word": "وَيُرِيدُ",
+      "focused_first_word_source_onset": 2217.65,
+      "focused_first_word_source_end": 2219.06,
+      "review_evidence": "Actual unique next word ويريد principal2217.68 and tiny2217.62, broad2217.57. Separate focused preceding-tail and next-page isolated recognition. Exact midpoint2217.65.",
+      "source_diagnostic_sha256": "0bdae452139612f5766a8cf083bb5dc119ab4a0f321f7c017b3e6184d379dca9"
+    }
+  ]
+}
