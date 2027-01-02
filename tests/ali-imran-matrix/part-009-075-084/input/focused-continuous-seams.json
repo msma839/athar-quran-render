@@ -1,0 +1,38 @@
+{
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "status": "verified",
+  "timeline_sha256": "330401050edfbc8ba3dd5424c565de983a3f0cfe2561eadbcbb1b25b71a485d7",
+  "evidence_sha256": {
+    "focused-009-full-speech.json": "e57035ea4da1ebab01ef2066a611d03e0bed3ecf7d10cf15ae39d6750ac4e566",
+    "focused-009-012-word-cuts.json": "2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78"
+  },
+  "seams": [
+    {
+      "index": 5,
+      "focused_first_word_source_onset": 1893.46,
+      "focused_first_word_source_end": 1894.18,
+      "canonical_first_word": "وَمَا",
+      "natural_repeat": "The reader repeats ويقولون هو من عند الله after 1.20s pause, then next unique canonical word وما starts continuously at 1893.46; leave previous card throughout repeated words.",
+      "review_evidence": "Both overlapping actual source snippets recognize وما onset1893.46; exact first word ends1894.18/1894.20, full repeated phrase proof retained.",
+      "source_diagnostic_sha256": "2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78"
+    },
+    {
+      "index": 7,
+      "focused_first_word_source_onset": 1926.42,
+      "focused_first_word_source_end": 1927.72,
+      "canonical_first_word": "وَلَٰكِن",
+      "natural_repeat": "The first actual ولكن begins 1926.40–1926.42 then repeats after quiet pause; switch at first canonical word onset and hold next card during repetition.",
+      "review_evidence": "Focused actual snippets recognize initial ولكن at1926.40/1926.42, first occurrence ends1927.66–1927.72; repeated word after genuine pause is retained.",
+      "source_diagnostic_sha256": "2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78"
+    },
+    {
+      "index": 14,
+      "focused_first_word_source_onset": 2088.46,
+      "focused_first_word_source_end": 2088.94,
+      "canonical_first_word": "لَا",
+      "natural_repeat": "The reader repeats والأسباط وما أوتي موسى وعيسى after 1.16s pause then continues والنبيون من ربهم; hold preceding page through full repeated/remaining first clause until continuous unique لا onset2088.46.",
+      "review_evidence": "Both overlapping actual focused word snippets recognize لا exactly at2088.46–2088.94, after preceding repeated phrase and its canonical remaining words.",
+      "source_diagnostic_sha256": "2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78"
+    }
+  ]
+}

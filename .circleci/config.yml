@@ -3,6 +3,10 @@ parameters:
   render:
     type: boolean
     default: false
+  mode:
+    type: enum
+    enum: ["smoke", "batch", "all"]
+    default: "smoke"
 jobs:
   render_reviewed_segment:
     parameters:
@@ -20,7 +24,7 @@ jobs:
           name: Check approved source and fixture
           command: |
             set -euo pipefail
-            python3 tests/ali-imran-circleci/validate-fixtures.py '<< parameters.segment >>'
+            python3 tests/ali-imran-matrix/validate-fixtures.py '<< parameters.segment >>'
       - run:
           name: Install approved renderer dependencies
           command: |
@@ -37,29 +41,70 @@ jobs:
             mkdir -p /tmp/athar-clock-probe
             ffmpeg -v error -y -f lavfi -i 'color=c=black:s=1920x1080:r=30:d=1' -c:v libx264 -preset ultrafast -threads 2 -pix_fmt yuv420p -video_track_timescale 15360 /tmp/athar-clock-probe/raw.mp4
             ffmpeg -v error -y -i /tmp/athar-clock-probe/raw.mp4 -map 0:v -an -c:v copy -bsf:v 'setts=pts=round(PTS/512)*512:dts=round(DTS/512)*512:duration=512' -video_track_timescale 15360 /tmp/athar-clock-probe/remux.mp4
-            python3 tests/ali-imran-circleci/part-001-001-006/verify-clock.py --video /tmp/athar-clock-probe/remux.mp4 --frames 30 --compare /tmp/athar-clock-probe/raw.mp4 --out /tmp/athar-clock-probe/proof.json
+            python3 tests/ali-imran-matrix/part-<< parameters.segment >>/verify-clock.py --video /tmp/athar-clock-probe/remux.mp4 --frames 30 --compare /tmp/athar-clock-probe/raw.mp4 --out /tmp/athar-clock-probe/proof.json
       - run:
           name: Render and verify only one reviewed source segment
           no_output_timeout: 20m
           command: |
             set -euo pipefail
-            python3 'tests/ali-imran-circleci/part-<< parameters.segment >>/run-fixture.py' --jobs 2 --threads 2 --out 'out/ci-<< parameters.segment >>'
+            python3 'tests/ali-imran-matrix/part-<< parameters.segment >>/run-fixture.py' --jobs 2 --threads 2 --out 'out/ci-<< parameters.segment >>'
       - run:
           name: Collect verified deliverables only
           command: |
             set -euo pipefail
-            python3 tests/ali-imran-circleci/collect-verified.py '<< parameters.segment >>' 'out/ci-<< parameters.segment >>' '/tmp/athar-reviewed'
+            python3 tests/ali-imran-matrix/collect-verified.py '<< parameters.segment >>' 'out/ci-<< parameters.segment >>' '/tmp/athar-reviewed'
       - store_artifacts:
           path: /tmp/athar-reviewed
           destination: verified-ali-imran
+      - run:
+          name: Retain bounded failure-only diagnostic evidence
+          when: on_fail
+          command: |
+            set -eu
+            mkdir -p /tmp/athar-diagnostic
+            d='out/ci-<< parameters.segment >>'
+            if [ -d "$d" ]; then
+              find "$d" -maxdepth 1 -type f \( -name '*.json' -o -name '*.srt' -o -name '*.vtt' \) -exec cp {} /tmp/athar-diagnostic/ \;
+              for pattern in '*-1080p-review.mp4' '*-body.mp4' 'video-only.mp4' 'video-only-raw.mp4'; do
+                f=$(find "$d" -maxdepth 1 -type f -name "$pattern" -print -quit)
+                if [ -n "$f" ]; then cp "$f" /tmp/athar-diagnostic/; break; fi
+              done
+            fi
+            echo 'Diagnostic only; no final approval' > /tmp/athar-diagnostic/NOT-APPROVED.txt
+      - store_artifacts:
+          path: /tmp/athar-diagnostic
+          destination: diagnostic-only
 workflows:
-  reviewed_ali_imran_render:
+  reviewed_ali_imran_smoke:
     when:
       and:
         - << pipeline.parameters.render >>
-        - equal: ['test/ali-imran-circleci-20270102', << pipeline.git.branch >>]
+        - equal: ['test/ali-imran-circleci-matrix-20270102', << pipeline.git.branch >>]
+        - equal: ['smoke', << pipeline.parameters.mode >>]
     jobs:
       - render_reviewed_segment:
           matrix:
             parameters:
-              segment: ["001-001-006"]
+              segment: ["002-007-012"]
+  reviewed_ali_imran_batch:
+    when:
+      and:
+        - << pipeline.parameters.render >>
+        - equal: ['test/ali-imran-circleci-matrix-20270102', << pipeline.git.branch >>]
+        - equal: ['batch', << pipeline.parameters.mode >>]
+    jobs:
+      - render_reviewed_segment:
+          matrix:
+            parameters:
+              segment: ["003-013-020", "004-021-031", "005-032-041", "006-042-051", "007-052-063", "008-064-074", "009-075-084", "010-085-092", "011-093-102"]
+  reviewed_ali_imran_all:
+    when:
+      and:
+        - << pipeline.parameters.render >>
+        - equal: ['test/ali-imran-circleci-matrix-20270102', << pipeline.git.branch >>]
+        - equal: ['all', << pipeline.parameters.mode >>]
+    jobs:
+      - render_reviewed_segment:
+          matrix:
+            parameters:
+              segment: ["002-007-012", "003-013-020", "004-021-031", "005-032-041", "006-042-051", "007-052-063", "008-064-074", "009-075-084", "010-085-092", "011-093-102"]

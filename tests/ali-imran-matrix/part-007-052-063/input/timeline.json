@@ -1,0 +1,467 @@
+{
+  "bounds": [
+    0.0,
+    30.133333333333333,
+    44.03333333333333,
+    53.266666666666666,
+    78.6,
+    92.3,
+    111.26666666666667,
+    130.03333333333333,
+    140.23333333333332,
+    159.13333333333333,
+    169.13333333333333,
+    222.03333333333333,
+    241.4,
+    251.8
+  ],
+  "total": 251.8,
+  "ayah_start": 52,
+  "ayah_end": 63,
+  "surah": 3,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 52,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        20
+      ],
+      "expected_arabic": "فَلَمَّآ أَحَسَّ عِيسَىٰ مِنْهُمُ ٱلْكُفْرَ قَالَ مَنْ أَنصَارِىٓ إِلَى ٱللَّهِ قَالَ ٱلْحَوَارِيُّونَ نَحْنُ أَنصَارُ ٱللَّهِ ءَامَنَّا بِٱللَّهِ وَٱشْهَدْ بِأَنَّا مُسْلِمُونَ",
+      "translation": "But when Jesus became conscious of their disbelief, he cried: Who will be my helpers in the cause of Allah? The disciples said: We will be Allah's helpers. We believe in Allah, and bear thou witness that we have surrendered (unto Him).",
+      "source_onset": 1244.72,
+      "source_end": 1270.82,
+      "evidence": "Opening فلما أحس عيسى منهم and ending واشهد بأنا مسلمون; independently identified end 1270.88, measured 1270.82 followed by actual 3.36s quiet before 53. Broad end estimate overhung silence and was corrected by independent actual audio. Actual source voice 1244.72–1270.82s; independent raw diagnostic SHA256 a8baf41c17bb2a7889564f1c9df14864af65804608a1840c65e5d308ae16ed9b. All original text and full translation order preserved; actual model errors retained; no source alteration.",
+      "printed_fragments": [
+        [
+          56,
+          13
+        ],
+        [
+          56,
+          14
+        ],
+        [
+          56,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        37318,
+        38222
+      ],
+      "output_card_frames": [
+        0,
+        904
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 53,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        9
+      ],
+      "expected_arabic": "رَبَّنَآ ءَامَنَّا بِمَآ أَنزَلْتَ وَٱتَّبَعْنَا ٱلرَّسُولَ فَٱكْتُبْنَا مَعَ ٱلشَّٰهِدِينَ",
+      "translation": "Our Lord! We believe in that which Thou hast revealed and we follow him whom Thou hast sent. Enrol us among those who witness (to the truth).",
+      "source_onset": 1274.18,
+      "source_end": 1286.86,
+      "evidence": "Opening ربنا آمنا بما أنزلت and ending فاكتبنا مع الشاهدين; full first phrase matches. Actual source voice 1274.18–1286.86s; independent raw diagnostic SHA256 a8baf41c17bb2a7889564f1c9df14864af65804608a1840c65e5d308ae16ed9b. All original text and full translation order preserved; actual model errors retained; no source alteration.",
+      "printed_fragments": [
+        [
+          57,
+          1
+        ],
+        [
+          57,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        38222,
+        38639
+      ],
+      "output_card_frames": [
+        904,
+        1321
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 54,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        6
+      ],
+      "expected_arabic": "وَمَكَرُوا۟ وَمَكَرَ ٱللَّهُ وَٱللَّهُ خَيْرُ ٱلْمَٰكِرِينَ",
+      "translation": "And they (the disbelievers) schemed, and Allah schemed (against them): and Allah is the best of schemers.",
+      "source_onset": 1288.06,
+      "source_end": 1295.56,
+      "evidence": "Opening ومكروا ومكر الله and ending والله خير الماكرين; whole actual phrase matches. Actual source voice 1288.06–1295.56s; independent raw diagnostic SHA256 a8baf41c17bb2a7889564f1c9df14864af65804608a1840c65e5d308ae16ed9b. All original text and full translation order preserved; actual model errors retained; no source alteration.",
+      "printed_fragments": [
+        [
+          57,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        38639,
+        38916
+      ],
+      "output_card_frames": [
+        1321,
+        1598
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 55,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        21
+      ],
+      "expected_arabic": "إِذْ قَالَ ٱللَّهُ يَٰعِيسَىٰٓ إِنِّى مُتَوَفِّيكَ وَرَافِعُكَ إِلَىَّ وَمُطَهِّرُكَ مِنَ ٱلَّذِينَ كَفَرُوا۟ وَجَاعِلُ ٱلَّذِينَ ٱتَّبَعُوكَ فَوْقَ ٱلَّذِينَ كَفَرُوٓا۟ إِلَىٰ يَوْمِ ٱلْقِيَٰمَةِ",
+      "translation": "(And remember) when Allah said: O Jesus! Lo! I am gathering thee and causing thee to ascend unto Me, and am cleansing thee of those who disbelieve and am setting those who follow thee above those who disbelieve until the Day of Resurrection.",
+      "source_onset": 1297.3,
+      "source_end": 1321.48,
+      "evidence": "Independent exact phrase starts إذ قال الله يا عيسى, ends إلى يوم القيامة; genuine 1.16s measured quiet and semantic close before new clause. English ends Day of Resurrection. Actual source voice 1297.30–1321.48s; independent raw diagnostic SHA256 a8baf41c17bb2a7889564f1c9df14864af65804608a1840c65e5d308ae16ed9b. All original text and full translation order preserved; actual model errors retained; no source alteration.",
+      "printed_fragments": [
+        [
+          57,
+          3
+        ],
+        [
+          57,
+          4
+        ],
+        [
+          57,
+          5
+        ]
+      ],
+      "source_card_frames": [
+        38916,
+        39676
+      ],
+      "output_card_frames": [
+        1598,
+        2358
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 55,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        22,
+        30
+      ],
+      "expected_arabic": "ثُمَّ إِلَىَّ مَرْجِعُكُمْ فَأَحْكُمُ بَيْنَكُمْ فِيمَا كُنتُمْ فِيهِ تَخْتَلِفُونَ",
+      "translation": "Then unto Me ye will (all) return, and I shall judge between you as to that wherein ye used to differ.",
+      "source_onset": 1322.64,
+      "source_end": 1334.82,
+      "evidence": "Independent exact new phrase begins ثم إلي مرجعكم and ends فيما كنتم فيه تختلفون; actual measured resume1322.64; English starts Then unto Me. Actual source voice 1322.64–1334.82s; independent raw diagnostic SHA256 a8baf41c17bb2a7889564f1c9df14864af65804608a1840c65e5d308ae16ed9b. All original text and full translation order preserved; actual model errors retained; no source alteration.",
+      "printed_fragments": [
+        [
+          57,
+          5
+        ],
+        [
+          57,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        39676,
+        40087
+      ],
+      "output_card_frames": [
+        2358,
+        2769
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 56,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "فَأَمَّا ٱلَّذِينَ كَفَرُوا۟ فَأُعَذِّبُهُمْ عَذَابًۭا شَدِيدًۭا فِى ٱلدُّنْيَا وَٱلْءَاخِرَةِ وَمَا لَهُم مِّن نَّٰصِرِينَ",
+      "translation": "As for those who disbelieve I shall chastise them with a heavy chastisement in the world and the Hereafter; and they will have no helpers.",
+      "source_onset": 1336.34,
+      "source_end": 1353.92,
+      "evidence": "Opening فأما الذين كفروا and ending وما لهم من ناصرين; actual full phrase matches. Actual source voice 1336.34–1353.92s; independent raw diagnostic SHA256 a8baf41c17bb2a7889564f1c9df14864af65804608a1840c65e5d308ae16ed9b. All original text and full translation order preserved; actual model errors retained; no source alteration.",
+      "printed_fragments": [
+        [
+          57,
+          6
+        ],
+        [
+          57,
+          7
+        ],
+        [
+          57,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        40087,
+        40656
+      ],
+      "output_card_frames": [
+        2769,
+        3338
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 57,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        11
+      ],
+      "expected_arabic": "وَأَمَّا ٱلَّذِينَ ءَامَنُوا۟ وَعَمِلُوا۟ ٱلصَّٰلِحَٰتِ فَيُوَفِّيهِمْ أُجُورَهُمْ وَٱللَّهُ لَا يُحِبُّ ٱلظَّٰلِمِينَ",
+      "translation": "And as for those who believe and do good works, He will pay them their wages in full. Allah loveth not wrong-doers.",
+      "source_onset": 1355.3,
+      "source_end": 1372.48,
+      "evidence": "Opening وأما الذين آمنوا and ending والله لا يحب الظالمين; full actual phrase matches. Actual source voice 1355.30–1372.48s; independent raw diagnostic SHA256 a8baf41c17bb2a7889564f1c9df14864af65804608a1840c65e5d308ae16ed9b. All original text and full translation order preserved; actual model errors retained; no source alteration.",
+      "printed_fragments": [
+        [
+          57,
+          8
+        ],
+        [
+          57,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        40656,
+        41219
+      ],
+      "output_card_frames": [
+        3338,
+        3901
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 58,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        7
+      ],
+      "expected_arabic": "ذَٰلِكَ نَتْلُوهُ عَلَيْكَ مِنَ ٱلْءَايَٰتِ وَٱلذِّكْرِ ٱلْحَكِيمِ",
+      "translation": "This (which) We recite unto thee is a revelation and a wise reminder.",
+      "source_onset": 1374.06,
+      "source_end": 1382.46,
+      "evidence": "Opening ذلك نتلوه عليك and ending والذكر الحكيم; isolated first speech matches. Actual source voice 1374.06–1382.46s; independent raw diagnostic SHA256 a8baf41c17bb2a7889564f1c9df14864af65804608a1840c65e5d308ae16ed9b. All original text and full translation order preserved; actual model errors retained; no source alteration.",
+      "printed_fragments": [
+        [
+          57,
+          9
+        ],
+        [
+          57,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        41219,
+        41525
+      ],
+      "output_card_frames": [
+        3901,
+        4207
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 59,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        15
+      ],
+      "expected_arabic": "إِنَّ مَثَلَ عِيسَىٰ عِندَ ٱللَّهِ كَمَثَلِ ءَادَمَ خَلَقَهُۥ مِن تُرَابٍۢ ثُمَّ قَالَ لَهُۥ كُن فَيَكُونُ",
+      "translation": "Lo! the likeness of Jesus with Allah is as the likeness of Adam. He created him of dust, then He said unto him: Be! and he is.",
+      "source_onset": 1384.28,
+      "source_end": 1401.32,
+      "evidence": "Opening إن مثل عيسى and ending ثم قال له كن فيكون; actual sequence matches. Actual source voice 1384.28–1401.32s; independent raw diagnostic SHA256 a8baf41c17bb2a7889564f1c9df14864af65804608a1840c65e5d308ae16ed9b. All original text and full translation order preserved; actual model errors retained; no source alteration.",
+      "printed_fragments": [
+        [
+          57,
+          10
+        ],
+        [
+          57,
+          11
+        ],
+        [
+          57,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        41525,
+        42092
+      ],
+      "output_card_frames": [
+        4207,
+        4774
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 60,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        7
+      ],
+      "expected_arabic": "ٱلْحَقُّ مِن رَّبِّكَ فَلَا تَكُن مِّنَ ٱلْمُمْتَرِينَ",
+      "translation": "(This is) the truth from thy Lord (O Muhammad), so be not thou of those who waver.",
+      "source_onset": 1403.16,
+      "source_end": 1410.74,
+      "evidence": "Opening الحق من ربك and ending فلا تكن من الممترين; full actual first phrase matches. Actual source voice 1403.16–1410.74s; independent raw diagnostic SHA256 a8baf41c17bb2a7889564f1c9df14864af65804608a1840c65e5d308ae16ed9b. All original text and full translation order preserved; actual model errors retained; no source alteration.",
+      "printed_fragments": [
+        [
+          57,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        42092,
+        42392
+      ],
+      "output_card_frames": [
+        4774,
+        5074
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 61,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        25
+      ],
+      "expected_arabic": "فَمَنْ حَآجَّكَ فِيهِ مِنۢ بَعْدِ مَا جَآءَكَ مِنَ ٱلْعِلْمِ فَقُلْ تَعَالَوْا۟ نَدْعُ أَبْنَآءَنَا وَأَبْنَآءَكُمْ وَنِسَآءَنَا وَنِسَآءَكُمْ وَأَنفُسَنَا وَأَنفُسَكُمْ ثُمَّ نَبْتَهِلْ فَنَجْعَل لَّعْنَتَ ٱللَّهِ عَلَى ٱلْكَٰذِبِينَ",
+      "translation": "And whoso disputeth with thee concerning him, after the knowledge which hath come unto thee, say (unto him): Come! We will summon our sons and your sons, and our women and your women, and ourselves and yourselves, then we will pray humbly (to our Lord) and (solemnly) invoke the curse of Allah upon those who lie.",
+      "source_onset": 1413.16,
+      "source_end": 1464.76,
+      "evidence": "Opening فمن حاجك فيه matches; model misrecognizes and repeats نساءنا around internal decoder seam, but broad source lexical match0.991 and independent final phrase على الكاذبين recognized. Whole unsplit authentic verse continuously displayed. Actual source voice 1413.16–1464.76s; independent raw diagnostic SHA256 a8baf41c17bb2a7889564f1c9df14864af65804608a1840c65e5d308ae16ed9b. All original text and full translation order preserved; actual model errors retained; no source alteration.",
+      "printed_fragments": [
+        [
+          57,
+          13
+        ],
+        [
+          57,
+          14
+        ],
+        [
+          57,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        42392,
+        43979
+      ],
+      "output_card_frames": [
+        5074,
+        6661
+      ]
+    },
+    {
+      "card_index": 11,
+      "global_ayah": 62,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        15
+      ],
+      "expected_arabic": "إِنَّ هَٰذَا لَهُوَ ٱلْقَصَصُ ٱلْحَقُّ وَمَا مِنْ إِلَٰهٍ إِلَّا ٱللَّهُ وَإِنَّ ٱللَّهَ لَهُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ",
+      "translation": "Lo! This verily is the true narrative. There is no Allah save Allah, and lo! Allah, He verily is, is the Mighty, the Wise.",
+      "source_onset": 1466.08,
+      "source_end": 1483.8,
+      "evidence": "Opening إن هذا لهو القصص الحق and ending لهو العزيز الحكيم; isolated full phrase matches. Actual source voice 1466.08–1483.80s; independent raw diagnostic SHA256 a8baf41c17bb2a7889564f1c9df14864af65804608a1840c65e5d308ae16ed9b. All original text and full translation order preserved; actual model errors retained; no source alteration.",
+      "printed_fragments": [
+        [
+          58,
+          1
+        ],
+        [
+          58,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        43979,
+        44560
+      ],
+      "output_card_frames": [
+        6661,
+        7242
+      ]
+    },
+    {
+      "card_index": 12,
+      "global_ayah": 63,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        6
+      ],
+      "expected_arabic": "فَإِن تَوَلَّوْا۟ فَإِنَّ ٱللَّهَ عَلِيمٌۢ بِٱلْمُفْسِدِينَ",
+      "translation": "And if they turn away, then lo! Allah is Aware of (who are) the corrupters.",
+      "source_onset": 1485.42,
+      "source_end": 1494.88,
+      "evidence": "Opening فإن تولوا and ending عليم بالمفسدين; actual independently recognized whole short phrase. Actual source voice 1485.42–1494.88s; independent raw diagnostic SHA256 a8baf41c17bb2a7889564f1c9df14864af65804608a1840c65e5d308ae16ed9b. All original text and full translation order preserved; actual model errors retained; no source alteration.",
+      "printed_fragments": [
+        [
+          58,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        44560,
+        44872
+      ],
+      "output_card_frames": [
+        7242,
+        7554
+      ]
+    }
+  ],
+  "source_start_frame": 37318,
+  "source_end_frame": 44872,
+  "source_start_sample": 54857460,
+  "source_end_sample": 65961840,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "a52671d77fb5331d4364b2be018c96d006501fd73f7aae7b46ffe959b51b9554"
+}

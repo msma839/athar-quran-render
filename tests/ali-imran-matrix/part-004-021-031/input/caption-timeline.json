@@ -1,0 +1,423 @@
+{
+  "bounds": [
+    0.0,
+    27.233333333333334,
+    42.93333333333333,
+    66.53333333333333,
+    88.9,
+    105.53333333333333,
+    139.86666666666667,
+    164.8,
+    201.33333333333334,
+    225.8,
+    260.43333333333334,
+    279.2
+  ],
+  "total": 279.2,
+  "ayah_start": 21,
+  "ayah_end": 31,
+  "surah": 3,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 21,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        18
+      ],
+      "expected_arabic": "إِنَّ ٱلَّذِينَ يَكْفُرُونَ بِـَٔايَٰتِ ٱللَّهِ وَيَقْتُلُونَ ٱلنَّبِيِّۦنَ بِغَيْرِ حَقٍّۢ وَيَقْتُلُونَ ٱلَّذِينَ يَأْمُرُونَ بِٱلْقِسْطِ مِنَ ٱلنَّاسِ فَبَشِّرْهُم بِعَذَابٍ أَلِيمٍ",
+      "translation": "Lo! those who disbelieve the revelations of Allah, and slay the prophets wrongfully, and slay those of mankind who enjoin equity: promise them a painful doom.",
+      "source_onset": 487.06,
+      "source_end": 512.16,
+      "evidence": "Opening إن الذين يكفرون and ending بعذاب أليم; entire ayah recognized; terminal مُعْلَمُونَ is separate short ASR artifact. Original waveform speech 487.06–512.16s. Normalized canonical-range diagnostic SHA256 c7a12f572c8080451fcc36441c28979767b9a60cc3de855d175acd357ef7497d; original raw ASR SHA256 16935aa6c8eb04d6029cd6ccdc93e7c4e5c6d8a76b64c230c5f0ff3aa9f131bb preserved, standalone stop marks excluded only from word count. Entire authentic printed verse shown continuously, no source alteration.",
+      "printed_fragments": [
+        [
+          52,
+          12
+        ],
+        [
+          52,
+          13
+        ],
+        [
+          52,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        14590,
+        15407
+      ],
+      "output_card_frames": [
+        0,
+        817
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 22,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        11
+      ],
+      "expected_arabic": "أُو۟لَٰٓئِكَ ٱلَّذِينَ حَبِطَتْ أَعْمَٰلُهُمْ فِى ٱلدُّنْيَا وَٱلْءَاخِرَةِ وَمَا لَهُم مِّن نَّٰصِرِينَ",
+      "translation": "Those are they whose works have failed in the world and the Hereafter; and they have no helpers.",
+      "source_onset": 513.66,
+      "source_end": 527.64,
+      "evidence": "Opening أولئك and ending وما لهم من ناصرين; first actual phrase recognized; subsequent غير canonical tokens confined to/after last measured end in diagnostic. Original waveform speech 513.66–527.64s. Normalized canonical-range diagnostic SHA256 c7a12f572c8080451fcc36441c28979767b9a60cc3de855d175acd357ef7497d; original raw ASR SHA256 16935aa6c8eb04d6029cd6ccdc93e7c4e5c6d8a76b64c230c5f0ff3aa9f131bb preserved, standalone stop marks excluded only from word count. Entire authentic printed verse shown continuously, no source alteration.",
+      "printed_fragments": [
+        [
+          52,
+          14
+        ],
+        [
+          52,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        15407,
+        15878
+      ],
+      "output_card_frames": [
+        817,
+        1288
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 23,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        20
+      ],
+      "expected_arabic": "أَلَمْ تَرَ إِلَى ٱلَّذِينَ أُوتُوا۟ نَصِيبًۭا مِّنَ ٱلْكِتَٰبِ يُدْعَوْنَ إِلَىٰ كِتَٰبِ ٱللَّهِ لِيَحْكُمَ بَيْنَهُمْ ثُمَّ يَتَوَلَّىٰ فَرِيقٌۭ مِّنْهُمْ وَهُم مُّعْرِضُونَ",
+      "translation": "Hast thou not seen how those who have received a portion of the Scripture invoke the Scripture of Allah (in their disputes) that it may judge between them; then a faction of them turn away, being opposed (to it)?",
+      "source_onset": 529.36,
+      "source_end": 551.46,
+      "evidence": "Opening ألم تر and ending وهم معرضون; isolated model spells فريق as فريك, ordinary recognition error; broad source lexical context consistent. Original waveform speech 529.36–551.46s. Normalized canonical-range diagnostic SHA256 c7a12f572c8080451fcc36441c28979767b9a60cc3de855d175acd357ef7497d; original raw ASR SHA256 16935aa6c8eb04d6029cd6ccdc93e7c4e5c6d8a76b64c230c5f0ff3aa9f131bb preserved, standalone stop marks excluded only from word count. Entire authentic printed verse shown continuously, no source alteration.",
+      "printed_fragments": [
+        [
+          53,
+          1
+        ],
+        [
+          53,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        15878,
+        16586
+      ],
+      "output_card_frames": [
+        1288,
+        1996
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 24,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        15
+      ],
+      "expected_arabic": "ذَٰلِكَ بِأَنَّهُمْ قَالُوا۟ لَن تَمَسَّنَا ٱلنَّارُ إِلَّآ أَيَّامًۭا مَّعْدُودَٰتٍۢ وَغَرَّهُمْ فِى دِينِهِم مَّا كَانُوا۟ يَفْتَرُونَ",
+      "translation": "That is because they say: The Fire will not touch us save for a certain number of days. That which they used to invent hath deceived them regarding their religion.",
+      "source_onset": 552.96,
+      "source_end": 573.96,
+      "evidence": "Opening ذلك بأنهم and ending ما كانوا يفترون; isolated exact phrase except orthography and tail model artifact; measured silence before next verse. Original waveform speech 552.96–573.96s. Normalized canonical-range diagnostic SHA256 c7a12f572c8080451fcc36441c28979767b9a60cc3de855d175acd357ef7497d; original raw ASR SHA256 16935aa6c8eb04d6029cd6ccdc93e7c4e5c6d8a76b64c230c5f0ff3aa9f131bb preserved, standalone stop marks excluded only from word count. Entire authentic printed verse shown continuously, no source alteration.",
+      "printed_fragments": [
+        [
+          53,
+          3
+        ],
+        [
+          53,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        16586,
+        17257
+      ],
+      "output_card_frames": [
+        1996,
+        2667
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 25,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        15
+      ],
+      "expected_arabic": "فَكَيْفَ إِذَا جَمَعْنَٰهُمْ لِيَوْمٍۢ لَّا رَيْبَ فِيهِ وَوُفِّيَتْ كُلُّ نَفْسٍۢ مَّا كَسَبَتْ وَهُمْ لَا يُظْلَمُونَ",
+      "translation": "How (will it be with them) when We have brought them all together to a Day of which there is no doubt, when every soul will be paid in full what it hath earned, and they will not be wronged.",
+      "source_onset": 575.32,
+      "source_end": 590.12,
+      "evidence": "Opening فكيف إذا and ending وهم لا يظلمون; isolated first speech matches full canonical wording, tail hallucination retained. Original waveform speech 575.32–590.12s. Normalized canonical-range diagnostic SHA256 c7a12f572c8080451fcc36441c28979767b9a60cc3de855d175acd357ef7497d; original raw ASR SHA256 16935aa6c8eb04d6029cd6ccdc93e7c4e5c6d8a76b64c230c5f0ff3aa9f131bb preserved, standalone stop marks excluded only from word count. Entire authentic printed verse shown continuously, no source alteration.",
+      "printed_fragments": [
+        [
+          53,
+          4
+        ],
+        [
+          53,
+          5
+        ],
+        [
+          53,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        17257,
+        17756
+      ],
+      "output_card_frames": [
+        2667,
+        3166
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 26,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        25
+      ],
+      "expected_arabic": "قُلِ ٱللَّهُمَّ مَٰلِكَ ٱلْمُلْكِ تُؤْتِى ٱلْمُلْكَ مَن تَشَآءُ وَتَنزِعُ ٱلْمُلْكَ مِمَّن تَشَآءُ وَتُعِزُّ مَن تَشَآءُ وَتُذِلُّ مَن تَشَآءُ بِيَدِكَ ٱلْخَيْرُ إِنَّكَ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ",
+      "translation": "Say: O Allah! Owner of Sovereignty! Thou givest sovereignty unto whom Thou wilt, and Thou withdrawest sovereignty from whom Thou wilt. Thou exaltest whom Thou wilt, and Thou abasest whom Thou wilt. In Thy hand is the good. Lo! Thou art Able to do all things.",
+      "source_onset": 591.98,
+      "source_end": 625.2,
+      "evidence": "Opening قل اللهم مالك الملك matches; model inserted قدير before كل شيء قدير at the adjacent decoding seam; broad ASR 0.989 matches full ayah and actual ending independently recognized كل شيء قدير. No page split or audio edit. Original waveform speech 591.98–625.20s. Normalized canonical-range diagnostic SHA256 c7a12f572c8080451fcc36441c28979767b9a60cc3de855d175acd357ef7497d; original raw ASR SHA256 16935aa6c8eb04d6029cd6ccdc93e7c4e5c6d8a76b64c230c5f0ff3aa9f131bb preserved, standalone stop marks excluded only from word count. Entire authentic printed verse shown continuously, no source alteration.",
+      "printed_fragments": [
+        [
+          53,
+          6
+        ],
+        [
+          53,
+          7
+        ],
+        [
+          53,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        17756,
+        18786
+      ],
+      "output_card_frames": [
+        3166,
+        4196
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 27,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        21
+      ],
+      "expected_arabic": "تُولِجُ ٱلَّيْلَ فِى ٱلنَّهَارِ وَتُولِجُ ٱلنَّهَارَ فِى ٱلَّيْلِ وَتُخْرِجُ ٱلْحَىَّ مِنَ ٱلْمَيِّتِ وَتُخْرِجُ ٱلْمَيِّتَ مِنَ ٱلْحَىِّ وَتَرْزُقُ مَن تَشَآءُ بِغَيْرِ حِسَابٍۢ",
+      "translation": "Thou causest the night to pass into the day, and Thou causest the day to pass into the night. And Thou bringest forth the living from the dead, and Thou bringest forth the dead from the living. And Thou givest sustenance to whom Thou choosest, without stint.",
+      "source_onset": 626.3,
+      "source_end": 649.96,
+      "evidence": "Opening تولج الليل and ending بغير حساب; complete first speech recognized. Trailing artifact retained. Original waveform speech 626.30–649.96s. Normalized canonical-range diagnostic SHA256 c7a12f572c8080451fcc36441c28979767b9a60cc3de855d175acd357ef7497d; original raw ASR SHA256 16935aa6c8eb04d6029cd6ccdc93e7c4e5c6d8a76b64c230c5f0ff3aa9f131bb preserved, standalone stop marks excluded only from word count. Entire authentic printed verse shown continuously, no source alteration.",
+      "printed_fragments": [
+        [
+          53,
+          8
+        ],
+        [
+          53,
+          9
+        ],
+        [
+          53,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        18786,
+        19534
+      ],
+      "output_card_frames": [
+        4196,
+        4944
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 28,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        27
+      ],
+      "expected_arabic": "لَّا يَتَّخِذِ ٱلْمُؤْمِنُونَ ٱلْكَٰفِرِينَ أَوْلِيَآءَ مِن دُونِ ٱلْمُؤْمِنِينَ وَمَن يَفْعَلْ ذَٰلِكَ فَلَيْسَ مِنَ ٱللَّهِ فِى شَىْءٍ إِلَّآ أَن تَتَّقُوا۟ مِنْهُمْ تُقَىٰةًۭ وَيُحَذِّرُكُمُ ٱللَّهُ نَفْسَهُۥ وَإِلَى ٱللَّهِ ٱلْمَصِيرُ",
+      "translation": "Let not the believers take disbelievers for their friends in preference to believers. Whoso doeth that hath no connection with Allah unless (it be) that ye but guard yourselves against them, taking (as it were) security. Allah biddeth you beware (only) of Himself. Unto Allah is the journeying.",
+      "source_onset": 651.22,
+      "source_end": 686.3,
+      "evidence": "Opening لا يتخذ المؤمنون matches; isolated model inserted نصيرا at decoding seam before نفسه وإلى الله المصير, broad ASR 0.991 matches full ayah. Last actual independently recognized phrase is وإلى الله المصير. No page split or audio edit. Original waveform speech 651.22–686.30s. Normalized canonical-range diagnostic SHA256 c7a12f572c8080451fcc36441c28979767b9a60cc3de855d175acd357ef7497d; original raw ASR SHA256 16935aa6c8eb04d6029cd6ccdc93e7c4e5c6d8a76b64c230c5f0ff3aa9f131bb preserved, standalone stop marks excluded only from word count. Entire authentic printed verse shown continuously, no source alteration.",
+      "printed_fragments": [
+        [
+          53,
+          11
+        ],
+        [
+          53,
+          12
+        ],
+        [
+          53,
+          13
+        ]
+      ],
+      "source_card_frames": [
+        19534,
+        20630
+      ],
+      "output_card_frames": [
+        4944,
+        6040
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 29,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        22
+      ],
+      "expected_arabic": "قُلْ إِن تُخْفُوا۟ مَا فِى صُدُورِكُمْ أَوْ تُبْدُوهُ يَعْلَمْهُ ٱللَّهُ وَيَعْلَمُ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ",
+      "translation": "Say, (O Muhammad): Whether ye hide that which is in your breasts or reveal it, Allah knoweth it. He knoweth that which is in the heavens and that which is in the earth, and Allah is Able to do all things.",
+      "source_onset": 687.76,
+      "source_end": 710.68,
+      "evidence": "Opening قل إن تخفوا and ending والله على كل شيء قدير; full first speech recognized, trailing artifact separate. Original waveform speech 687.76–710.68s. Normalized canonical-range diagnostic SHA256 c7a12f572c8080451fcc36441c28979767b9a60cc3de855d175acd357ef7497d; original raw ASR SHA256 16935aa6c8eb04d6029cd6ccdc93e7c4e5c6d8a76b64c230c5f0ff3aa9f131bb preserved, standalone stop marks excluded only from word count. Entire authentic printed verse shown continuously, no source alteration.",
+      "printed_fragments": [
+        [
+          53,
+          13
+        ],
+        [
+          53,
+          14
+        ],
+        [
+          53,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        20630,
+        21364
+      ],
+      "output_card_frames": [
+        6040,
+        6774
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 30,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        26
+      ],
+      "expected_arabic": "يَوْمَ تَجِدُ كُلُّ نَفْسٍۢ مَّا عَمِلَتْ مِنْ خَيْرٍۢ مُّحْضَرًۭا وَمَا عَمِلَتْ مِن سُوٓءٍۢ تَوَدُّ لَوْ أَنَّ بَيْنَهَا وَبَيْنَهُۥٓ أَمَدًۢا بَعِيدًۭا وَيُحَذِّرُكُمُ ٱللَّهُ نَفْسَهُۥ وَٱللَّهُ رَءُوفٌۢ بِٱلْعِبَادِ",
+      "translation": "On the Day when every soul will find itself confronted with all that it hath done of good and all that it hath done of evil (every soul) will long that there might be a mighty space of distance between it and that (evil). Allah biddeth you beware of Him. And Allah is Full of Pity for (His) bondmen.",
+      "source_onset": 712.22,
+      "source_end": 745.66,
+      "evidence": "Opening يوم تجد كل نفس matches; isolated model inserted وحفظا before رءوف بالعباد at decoding seam, broad ASR 1.000 matches complete ayah, independently recognized actual end رءوف بالعباد. No page split or audio edit. Original waveform speech 712.22–745.66s. Normalized canonical-range diagnostic SHA256 c7a12f572c8080451fcc36441c28979767b9a60cc3de855d175acd357ef7497d; original raw ASR SHA256 16935aa6c8eb04d6029cd6ccdc93e7c4e5c6d8a76b64c230c5f0ff3aa9f131bb preserved, standalone stop marks excluded only from word count. Entire authentic printed verse shown continuously, no source alteration.",
+      "printed_fragments": [
+        [
+          54,
+          1
+        ],
+        [
+          54,
+          2
+        ],
+        [
+          54,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        21364,
+        22403
+      ],
+      "output_card_frames": [
+        6774,
+        7813
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 31,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "قُلْ إِن كُنتُمْ تُحِبُّونَ ٱللَّهَ فَٱتَّبِعُونِى يُحْبِبْكُمُ ٱللَّهُ وَيَغْفِرْ لَكُمْ ذُنُوبَكُمْ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ",
+      "translation": "Say, (O Muhammad, to mankind): If ye love Allah, follow me; Allah will love you and forgive you your sins. Allah is Forgiving, Merciful.",
+      "source_onset": 746.88,
+      "source_end": 764.86,
+      "evidence": "Opening قل إن كنتم تحبون and ending والله غفور رحيم; isolated first speech recognized full verse, terminal artifact retained. Original waveform speech 746.88–764.86s. Normalized canonical-range diagnostic SHA256 c7a12f572c8080451fcc36441c28979767b9a60cc3de855d175acd357ef7497d; original raw ASR SHA256 16935aa6c8eb04d6029cd6ccdc93e7c4e5c6d8a76b64c230c5f0ff3aa9f131bb preserved, standalone stop marks excluded only from word count. Entire authentic printed verse shown continuously, no source alteration.",
+      "printed_fragments": [
+        [
+          54,
+          3
+        ],
+        [
+          54,
+          4
+        ],
+        [
+          54,
+          5
+        ]
+      ],
+      "source_card_frames": [
+        22403,
+        22966
+      ],
+      "output_card_frames": [
+        7813,
+        8376
+      ]
+    }
+  ],
+  "source_start_frame": 14590,
+  "source_end_frame": 22966,
+  "source_start_sample": 21447300,
+  "source_end_sample": 33760020,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "301142797aca43edcf25e508d0afcca27473ae192563f3eede97c6fefb157c00"
+}

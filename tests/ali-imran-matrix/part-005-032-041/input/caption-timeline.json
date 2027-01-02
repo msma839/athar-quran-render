@@ -1,0 +1,410 @@
+{
+  "bounds": [
+    0.0,
+    14.1,
+    28.5,
+    39.9,
+    62.2,
+    95.76666666666667,
+    141.43333333333334,
+    161.36666666666667,
+    202.0,
+    221.8,
+    246.8
+  ],
+  "total": 246.8,
+  "ayah_start": 32,
+  "ayah_end": 41,
+  "surah": 3,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 32,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        11
+      ],
+      "expected_arabic": "قُلْ أَطِيعُوا۟ ٱللَّهَ وَٱلرَّسُولَ فَإِن تَوَلَّوْا۟ فَإِنَّ ٱللَّهَ لَا يُحِبُّ ٱلْكَٰفِرِينَ",
+      "translation": "Say: Obey Allah and the messenger. But if they turn away, lo! Allah loveth not the disbelievers (in His guidance).",
+      "source_onset": 766.2,
+      "source_end": 778.16,
+      "evidence": "Opening قل أطيعوا الله والرسول and ending لا يحب الكافرين; isolated full first phrase matches. Measured original source speech 766.20–778.16s, independent actual raw diagnostic SHA256 a1d4d2c793d5674fdf107fb9ce531106af8796060e2413e606292a35da8aa4f3; model artifacts preserved, canonical text and exact token range reviewed. No alteration to source recitation.",
+      "printed_fragments": [
+        [
+          54,
+          5
+        ],
+        [
+          54,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        22966,
+        23389
+      ],
+      "output_card_frames": [
+        0,
+        423
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 33,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        11
+      ],
+      "expected_arabic": "إِنَّ ٱللَّهَ ٱصْطَفَىٰٓ ءَادَمَ وَنُوحًۭا وَءَالَ إِبْرَٰهِيمَ وَءَالَ عِمْرَٰنَ عَلَى ٱلْعَٰلَمِينَ",
+      "translation": "Lo! Allah preferred Adam and Noah and the Family of Abraham and the Family of 'Imran above (all His) creatures.",
+      "source_onset": 779.72,
+      "source_end": 792.84,
+      "evidence": "Opening إن الله اصطفى آدم ونوحا and ending آل عمران على العالمين; independent actual full phrase removes broad-window ambiguity; model trailing quiet artifacts separate. Measured original source speech 779.72–792.84s, independent actual raw diagnostic SHA256 a1d4d2c793d5674fdf107fb9ce531106af8796060e2413e606292a35da8aa4f3; model artifacts preserved, canonical text and exact token range reviewed. No alteration to source recitation.",
+      "printed_fragments": [
+        [
+          54,
+          6
+        ],
+        [
+          54,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        23389,
+        23821
+      ],
+      "output_card_frames": [
+        423,
+        855
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 34,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        7
+      ],
+      "expected_arabic": "ذُرِّيَّةًۢ بَعْضُهَا مِنۢ بَعْضٍۢ وَٱللَّهُ سَمِيعٌ عَلِيمٌ",
+      "translation": "They were descendants one of another. Allah is Hearer, Knower.",
+      "source_onset": 794.14,
+      "source_end": 804.52,
+      "evidence": "Opening ذرية بعضها من بعض and ending والله سميع عليم; full actual isolated first phrase matches. Measured original source speech 794.14–804.52s, independent actual raw diagnostic SHA256 a1d4d2c793d5674fdf107fb9ce531106af8796060e2413e606292a35da8aa4f3; model artifacts preserved, canonical text and exact token range reviewed. No alteration to source recitation.",
+      "printed_fragments": [
+        [
+          54,
+          7
+        ],
+        [
+          54,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        23821,
+        24163
+      ],
+      "output_card_frames": [
+        855,
+        1197
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 35,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        18
+      ],
+      "expected_arabic": "إِذْ قَالَتِ ٱمْرَأَتُ عِمْرَٰنَ رَبِّ إِنِّى نَذَرْتُ لَكَ مَا فِى بَطْنِى مُحَرَّرًۭا فَتَقَبَّلْ مِنِّىٓ إِنَّكَ أَنتَ ٱلسَّمِيعُ ٱلْعَلِيمُ",
+      "translation": "(Remember) when the wife of 'Imran said: My Lord! I have vowed unto Thee that which is in my belly as a consecrated (offering). Accept it from me. Lo! Thou, only Thou, art the Hearer, the Knower!",
+      "source_onset": 805.52,
+      "source_end": 826.24,
+      "evidence": "Opening إذ قالت امرأة عمران and ending إنك أنت السميع العليم; full first speech matches. Measured original source speech 805.52–826.24s, independent actual raw diagnostic SHA256 a1d4d2c793d5674fdf107fb9ce531106af8796060e2413e606292a35da8aa4f3; model artifacts preserved, canonical text and exact token range reviewed. No alteration to source recitation.",
+      "printed_fragments": [
+        [
+          54,
+          8
+        ],
+        [
+          54,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        24163,
+        24832
+      ],
+      "output_card_frames": [
+        1197,
+        1866
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 36,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        24
+      ],
+      "expected_arabic": "فَلَمَّا وَضَعَتْهَا قَالَتْ رَبِّ إِنِّى وَضَعْتُهَآ أُنثَىٰ وَٱللَّهُ أَعْلَمُ بِمَا وَضَعَتْ وَلَيْسَ ٱلذَّكَرُ كَٱلْأُنثَىٰ وَإِنِّى سَمَّيْتُهَا مَرْيَمَ وَإِنِّىٓ أُعِيذُهَا بِكَ وَذُرِّيَّتَهَا مِنَ ٱلشَّيْطَٰنِ ٱلرَّجِيمِ",
+      "translation": "And when she was delivered she said: My Lord! Lo! I am delivered of a female - Allah knew best of what she was delivered - the male is not as the female; and lo! I have named her Mary, and lo! I crave Thy protection for her and for her offspring from Satan the outcast.",
+      "source_onset": 827.82,
+      "source_end": 859.94,
+      "evidence": "Opening فلما وضعتها correctly recognized, final isolated model misrecognized long مِن الشيطان الرجيم as الشيطين/وبضعان رجيم at model decoding seam, but broad source canonical sequence matched 1.000 and final الرجيم correctly identified. Entire authentic verse shown continuously, no page split or source edit. Measured original source speech 827.82–859.94s, independent actual raw diagnostic SHA256 a1d4d2c793d5674fdf107fb9ce531106af8796060e2413e606292a35da8aa4f3; model artifacts preserved, canonical text and exact token range reviewed. No alteration to source recitation.",
+      "printed_fragments": [
+        [
+          54,
+          10
+        ],
+        [
+          54,
+          11
+        ],
+        [
+          54,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        24832,
+        25839
+      ],
+      "output_card_frames": [
+        1866,
+        2873
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 37,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        9
+      ],
+      "expected_arabic": "فَتَقَبَّلَهَا رَبُّهَا بِقَبُولٍ حَسَنٍۢ وَأَنۢبَتَهَا نَبَاتًا حَسَنًۭا وَكَفَّلَهَا زَكَرِيَّا",
+      "translation": "And her Lord accepted her with full acceptance and vouchsafed to her a goodly growth; and made Zachariah her guardian.",
+      "source_onset": 861.4,
+      "source_end": 875.28,
+      "evidence": "Exact independent actual phrase فتقبلها ربها ... وكفلها زكريا, measured end 875.28s, authentic final word زكريا before 1.18s quiet stop. Translation clause ends guardian. Measured original source speech 861.40–875.28s, independent actual raw diagnostic SHA256 a1d4d2c793d5674fdf107fb9ce531106af8796060e2413e606292a35da8aa4f3; model artifacts preserved, canonical text and exact token range reviewed. No alteration to source recitation.",
+      "printed_fragments": [
+        [
+          54,
+          12
+        ],
+        [
+          54,
+          13
+        ]
+      ],
+      "source_card_frames": [
+        25839,
+        26291
+      ],
+      "output_card_frames": [
+        2873,
+        3325
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 37,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        10,
+        34
+      ],
+      "expected_arabic": "كُلَّمَا دَخَلَ عَلَيْهَا زَكَرِيَّا ٱلْمِحْرَابَ وَجَدَ عِندَهَا رِزْقًۭا قَالَ يَٰمَرْيَمُ أَنَّىٰ لَكِ هَٰذَا قَالَتْ هُوَ مِنْ عِندِ ٱللَّهِ إِنَّ ٱللَّهَ يَرْزُقُ مَن يَشَآءُ بِغَيْرِ حِسَابٍ",
+      "translation": "Whenever Zachariah went into the sanctuary where she was, he found that she had food. He said: O Mary! Whence cometh unto thee this (food)? She answered: It is from Allah. Allah giveth without stint to whom He will.",
+      "source_onset": 876.46,
+      "source_end": 905.62,
+      "evidence": "Exact independent actual phrase begins كلما دخل عليها زكريا and ends بغير حساب; measured voice resumes876.46s. Authentic word10 and complete final words recognized; translation begins Whenever Zachariah. Measured original source speech 876.46–905.62s, independent actual raw diagnostic SHA256 a1d4d2c793d5674fdf107fb9ce531106af8796060e2413e606292a35da8aa4f3; model artifacts preserved, canonical text and exact token range reviewed. No alteration to source recitation.",
+      "printed_fragments": [
+        [
+          54,
+          13
+        ],
+        [
+          54,
+          14
+        ],
+        [
+          54,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        26291,
+        27209
+      ],
+      "output_card_frames": [
+        3325,
+        4243
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 38,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        15
+      ],
+      "expected_arabic": "هُنَالِكَ دَعَا زَكَرِيَّا رَبَّهُۥ قَالَ رَبِّ هَبْ لِى مِن لَّدُنكَ ذُرِّيَّةًۭ طَيِّبَةً إِنَّكَ سَمِيعُ ٱلدُّعَآءِ",
+      "translation": "Then Zachariah prayed unto his Lord and said: My Lord! Bestow upon me of Thy bounty goodly offspring. Lo! Thou art the Hearer of Prayer.",
+      "source_onset": 907.08,
+      "source_end": 924.98,
+      "evidence": "Opening هنالك دعا زكريا ربه and ending إنك سميع الدعاء; isolated full speech matches. Measured original source speech 907.08–924.98s, independent actual raw diagnostic SHA256 a1d4d2c793d5674fdf107fb9ce531106af8796060e2413e606292a35da8aa4f3; model artifacts preserved, canonical text and exact token range reviewed. No alteration to source recitation.",
+      "printed_fragments": [
+        [
+          55,
+          1
+        ],
+        [
+          55,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        27209,
+        27807
+      ],
+      "output_card_frames": [
+        4243,
+        4841
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 39,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        20
+      ],
+      "expected_arabic": "فَنَادَتْهُ ٱلْمَلَٰٓئِكَةُ وَهُوَ قَآئِمٌۭ يُصَلِّى فِى ٱلْمِحْرَابِ أَنَّ ٱللَّهَ يُبَشِّرُكَ بِيَحْيَىٰ مُصَدِّقًۢا بِكَلِمَةٍۢ مِّنَ ٱللَّهِ وَسَيِّدًۭا وَحَصُورًۭا وَنَبِيًّۭا مِّنَ ٱلصَّٰلِحِينَ",
+      "translation": "And the angels called to him as he stood praying in the sanctuary: Allah giveth thee glad tidings of (a son whose name is) John, (who cometh) to confirm a word from Allah lordly, chaste, a prophet of the righteous.",
+      "source_onset": 927.0,
+      "source_end": 965.28,
+      "evidence": "Opening فنادته الملائكة and ending وحصورا ونبيا من الصالحين; actual second ASR segment final phrase independently recognized after 2.42s internal pause, entire unchanged authentic ayah displayed. Measured original source speech 927.00–965.28s, independent actual raw diagnostic SHA256 a1d4d2c793d5674fdf107fb9ce531106af8796060e2413e606292a35da8aa4f3; model artifacts preserved, canonical text and exact token range reviewed. No alteration to source recitation.",
+      "printed_fragments": [
+        [
+          55,
+          2
+        ],
+        [
+          55,
+          3
+        ],
+        [
+          55,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        27807,
+        29026
+      ],
+      "output_card_frames": [
+        4841,
+        6060
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 40,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        17
+      ],
+      "expected_arabic": "قَالَ رَبِّ أَنَّىٰ يَكُونُ لِى غُلَٰمٌۭ وَقَدْ بَلَغَنِىَ ٱلْكِبَرُ وَٱمْرَأَتِى عَاقِرٌۭ قَالَ كَذَٰلِكَ ٱللَّهُ يَفْعَلُ مَا يَشَآءُ",
+      "translation": "He said: My Lord! How can I have a son when age hath overtaken me already and my wife is barren? (The angel) answered: So (it will be). Allah doeth what He will.",
+      "source_onset": 967.62,
+      "source_end": 986.18,
+      "evidence": "Opening قال رب أنى يكون لي غلام and ending الله يفعل ما يشاء; isolated full first speech matches. Measured original source speech 967.62–986.18s, independent actual raw diagnostic SHA256 a1d4d2c793d5674fdf107fb9ce531106af8796060e2413e606292a35da8aa4f3; model artifacts preserved, canonical text and exact token range reviewed. No alteration to source recitation.",
+      "printed_fragments": [
+        [
+          55,
+          4
+        ],
+        [
+          55,
+          5
+        ],
+        [
+          55,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        29026,
+        29620
+      ],
+      "output_card_frames": [
+        6060,
+        6654
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 41,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        20
+      ],
+      "expected_arabic": "قَالَ رَبِّ ٱجْعَل لِّىٓ ءَايَةًۭ قَالَ ءَايَتُكَ أَلَّا تُكَلِّمَ ٱلنَّاسَ ثَلَٰثَةَ أَيَّامٍ إِلَّا رَمْزًۭا وَٱذْكُر رَّبَّكَ كَثِيرًۭا وَسَبِّحْ بِٱلْعَشِىِّ وَٱلْإِبْكَٰرِ",
+      "translation": "He said: My Lord! Appoint a token for me. (The angel) said: The token unto thee (shall be) that thou shalt not speak unto mankind three days except by signs. Remember thy Lord much, and praise (Him) in the early hours of night and morning.",
+      "source_onset": 987.42,
+      "source_end": 1011.58,
+      "evidence": "Opening قال رب اجعل لي آية and ending وسبح بالعشي والإبكار; full actual phrase matches. Measured original source speech 987.42–1011.58s, independent actual raw diagnostic SHA256 a1d4d2c793d5674fdf107fb9ce531106af8796060e2413e606292a35da8aa4f3; model artifacts preserved, canonical text and exact token range reviewed. No alteration to source recitation.",
+      "printed_fragments": [
+        [
+          55,
+          6
+        ],
+        [
+          55,
+          7
+        ],
+        [
+          55,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        29620,
+        30370
+      ],
+      "output_card_frames": [
+        6654,
+        7404
+      ]
+    }
+  ],
+  "source_start_frame": 22966,
+  "source_end_frame": 30370,
+  "source_start_sample": 33760020,
+  "source_end_sample": 44643900,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "14da8491f7f0b3ef3d5c5a00f96928da2f72ef529fdb96e0777da40a770347a0"
+}

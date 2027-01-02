@@ -1,0 +1,483 @@
+{
+  "bounds": [
+    0.0,
+    23.1,
+    39.53333333333333,
+    62.6,
+    74.5,
+    82.4,
+    112.3,
+    128.2,
+    142.5,
+    166.83333333333334,
+    174.03333333333333,
+    199.9,
+    221.6,
+    239.4
+  ],
+  "total": 239.4,
+  "ayah_start": 13,
+  "ayah_end": 20,
+  "surah": 3,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 13,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        18
+      ],
+      "expected_arabic": "قَدْ كَانَ لَكُمْ ءَايَةٌۭ فِى فِئَتَيْنِ ٱلْتَقَتَا فِئَةٌۭ تُقَٰتِلُ فِى سَبِيلِ ٱللَّهِ وَأُخْرَىٰ كَافِرَةٌۭ يَرَوْنَهُم مِّثْلَيْهِمْ رَأْىَ ٱلْعَيْنِ",
+      "translation": "There was a token for you in two hosts which met: one army fighting in the way of Allah, and another disbelieving, whom they saw as twice their number, clearly, with their very eyes.",
+      "source_onset": 247.7,
+      "source_end": 269.16,
+      "evidence": "Source isolated phrase correctly begins قد كان لكم and ends رأي العين; split measured 0.96s silence before والله. Translation first clause closes very eyes. Source isolated window 247.70–269.16s, raw diagnostic SHA256 8929242c06ccd146f08de1234fb3a6d8886da4bbd3d40f246f150314b9ae2bd7; first speech segment ratio 0.986, trailing model hallucinations retained separately. Explicit canonical word order/translation checked.",
+      "printed_fragments": [
+        [
+          51,
+          6
+        ],
+        [
+          51,
+          7
+        ],
+        [
+          51,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        7408,
+        8101
+      ],
+      "output_card_frames": [
+        0,
+        693
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 13,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        19,
+        29
+      ],
+      "expected_arabic": "وَٱللَّهُ يُؤَيِّدُ بِنَصْرِهِۦ مَن يَشَآءُ إِنَّ فِى ذَٰلِكَ لَعِبْرَةًۭ لِّأُو۟لِى ٱلْأَبْصَٰرِ",
+      "translation": "Thus Allah strengtheneth with His succour whom He will. Lo! herein verily is a lesson for those who have eyes.",
+      "source_onset": 270.12,
+      "source_end": 284.86,
+      "evidence": "Next isolated phrase begins والله يؤيد (phonetic ASR يؤين), no prior repeated words; ends أولي الأبصار. Remaining translation exact. Source isolated window 270.12–284.86s, raw diagnostic SHA256 8929242c06ccd146f08de1234fb3a6d8886da4bbd3d40f246f150314b9ae2bd7; first speech segment ratio 0.966, trailing model hallucinations retained separately. Explicit canonical word order/translation checked.",
+      "printed_fragments": [
+        [
+          51,
+          8
+        ],
+        [
+          51,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        8101,
+        8594
+      ],
+      "output_card_frames": [
+        693,
+        1186
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 14,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        16
+      ],
+      "expected_arabic": "زُيِّنَ لِلنَّاسِ حُبُّ ٱلشَّهَوَٰتِ مِنَ ٱلنِّسَآءِ وَٱلْبَنِينَ وَٱلْقَنَٰطِيرِ ٱلْمُقَنطَرَةِ مِنَ ٱلذَّهَبِ وَٱلْفِضَّةِ وَٱلْخَيْلِ ٱلْمُسَوَّمَةِ وَٱلْأَنْعَٰمِ وَٱلْحَرْثِ",
+      "translation": "Beautified for mankind is love of the joys (that come) from women and offspring; and stored-up heaps of gold and silver, and horses branded (with their mark), and cattle and land.",
+      "source_onset": 286.56,
+      "source_end": 308.66,
+      "evidence": "Actual phrase زين للناس through والحرث, 0.96s pause; translation ends cattle and land. Source isolated window 286.56–308.66s, raw diagnostic SHA256 8929242c06ccd146f08de1234fb3a6d8886da4bbd3d40f246f150314b9ae2bd7; first speech segment ratio 0.983, trailing model hallucinations retained separately. Explicit canonical word order/translation checked.",
+      "printed_fragments": [
+        [
+          51,
+          9
+        ],
+        [
+          51,
+          10
+        ],
+        [
+          51,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        8594,
+        9286
+      ],
+      "output_card_frames": [
+        1186,
+        1878
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 14,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        17,
+        24
+      ],
+      "expected_arabic": "ذَٰلِكَ مَتَٰعُ ٱلْحَيَوٰةِ ٱلدُّنْيَا وَٱللَّهُ عِندَهُۥ حُسْنُ ٱلْمَـَٔابِ",
+      "translation": "That is comfort of the life of the world. Allah! With Him is a more excellent abode.",
+      "source_onset": 309.62,
+      "source_end": 320.26,
+      "evidence": "New phrase ذلك متاع, no repeated prior words, ends حسن المآب, remaining translation. Source isolated window 309.62–320.26s, raw diagnostic SHA256 8929242c06ccd146f08de1234fb3a6d8886da4bbd3d40f246f150314b9ae2bd7; first speech segment ratio 0.958, trailing model hallucinations retained separately. Explicit canonical word order/translation checked.",
+      "printed_fragments": [
+        [
+          51,
+          11
+        ],
+        [
+          51,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        9286,
+        9643
+      ],
+      "output_card_frames": [
+        1878,
+        2235
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 15,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        5
+      ],
+      "expected_arabic": "قُلْ أَؤُنَبِّئُكُم بِخَيْرٍۢ مِّن ذَٰلِكُمْ",
+      "translation": "Say: Shall I inform you of something better than that?",
+      "source_onset": 321.54,
+      "source_end": 328.36,
+      "evidence": "Actual isolated قل أؤنبئكم ... من ذلكم, 1.08s silence; English question ends than that? Source isolated window 321.54–328.36s, raw diagnostic SHA256 8929242c06ccd146f08de1234fb3a6d8886da4bbd3d40f246f150314b9ae2bd7; first speech segment ratio 1.000, trailing model hallucinations retained separately. Explicit canonical word order/translation checked.",
+      "printed_fragments": [
+        [
+          51,
+          12
+        ],
+        [
+          51,
+          13
+        ]
+      ],
+      "source_card_frames": [
+        9643,
+        9880
+      ],
+      "output_card_frames": [
+        2235,
+        2472
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 15,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        6,
+        24
+      ],
+      "expected_arabic": "لِلَّذِينَ ٱتَّقَوْا۟ عِندَ رَبِّهِمْ جَنَّٰتٌۭ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ خَٰلِدِينَ فِيهَا وَأَزْوَٰجٌۭ مُّطَهَّرَةٌۭ وَرِضْوَٰنٌۭ مِّنَ ٱللَّهِ وَٱللَّهُ بَصِيرٌۢ بِٱلْعِبَادِ",
+      "translation": "For those who keep from evil, with their Lord, are Gardens underneath which rivers flow wherein they will abide, and pure companions, and contentment from Allah. Allah is Seer of His bondmen,",
+      "source_onset": 329.44,
+      "source_end": 357.96,
+      "evidence": "New phrase للذين اتقوا, no repeat, ends بصير بالعباد; model ASR تجزي for تجري, canonical words retained and broad match corroborates. Source isolated window 329.44–357.96s, raw diagnostic SHA256 8929242c06ccd146f08de1234fb3a6d8886da4bbd3d40f246f150314b9ae2bd7; first speech segment ratio 0.959, trailing model hallucinations retained separately. Explicit canonical word order/translation checked.",
+      "printed_fragments": [
+        [
+          51,
+          13
+        ],
+        [
+          51,
+          14
+        ],
+        [
+          51,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        9880,
+        10777
+      ],
+      "output_card_frames": [
+        2472,
+        3369
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 16,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        11
+      ],
+      "expected_arabic": "ٱلَّذِينَ يَقُولُونَ رَبَّنَآ إِنَّنَآ ءَامَنَّا فَٱغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ ٱلنَّارِ",
+      "translation": "Those who say: Our Lord! Lo! we believe. So forgive us our sins and guard us from the punishment of Fire;",
+      "source_onset": 359.32,
+      "source_end": 374.04,
+      "evidence": "Complete isolated الذين يقولون ... عذاب النار, exact canonical ordering. Source isolated window 359.32–374.04s, raw diagnostic SHA256 8929242c06ccd146f08de1234fb3a6d8886da4bbd3d40f246f150314b9ae2bd7; first speech segment ratio 0.990, trailing model hallucinations retained separately. Explicit canonical word order/translation checked.",
+      "printed_fragments": [
+        [
+          52,
+          1
+        ],
+        [
+          52,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        10777,
+        11254
+      ],
+      "output_card_frames": [
+        3369,
+        3846
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 17,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        6
+      ],
+      "expected_arabic": "ٱلصَّٰبِرِينَ وَٱلصَّٰدِقِينَ وَٱلْقَٰنِتِينَ وَٱلْمُنفِقِينَ وَٱلْمُسْتَغْفِرِينَ بِٱلْأَسْحَارِ",
+      "translation": "The steadfast, and the truthful, and the obedient, those who spend (and hoard not), those who pray for pardon in the watches of the night.",
+      "source_onset": 375.22,
+      "source_end": 388.34,
+      "evidence": "Complete isolated الصابرين ... بالأسحار; orthography only. Source isolated window 375.22–388.34s, raw diagnostic SHA256 8929242c06ccd146f08de1234fb3a6d8886da4bbd3d40f246f150314b9ae2bd7; first speech segment ratio 0.971, trailing model hallucinations retained separately. Explicit canonical word order/translation checked.",
+      "printed_fragments": [
+        [
+          52,
+          2
+        ],
+        [
+          52,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        11254,
+        11683
+      ],
+      "output_card_frames": [
+        3846,
+        4275
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 18,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        18
+      ],
+      "expected_arabic": "شَهِدَ ٱللَّهُ أَنَّهُۥ لَآ إِلَٰهَ إِلَّا هُوَ وَٱلْمَلَٰٓئِكَةُ وَأُو۟لُوا۟ ٱلْعِلْمِ قَآئِمًۢا بِٱلْقِسْطِ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ",
+      "translation": "Allah (Himself) is Witness that there is no Allah save Him. And the angels and the men of learning (too are witness). Maintaining His creation in justice, there is no Allah save Him the Almighty, the Wise.",
+      "source_onset": 389.54,
+      "source_end": 412.46,
+      "evidence": "Complete isolated شهد الله ... العزيز الحكيم, including internal repeated لا إله إلا هو in canonical text unchanged. Source isolated window 389.54–412.46s, raw diagnostic SHA256 8929242c06ccd146f08de1234fb3a6d8886da4bbd3d40f246f150314b9ae2bd7; first speech segment ratio 0.986, trailing model hallucinations retained separately. Explicit canonical word order/translation checked.",
+      "printed_fragments": [
+        [
+          52,
+          3
+        ],
+        [
+          52,
+          4
+        ],
+        [
+          52,
+          5
+        ]
+      ],
+      "source_card_frames": [
+        11683,
+        12413
+      ],
+      "output_card_frames": [
+        4275,
+        5005
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 19,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        5
+      ],
+      "expected_arabic": "إِنَّ ٱلدِّينَ عِندَ ٱللَّهِ ٱلْإِسْلَٰمُ",
+      "translation": "Lo! religion with Allah (is) the Surrender (to His Will and Guidance).",
+      "source_onset": 413.88,
+      "source_end": 419.96,
+      "evidence": "Exact first clause إن الدين عند الله الإسلام, 1.10s measured silence then وما اختلف; English first clause ends Will and Guidance). Source isolated window 413.88–419.96s, raw diagnostic SHA256 8929242c06ccd146f08de1234fb3a6d8886da4bbd3d40f246f150314b9ae2bd7; first speech segment ratio 0.976, trailing model hallucinations retained separately. Explicit canonical word order/translation checked.",
+      "printed_fragments": [
+        [
+          52,
+          5
+        ],
+        [
+          52,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        12413,
+        12629
+      ],
+      "output_card_frames": [
+        5005,
+        5221
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 19,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        6,
+        26
+      ],
+      "expected_arabic": "وَمَا ٱخْتَلَفَ ٱلَّذِينَ أُوتُوا۟ ٱلْكِتَٰبَ إِلَّا مِنۢ بَعْدِ مَا جَآءَهُمُ ٱلْعِلْمُ بَغْيًۢا بَيْنَهُمْ وَمَن يَكْفُرْ بِـَٔايَٰتِ ٱللَّهِ فَإِنَّ ٱللَّهَ سَرِيعُ ٱلْحِسَابِ",
+      "translation": "Those who (formerly) received the Scripture differed only after knowledge came unto them, through transgression among themselves. Whoso disbelieveth the revelations of Allah (will find that) lo! Allah is swift at reckoning.",
+      "source_onset": 421.06,
+      "source_end": 445.68,
+      "evidence": "New isolated phrase وما اختلف ... سريع الحساب, no repeated prior words; remaining translation. Source isolated window 421.06–445.68s, raw diagnostic SHA256 8929242c06ccd146f08de1234fb3a6d8886da4bbd3d40f246f150314b9ae2bd7; first speech segment ratio 0.988, trailing model hallucinations retained separately. Explicit canonical word order/translation checked.",
+      "printed_fragments": [
+        [
+          52,
+          6
+        ],
+        [
+          52,
+          7
+        ],
+        [
+          52,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        12629,
+        13405
+      ],
+      "output_card_frames": [
+        5221,
+        5997
+      ]
+    },
+    {
+      "card_index": 11,
+      "global_ayah": 20,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "فَإِنْ حَآجُّوكَ فَقُلْ أَسْلَمْتُ وَجْهِىَ لِلَّهِ وَمَنِ ٱتَّبَعَنِ وَقُل لِّلَّذِينَ أُوتُوا۟ ٱلْكِتَٰبَ وَٱلْأُمِّيِّۦنَ ءَأَسْلَمْتُمْ",
+      "translation": "And if they argue with thee, (O Muhammad), say: I have surrendered my purpose to Allah and (so have) those who follow me. And say unto those who have received the Scripture and those who read not: Have ye (too) surrendered?",
+      "source_onset": 446.94,
+      "source_end": 467.46,
+      "evidence": "Actual phrase فإن حاجوك ... أأسلمتم; English question closes Have ye (too) surrendered? 1.16s silence. Source isolated window 446.94–467.46s, raw diagnostic SHA256 8929242c06ccd146f08de1234fb3a6d8886da4bbd3d40f246f150314b9ae2bd7; first speech segment ratio 0.984, trailing model hallucinations retained separately. Explicit canonical word order/translation checked.",
+      "printed_fragments": [
+        [
+          52,
+          8
+        ],
+        [
+          52,
+          9
+        ],
+        [
+          52,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        13405,
+        14056
+      ],
+      "output_card_frames": [
+        5997,
+        6648
+      ]
+    },
+    {
+      "card_index": 12,
+      "global_ayah": 20,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        15,
+        26
+      ],
+      "expected_arabic": "فَإِنْ أَسْلَمُوا۟ فَقَدِ ٱهْتَدَوا۟ وَّإِن تَوَلَّوْا۟ فَإِنَّمَا عَلَيْكَ ٱلْبَلَٰغُ وَٱللَّهُ بَصِيرٌۢ بِٱلْعِبَادِ",
+      "translation": "If they surrender, then truly they are rightly guided, and if they turn away, then it is thy duty only to convey the message (unto them). Allah is Seer of (His) bondmen.",
+      "source_onset": 468.62,
+      "source_end": 485.58,
+      "evidence": "New phrase فإن أسلموا ... بصير بالعباد; no prior repeated words; both clauses matched and next ayah begins487.06. Source isolated window 468.62–485.58s, raw diagnostic SHA256 8929242c06ccd146f08de1234fb3a6d8886da4bbd3d40f246f150314b9ae2bd7; first speech segment ratio 0.991, trailing model hallucinations retained separately. Explicit canonical word order/translation checked.",
+      "printed_fragments": [
+        [
+          52,
+          10
+        ],
+        [
+          52,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        14056,
+        14590
+      ],
+      "output_card_frames": [
+        6648,
+        7182
+      ]
+    }
+  ],
+  "source_start_frame": 7408,
+  "source_end_frame": 14590,
+  "source_start_sample": 10889760,
+  "source_end_sample": 21447300,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "3be0f84b9285c37a1406673f2e4680085a11c66d9c719227612270b92633f140"
+}

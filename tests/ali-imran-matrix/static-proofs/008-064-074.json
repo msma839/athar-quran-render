@@ -1,0 +1,239 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "card": "card-000.png",
+      "dx": 0,
+      "before_bbox": [
+        142,
+        57,
+        1776,
+        1024
+      ],
+      "after_bbox": [
+        142,
+        57,
+        1776,
+        1024
+      ],
+      "before_rgba_sha256": "6a771b50dab615731250c743ed83084a82c4744e7db9ca0ef3fc2af90f3afb47",
+      "after_rgba_sha256": "6a771b50dab615731250c743ed83084a82c4744e7db9ca0ef3fc2af90f3afb47"
+    },
+    {
+      "card": "card-001.png",
+      "dx": -4,
+      "before_bbox": [
+        256,
+        48,
+        1670,
+        1034
+      ],
+      "after_bbox": [
+        252,
+        48,
+        1666,
+        1034
+      ],
+      "before_rgba_sha256": "c828a70bbf6961e40e6faca6c200aa99bfefded92554baceb6bb2866d5a6deaf",
+      "after_rgba_sha256": "557a0fa6e41b62ea07f5b64d40886b8b52779e6b793afcdac8ae16645d1aec72"
+    },
+    {
+      "card": "card-002.png",
+      "dx": 0,
+      "before_bbox": [
+        141,
+        157,
+        1777,
+        925
+      ],
+      "after_bbox": [
+        141,
+        157,
+        1777,
+        925
+      ],
+      "before_rgba_sha256": "7b223e1d8b7caa1eb542a33701f2a76cc23711c927a27d040740232dfcd2f5c7",
+      "after_rgba_sha256": "7b223e1d8b7caa1eb542a33701f2a76cc23711c927a27d040740232dfcd2f5c7"
+    },
+    {
+      "card": "card-003.png",
+      "dx": 0,
+      "before_bbox": [
+        148,
+        44,
+        1771,
+        1038
+      ],
+      "after_bbox": [
+        148,
+        44,
+        1771,
+        1038
+      ],
+      "before_rgba_sha256": "698d08c6958d3c12a74f9f8921bb6264ca0244d4a3e9e36e13cc1a3d6dbdcb8c",
+      "after_rgba_sha256": "698d08c6958d3c12a74f9f8921bb6264ca0244d4a3e9e36e13cc1a3d6dbdcb8c"
+    },
+    {
+      "card": "card-004.png",
+      "dx": 0,
+      "before_bbox": [
+        148,
+        174,
+        1771,
+        909
+      ],
+      "after_bbox": [
+        148,
+        174,
+        1771,
+        909
+      ],
+      "before_rgba_sha256": "cd3f4ebc5fc702bf30b644de5e204813917c913daa85fd693eba3ecc16369a4f",
+      "after_rgba_sha256": "cd3f4ebc5fc702bf30b644de5e204813917c913daa85fd693eba3ecc16369a4f"
+    },
+    {
+      "card": "card-005.png",
+      "dx": 0,
+      "before_bbox": [
+        141,
+        119,
+        1777,
+        964
+      ],
+      "after_bbox": [
+        141,
+        119,
+        1777,
+        964
+      ],
+      "before_rgba_sha256": "9073860703698af5986f09fd38971043c418703d453d253642fa19f1fe9f16dc",
+      "after_rgba_sha256": "9073860703698af5986f09fd38971043c418703d453d253642fa19f1fe9f16dc"
+    },
+    {
+      "card": "card-006.png",
+      "dx": 0,
+      "before_bbox": [
+        140,
+        144,
+        1777,
+        939
+      ],
+      "after_bbox": [
+        140,
+        144,
+        1777,
+        939
+      ],
+      "before_rgba_sha256": "c91f715b0e14e4aff9579bdb11b93a48051e3195f5c05390aceb447f7e4d1504",
+      "after_rgba_sha256": "c91f715b0e14e4aff9579bdb11b93a48051e3195f5c05390aceb447f7e4d1504"
+    },
+    {
+      "card": "card-007.png",
+      "dx": 0,
+      "before_bbox": [
+        142,
+        169,
+        1777,
+        913
+      ],
+      "after_bbox": [
+        142,
+        169,
+        1777,
+        913
+      ],
+      "before_rgba_sha256": "170e56c35731f40ea9df9af7bf8be14d4dfd4fea8f91d6ea83eec31ce3c3fb15",
+      "after_rgba_sha256": "170e56c35731f40ea9df9af7bf8be14d4dfd4fea8f91d6ea83eec31ce3c3fb15"
+    },
+    {
+      "card": "card-008.png",
+      "dx": 0,
+      "before_bbox": [
+        145,
+        195,
+        1776,
+        887
+      ],
+      "after_bbox": [
+        145,
+        195,
+        1776,
+        887
+      ],
+      "before_rgba_sha256": "73f9f10c81bb5fbf09a7e0bcfb0f407cf372f22bc65e5a0f7ab843f521018655",
+      "after_rgba_sha256": "73f9f10c81bb5fbf09a7e0bcfb0f407cf372f22bc65e5a0f7ab843f521018655"
+    },
+    {
+      "card": "card-009.png",
+      "dx": 0,
+      "before_bbox": [
+        141,
+        42,
+        1777,
+        1039
+      ],
+      "after_bbox": [
+        141,
+        42,
+        1777,
+        1039
+      ],
+      "before_rgba_sha256": "8469acdc4cec343ceee356841c69adfb16c1c56519e9e0eff4b0a10b55468e91",
+      "after_rgba_sha256": "8469acdc4cec343ceee356841c69adfb16c1c56519e9e0eff4b0a10b55468e91"
+    },
+    {
+      "card": "card-010.png",
+      "dx": 0,
+      "before_bbox": [
+        142,
+        62,
+        1777,
+        1021
+      ],
+      "after_bbox": [
+        142,
+        62,
+        1777,
+        1021
+      ],
+      "before_rgba_sha256": "4b0e66c30120e2a89cf72ba9d4869c81c8b74aa8706db4d836f0f12a4dc8c5db",
+      "after_rgba_sha256": "4b0e66c30120e2a89cf72ba9d4869c81c8b74aa8706db4d836f0f12a4dc8c5db"
+    },
+    {
+      "card": "card-011.png",
+      "dx": 0,
+      "before_bbox": [
+        145,
+        125,
+        1774,
+        958
+      ],
+      "after_bbox": [
+        145,
+        125,
+        1774,
+        958
+      ],
+      "before_rgba_sha256": "f83350a7e352ce5192412eb8b4aedd9c85949313682913c0e6c2b5e252212df2",
+      "after_rgba_sha256": "f83350a7e352ce5192412eb8b4aedd9c85949313682913c0e6c2b5e252212df2"
+    },
+    {
+      "card": "card-012.png",
+      "dx": 0,
+      "before_bbox": [
+        140,
+        143,
+        1777,
+        940
+      ],
+      "after_bbox": [
+        140,
+        143,
+        1777,
+        940
+      ],
+      "before_rgba_sha256": "4f025156e75e7b0672ae61a0fae21f92f690b754759fd99b107a9c6bdb526c78",
+      "after_rgba_sha256": "4f025156e75e7b0672ae61a0fae21f92f690b754759fd99b107a9c6bdb526c78"
+    }
+  ]
+}

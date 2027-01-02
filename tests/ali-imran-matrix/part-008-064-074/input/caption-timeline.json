@@ -1,0 +1,473 @@
+{
+  "bounds": [
+    0.0,
+    44.5,
+    69.2,
+    98.2,
+    118.8,
+    139.4,
+    158.0,
+    170.7,
+    185.86666666666667,
+    210.06666666666666,
+    251.16666666666666,
+    263.7
+  ],
+  "total": 263.7,
+  "ayah_start": 64,
+  "ayah_end": 74,
+  "surah": 3,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 64,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        25
+      ],
+      "expected_arabic": "قُلْ يَٰٓأَهْلَ ٱلْكِتَٰبِ تَعَالَوْا۟ إِلَىٰ كَلِمَةٍۢ سَوَآءٍۭ بَيْنَنَا وَبَيْنَكُمْ أَلَّا نَعْبُدَ إِلَّا ٱللَّهَ وَلَا نُشْرِكَ بِهِۦ شَيْـًۭٔا وَلَا يَتَّخِذَ بَعْضُنَا بَعْضًا أَرْبَابًۭا مِّن دُونِ ٱللَّهِ",
+      "translation": "Say: O People of the Scripture! Come to an agreement between us and you: that we shall worship none but Allah, and that we shall ascribe no partner unto Him, and that none of us shall take others for lords beside Allah.",
+      "source_onset": 1496.58,
+      "source_end": 1529.06,
+      "evidence": "Independent actual opening قل يا أهل الكتاب, final phrase من دون الله reconstructed within independently recognized second ASR segment, broad context confirms no omitted canonical words. Model inserted منهم at decoder seam; real 1.24s pause, English closes beside Allah. Actual source voice 1496.58–1529.06s, independent raw diagnostic SHA256 baef4ae310492830f66cebce4ff8c061c1ccffb12b5debea0e9d94b048ee8568. Original canonical text, full translation, source recording untouched; model artifacts preserved.",
+      "printed_fragments": [
+        [
+          58,
+          3
+        ],
+        [
+          58,
+          4
+        ],
+        [
+          58,
+          5
+        ]
+      ],
+      "source_card_frames": [
+        44872,
+        45906
+      ],
+      "output_card_frames": [
+        0,
+        1034
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 64,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        26,
+        31
+      ],
+      "expected_arabic": "فَإِن تَوَلَّوْا۟ فَقُولُوا۟ ٱشْهَدُوا۟ بِأَنَّا مُسْلِمُونَ",
+      "translation": "And if they turn away, then say: Bear witness that we are they who have surrendered (unto Him).",
+      "source_onset": 1530.3,
+      "source_end": 1538.54,
+      "evidence": "Independent exact new clause فإن تولوا ... بأنا مسلمون; measured voice resumes1530.30s after true quiet. English begins And if they turn away. Actual source voice 1530.30–1538.54s, independent raw diagnostic SHA256 baef4ae310492830f66cebce4ff8c061c1ccffb12b5debea0e9d94b048ee8568. Original canonical text, full translation, source recording untouched; model artifacts preserved.",
+      "printed_fragments": [
+        [
+          58,
+          5
+        ],
+        [
+          58,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        45906,
+        46207
+      ],
+      "output_card_frames": [
+        1034,
+        1335
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 65,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        15
+      ],
+      "expected_arabic": "يَٰٓأَهْلَ ٱلْكِتَٰبِ لِمَ تُحَآجُّونَ فِىٓ إِبْرَٰهِيمَ وَمَآ أُنزِلَتِ ٱلتَّوْرَىٰةُ وَٱلْإِنجِيلُ إِلَّا مِنۢ بَعْدِهِۦٓ أَفَلَا تَعْقِلُونَ",
+      "translation": "O People of the Scripture! Why will ye argue about Abraham, when the Torah and the Gospel were not revealed till after him? Have ye then no sense?",
+      "source_onset": 1540.32,
+      "source_end": 1563.32,
+      "evidence": "Opening يا أهل الكتاب لم تحاجون and ending أفلا تعقلون; source full first phrase recognized. Actual source voice 1540.32–1563.32s, independent raw diagnostic SHA256 baef4ae310492830f66cebce4ff8c061c1ccffb12b5debea0e9d94b048ee8568. Original canonical text, full translation, source recording untouched; model artifacts preserved.",
+      "printed_fragments": [
+        [
+          58,
+          6
+        ],
+        [
+          58,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        46207,
+        46948
+      ],
+      "output_card_frames": [
+        1335,
+        2076
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 66,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        19
+      ],
+      "expected_arabic": "هَٰٓأَنتُمْ هَٰٓؤُلَآءِ حَٰجَجْتُمْ فِيمَا لَكُم بِهِۦ عِلْمٌۭ فَلِمَ تُحَآجُّونَ فِيمَا لَيْسَ لَكُم بِهِۦ عِلْمٌۭ وَٱللَّهُ يَعْلَمُ وَأَنتُمْ لَا تَعْلَمُونَ",
+      "translation": "Lo! ye are those who argue about that whereof ye have some knowledge: Why then argue ye concerning that whereof ye have no knowledge? Allah knoweth. Ye know not.",
+      "source_onset": 1565.02,
+      "source_end": 1592.08,
+      "evidence": "Opening ها أنتم هؤلاء and ending وأنتم لا تعلمون; source full first phrase recognized. Actual source voice 1565.02–1592.08s, independent raw diagnostic SHA256 baef4ae310492830f66cebce4ff8c061c1ccffb12b5debea0e9d94b048ee8568. Original canonical text, full translation, source recording untouched; model artifacts preserved.",
+      "printed_fragments": [
+        [
+          58,
+          8
+        ],
+        [
+          58,
+          9
+        ],
+        [
+          58,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        46948,
+        47818
+      ],
+      "output_card_frames": [
+        2076,
+        2946
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 67,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "مَا كَانَ إِبْرَٰهِيمُ يَهُودِيًّۭا وَلَا نَصْرَانِيًّۭا وَلَٰكِن كَانَ حَنِيفًۭا مُّسْلِمًۭا وَمَا كَانَ مِنَ ٱلْمُشْرِكِينَ",
+      "translation": "Abraham was not a Jew, nor yet a Christian; but he was an upright man who had surrendered (to Allah), and he was not of the idolaters.",
+      "source_onset": 1594.04,
+      "source_end": 1612.9,
+      "evidence": "Opening ما كان إبراهيم and ending وما كان من المشركين; independent actual first phrase recognized. Actual source voice 1594.04–1612.90s, independent raw diagnostic SHA256 baef4ae310492830f66cebce4ff8c061c1ccffb12b5debea0e9d94b048ee8568. Original canonical text, full translation, source recording untouched; model artifacts preserved.",
+      "printed_fragments": [
+        [
+          58,
+          10
+        ],
+        [
+          58,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        47818,
+        48436
+      ],
+      "output_card_frames": [
+        2946,
+        3564
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 68,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "إِنَّ أَوْلَى ٱلنَّاسِ بِإِبْرَٰهِيمَ لَلَّذِينَ ٱتَّبَعُوهُ وَهَٰذَا ٱلنَّبِىُّ وَٱلَّذِينَ ءَامَنُوا۟ وَٱللَّهُ وَلِىُّ ٱلْمُؤْمِنِينَ",
+      "translation": "Lo! those of mankind who have the best claim to Abraham are those who followed him, and this Prophet and those who believe (with him); and Allah is the Protecting Guardian of the believers.",
+      "source_onset": 1614.64,
+      "source_end": 1633.44,
+      "evidence": "Opening إن أولى الناس بإبراهيم and ending والله ولي المؤمنين; actual first phrase recognized. Actual source voice 1614.64–1633.44s, independent raw diagnostic SHA256 baef4ae310492830f66cebce4ff8c061c1ccffb12b5debea0e9d94b048ee8568. Original canonical text, full translation, source recording untouched; model artifacts preserved.",
+      "printed_fragments": [
+        [
+          58,
+          12
+        ],
+        [
+          58,
+          13
+        ]
+      ],
+      "source_card_frames": [
+        48436,
+        49054
+      ],
+      "output_card_frames": [
+        3564,
+        4182
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 69,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "وَدَّت طَّآئِفَةٌۭ مِّنْ أَهْلِ ٱلْكِتَٰبِ لَوْ يُضِلُّونَكُمْ وَمَا يُضِلُّونَ إِلَّآ أَنفُسَهُمْ وَمَا يَشْعُرُونَ",
+      "translation": "A party of the People of the Scripture long to make you go astray; and they make none to go astray except themselves, but they perceive not.",
+      "source_onset": 1635.22,
+      "source_end": 1652.26,
+      "evidence": "Opening ودت طائفة من أهل الكتاب and ending وما يشعرون; full actual first phrase recognized. Actual source voice 1635.22–1652.26s, independent raw diagnostic SHA256 baef4ae310492830f66cebce4ff8c061c1ccffb12b5debea0e9d94b048ee8568. Original canonical text, full translation, source recording untouched; model artifacts preserved.",
+      "printed_fragments": [
+        [
+          58,
+          13
+        ],
+        [
+          58,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        49054,
+        49612
+      ],
+      "output_card_frames": [
+        4182,
+        4740
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 70,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        8
+      ],
+      "expected_arabic": "يَٰٓأَهْلَ ٱلْكِتَٰبِ لِمَ تَكْفُرُونَ بِـَٔايَٰتِ ٱللَّهِ وَأَنتُمْ تَشْهَدُونَ",
+      "translation": "O People of the Scripture! Why disbelieve ye in the revelations of Allah, when ye (yourselves) bear witness (to their truth)?",
+      "source_onset": 1653.84,
+      "source_end": 1664.8,
+      "evidence": "Opening يا أهل الكتاب لم تكفرون and ending وأنتم تشهدون; first phrase matches. Actual source voice 1653.84–1664.80s, independent raw diagnostic SHA256 baef4ae310492830f66cebce4ff8c061c1ccffb12b5debea0e9d94b048ee8568. Original canonical text, full translation, source recording untouched; model artifacts preserved.",
+      "printed_fragments": [
+        [
+          58,
+          14
+        ],
+        [
+          58,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        49612,
+        49993
+      ],
+      "output_card_frames": [
+        4740,
+        5121
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 71,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        10
+      ],
+      "expected_arabic": "يَٰٓأَهْلَ ٱلْكِتَٰبِ لِمَ تَلْبِسُونَ ٱلْحَقَّ بِٱلْبَٰطِلِ وَتَكْتُمُونَ ٱلْحَقَّ وَأَنتُمْ تَعْلَمُونَ",
+      "translation": "O People of the Scripture! Why confound ye truth with falsehood and knowingly conceal the truth?",
+      "source_onset": 1666.54,
+      "source_end": 1680.32,
+      "evidence": "Independent actual opening يا أهل الكتاب لم تلبسون and ending وتكتمون الحق وأنتم تعلمون; actual model corrects broad alignment uncertainty. Actual source voice 1666.54–1680.32s, independent raw diagnostic SHA256 baef4ae310492830f66cebce4ff8c061c1ccffb12b5debea0e9d94b048ee8568. Original canonical text, full translation, source recording untouched; model artifacts preserved.",
+      "printed_fragments": [
+        [
+          59,
+          1
+        ],
+        [
+          59,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        49993,
+        50448
+      ],
+      "output_card_frames": [
+        5121,
+        5576
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 72,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        17
+      ],
+      "expected_arabic": "وَقَالَت طَّآئِفَةٌۭ مِّنْ أَهْلِ ٱلْكِتَٰبِ ءَامِنُوا۟ بِٱلَّذِىٓ أُنزِلَ عَلَى ٱلَّذِينَ ءَامَنُوا۟ وَجْهَ ٱلنَّهَارِ وَٱكْفُرُوٓا۟ ءَاخِرَهُۥ لَعَلَّهُمْ يَرْجِعُونَ",
+      "translation": "And a party of the People of the Scripture say: Believe in that which hath been revealed unto those who believe at the opening of the day, and disbelieve at the end thereof, in order that they may return;",
+      "source_onset": 1681.7,
+      "source_end": 1704.24,
+      "evidence": "Opening وقالت طائفة and ending لعلهم يرجعون; actual whole phrase recognized. Actual source voice 1681.70–1704.24s, independent raw diagnostic SHA256 baef4ae310492830f66cebce4ff8c061c1ccffb12b5debea0e9d94b048ee8568. Original canonical text, full translation, source recording untouched; model artifacts preserved.",
+      "printed_fragments": [
+        [
+          59,
+          2
+        ],
+        [
+          59,
+          3
+        ],
+        [
+          59,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        50448,
+        51174
+      ],
+      "output_card_frames": [
+        5576,
+        6302
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 73,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        21
+      ],
+      "expected_arabic": "وَلَا تُؤْمِنُوٓا۟ إِلَّا لِمَن تَبِعَ دِينَكُمْ قُلْ إِنَّ ٱلْهُدَىٰ هُدَى ٱللَّهِ أَن يُؤْتَىٰٓ أَحَدٌۭ مِّثْلَ مَآ أُوتِيتُمْ أَوْ يُحَآجُّوكُمْ عِندَ رَبِّكُمْ",
+      "translation": "And believe not save in one who followeth your religion - Say (O Muhammad): Lo! the guidance is Allah's Guidance - that anyone is given the like of that which was given unto you or that they may argue with you in the presence of their Lord.",
+      "source_onset": 1705.9,
+      "source_end": 1729.98,
+      "evidence": "Opening ولا تؤمنوا إلا لمن تبع دينكم, exact ending أو يحاجوكم عند ربكم; measured genuine 1.16s pause and full first English clause. Actual source voice 1705.90–1729.98s, independent raw diagnostic SHA256 baef4ae310492830f66cebce4ff8c061c1ccffb12b5debea0e9d94b048ee8568. Original canonical text, full translation, source recording untouched; model artifacts preserved.",
+      "printed_fragments": [
+        [
+          59,
+          4
+        ],
+        [
+          59,
+          5
+        ],
+        [
+          59,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        51174,
+        51931
+      ],
+      "output_card_frames": [
+        6302,
+        7059
+      ]
+    },
+    {
+      "card_index": 11,
+      "global_ayah": 73,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        22,
+        32
+      ],
+      "expected_arabic": "قُلْ إِنَّ ٱلْفَضْلَ بِيَدِ ٱللَّهِ يُؤْتِيهِ مَن يَشَآءُ وَٱللَّهُ وَٰسِعٌ عَلِيمٌۭ",
+      "translation": "Say (O Muhammad): Lo! the bounty is in Allah's hand. He bestoweth it on whom He will. Allah is All-Embracing, All-Knowing.",
+      "source_onset": 1731.14,
+      "source_end": 1745.64,
+      "evidence": "Exact independent actual new phrase قل إن الفضل بيد الله and ending والله واسع عليم; measured resume1731.14s. English begins Say (O Muhammad): Lo! the bounty. Actual source voice 1731.14–1745.64s, independent raw diagnostic SHA256 baef4ae310492830f66cebce4ff8c061c1ccffb12b5debea0e9d94b048ee8568. Original canonical text, full translation, source recording untouched; model artifacts preserved.",
+      "printed_fragments": [
+        [
+          59,
+          6
+        ],
+        [
+          59,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        51931,
+        52407
+      ],
+      "output_card_frames": [
+        7059,
+        7535
+      ]
+    },
+    {
+      "card_index": 12,
+      "global_ayah": 74,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        8
+      ],
+      "expected_arabic": "يَخْتَصُّ بِرَحْمَتِهِۦ مَن يَشَآءُ وَٱللَّهُ ذُو ٱلْفَضْلِ ٱلْعَظِيمِ",
+      "translation": "He selecteth for His mercy whom He will. Allah is of Infinite Bounty.",
+      "source_onset": 1747,
+      "source_end": 1758.56,
+      "evidence": "Opening يختص برحمته من يشاء and ending والله ذو الفضل العظيم; full isolated first phrase recognized. Actual source voice 1747.00–1758.56s, independent raw diagnostic SHA256 baef4ae310492830f66cebce4ff8c061c1ccffb12b5debea0e9d94b048ee8568. Original canonical text, full translation, source recording untouched; model artifacts preserved.",
+      "printed_fragments": [
+        [
+          59,
+          7
+        ],
+        [
+          59,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        52407,
+        52783
+      ],
+      "output_card_frames": [
+        7535,
+        7911
+      ]
+    }
+  ],
+  "source_start_frame": 44872,
+  "source_end_frame": 52783,
+  "source_start_sample": 65961840,
+  "source_end_sample": 77591010,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "0bb25f6d5c9d6c4342cc1af3768aa651e688011d14e53e5694dacf3bea10650e"
+}

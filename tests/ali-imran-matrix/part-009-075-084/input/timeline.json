@@ -1,0 +1,561 @@
+{
+  "bounds": [
+    0.0,
+    27.8,
+    47.333333333333336,
+    60.36666666666667,
+    106.03333333333333,
+    134.03333333333333,
+    146.2,
+    167.0,
+    186.53333333333333,
+    210.63333333333333,
+    241.4,
+    261.03333333333336,
+    273.5,
+    293.03333333333336,
+    329.03333333333336,
+    339.2
+  ],
+  "total": 339.2,
+  "ayah_start": 75,
+  "ayah_end": 84,
+  "surah": 3,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 75,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        22
+      ],
+      "expected_arabic": "وَمِنْ أَهْلِ ٱلْكِتَٰبِ مَنْ إِن تَأْمَنْهُ بِقِنطَارٍۢ يُؤَدِّهِۦٓ إِلَيْكَ وَمِنْهُم مَّنْ إِن تَأْمَنْهُ بِدِينَارٍۢ لَّا يُؤَدِّهِۦٓ إِلَيْكَ إِلَّا مَا دُمْتَ عَلَيْهِ قَآئِمًۭا",
+      "translation": "Among the People of the Scripture there is he who, if thou trust him with a weight of treasure, will return it to thee. And among them there is he who, if thou trust him with a piece of gold, will not return it to thee unless thou keep standing over him.",
+      "source_onset": 1760.32,
+      "source_end": 1786.04,
+      "evidence": "Opening ومن أهل الكتاب and ending إلا ما دمت عليه قائما; independently recognized genuine first clause, model splits قنطار orthographically; actual 1.28s quiet before next canonical phrase. Actual original source interval 1760.32–1786.04s, independent page diagnostic SHA256 aa5e7afc94270de89aa3d1b1d7f52dccf6b55ebd9ebb96aef779a39704d66830; focused full speech SHA e57035ea4da1ebab01ef2066a611d03e0bed3ecf7d10cf15ae39d6750ac4e566, focused overlapping word windows SHA 2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78. Original complete canonical wording and translation preserved; raw recognition artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          59,
+          8
+        ],
+        [
+          59,
+          9
+        ],
+        [
+          59,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        52783,
+        53617
+      ],
+      "output_card_frames": [
+        0,
+        834
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 75,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        23,
+        36
+      ],
+      "expected_arabic": "ذَٰلِكَ بِأَنَّهُمْ قَالُوا۟ لَيْسَ عَلَيْنَا فِى ٱلْأُمِّيِّۦنَ سَبِيلٌۭ وَيَقُولُونَ عَلَى ٱللَّهِ ٱلْكَذِبَ وَهُمْ يَعْلَمُونَ",
+      "translation": "That is because they say: We have no duty to the Gentiles. They speak a lie concerning Allah knowingly.",
+      "source_onset": 1787.32,
+      "source_end": 1804.92,
+      "evidence": "New canonical opening ذلك بأنهم and ending وهم يعلمون; independent actual phrase after genuine pause. Translation starts That is because. Actual original source interval 1787.32–1804.92s, independent page diagnostic SHA256 aa5e7afc94270de89aa3d1b1d7f52dccf6b55ebd9ebb96aef779a39704d66830; focused full speech SHA e57035ea4da1ebab01ef2066a611d03e0bed3ecf7d10cf15ae39d6750ac4e566, focused overlapping word windows SHA 2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78. Original complete canonical wording and translation preserved; raw recognition artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          59,
+          10
+        ],
+        [
+          59,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        53617,
+        54203
+      ],
+      "output_card_frames": [
+        834,
+        1420
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 76,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        9
+      ],
+      "expected_arabic": "بَلَىٰ مَنْ أَوْفَىٰ بِعَهْدِهِۦ وَٱتَّقَىٰ فَإِنَّ ٱللَّهَ يُحِبُّ ٱلْمُتَّقِينَ",
+      "translation": "Nay, but (the chosen of Allah is) he who fulfilleth his pledge and wardeth off (evil); for lo! Allah loveth those who ward off (evil).",
+      "source_onset": 1806.88,
+      "source_end": 1817.94,
+      "evidence": "Opening بلى من أوفى بعهده and ending يحب المتقين; complete first actual phrase. Actual original source interval 1806.88–1817.94s, independent page diagnostic SHA256 aa5e7afc94270de89aa3d1b1d7f52dccf6b55ebd9ebb96aef779a39704d66830; focused full speech SHA e57035ea4da1ebab01ef2066a611d03e0bed3ecf7d10cf15ae39d6750ac4e566, focused overlapping word windows SHA 2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78. Original complete canonical wording and translation preserved; raw recognition artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          59,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        54203,
+        54594
+      ],
+      "output_card_frames": [
+        1420,
+        1811
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 77,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        27
+      ],
+      "expected_arabic": "إِنَّ ٱلَّذِينَ يَشْتَرُونَ بِعَهْدِ ٱللَّهِ وَأَيْمَٰنِهِمْ ثَمَنًۭا قَلِيلًا أُو۟لَٰٓئِكَ لَا خَلَٰقَ لَهُمْ فِى ٱلْءَاخِرَةِ وَلَا يُكَلِّمُهُمُ ٱللَّهُ وَلَا يَنظُرُ إِلَيْهِمْ يَوْمَ ٱلْقِيَٰمَةِ وَلَا يُزَكِّيهِمْ وَلَهُمْ عَذَابٌ أَلِيمٌۭ",
+      "translation": "Lo! those who purchase a small gain at the cost of Allah's covenant and their oaths, they have no portion in the Hereafter. Allah will neither speak to them nor look upon them on the Day of Resurrection, nor will He make them grow. Theirs will be a painful doom.",
+      "source_onset": 1819.9,
+      "source_end": 1863.62,
+      "evidence": "Opening إن الذين يشترون بعهد الله and ending ولهم عذاب أليم; full actual phrase recognized. Actual original source interval 1819.90–1863.62s, independent page diagnostic SHA256 aa5e7afc94270de89aa3d1b1d7f52dccf6b55ebd9ebb96aef779a39704d66830; focused full speech SHA e57035ea4da1ebab01ef2066a611d03e0bed3ecf7d10cf15ae39d6750ac4e566, focused overlapping word windows SHA 2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78. Original complete canonical wording and translation preserved; raw recognition artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          59,
+          13
+        ],
+        [
+          59,
+          14
+        ],
+        [
+          59,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        54594,
+        55964
+      ],
+      "output_card_frames": [
+        1811,
+        3181
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 78,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        18
+      ],
+      "expected_arabic": "وَإِنَّ مِنْهُمْ لَفَرِيقًۭا يَلْوُۥنَ أَلْسِنَتَهُم بِٱلْكِتَٰبِ لِتَحْسَبُوهُ مِنَ ٱلْكِتَٰبِ وَمَا هُوَ مِنَ ٱلْكِتَٰبِ وَيَقُولُونَ هُوَ مِنْ عِندِ ٱللَّهِ",
+      "translation": "And lo! there is a party of them who distort the Scripture with their tongues, that ye may think that what they say is from the Scripture, when it is not from the Scripture. And they say: It is from Allah,",
+      "source_onset": 1865.58,
+      "source_end": 1893.46,
+      "evidence": "Independent measured first speech 1865.58–1887.30, actual repeat begins1888.50 ويقولون هو من عند الله; keep first authentic page through repeated clause. Full focused speech and word recognition confirm source sequence despite broad isolated segmentation model artifacts. Actual original source interval 1865.58–1893.46s, independent page diagnostic SHA256 aa5e7afc94270de89aa3d1b1d7f52dccf6b55ebd9ebb96aef779a39704d66830; focused full speech SHA e57035ea4da1ebab01ef2066a611d03e0bed3ecf7d10cf15ae39d6750ac4e566, focused overlapping word windows SHA 2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78. Original complete canonical wording and translation preserved; raw recognition artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          60,
+          1
+        ],
+        [
+          60,
+          2
+        ],
+        [
+          60,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        55964,
+        56804
+      ],
+      "output_card_frames": [
+        3181,
+        4021
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 78,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        19,
+        29
+      ],
+      "expected_arabic": "وَمَا هُوَ مِنْ عِندِ ٱللَّهِ وَيَقُولُونَ عَلَى ٱللَّهِ ٱلْكَذِبَ وَهُمْ يَعْلَمُونَ",
+      "translation": "when it is not from Allah; and they speak a lie concerning Allah knowingly.",
+      "source_onset": 1893.46,
+      "source_end": 1904.46,
+      "evidence": "Exact new canonical وما begins continuously at1893.46, two overlapping independent focused micro windows agree; no fade at exact hardcut. Isolated page model misrecognizes من عند الله as من بالله, but complete independent actual second speech span/first micro window explicitly recognize ومن context and من عند الله. Ending وهم يعلمون matches. Actual original source interval 1893.46–1904.46s, independent page diagnostic SHA256 aa5e7afc94270de89aa3d1b1d7f52dccf6b55ebd9ebb96aef779a39704d66830; focused full speech SHA e57035ea4da1ebab01ef2066a611d03e0bed3ecf7d10cf15ae39d6750ac4e566, focused overlapping word windows SHA 2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78. Original complete canonical wording and translation preserved; raw recognition artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          60,
+          3
+        ],
+        [
+          60,
+          4
+        ]
+      ],
+      "transition_at": 1893.46,
+      "natural_repeat": "The reader repeats ويقولون هو من عند الله after 1.20s pause, then next unique canonical word وما starts continuously at 1893.46; leave previous card throughout repeated words.",
+      "source_card_frames": [
+        56804,
+        57169
+      ],
+      "output_card_frames": [
+        4021,
+        4386
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 79,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        18
+      ],
+      "expected_arabic": "مَا كَانَ لِبَشَرٍ أَن يُؤْتِيَهُ ٱللَّهُ ٱلْكِتَٰبَ وَٱلْحُكْمَ وَٱلنُّبُوَّةَ ثُمَّ يَقُولَ لِلنَّاسِ كُونُوا۟ عِبَادًۭا لِّى مِن دُونِ ٱللَّهِ",
+      "translation": "It is not (possible) for any human being unto whom Allah had given the Scripture and wisdom and the prophethood that he should afterwards have said unto mankind: Be slaves of me instead of Allah;",
+      "source_onset": 1905.74,
+      "source_end": 1926.42,
+      "evidence": "First authentic phrase opens ما كان لبشر then ends من دون الله. Independent first source run shows first occurrence of next word ولكن at1926.40–1926.42; switch exactly on first occurrence, no fade over voice. Actual original source interval 1905.74–1926.42s, independent page diagnostic SHA256 aa5e7afc94270de89aa3d1b1d7f52dccf6b55ebd9ebb96aef779a39704d66830; focused full speech SHA e57035ea4da1ebab01ef2066a611d03e0bed3ecf7d10cf15ae39d6750ac4e566, focused overlapping word windows SHA 2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78. Original complete canonical wording and translation preserved; raw recognition artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          60,
+          4
+        ],
+        [
+          60,
+          5
+        ],
+        [
+          60,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        57169,
+        57793
+      ],
+      "output_card_frames": [
+        4386,
+        5010
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 79,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        19,
+        28
+      ],
+      "expected_arabic": "وَلَٰكِن كُونُوا۟ رَبَّٰنِيِّۦنَ بِمَا كُنتُمْ تُعَلِّمُونَ ٱلْكِتَٰبَ وَبِمَا كُنتُمْ تَدْرُسُونَ",
+      "translation": "but (what he said was): Be ye faithful servants of the Lord by virtue of your constant teaching of the Scripture and of your constant study thereof.",
+      "source_onset": 1926.42,
+      "source_end": 1944.82,
+      "evidence": "First actual ولكن recognized from1926.42–1927.72, genuine pause 1927.70–1928.88 then repeats ولكن followed by كونوا ربانيين. Next page remains visible through natural repeat; canonical word appears once. Independent complete second span and isolated final phrase تدْرسون verified. Actual original source interval 1926.42–1944.82s, independent page diagnostic SHA256 aa5e7afc94270de89aa3d1b1d7f52dccf6b55ebd9ebb96aef779a39704d66830; focused full speech SHA e57035ea4da1ebab01ef2066a611d03e0bed3ecf7d10cf15ae39d6750ac4e566, focused overlapping word windows SHA 2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78. Original complete canonical wording and translation preserved; raw recognition artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          60,
+          6
+        ],
+        [
+          60,
+          7
+        ]
+      ],
+      "transition_at": 1926.42,
+      "natural_repeat": "The first actual ولكن begins 1926.40–1926.42 then repeats after quiet pause; switch at first canonical word onset and hold next card during repetition.",
+      "source_card_frames": [
+        57793,
+        58379
+      ],
+      "output_card_frames": [
+        5010,
+        5596
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 80,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "وَلَا يَأْمُرَكُمْ أَن تَتَّخِذُوا۟ ٱلْمَلَٰٓئِكَةَ وَٱلنَّبِيِّۦنَ أَرْبَابًا أَيَأْمُرُكُم بِٱلْكُفْرِ بَعْدَ إِذْ أَنتُم مُّسْلِمُونَ",
+      "translation": "And he commanded you not that ye should take the angels and the prophets for lords. Would he command you to disbelieve after ye had surrendered (to Allah)?",
+      "source_onset": 1946.06,
+      "source_end": 1968.48,
+      "evidence": "Opening ولا يأمركم and ending وأنتم مسلمون; full independent first phrase. Actual original source interval 1946.06–1968.48s, independent page diagnostic SHA256 aa5e7afc94270de89aa3d1b1d7f52dccf6b55ebd9ebb96aef779a39704d66830; focused full speech SHA e57035ea4da1ebab01ef2066a611d03e0bed3ecf7d10cf15ae39d6750ac4e566, focused overlapping word windows SHA 2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78. Original complete canonical wording and translation preserved; raw recognition artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          60,
+          7
+        ],
+        [
+          60,
+          8
+        ],
+        [
+          60,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        58379,
+        59102
+      ],
+      "output_card_frames": [
+        5596,
+        6319
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 81,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        19
+      ],
+      "expected_arabic": "وَإِذْ أَخَذَ ٱللَّهُ مِيثَٰقَ ٱلنَّبِيِّۦنَ لَمَآ ءَاتَيْتُكُم مِّن كِتَٰبٍۢ وَحِكْمَةٍۢ ثُمَّ جَآءَكُمْ رَسُولٌۭ مُّصَدِّقٌۭ لِّمَا مَعَكُمْ لَتُؤْمِنُنَّ بِهِۦ وَلَتَنصُرُنَّهُۥ",
+      "translation": "When Allah made (His) covenant with the prophets, (He said): Behold that which I have given you of the Scripture and knowledge. And afterward there will come unto you a messenger, confirming that which ye possess. Ye shall believe in him and ye shall help him.",
+      "source_onset": 1970.16,
+      "source_end": 1999.74,
+      "evidence": "Opening وإذ أخذ الله ميثاق النبيين and ending ولتنصرنه; independent actual first phrase and true measured 1.18s pause. Actual original source interval 1970.16–1999.74s, independent page diagnostic SHA256 aa5e7afc94270de89aa3d1b1d7f52dccf6b55ebd9ebb96aef779a39704d66830; focused full speech SHA e57035ea4da1ebab01ef2066a611d03e0bed3ecf7d10cf15ae39d6750ac4e566, focused overlapping word windows SHA 2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78. Original complete canonical wording and translation preserved; raw recognition artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          60,
+          9
+        ],
+        [
+          60,
+          10
+        ],
+        [
+          60,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        59102,
+        60025
+      ],
+      "output_card_frames": [
+        6319,
+        7242
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 81,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        20,
+        33
+      ],
+      "expected_arabic": "قَالَ ءَأَقْرَرْتُمْ وَأَخَذْتُمْ عَلَىٰ ذَٰلِكُمْ إِصْرِى قَالُوٓا۟ أَقْرَرْنَا قَالَ فَٱشْهَدُوا۟ وَأَنَا۠ مَعَكُم مِّنَ ٱلشَّٰهِدِينَ",
+      "translation": "He said: Do ye agree, and will ye take up My burden (which I lay upon you) in this (matter)? They answered: We agree. He said: Then bear ye witness. I will be a witness with you.",
+      "source_onset": 2000.92,
+      "source_end": 2018.88,
+      "evidence": "Opening قال أأقررتم and ending وأنا معكم من الشاهدين; independent actual phrase after true pause, English begins He said: Do ye agree. Actual original source interval 2000.92–2018.88s, independent page diagnostic SHA256 aa5e7afc94270de89aa3d1b1d7f52dccf6b55ebd9ebb96aef779a39704d66830; focused full speech SHA e57035ea4da1ebab01ef2066a611d03e0bed3ecf7d10cf15ae39d6750ac4e566, focused overlapping word windows SHA 2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78. Original complete canonical wording and translation preserved; raw recognition artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          60,
+          11
+        ],
+        [
+          60,
+          12
+        ],
+        [
+          60,
+          13
+        ]
+      ],
+      "source_card_frames": [
+        60025,
+        60614
+      ],
+      "output_card_frames": [
+        7242,
+        7831
+      ]
+    },
+    {
+      "card_index": 11,
+      "global_ayah": 82,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        7
+      ],
+      "expected_arabic": "فَمَن تَوَلَّىٰ بَعْدَ ذَٰلِكَ فَأُو۟لَٰٓئِكَ هُمُ ٱلْفَٰسِقُونَ",
+      "translation": "Then whosoever after this shall turn away: they will be miscreants.",
+      "source_onset": 2020.58,
+      "source_end": 2031.54,
+      "evidence": "Opening فمن تولى بعد ذلك and ending هم الفاسقون; actual first speech matches. Actual original source interval 2020.58–2031.54s, independent page diagnostic SHA256 aa5e7afc94270de89aa3d1b1d7f52dccf6b55ebd9ebb96aef779a39704d66830; focused full speech SHA e57035ea4da1ebab01ef2066a611d03e0bed3ecf7d10cf15ae39d6750ac4e566, focused overlapping word windows SHA 2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78. Original complete canonical wording and translation preserved; raw recognition artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          60,
+          13
+        ],
+        [
+          60,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        60614,
+        60988
+      ],
+      "output_card_frames": [
+        7831,
+        8205
+      ]
+    },
+    {
+      "card_index": 12,
+      "global_ayah": 83,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "أَفَغَيْرَ دِينِ ٱللَّهِ يَبْغُونَ وَلَهُۥٓ أَسْلَمَ مَن فِى ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ طَوْعًۭا وَكَرْهًۭا وَإِلَيْهِ يُرْجَعُونَ",
+      "translation": "Seek they other than the religion of Allah, when unto Him submitteth whosoever is in the heavens and the earth, willingly or unwillingly, and unto Him they will be returned.",
+      "source_onset": 2033.04,
+      "source_end": 2050.72,
+      "evidence": "Opening أفغير دين الله يبغون and ending وإليه يرجعون; actual isolated first speech and measured pause before 84. Actual original source interval 2033.04–2050.72s, independent page diagnostic SHA256 aa5e7afc94270de89aa3d1b1d7f52dccf6b55ebd9ebb96aef779a39704d66830; focused full speech SHA e57035ea4da1ebab01ef2066a611d03e0bed3ecf7d10cf15ae39d6750ac4e566, focused overlapping word windows SHA 2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78. Original complete canonical wording and translation preserved; raw recognition artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          60,
+          14
+        ],
+        [
+          60,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        60988,
+        61574
+      ],
+      "output_card_frames": [
+        8205,
+        8791
+      ]
+    },
+    {
+      "card_index": 13,
+      "global_ayah": 84,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        21
+      ],
+      "expected_arabic": "قُلْ ءَامَنَّا بِٱللَّهِ وَمَآ أُنزِلَ عَلَيْنَا وَمَآ أُنزِلَ عَلَىٰٓ إِبْرَٰهِيمَ وَإِسْمَٰعِيلَ وَإِسْحَٰقَ وَيَعْقُوبَ وَٱلْأَسْبَاطِ وَمَآ أُوتِىَ مُوسَىٰ وَعِيسَىٰ وَٱلنَّبِيُّونَ مِن رَّبِّهِمْ",
+      "translation": "Say (O Muhammad): We believe in Allah and that which is revealed unto us and that which was revealed unto Abraham and Ishmael and Isaac and Jacob and the tribes, and that which was vouchsafed unto Moses and Jesus and the prophets from their Lord.",
+      "source_onset": 2052.58,
+      "source_end": 2088.46,
+      "evidence": "First actual source speaks through وعيسى then genuine pause2076.60–2077.76 followed by repeated والأسباط وما أوتي موسى وعيسى, then continues والنبيون من ربهم. Full isolated page explicitly shows repeat. Keep first authentic page through final canonical clause before لا. Actual original source interval 2052.58–2088.46s, independent page diagnostic SHA256 aa5e7afc94270de89aa3d1b1d7f52dccf6b55ebd9ebb96aef779a39704d66830; focused full speech SHA e57035ea4da1ebab01ef2066a611d03e0bed3ecf7d10cf15ae39d6750ac4e566, focused overlapping word windows SHA 2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78. Original complete canonical wording and translation preserved; raw recognition artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          61,
+          1
+        ],
+        [
+          61,
+          2
+        ],
+        [
+          61,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        61574,
+        62654
+      ],
+      "output_card_frames": [
+        8791,
+        9871
+      ]
+    },
+    {
+      "card_index": 14,
+      "global_ayah": 84,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        22,
+        29
+      ],
+      "expected_arabic": "لَا نُفَرِّقُ بَيْنَ أَحَدٍۢ مِّنْهُمْ وَنَحْنُ لَهُۥ مُسْلِمُونَ",
+      "translation": "We make no distinction between any of them, and unto Him we have surrendered.",
+      "source_onset": 2088.46,
+      "source_end": 2097.94,
+      "evidence": "Exact new canonical لا begins continuously at2088.46, two overlapping independent focused micro windows agree. Independent isolated second page matches لا نفرق ... ونحن له مسلمون. No fade on exact source word seam. Actual original source interval 2088.46–2097.94s, independent page diagnostic SHA256 aa5e7afc94270de89aa3d1b1d7f52dccf6b55ebd9ebb96aef779a39704d66830; focused full speech SHA e57035ea4da1ebab01ef2066a611d03e0bed3ecf7d10cf15ae39d6750ac4e566, focused overlapping word windows SHA 2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78. Original complete canonical wording and translation preserved; raw recognition artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          61,
+          3
+        ],
+        [
+          61,
+          4
+        ]
+      ],
+      "transition_at": 2088.46,
+      "natural_repeat": "The reader repeats والأسباط وما أوتي موسى وعيسى after 1.16s pause then continues والنبيون من ربهم; hold preceding page through full repeated/remaining first clause until continuous unique لا onset2088.46.",
+      "source_card_frames": [
+        62654,
+        62959
+      ],
+      "output_card_frames": [
+        9871,
+        10176
+      ]
+    }
+  ],
+  "source_start_frame": 52783,
+  "source_end_frame": 62959,
+  "source_start_sample": 77591010,
+  "source_end_sample": 92549730,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "7052b37ef63ce7e4f69408c7d2351448197a279fce7fffc0ffe1e8c91b6f7c46"
+}
