@@ -1,5 +1,5 @@
 {
- "_doc": "خلفيات جزء ٢٧: مشاهد Mixkit جديدة، كل مشهد بيظهر مرة واحدة في السورة، ومفيش مشهد متكرر بين سور الجزء أو مع الأجزاء ٢٨/٢٩/٣٠. المصدر والترخيص لكل مقطع مسجل هنا. bin/scene-reel.py بيقرا الملف: كل سورة عندها pool خاص بيها، والمشهد بيتغير بـcrossfade قصير. — ١ يناير ٢٠٢٧: اتشال مقطعا زينة الكريسماس (44562 · 44579) من بولات جزء ٢٨، وبول سورة ٦٥ اتبني من جديد بمشاهد طبيعية هادية (مش مستخدمة في جزء ٢٨).",
+ "_doc": "خلفيات جزء ٢٧: مشاهد Mixkit جديدة، كل مشهد بيظهر مرة واحدة في السورة، ومفيش مشهد متكرر بين سور الجزء أو مع الأجزاء ٢٨/٢٩/٣٠. المصدر والترخيص لكل مقطع مسجل هنا. bin/scene-reel.py بيقرا الملف: كل سورة عندها pool خاص بيها، والمشهد بيتغير بـcrossfade قصير. — ١ يناير ٢٠٢٧: اتشال مقطعا زينة الكريسماس (44562 · 44579) من بولات جزء ٢٨، وبول سورة ٦٥ اتبني من جديد بمشاهد طبيعية هادية (مش مستخدمة في جزء ٢٨). — ٢ يناير ٢٠٢٧: تنضيف بولات ٤٩/٥٣/٥٨/٥٩/٦٠/٦٢/٦٣/٦٤ (كلمة محمد: «شيلهم وأعد الرندر»): اتشالوا ٢٣ مقطع فيهم أشخاص أو خمر أو كاتدرائية/مدينة أو ألعاب نارية أو زينة، واتحط مكانهم ١٧ مقطع طبيعة جديد (Mixkit، مش مستخدمين قبل كده، اتفحصوا فريم فريم). مشهد البداية اتغيّر في ٥٨ و٦٢ و٦٣ لأن مقطعه الأصلي كان من اللي اتشال.",
  "license": {
   "name": "Mixkit Stock Video Free License",
   "url": "https://mixkit.co/license/#videoFree",
@@ -2556,6 +2556,108 @@
    "type": "Aerial view of a beautiful landscape of a small island",
    "url": "https://assets.mixkit.co/videos/5368/5368-1080.mp4",
    "source": "https://mixkit.co/free-stock-video/"
+  },
+  {
+   "id": "4645",
+   "type": "Palm tree on a sunny day",
+   "url": "https://assets.mixkit.co/videos/4645/4645-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/palm-tree-on-a-sunny-day-4645/"
+  },
+  {
+   "id": "51502",
+   "type": "Overhead view of a rocky coast and waves crashing",
+   "url": "https://assets.mixkit.co/videos/51502/51502-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/overhead-view-of-a-rocky-coast-and-waves-crashing-51502/"
+  },
+  {
+   "id": "51506",
+   "type": "Aerial view of sea waves crash at a rock",
+   "url": "https://assets.mixkit.co/videos/51506/51506-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/aerial-view-of-sea-waves-crash-at-a-rock-51506/"
+  },
+  {
+   "id": "1168",
+   "type": "Pink flowers wave in the breeze",
+   "url": "https://assets.mixkit.co/videos/1168/1168-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/pink-flowers-wave-in-the-breeze-1168/"
+  },
+  {
+   "id": "51791",
+   "type": "Huge forest with mountains in the distance in an aerial view",
+   "url": "https://assets.mixkit.co/videos/51791/51791-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/huge-forest-with-mountains-in-the-distance-in-an-aerial-view-51791/"
+  },
+  {
+   "id": "1183",
+   "type": "Sun over hills",
+   "url": "https://assets.mixkit.co/videos/1183/1183-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/sun-over-hills-1183/"
+  },
+  {
+   "id": "1089",
+   "type": "Foggy ocean landscape",
+   "url": "https://assets.mixkit.co/videos/1089/1089-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/foggy-ocean-landscape-1089/"
+  },
+  {
+   "id": "2187",
+   "type": "A foggy morning in the forest",
+   "url": "https://assets.mixkit.co/videos/2187/2187-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/a-foggy-morning-in-the-forest-2187/"
+  },
+  {
+   "id": "4357",
+   "type": "Mountain during the night until dawn",
+   "url": "https://assets.mixkit.co/videos/4357/4357-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/mountain-during-the-night-until-dawn-4357/"
+  },
+  {
+   "id": "3354",
+   "type": "Close view to the limit of a mountain summit",
+   "url": "https://assets.mixkit.co/videos/3354/3354-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/close-view-to-the-limit-of-a-mountain-summit-3354/"
+  },
+  {
+   "id": "3365",
+   "type": "Beautiful landscape of snowy mountains, aerial",
+   "url": "https://assets.mixkit.co/videos/3365/3365-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/beautiful-landscape-of-snowy-mountains-aerial-3365/"
+  },
+  {
+   "id": "4039",
+   "type": "Northern Lights above the mountains",
+   "url": "https://assets.mixkit.co/videos/4039/4039-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/northern-lights-above-the-mountains-4039/"
+  },
+  {
+   "id": "4027",
+   "type": "Huge argan tree in the savanna",
+   "url": "https://assets.mixkit.co/videos/4027/4027-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/huge-argan-tree-in-the-savanna-4027/"
+  },
+  {
+   "id": "998",
+   "type": "Flower with a bee",
+   "url": "https://assets.mixkit.co/videos/998/998-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/flower-with-a-bee-998/"
+  },
+  {
+   "id": "111",
+   "type": "Sunflower, close up",
+   "url": "https://assets.mixkit.co/videos/111/111-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/sunflower-close-up-111/"
+  },
+  {
+   "id": "566",
+   "type": "Closeup of lavender field",
+   "url": "https://assets.mixkit.co/videos/566/566-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/closeup-of-lavender-field-566/"
+  },
+  {
+   "id": "1000",
+   "type": "Bee on a flower",
+   "url": "https://assets.mixkit.co/videos/1000/1000-1080.mp4",
+   "source": "https://mixkit.co/free-stock-video/bee-on-a-flower-1000/"
   }
  ],
  "pools": {
@@ -2585,14 +2687,14 @@
   "j27-53": [
    "1710",
    "1751",
-   "1780",
-   "18308",
    "18309",
    "18310",
    "18312",
    "1954",
-   "2079",
-   "2091"
+   "2091",
+   "51502",
+   "1168",
+   "2187"
   ],
   "j27-54": [
    "2092",
@@ -2739,7 +2841,6 @@
    "44496",
    "44499",
    "4477",
-   "4682",
    "4695",
    "4881",
    "4999",
@@ -2748,7 +2849,9 @@
    "5030",
    "5039",
    "5040",
-   "50566"
+   "50566",
+   "51791",
+   "4645"
   ],
   "j26-50": [
    "4881",
@@ -2770,10 +2873,7 @@
    "1926"
   ],
   "j28-58": [
-   "1116",
-   "1243",
    "1574",
-   "1577",
    "1610",
    "1692",
    "2509",
@@ -2784,12 +2884,14 @@
    "2890",
    "3311",
    "3320",
-   "3351",
    "36577",
    "36621",
    "38840",
    "38853",
-   "38859"
+   "38859",
+   "1089",
+   "4039",
+   "3354"
   ],
   "j28-59": [
    "1692",
@@ -2801,7 +2903,6 @@
    "2890",
    "3311",
    "3320",
-   "3351",
    "36577",
    "36621",
    "38840",
@@ -2809,15 +2910,15 @@
    "38859",
    "38873",
    "38900",
-   "38901",
-   "38927",
-   "38933"
+   "51506",
+   "3365",
+   "1183",
+   "4027"
   ],
   "j28-60": [
    "2890",
    "3311",
    "3320",
-   "3351",
    "36577",
    "36621",
    "38840",
@@ -2825,12 +2926,11 @@
    "38859",
    "38873",
    "38900",
-   "38901",
-   "38927",
-   "38933",
-   "38939",
    "4021",
-   "4045"
+   "998",
+   "111",
+   "566",
+   "4645"
   ],
   "j28-61": [
    "38840",
@@ -2847,45 +2947,38 @@
    "4149"
   ],
   "j28-62": [
-   "38927",
-   "38933",
-   "38939",
    "4021",
-   "4045",
    "4149",
-   "4157",
-   "41576",
-   "4285",
-   "4332",
-   "4422"
+   "4422",
+   "3354",
+   "4027",
+   "51502",
+   "1089"
   ],
   "j28-63": [
-   "4157",
-   "41576",
-   "4285",
-   "4332",
    "4422",
    "44372",
    "44373",
    "44395",
    "44397",
-   "44474",
-   "44498"
+   "44498",
+   "1168",
+   "4645",
+   "3365"
   ],
   "j28-64": [
    "44373",
    "44395",
    "44397",
-   "44474",
    "44498",
    "1185",
    "1170",
-   "44621",
    "44641",
-   "1116",
-   "1243",
    "1574",
-   "1577"
+   "1577",
+   "1183",
+   "2187",
+   "51506"
   ],
   "j28-65": [
    "1086",
@@ -3295,7 +3388,7 @@
    "pool": "j26-50"
   },
   "58": {
-   "id": "1116",
+   "id": "1089",
    "pool": "j28-58"
   },
   "59": {
@@ -3311,11 +3404,11 @@
    "pool": "j28-61"
   },
   "62": {
-   "id": "38927",
+   "id": "3354",
    "pool": "j28-62"
   },
   "63": {
-   "id": "4157",
+   "id": "4645",
    "pool": "j28-63"
   },
   "64": {
