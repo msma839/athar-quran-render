@@ -29,11 +29,13 @@ with wave.open(str(wav),'rb') as w:
  for chunk in iter(lambda:w.readframes(44100*30),b''):h.update(chunk)
  assert h.hexdigest()==m['source_pcm_sha256'],('decoded PCM differs from audited local source',h.hexdigest())
 # Download independently licensed background(s); optional source must match audited SHA.
-backgrounds=[m['backgrounds'][0]]
+backgrounds=[dict(b) for b in m['backgrounds']]
 if args.cloud_url:
  assert args.cloud_sha=='0bf6a6df1dcaf90d926f141781fab6905d3a44f2863c3605b19a30a4052634b4';backgrounds.append({'url':args.cloud_url,'sha256':args.cloud_sha})
 for i,bg in enumerate(backgrounds):
  f=out/f'background-{i}.mp4';run('curl','--fail','--location','--retry','3','--max-time','600',bg['url'],'-o',f);assert sha(f)==bg['sha256'];bg['file']=f
+# Fail before expensive encoding if portable fixture metadata is not serializable.
+json.dumps(m, ensure_ascii=False)
 # Build cards from exact QPC glyph input, never stock proportional splits.
 work=out/'part-010-104-112';work.mkdir(exist_ok=True);(work/'data.json').write_bytes((inputs/'data.json').read_bytes());(work/'timeline.json').write_bytes((inputs/'timeline.json').read_bytes());cards=work/'cards'
 with open(work/'cards.log','w') as log:subprocess.run([sys.executable,str(repo/'bin/cards.py'),'--data',str(work/'data.json'),'--size','16x9','--out',str(cards),'--font-dir',str(repo/'node_modules/@tlawat/mushaf-fonts-qpc-v4-tajweed/fonts'),'--assets',str(repo/'assets'),'--reciter-label','عاقب عزيز','--work',str(work),'--tajweed'],stdout=log,stderr=subprocess.STDOUT,check=True)
