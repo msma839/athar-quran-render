@@ -11,14 +11,15 @@ def get(path):
  except urllib.error.HTTPError as e:return e.code,{}
  except (OSError,ValueError):return 0,{}
 status,me=get("/api/v2/me");assert status==200 and me.get("login")=="msma8399@gmail.com"
-p="66f38fb7-287c-46a8-9caf-0ff1707f157d"
-status,d=get("/api/v2/pipeline/"+p);assert status==200 and d.get("id")==p
-print("PIPELINE",json.dumps({k:d.get(k) for k in ("id","number","state","created_at")}))
-status,w=get("/api/v2/pipeline/"+p+"/workflow");assert status==200
-for row in w.get("items",[]):
- i=str(uuid.UUID(row["id"]))
- print("WORKFLOW",json.dumps({k:row.get(k) for k in ("id","name","status","created_at","stopped_at")}))
- status,j=get("/api/v2/workflow/"+i+"/job")
- if status!=200: print("JOB_QUERY_HTTP",status);continue
- for job in j.get("items",[]):
-  print("JOB",json.dumps({k:job.get(k) for k in ("id","job_number","name","status","started_at","stopped_at","type")}))
+for p in ["66f38fb7-287c-46a8-9caf-0ff1707f157d","f2c3d67a-7137-40bf-b1c8-e2030d4f0b92"]:
+ status,d=get("/api/v2/pipeline/"+p);assert status==200 and d.get("id")==p
+ print("PIPELINE",json.dumps({k:d.get(k) for k in ("id","number","state","created_at")}))
+ status,w=get("/api/v2/pipeline/"+p+"/workflow");assert status==200
+ for row in w.get("items",[]):
+  i=str(uuid.UUID(row["id"]))
+  print("WORKFLOW",json.dumps({k:row.get(k) for k in ("id","name","status","created_at","stopped_at")}))
+  status,j=get("/api/v2/workflow/"+i+"/job")
+  if status!=200: print("JOB_QUERY_HTTP",status);continue
+  for job in j.get("items",[]):
+   print("JOB",json.dumps({k:job.get(k) for k in ("id","job_number","name","status","started_at","stopped_at","type")}))
+ 
