@@ -162,10 +162,10 @@
   },
   {
    "card": "ayah 13",
-   "card_start": 387.81,
+   "card_start": 387.75,
    "audio_onset": 387.84,
-   "offset": -0.03,
-   "duration": 30.16,
+   "offset": -0.09,
+   "duration": 30.22,
    "changed_in_silence": true,
    "lead_limit": 2.2
   },
@@ -192,16 +192,16 @@
    "card_start": 492.69,
    "audio_onset": 492.72,
    "offset": -0.03,
-   "duration": 25.42,
+   "duration": 25.48,
    "changed_in_silence": true,
    "lead_limit": 2.2
   },
   {
    "card": "ayah 17",
-   "card_start": 518.11,
+   "card_start": 518.17,
    "audio_onset": 518.2,
-   "offset": -0.09,
-   "duration": 25.0,
+   "offset": -0.03,
+   "duration": 24.94,
    "changed_in_silence": true,
    "lead_limit": 2.2
   },
