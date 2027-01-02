@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "diagnostic_sha256": "bf5171763d4f145adba71b901632a3e87f675f7f833f15ca441b7b25f4188fee",
+  "timeline_sha256": "1e28bfdfcd6a246c051e7470f5c07575c38f927fc372384b0d44c3c72ef77f29",
+  "reviewed_cards": 6,
+  "basmala_checked": true,
+  "method": "All six unsplit cards, whole actual isolated phrase+source waveform; special 3:1 letters independently corroborated tiny-ASR; preserve all raw diagnostics, no source edit."
+}

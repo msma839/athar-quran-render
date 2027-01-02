@@ -1,0 +1,57 @@
+version: 2.1
+parameters:
+  render:
+    type: boolean
+    default: false
+jobs:
+  render_reviewed_segment:
+    parameters:
+      segment:
+        type: string
+    docker:
+      - image: cimg/python:3.12-node
+    resource_class: large
+    environment:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - checkout
+      - run:
+          name: Check approved source and fixture
+          command: |
+            set -euo pipefail
+            python3 tests/ali-imran-circleci/validate-fixtures.py '<< parameters.segment >>'
+      - run:
+          name: Install approved renderer dependencies
+          command: |
+            set -euo pipefail
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+            python3 -m pip install --disable-pip-version-check pillow fonttools brotli numpy
+            node --version
+            npm ci --no-audit --no-fund --loglevel=error
+      - run:
+          name: Render and verify only one reviewed source segment
+          no_output_timeout: 20m
+          command: |
+            set -euo pipefail
+            python3 'tests/ali-imran-circleci/part-<< parameters.segment >>/run-fixture.py' --jobs 2 --threads 2 --out 'out/ci-<< parameters.segment >>'
+      - run:
+          name: Collect verified deliverables only
+          command: |
+            set -euo pipefail
+            python3 tests/ali-imran-circleci/collect-verified.py '<< parameters.segment >>' 'out/ci-<< parameters.segment >>' '/tmp/athar-reviewed'
+      - store_artifacts:
+          path: /tmp/athar-reviewed
+          destination: verified-ali-imran
+workflows:
+  reviewed_ali_imran_render:
+    when:
+      and:
+        - << pipeline.parameters.render >>
+        - equal: ['test/ali-imran-circleci-20270102', << pipeline.git.branch >>]
+    jobs:
+      - render_reviewed_segment:
+          matrix:
+            parameters:
+              segment: ["001-001-006"]

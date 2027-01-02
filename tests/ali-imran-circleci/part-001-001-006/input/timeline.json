@@ -1,0 +1,231 @@
+{
+  "bounds": [
+    6.533333333333333,
+    16.566666666666666,
+    24.166666666666668,
+    39.36666666666667,
+    65.8,
+    77.93333333333334,
+    93.06666666666666
+  ],
+  "total": 93.06666666666666,
+  "ayah_start": 1,
+  "ayah_end": 6,
+  "surah": 3,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 1,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        1
+      ],
+      "expected_arabic": "الٓمٓ",
+      "translation": "Alim. Lam. Mim.",
+      "source_onset": 6.64,
+      "source_end": 15.4,
+      "evidence": "Isolated prolonged letters: Quran ASR first segment الم p=.999778, later duplicate الم/منه marks model instability on sustained disjoint letters. Independent tiny model heard أليف الأمهيم / ألف للمهم in both isolated and context windows (phonetic A-L-M). Waveform continuous 6.64–15.40 between separate Basmala and exact next ayah. Display canonical الم once; all original source speech unchanged. See opening-isolated SHA256 e4b06863cb87f1bf87757e77982146b4d9ba5939ccc4342e58a00d0c7b58e76a and independent opening-aux SHA256 d28167379618b9a4050a02408567276ac19e13cdca95f6479be6be3b2148f522.",
+      "printed_fragments": [
+        [
+          50,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        196,
+        497
+      ],
+      "output_card_frames": [
+        196,
+        497
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 2,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        7
+      ],
+      "expected_arabic": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ",
+      "translation": "Allah! There is no god save Him, the Alive, the Eternal.",
+      "source_onset": 16.68,
+      "source_end": 23.26,
+      "evidence": "Exact canonical lexical phrase in first isolated ASR segment, p>0.99997; extra hallucinated والمؤمنين after end. Measured 16.68–23.26; next ayah distinct after 1.0s quiet. See opening-isolated SHA256 e4b06863cb87f1bf87757e77982146b4d9ba5939ccc4342e58a00d0c7b58e76a and independent opening-aux SHA256 d28167379618b9a4050a02408567276ac19e13cdca95f6479be6be3b2148f522.",
+      "printed_fragments": [
+        [
+          50,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        497,
+        725
+      ],
+      "output_card_frames": [
+        497,
+        725
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 3,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        11
+      ],
+      "expected_arabic": "نَزَّلَ عَلَيْكَ ٱلْكِتَٰبَ بِٱلْحَقِّ مُصَدِّقًۭا لِّمَا بَيْنَ يَدَيْهِ وَأَنزَلَ ٱلتَّوْرَىٰةَ وَٱلْإِنجِيلَ",
+      "translation": "He hath revealed unto thee (Muhammad) the Scripture with truth, confirming that which was (revealed) before it, even as He revealed the Torah and the Gospel.",
+      "source_onset": 24.26,
+      "source_end": 38.38,
+      "evidence": "Exact canonical ordered phrase first isolated segment; broad ASR inserted للعباد but isolated corrected it. Full 24.26–38.38, internal pause kept in same card. Tail والمسلم hallucination after source end. See opening-isolated SHA256 e4b06863cb87f1bf87757e77982146b4d9ba5939ccc4342e58a00d0c7b58e76a and independent opening-aux SHA256 d28167379618b9a4050a02408567276ac19e13cdca95f6479be6be3b2148f522.",
+      "printed_fragments": [
+        [
+          50,
+          3
+        ],
+        [
+          50,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        725,
+        1181
+      ],
+      "output_card_frames": [
+        725,
+        1181
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 4,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        18
+      ],
+      "expected_arabic": "مِن قَبْلُ هُدًۭى لِّلنَّاسِ وَأَنزَلَ ٱلْفُرْقَانَ إِنَّ ٱلَّذِينَ كَفَرُوا۟ بِـَٔايَٰتِ ٱللَّهِ لَهُمْ عَذَابٌۭ شَدِيدٌۭ وَٱللَّهُ عَزِيزٌۭ ذُو ٱنتِقَامٍ",
+      "translation": "Aforetime, for a guidance to mankind; and hath revealed the Criterion (of right and wrong). Lo! those who disbelieve the revelations of Allah, theirs will be a heavy doom. Allah is Mighty, Able to Requite (the wrong).",
+      "source_onset": 39.48,
+      "source_end": 64.66,
+      "evidence": "Exact canonical first isolated segment including الفُرقان, آيات الله, and final ذو انتقام; two internal pauses stay in same ayah. 39.48–64.66; repeated والمسلم at/after source ending are model artifacts. See opening-isolated SHA256 e4b06863cb87f1bf87757e77982146b4d9ba5939ccc4342e58a00d0c7b58e76a and independent opening-aux SHA256 d28167379618b9a4050a02408567276ac19e13cdca95f6479be6be3b2148f522.",
+      "printed_fragments": [
+        [
+          50,
+          4
+        ],
+        [
+          50,
+          5
+        ],
+        [
+          50,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        1181,
+        1974
+      ],
+      "output_card_frames": [
+        1181,
+        1974
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 5,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        11
+      ],
+      "expected_arabic": "إِنَّ ٱللَّهَ لَا يَخْفَىٰ عَلَيْهِ شَىْءٌۭ فِى ٱلْأَرْضِ وَلَا فِى ٱلسَّمَآءِ",
+      "translation": "Lo! nothing in the earth or in the heavens is hidden from Allah.",
+      "source_onset": 65.9,
+      "source_end": 76.82,
+      "evidence": "Exact ordered canonical phrase first isolated segment ending ولا في السماء, broad ASR corroborates 1.0 char ratio. Trailing المؤمنين/المسلم recognized by ASR as extra despite source quiet; combined exact text+waveform used not raw whole transcript ratio. See opening-isolated SHA256 e4b06863cb87f1bf87757e77982146b4d9ba5939ccc4342e58a00d0c7b58e76a and independent opening-aux SHA256 d28167379618b9a4050a02408567276ac19e13cdca95f6479be6be3b2148f522.",
+      "printed_fragments": [
+        [
+          50,
+          6
+        ],
+        [
+          50,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        1974,
+        2338
+      ],
+      "output_card_frames": [
+        1974,
+        2338
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 6,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "هُوَ ٱلَّذِى يُصَوِّرُكُمْ فِى ٱلْأَرْحَامِ كَيْفَ يَشَآءُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ",
+      "translation": "He it is Who fashioneth you in the wombs as pleaseth Him. There is no Allah save Him, the Almighty, the Wise.",
+      "source_onset": 78.02,
+      "source_end": 92.28,
+      "evidence": "Exact canonical opening هو الذي يصوركم and ending العزيز الحكيم in first isolated segment; next ayah starts هو الذي أنزل at measured 93.88. Tail معلمون model artifact; full source 78.02–92.28 unchanged. See opening-isolated SHA256 e4b06863cb87f1bf87757e77982146b4d9ba5939ccc4342e58a00d0c7b58e76a and independent opening-aux SHA256 d28167379618b9a4050a02408567276ac19e13cdca95f6479be6be3b2148f522.",
+      "printed_fragments": [
+        [
+          50,
+          7
+        ],
+        [
+          50,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        2338,
+        2792
+      ],
+      "output_card_frames": [
+        2338,
+        2792
+      ]
+    }
+  ],
+  "source_start_frame": 0,
+  "source_end_frame": 2792,
+  "source_start_sample": 0,
+  "source_end_sample": 4104240,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "72e4cd9d076c88ee80961d30f588169e5ccf2974226edd4be7201feee22bce53",
+  "basmala": [
+    0,
+    6.533333333333333
+  ],
+  "basmala_source": {
+    "onset": 0.28,
+    "end": 5.22,
+    "status": "verified",
+    "evidence": "Exact canonical four words in first ASR segment, p>0.99998, independently corroborated tiny model; spurious والمسلم generated around trailing silence. Actual original voice 0.28–5.22; no audio edit.",
+    "source_card_frames": [
+      0,
+      196
+    ]
+  }
+}

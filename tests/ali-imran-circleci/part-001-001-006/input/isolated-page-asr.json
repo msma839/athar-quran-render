@@ -1,0 +1,939 @@
+{
+  "rows": [
+    {
+      "global_ayah": 1,
+      "page": 1,
+      "range": [
+        1,
+        1
+      ],
+      "lo": 6.4399999999999995,
+      "hi": 15.6,
+      "expected": "الٓمٓ",
+      "asr": "الم الم الم  مِنْهُ",
+      "character_similarity": 0.4,
+      "requires_review": false,
+      "source_diagnostic": {
+        "ayah": 1,
+        "window": [
+          6.4399999999999995,
+          15.6
+        ],
+        "measured_speech": [
+          6.64,
+          15.4
+        ],
+        "expected": "الٓمٓ",
+        "actual": "الم الم الم  مِنْهُ",
+        "character_similarity": 0.4,
+        "segments": [
+          {
+            "text": "الم",
+            "words": [
+              {
+                "word": "الم",
+                "start": 6.44,
+                "end": 7.72,
+                "probability": 0.9997779726982117
+              }
+            ]
+          },
+          {
+            "text": "الم",
+            "words": [
+              {
+                "word": "الم",
+                "start": 11.1,
+                "end": 12.5,
+                "probability": 0.6762468218803406
+              }
+            ]
+          },
+          {
+            "text": "الم",
+            "words": [
+              {
+                "word": "الم",
+                "start": 12.5,
+                "end": 13.08,
+                "probability": 0.5592490434646606
+              }
+            ]
+          },
+          {
+            "text": " مِنْهُ",
+            "words": [
+              {
+                "word": " مِنْهُ",
+                "start": 13.08,
+                "end": 15.58,
+                "probability": 0.7623769057293733
+              }
+            ]
+          }
+        ]
+      },
+      "independently_reviewed_resolution": "Isolated prolonged letters: Quran ASR first segment الم p=.999778, later duplicate الم/منه marks model instability on sustained disjoint letters. Independent tiny model heard أليف الأمهيم / ألف للمهم in both isolated and context windows (phonetic A-L-M). Waveform continuous 6.64–15.40 between separate Basmala and exact next ayah. Display canonical الم once; all original source speech unchanged. See opening-isolated SHA256 e4b06863cb87f1bf87757e77982146b4d9ba5939ccc4342e58a00d0c7b58e76a and independent opening-aux SHA256 d28167379618b9a4050a02408567276ac19e13cdca95f6479be6be3b2148f522."
+    },
+    {
+      "global_ayah": 2,
+      "page": 1,
+      "range": [
+        1,
+        7
+      ],
+      "lo": 16.48,
+      "hi": 23.46,
+      "expected": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ",
+      "asr": "اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَالْمُؤْمِنِينَ",
+      "character_similarity": 0.8421052631578947,
+      "requires_review": false,
+      "source_diagnostic": {
+        "ayah": 2,
+        "window": [
+          16.48,
+          23.46
+        ],
+        "measured_speech": [
+          16.68,
+          23.26
+        ],
+        "expected": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ",
+        "actual": "اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ وَالْمُؤْمِنِينَ",
+        "character_similarity": 0.8421052631578947,
+        "segments": [
+          {
+            "text": "اللَّهُ لَا إِلَهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ",
+            "words": [
+              {
+                "word": "اللَّهُ",
+                "start": 16.48,
+                "end": 17.94,
+                "probability": 0.9999869465827942
+              },
+              {
+                "word": " لَا",
+                "start": 17.94,
+                "end": 18.36,
+                "probability": 0.9999986886978149
+              },
+              {
+                "word": " إِلَهَ",
+                "start": 18.36,
+                "end": 19.32,
+                "probability": 0.999991218249003
+              },
+              {
+                "word": " إِلَّا",
+                "start": 19.32,
+                "end": 20.24,
+                "probability": 0.9999880989392599
+              },
+              {
+                "word": " هُوَ",
+                "start": 20.24,
+                "end": 20.7,
+                "probability": 0.9999827444553375
+              },
+              {
+                "word": " الْحَيُّ",
+                "start": 20.7,
+                "end": 21.7,
+                "probability": 0.9999915191105434
+              },
+              {
+                "word": " الْقَيُّومُ",
+                "start": 21.7,
+                "end": 23.3,
+                "probability": 0.9999700917137994
+              }
+            ]
+          },
+          {
+            "text": "وَالْمُؤْمِنِينَ",
+            "words": [
+              {
+                "word": "وَالْمُؤْمِنِينَ",
+                "start": 23.3,
+                "end": 23.44,
+                "probability": 0.8711604348250798
+              }
+            ]
+          }
+        ]
+      },
+      "independently_reviewed_resolution": "Exact canonical lexical phrase in first isolated ASR segment, p>0.99997; extra hallucinated والمؤمنين after end. Measured 16.68–23.26; next ayah distinct after 1.0s quiet. See opening-isolated SHA256 e4b06863cb87f1bf87757e77982146b4d9ba5939ccc4342e58a00d0c7b58e76a and independent opening-aux SHA256 d28167379618b9a4050a02408567276ac19e13cdca95f6479be6be3b2148f522."
+    },
+    {
+      "global_ayah": 3,
+      "page": 1,
+      "range": [
+        1,
+        11
+      ],
+      "lo": 24.060000000000002,
+      "hi": 38.580000000000005,
+      "expected": "نَزَّلَ عَلَيْكَ ٱلْكِتَٰبَ بِٱلْحَقِّ مُصَدِّقًۭا لِّمَا بَيْنَ يَدَيْهِ وَأَنزَلَ ٱلتَّوْرَىٰةَ وَٱلْإِنجِيلَ",
+      "asr": "نَزَّلَ عَلَيْكَ الْكِتَابَ بِالْحَقِّ مُصَدِّقًا لِمَا بَيْنَ يَدَيْهِ وَأَنْزَلَ التَّوْرَاةَ وَالْإِنْجِيلَ وَالْمُسْلِمُ",
+      "character_similarity": 0.9107142857142857,
+      "requires_review": false,
+      "source_diagnostic": {
+        "ayah": 3,
+        "window": [
+          24.060000000000002,
+          38.580000000000005
+        ],
+        "measured_speech": [
+          24.26,
+          38.38
+        ],
+        "expected": "نَزَّلَ عَلَيْكَ ٱلْكِتَٰبَ بِٱلْحَقِّ مُصَدِّقًۭا لِّمَا بَيْنَ يَدَيْهِ وَأَنزَلَ ٱلتَّوْرَىٰةَ وَٱلْإِنجِيلَ",
+        "actual": "نَزَّلَ عَلَيْكَ الْكِتَابَ بِالْحَقِّ مُصَدِّقًا لِمَا بَيْنَ يَدَيْهِ وَأَنْزَلَ التَّوْرَاةَ وَالْإِنْجِيلَ وَالْمُسْلِمُ",
+        "character_similarity": 0.9107142857142857,
+        "segments": [
+          {
+            "text": "نَزَّلَ عَلَيْكَ الْكِتَابَ بِالْحَقِّ مُصَدِّقًا لِمَا بَيْنَ يَدَيْهِ وَأَنْزَلَ التَّوْرَاةَ وَالْإِنْجِيلَ",
+            "words": [
+              {
+                "word": "نَزَّلَ",
+                "start": 24.06,
+                "end": 25.28,
+                "probability": 0.9999949250902448
+              },
+              {
+                "word": " عَلَيْكَ",
+                "start": 25.28,
+                "end": 26.24,
+                "probability": 0.9999974817037582
+              },
+              {
+                "word": " الْكِتَابَ",
+                "start": 26.24,
+                "end": 27.38,
+                "probability": 0.9999981969594955
+              },
+              {
+                "word": " بِالْحَقِّ",
+                "start": 27.38,
+                "end": 28.56,
+                "probability": 0.9999993509716458
+              },
+              {
+                "word": " مُصَدِّقًا",
+                "start": 28.56,
+                "end": 29.9,
+                "probability": 0.9999785602092743
+              },
+              {
+                "word": " لِمَا",
+                "start": 29.9,
+                "end": 30.66,
+                "probability": 0.9999996662139893
+              },
+              {
+                "word": " بَيْنَ",
+                "start": 30.66,
+                "end": 31.32,
+                "probability": 0.9999988476435343
+              },
+              {
+                "word": " يَدَيْهِ",
+                "start": 31.32,
+                "end": 32.28,
+                "probability": 0.9999974071979523
+              },
+              {
+                "word": " وَأَنْزَلَ",
+                "start": 32.28,
+                "end": 34.14,
+                "probability": 0.999999713897705
+              },
+              {
+                "word": " التَّوْرَاةَ",
+                "start": 34.14,
+                "end": 35.66,
+                "probability": 0.9999778151512146
+              },
+              {
+                "word": " وَالْإِنْجِيلَ",
+                "start": 35.66,
+                "end": 38.42,
+                "probability": 0.9999879797299703
+              }
+            ]
+          },
+          {
+            "text": "وَالْمُسْلِمُ",
+            "words": [
+              {
+                "word": "وَالْمُسْلِمُ",
+                "start": 38.42,
+                "end": 38.56,
+                "probability": 0.7347126019497713
+              }
+            ]
+          }
+        ]
+      },
+      "independently_reviewed_resolution": "Exact canonical ordered phrase first isolated segment; broad ASR inserted للعباد but isolated corrected it. Full 24.26–38.38, internal pause kept in same card. Tail والمسلم hallucination after source end. See opening-isolated SHA256 e4b06863cb87f1bf87757e77982146b4d9ba5939ccc4342e58a00d0c7b58e76a and independent opening-aux SHA256 d28167379618b9a4050a02408567276ac19e13cdca95f6479be6be3b2148f522."
+    },
+    {
+      "global_ayah": 4,
+      "page": 1,
+      "range": [
+        1,
+        18
+      ],
+      "lo": 39.279999999999994,
+      "hi": 64.86,
+      "expected": "مِن قَبْلُ هُدًۭى لِّلنَّاسِ وَأَنزَلَ ٱلْفُرْقَانَ إِنَّ ٱلَّذِينَ كَفَرُوا۟ بِـَٔايَٰتِ ٱللَّهِ لَهُمْ عَذَابٌۭ شَدِيدٌۭ وَٱللَّهُ عَزِيزٌۭ ذُو ٱنتِقَامٍ",
+      "asr": "مِنْ قَبْلُ هُدًى لِلنَّاسِ وَأَنْزَلَ الْفُرْقَانَ إِنَّ الَّذِينَ كَفَرُوا بِآيَاتِ اللَّهِ لَهُمْ عَذَابٌ شَدِيدٌ وَاللَّهُ عَزِيزٌ ذُو انْتِقَامٍ وَالْمُسْلِمُ وَالْمُسْلِمُ",
+      "character_similarity": 0.906832298136646,
+      "requires_review": false,
+      "source_diagnostic": {
+        "ayah": 4,
+        "window": [
+          39.279999999999994,
+          64.86
+        ],
+        "measured_speech": [
+          39.48,
+          64.66
+        ],
+        "expected": "مِن قَبْلُ هُدًۭى لِّلنَّاسِ وَأَنزَلَ ٱلْفُرْقَانَ ۗ إِنَّ ٱلَّذِينَ كَفَرُوا۟ بِـَٔايَٰتِ ٱللَّهِ لَهُمْ عَذَابٌۭ شَدِيدٌۭ ۗ وَٱللَّهُ عَزِيزٌۭ ذُو ٱنتِقَامٍ",
+        "actual": "مِنْ قَبْلُ هُدًى لِلنَّاسِ وَأَنْزَلَ الْفُرْقَانَ إِنَّ الَّذِينَ كَفَرُوا بِآيَاتِ اللَّهِ لَهُمْ عَذَابٌ شَدِيدٌ وَاللَّهُ عَزِيزٌ ذُو انْتِقَامٍ وَالْمُسْلِمُ وَالْمُسْلِمُ",
+        "character_similarity": 0.906832298136646,
+        "segments": [
+          {
+            "text": "مِنْ قَبْلُ هُدًى لِلنَّاسِ وَأَنْزَلَ الْفُرْقَانَ إِنَّ الَّذِينَ كَفَرُوا بِآيَاتِ اللَّهِ لَهُمْ عَذَابٌ شَدِيدٌ وَاللَّهُ عَزِيزٌ ذُو انْتِقَامٍ",
+            "words": [
+              {
+                "word": "مِنْ",
+                "start": 39.28,
+                "end": 40.66,
+                "probability": 0.9999984502792358
+              },
+              {
+                "word": " قَبْلُ",
+                "start": 40.66,
+                "end": 41.38,
+                "probability": 0.9999997615814209
+              },
+              {
+                "word": " هُدًى",
+                "start": 41.38,
+                "end": 42.02,
+                "probability": 0.9999845743179321
+              },
+              {
+                "word": " لِلنَّاسِ",
+                "start": 42.02,
+                "end": 43.78,
+                "probability": 0.9999883025884628
+              },
+              {
+                "word": " وَأَنْزَلَ",
+                "start": 43.78,
+                "end": 45.56,
+                "probability": 0.9999992847442627
+              },
+              {
+                "word": " الْفُرْقَانَ",
+                "start": 45.56,
+                "end": 48.44,
+                "probability": 0.9999857902526855
+              },
+              {
+                "word": " إِنَّ",
+                "start": 48.44,
+                "end": 49.7,
+                "probability": 0.9999963998794555
+              },
+              {
+                "word": " الَّذِينَ",
+                "start": 49.7,
+                "end": 50.94,
+                "probability": 0.9999995401927403
+              },
+              {
+                "word": " كَفَرُوا",
+                "start": 50.94,
+                "end": 51.82,
+                "probability": 0.9999996764319283
+              },
+              {
+                "word": " بِآيَاتِ",
+                "start": 51.82,
+                "end": 53.4,
+                "probability": 0.9999994486570358
+              },
+              {
+                "word": " اللَّهِ",
+                "start": 53.4,
+                "end": 54.24,
+                "probability": 0.9999989986419677
+              },
+              {
+                "word": " لَهُمْ",
+                "start": 54.24,
+                "end": 55.08,
+                "probability": 0.9999999602635702
+              },
+              {
+                "word": " عَذَابٌ",
+                "start": 55.08,
+                "end": 56.78,
+                "probability": 0.9999955097834269
+              },
+              {
+                "word": " شَدِيدٌ",
+                "start": 56.78,
+                "end": 59.02,
+                "probability": 0.9999971588452657
+              },
+              {
+                "word": " وَاللَّهُ",
+                "start": 59.02,
+                "end": 60.3,
+                "probability": 0.9999975711107254
+              },
+              {
+                "word": " عَزِيزٌ",
+                "start": 60.3,
+                "end": 62.0,
+                "probability": 0.9999975476946149
+              },
+              {
+                "word": " ذُو",
+                "start": 62.0,
+                "end": 62.24,
+                "probability": 0.9991691708564758
+              },
+              {
+                "word": " انْتِقَامٍ",
+                "start": 62.24,
+                "end": 64.66,
+                "probability": 0.9999591484665871
+              }
+            ]
+          },
+          {
+            "text": "وَالْمُسْلِمُ",
+            "words": [
+              {
+                "word": "وَالْمُسْلِمُ",
+                "start": 64.66,
+                "end": 64.8,
+                "probability": 0.7501893726487955
+              }
+            ]
+          },
+          {
+            "text": "وَالْمُسْلِمُ",
+            "words": [
+              {
+                "word": "وَالْمُسْلِمُ",
+                "start": 64.8,
+                "end": 64.82,
+                "probability": 0.7506796196103096
+              }
+            ]
+          }
+        ]
+      },
+      "independently_reviewed_resolution": "Exact canonical first isolated segment including الفُرقان, آيات الله, and final ذو انتقام; two internal pauses stay in same ayah. 39.48–64.66; repeated والمسلم at/after source ending are model artifacts. See opening-isolated SHA256 e4b06863cb87f1bf87757e77982146b4d9ba5939ccc4342e58a00d0c7b58e76a and independent opening-aux SHA256 d28167379618b9a4050a02408567276ac19e13cdca95f6479be6be3b2148f522."
+    },
+    {
+      "global_ayah": 5,
+      "page": 1,
+      "range": [
+        1,
+        11
+      ],
+      "lo": 65.7,
+      "hi": 77.02,
+      "expected": "إِنَّ ٱللَّهَ لَا يَخْفَىٰ عَلَيْهِ شَىْءٌۭ فِى ٱلْأَرْضِ وَلَا فِى ٱلسَّمَآءِ",
+      "asr": "إِنَّ اللَّهَ لَا يَخْفَى عَلَيْهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَالْمُؤْمِنِينَ وَالْمُؤْمِنِينَ وَالْمُسْلِمُ",
+      "character_similarity": 0.7474747474747475,
+      "requires_review": false,
+      "source_diagnostic": {
+        "ayah": 5,
+        "window": [
+          65.7,
+          77.02
+        ],
+        "measured_speech": [
+          65.9,
+          76.82
+        ],
+        "expected": "إِنَّ ٱللَّهَ لَا يَخْفَىٰ عَلَيْهِ شَىْءٌۭ فِى ٱلْأَرْضِ وَلَا فِى ٱلسَّمَآءِ",
+        "actual": "إِنَّ اللَّهَ لَا يَخْفَى عَلَيْهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَالْمُؤْمِنِينَ وَالْمُؤْمِنِينَ وَالْمُسْلِمُ",
+        "character_similarity": 0.7474747474747475,
+        "segments": [
+          {
+            "text": "إِنَّ اللَّهَ لَا يَخْفَى عَلَيْهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ",
+            "words": [
+              {
+                "word": "إِنَّ",
+                "start": 65.7,
+                "end": 67.22,
+                "probability": 0.9999979734420776
+              },
+              {
+                "word": " اللَّهَ",
+                "start": 67.22,
+                "end": 68.2,
+                "probability": 0.9999986410140991
+              },
+              {
+                "word": " لَا",
+                "start": 68.2,
+                "end": 68.7,
+                "probability": 0.9999998410542806
+              },
+              {
+                "word": " يَخْفَى",
+                "start": 68.7,
+                "end": 69.68,
+                "probability": 0.9999990974153791
+              },
+              {
+                "word": " عَلَيْهِ",
+                "start": 69.68,
+                "end": 70.7,
+                "probability": 0.9999995976686478
+              },
+              {
+                "word": " شَيْءٌ",
+                "start": 70.7,
+                "end": 72.04,
+                "probability": 0.9999670286973318
+              },
+              {
+                "word": " فِي",
+                "start": 72.04,
+                "end": 72.44,
+                "probability": 0.999999205271403
+              },
+              {
+                "word": " الْأَرْضِ",
+                "start": 72.44,
+                "end": 73.48,
+                "probability": 0.9999969750642776
+              },
+              {
+                "word": " وَلَا",
+                "start": 73.48,
+                "end": 74.28,
+                "probability": 0.9999984741210938
+              },
+              {
+                "word": " فِي",
+                "start": 74.28,
+                "end": 74.48,
+                "probability": 0.9999920129776001
+              },
+              {
+                "word": " السَّمَاءِ",
+                "start": 74.48,
+                "end": 76.68,
+                "probability": 0.999996542930603
+              }
+            ]
+          },
+          {
+            "text": "وَالْمُؤْمِنِينَ",
+            "words": [
+              {
+                "word": "وَالْمُؤْمِنِينَ",
+                "start": 76.68,
+                "end": 76.86,
+                "probability": 0.862078824213573
+              }
+            ]
+          },
+          {
+            "text": "وَالْمُؤْمِنِينَ",
+            "words": [
+              {
+                "word": "وَالْمُؤْمِنِينَ",
+                "start": 76.86,
+                "end": 76.94,
+                "probability": 0.8673091211489269
+              }
+            ]
+          },
+          {
+            "text": "وَالْمُسْلِمُ",
+            "words": [
+              {
+                "word": "وَالْمُسْلِمُ",
+                "start": 76.94,
+                "end": 76.98,
+                "probability": 0.745617096622785
+              }
+            ]
+          }
+        ]
+      },
+      "independently_reviewed_resolution": "Exact ordered canonical phrase first isolated segment ending ولا في السماء, broad ASR corroborates 1.0 char ratio. Trailing المؤمنين/المسلم recognized by ASR as extra despite source quiet; combined exact text+waveform used not raw whole transcript ratio. See opening-isolated SHA256 e4b06863cb87f1bf87757e77982146b4d9ba5939ccc4342e58a00d0c7b58e76a and independent opening-aux SHA256 d28167379618b9a4050a02408567276ac19e13cdca95f6479be6be3b2148f522."
+    },
+    {
+      "global_ayah": 6,
+      "page": 1,
+      "range": [
+        1,
+        13
+      ],
+      "lo": 77.82,
+      "hi": 92.48,
+      "expected": "هُوَ ٱلَّذِى يُصَوِّرُكُمْ فِى ٱلْأَرْحَامِ كَيْفَ يَشَآءُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ",
+      "asr": "هُوَ الَّذِي يُصَوِّرُكُمْ فِي الْأَرْحَامِ كَيْفَ يَشَاءُ لَا إِلَهَ إِلَّا هُوَ الْعَزِيزُ الْحَكِيمُ مُعْلَمُونَ",
+      "character_similarity": 0.9433962264150944,
+      "requires_review": false,
+      "source_diagnostic": {
+        "ayah": 6,
+        "window": [
+          77.82,
+          92.48
+        ],
+        "measured_speech": [
+          78.02,
+          92.28
+        ],
+        "expected": "هُوَ ٱلَّذِى يُصَوِّرُكُمْ فِى ٱلْأَرْحَامِ كَيْفَ يَشَآءُ ۚ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْعَزِيزُ ٱلْحَكِيمُ",
+        "actual": "هُوَ الَّذِي يُصَوِّرُكُمْ فِي الْأَرْحَامِ كَيْفَ يَشَاءُ لَا إِلَهَ إِلَّا هُوَ الْعَزِيزُ الْحَكِيمُ مُعْلَمُونَ",
+        "character_similarity": 0.9433962264150944,
+        "segments": [
+          {
+            "text": "هُوَ الَّذِي يُصَوِّرُكُمْ فِي الْأَرْحَامِ كَيْفَ يَشَاءُ لَا إِلَهَ إِلَّا هُوَ الْعَزِيزُ الْحَكِيمُ",
+            "words": [
+              {
+                "word": "هُوَ",
+                "start": 77.82,
+                "end": 78.38,
+                "probability": 0.9999954998493195
+              },
+              {
+                "word": " الَّذِي",
+                "start": 78.38,
+                "end": 79.48,
+                "probability": 0.9999932646751404
+              },
+              {
+                "word": " يُصَوِّرُكُمْ",
+                "start": 79.48,
+                "end": 81.16,
+                "probability": 0.9998657932648292
+              },
+              {
+                "word": " فِي",
+                "start": 81.16,
+                "end": 81.36,
+                "probability": 0.9999979734420776
+              },
+              {
+                "word": " الْأَرْحَامِ",
+                "start": 81.36,
+                "end": 82.8,
+                "probability": 0.9999813377857208
+              },
+              {
+                "word": " كَيْفَ",
+                "start": 82.8,
+                "end": 83.56,
+                "probability": 0.9999971985816956
+              },
+              {
+                "word": " يَشَاءُ",
+                "start": 83.56,
+                "end": 86.72,
+                "probability": 0.9999554057916006
+              },
+              {
+                "word": " لَا",
+                "start": 86.72,
+                "end": 87.2,
+                "probability": 0.9999577204386393
+              },
+              {
+                "word": " إِلَهَ",
+                "start": 87.2,
+                "end": 88.22,
+                "probability": 0.999994138876597
+              },
+              {
+                "word": " إِلَّا",
+                "start": 88.22,
+                "end": 89.16,
+                "probability": 0.9999776085217794
+              },
+              {
+                "word": " هُوَ",
+                "start": 89.16,
+                "end": 89.66,
+                "probability": 0.9999990165233612
+              },
+              {
+                "word": " الْعَزِيزُ",
+                "start": 89.66,
+                "end": 90.94,
+                "probability": 0.9999983045789931
+              },
+              {
+                "word": " الْحَكِيمُ",
+                "start": 90.94,
+                "end": 92.32,
+                "probability": 0.999994158744812
+              }
+            ]
+          },
+          {
+            "text": "مُعْلَمُونَ",
+            "words": [
+              {
+                "word": "مُعْلَمُونَ",
+                "start": 92.32,
+                "end": 92.46,
+                "probability": 0.6419912073761225
+              }
+            ]
+          }
+        ]
+      },
+      "independently_reviewed_resolution": "Exact canonical opening هو الذي يصوركم and ending العزيز الحكيم in first isolated segment; next ayah starts هو الذي أنزل at measured 93.88. Tail معلمون model artifact; full source 78.02–92.28 unchanged. See opening-isolated SHA256 e4b06863cb87f1bf87757e77982146b4d9ba5939ccc4342e58a00d0c7b58e76a and independent opening-aux SHA256 d28167379618b9a4050a02408567276ac19e13cdca95f6479be6be3b2148f522."
+    }
+  ],
+  "complete": true,
+  "diagnostic_pass": true,
+  "actual_raw_basmala_diagnostic": {
+    "ayah": 0,
+    "window": [
+      0.08000000000000002,
+      5.42
+    ],
+    "measured_speech": [
+      0.28,
+      5.22
+    ],
+    "expected": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ",
+    "actual": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ وَالْمُسْلِمُ",
+    "character_similarity": 0.8444444444444444,
+    "segments": [
+      {
+        "text": "بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ",
+        "words": [
+          {
+            "word": "بِسْمِ",
+            "start": 0.08,
+            "end": 1.12,
+            "probability": 0.999982476234436
+          },
+          {
+            "word": " اللَّهِ",
+            "start": 1.12,
+            "end": 1.9,
+            "probability": 0.9999928712844849
+          },
+          {
+            "word": " الرَّحْمَنِ",
+            "start": 1.9,
+            "end": 3.4,
+            "probability": 0.9999917083316379
+          },
+          {
+            "word": " الرَّحِيمِ",
+            "start": 3.4,
+            "end": 5.12,
+            "probability": 0.9999905824661255
+          }
+        ]
+      },
+      {
+        "text": "وَالْمُسْلِمُ",
+        "words": [
+          {
+            "word": "وَالْمُسْلِمُ",
+            "start": 5.12,
+            "end": 5.4,
+            "probability": 0.7426514886319637
+          }
+        ]
+      }
+    ]
+  },
+  "opening_auxiliary_tiny": [
+    {
+      "start": 0,
+      "end": 6.2,
+      "segments": [
+        {
+          "text": " بسم الله رح من رحيب",
+          "words": [
+            {
+              "word": " بسم",
+              "start": 0.0,
+              "end": 0.82,
+              "probability": 0.6973477303981781
+            },
+            {
+              "word": " الله",
+              "start": 0.82,
+              "end": 1.7,
+              "probability": 0.7594547867774963
+            },
+            {
+              "word": " رح",
+              "start": 1.7,
+              "end": 2.72,
+              "probability": 0.4918733239173889
+            },
+            {
+              "word": " من",
+              "start": 2.72,
+              "end": 3.36,
+              "probability": 0.6596841216087341
+            },
+            {
+              "word": " رحيب",
+              "start": 3.36,
+              "end": 5.34,
+              "probability": 0.7149732857942581
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 6.2,
+      "end": 16.0,
+      "segments": [
+        {
+          "text": " أليف الأمهيم",
+          "words": [
+            {
+              "word": " أليف",
+              "start": 6.2,
+              "end": 7.46,
+              "probability": 0.3861887902021408
+            },
+            {
+              "word": " الأمهيم",
+              "start": 7.46,
+              "end": 15.420000000000002,
+              "probability": 0.36051131039857864
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "start": 0,
+      "end": 24.0,
+      "segments": [
+        {
+          "text": " بسم الله رحمان راحيب",
+          "words": [
+            {
+              "word": " بسم",
+              "start": 0.0,
+              "end": 0.84,
+              "probability": 0.5724607035517693
+            },
+            {
+              "word": " الله",
+              "start": 0.84,
+              "end": 1.72,
+              "probability": 0.9591619372367859
+            },
+            {
+              "word": " رحمان",
+              "start": 1.72,
+              "end": 3.42,
+              "probability": 0.6441104014714559
+            },
+            {
+              "word": " راحيب",
+              "start": 3.42,
+              "end": 6.28,
+              "probability": 0.5741723030805588
+            }
+          ]
+        },
+        {
+          "text": " ألف للمهم",
+          "words": [
+            {
+              "word": " ألف",
+              "start": 6.28,
+              "end": 7.2,
+              "probability": 0.3798837587237358
+            },
+            {
+              "word": " للمهم",
+              "start": 7.2,
+              "end": 15.64,
+              "probability": 0.21371427675088248
+            }
+          ]
+        },
+        {
+          "text": " أ الله لا إذا إلا هو الحياة القيوم",
+          "words": [
+            {
+              "word": " أ",
+              "start": 15.64,
+              "end": 17.14,
+              "probability": 0.37377694249153137
+            },
+            {
+              "word": " الله",
+              "start": 17.14,
+              "end": 17.62,
+              "probability": 0.7767021656036377
+            },
+            {
+              "word": " لا",
+              "start": 17.62,
+              "end": 18.32,
+              "probability": 0.41269493103027344
+            },
+            {
+              "word": " إذا",
+              "start": 18.32,
+              "end": 19.1,
+              "probability": 0.8391853868961334
+            },
+            {
+              "word": " إلا",
+              "start": 19.1,
+              "end": 20.24,
+              "probability": 0.5949020683765411
+            },
+            {
+              "word": " هو",
+              "start": 20.24,
+              "end": 20.7,
+              "probability": 0.8575072884559631
+            },
+            {
+              "word": " الحياة",
+              "start": 20.7,
+              "end": 21.84,
+              "probability": 0.5175229956706365
+            },
+            {
+              "word": " القيوم",
+              "start": 21.84,
+              "end": 23.28,
+              "probability": 0.7355170945326487
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "raw_diagnostic_sha256": "e4b06863cb87f1bf87757e77982146b4d9ba5939ccc4342e58a00d0c7b58e76a",
+  "auxiliary_sha256": "d28167379618b9a4050a02408567276ac19e13cdca95f6479be6be3b2148f522",
+  "note": "All isolated actual source speech windows were checked manually; numerical ASR hallucinations/repeated letter issues preserved, lexical+waveform corroboration and evidence given explicitly per card. Not a tajweed certification."
+}
