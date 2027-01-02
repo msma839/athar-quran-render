@@ -1,0 +1,25 @@
+name: Trigger cached source parity matrix once
+on:
+  push:
+    branches: [test/athar-circleci-token-check-20270102]
+    paths:
+      - '.github/workflows/circleci-cached-matrix.yml'
+      - 'tests/circleci-integration/trigger-cached-matrix.py'
+permissions:
+  contents: read
+concurrency:
+  group: athar-circleci-cached-matrix
+  cancel-in-progress: false
+jobs:
+  trigger:
+    if: github.ref == 'refs/heads/test/athar-circleci-token-check-20270102'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify failed previous ranges and trigger shared-cache matrix once
+        env:
+          CIRCLECI_ATHAR_TOKEN: ${{ secrets.CIRCLECI_ATHAR_TOKEN }}
+        run: python3 tests/circleci-integration/trigger-cached-matrix.py
