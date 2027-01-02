@@ -3,7 +3,7 @@
 import os,json,urllib.request,urllib.error,urllib.parse,hashlib,sys,pathlib
 token=os.environ.get("CIRCLECI_ATHAR_TOKEN");assert token
 slug="circleci/9X9WANbkrk3gmUcYKtWbxz/QEPaqUrg54w5kzMxW2xZCm"
-jobs={"007-065-081":[37,"0f5866aa-ee4a-49a6-aca2-0703b79066d2","c7884608-1992-4af5-a4c9-63173b6482de",15194,"9fd805fcfadccaa50453e4d784eded8e7405964f144b774290b6eb5befd11792"],"009-095-107-diagnostic":[40,"93953d41-b72d-4c2e-9641-0eb625fd51a2","e544ab9d-1f19-4719-98fc-79349c44a046",14289,"e56f5dc8280c8d1ca536ced9584946e603f81bb44a617f2e1f6eb363dea797a7"]}
+jobs={"010-108-120":[42,"9a0db05a-604a-4312-9a67-906975627d64","494f9ac9-81f9-4026-bb97-3e769234bc5e",13686,"e41d52091c1dd20d9b2ef5b489fb506300d3a6d75961ed27fdab71ad67230d10"]}
 key=sys.argv[1];num,jid,workflow,expected_frames,expected_pcm=jobs[key];diagnostic=key.endswith("-diagnostic");seg=key.removesuffix("-diagnostic")
 class NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*a,**k):return None
