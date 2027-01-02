@@ -9,7 +9,7 @@ jobs:
       segment:
         type: string
     docker:
-      - image: cimg/python:3.12-node
+      - image: python:3.12-trixie@sha256:389e902ef17f72e4f0675962b09a07e584f26fab3d15f927926cade9dfcfa6c4
     resource_class: large
     environment:
       OPENBLAS_NUM_THREADS: '1'
@@ -25,11 +25,19 @@ jobs:
           name: Install approved renderer dependencies
           command: |
             set -euo pipefail
-            sudo apt-get update -qq
-            sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+            apt-get update -qq
+            DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core nodejs npm ca-certificates curl
+            ffmpeg -version > /tmp/athar-ffmpeg-version.txt
+            head -n 1 /tmp/athar-ffmpeg-version.txt
+            ffmpeg -hide_banner -h bsf=setts > /tmp/athar-setts-help.txt 2>&1
+            grep -q -- '-duration' /tmp/athar-setts-help.txt
             python3 -m pip install --disable-pip-version-check pillow fonttools brotli numpy
             node --version
             npm ci --no-audit --no-fund --loglevel=error
+            mkdir -p /tmp/athar-clock-probe
+            ffmpeg -v error -y -f lavfi -i 'color=c=black:s=1920x1080:r=30:d=1' -c:v libx264 -preset ultrafast -threads 2 -pix_fmt yuv420p -video_track_timescale 15360 /tmp/athar-clock-probe/raw.mp4
+            ffmpeg -v error -y -i /tmp/athar-clock-probe/raw.mp4 -map 0:v -an -c:v copy -bsf:v 'setts=pts=round(PTS/512)*512:dts=round(DTS/512)*512:duration=512' -video_track_timescale 15360 /tmp/athar-clock-probe/remux.mp4
+            python3 tests/ali-imran-circleci/part-001-001-006/verify-clock.py --video /tmp/athar-clock-probe/remux.mp4 --frames 30 --compare /tmp/athar-clock-probe/raw.mp4 --out /tmp/athar-clock-probe/proof.json
       - run:
           name: Render and verify only one reviewed source segment
           no_output_timeout: 20m
