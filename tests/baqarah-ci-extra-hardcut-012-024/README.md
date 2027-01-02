@@ -1,0 +1,3 @@
+# Continuous source speech seam verification
+
+012: single targeted retry for known energy detector onset inside the independently verified repeated word; preserve original failed result, exact adjacent 16 frame checks at each repeat boundary and source evidence; no audio change. 024 new previously unrendered reviewed range with three known continuous repeat boundaries. All other stock errors remain strict; no generic waivers. No main changes or publication.
