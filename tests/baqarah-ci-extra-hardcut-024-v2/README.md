@@ -1,0 +1,3 @@
+# Exact hardcut regression checker and precisely bounded source diagnostic
+
+Original hardcut run passed all 48 adjacent frames, failed exact stock diagnostic regex. Preserve stock report. For pseudo-page 3 only, original waveform detector must read 7694.9833 ±0.08 s inside independently mapped third canonical word يحزنون (7694.46–7696.88); actual page start and hardcut remain at measured earlier ولا onset, never shift card to later word. Pseudo10/23 use bounded same-word checks. Full affected-page actual frame screen, no other waivers. Failure-only body/proofs, no publication.

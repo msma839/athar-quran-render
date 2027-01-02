@@ -1,0 +1,107 @@
+name: Baqarah renderer 024 source-clock regression v2
+on:
+  push:
+    branches:
+      - test/baqarah-render-matrix-20270102
+    paths:
+      - '.github/workflows/baqarah-render-hardcut-024-v2.yml'
+      - 'tests/baqarah-ci-extra-hardcut-024-v2/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: baqarah-render-hardcut-024-v2
+  cancel-in-progress: false
+jobs:
+  prepare-source:
+    if: github.ref == 'refs/heads/test/baqarah-render-matrix-20270102'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v4
+        with:
+          path: .athar-ci-cache
+          key: athar-baqarah-ci-41b1decc98e7600b2cca169165532010583c5bd75478da289facd5b50ab432f1
+      - name: Fetch and verify CC0 recording and licensed nature inputs once
+        run: python3 tests/baqarah-ci-matrix/prefetch.py
+  renderer-parity:
+    needs: prepare-source
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        segment: ["024-261-274"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/cache/restore@v4
+        with:
+          path: .athar-ci-cache
+          key: athar-baqarah-ci-41b1decc98e7600b2cca169165532010583c5bd75478da289facd5b50ab432f1
+          fail-on-cache-miss: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+          python -m pip install --disable-pip-version-check pillow fonttools brotli numpy
+          npm ci --no-audit --no-fund --loglevel=error
+          ffmpeg -version | head -1
+      - name: Unpack and verify reviewed test fixtures
+        run: |
+          echo "64fa8c0720fbbfa20d3c0d12a2d438f5f127d494aab2d73e9cf5369ba5ef8e2e  tests/baqarah-ci-extra-hardcut-024-v2/fixtures.tar.gz" | sha256sum --check
+          mkdir -p work/ci-fixtures
+          tar -xzf tests/baqarah-ci-extra-hardcut-024-v2/fixtures.tar.gz -C work/ci-fixtures
+      - name: Build and verify reviewed source-clock segment
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+          OMP_NUM_THREADS: "1"
+          ATHAR_CI_CACHE: ${{ github.workspace }}/.athar-ci-cache
+          SEGMENT: ${{ matrix.segment }}
+        run: python3 "work/ci-fixtures/part-${SEGMENT}/run-fixture.py" --jobs 2 --threads 2 --out "out/ci-${SEGMENT}"
+      - name: Save one checked review and supporting verification (no publishing)
+        uses: actions/upload-artifact@v4
+        with:
+          name: baqarah-ci-${{ matrix.segment }}
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            out/ci-${{ matrix.segment }}/athar-surah-002-*-1080p-review.mp4
+            out/ci-${{ matrix.segment }}/athar-surah-002-*-timings.json
+            out/ci-${{ matrix.segment }}/athar-surah-002-*.srt
+            out/ci-${{ matrix.segment }}/athar-surah-002-*.vtt
+            out/ci-${{ matrix.segment }}/verify.json
+            out/ci-${{ matrix.segment }}/check-pages.json
+            out/ci-${{ matrix.segment }}/check-timing.json
+            out/ci-${{ matrix.segment }}/check-timing-stock-original.json
+            out/ci-${{ matrix.segment }}/hardcut-seam-check.json
+            out/ci-${{ matrix.segment }}/hardcut-full-page-screen.json
+            out/ci-${{ matrix.segment }}/audio-integrity.json
+            out/ci-${{ matrix.segment }}/part-*/card-timings.json
+            out/ci-${{ matrix.segment }}/part-*/cards/card-*.png
+
+      - name: Retain diagnostic evidence from failed verification only
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: baqarah-ci-${{ matrix.segment }}-diagnostic-not-approved
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: warn
+          path: |
+            out/ci-${{ matrix.segment }}/*.json
+            out/ci-${{ matrix.segment }}/*-body.mp4
+            out/ci-${{ matrix.segment }}/part-*/card-timings.json
+            out/ci-${{ matrix.segment }}/part-*/cards/card-*.png
