@@ -11,7 +11,7 @@ def fetch(path):
  except urllib.error.HTTPError as e:return e.code,b""
  except OSError:return 0,b""
 status,b=fetch("/api/v2/me");assert status==200 and json.loads(b).get("login")=="msma8399@gmail.com"
-job="b5d49166-81cf-4100-85c8-ef8b001c75d2"
+job="eccb27b8-a3eb-4ab6-82ad-f4b6fca448a8"
 status,b=fetch("/api/v3/jobs/"+job);assert status==200
 d=json.loads(b).get("data",{});assert d.get("id")==job
 steps=[]
@@ -24,12 +24,13 @@ def find(v):
  elif isinstance(v,list):
   for x in v:find(x)
 find(d.get("attributes",{}))
+print("V3_STATUS",json.dumps({k:d.get("attributes",{}).get(k) for k in ("phase","outcome","started_at","stopped_at","name")}))
 print("V3_STEPS",json.dumps(steps,ensure_ascii=False))
 for s in steps:
- if "Render and verify only one reviewed source segment" not in str(s.get("name")):continue
+ if not isinstance(s.get("exit_code"),int) or s.get("exit_code")==0:continue
  n=next((s[k] for k in ("step_num","step_number","number","index","step") if isinstance(s.get(k),int)),None)
  if n is None:n=s.get("numeric_fields",{}).get("num")
- if n!=104:raise SystemExit("Unexpected failed step number")
+ if not isinstance(n,int):continue
  for kind in ("stdout","stderr","stdout/condensed"):
   path="/api/v3/jobs/"+job+"/"+kind+"?"+urllib.parse.urlencode({"filter[execution]":0,"filter[step_num]":n})
   status,b=fetch(path)
