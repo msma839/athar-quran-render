@@ -24,3 +24,5 @@ for p in ["ac9b831f-780d-4b45-bba7-646e71f40bc0"]:
    print("JOB",json.dumps({k:job.get(k) for k in ("id","job_number","name","status","started_at","stopped_at","type")}))
  
 # Checkpoint refresh after interrupted session 16:13 Cairo.
+
+# Read-only status refresh after final matrix runtime elapsed.
