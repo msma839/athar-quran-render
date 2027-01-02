@@ -3,8 +3,8 @@
 import os,json,urllib.request,urllib.error,urllib.parse,hashlib,sys,pathlib
 token=os.environ.get("CIRCLECI_ATHAR_TOKEN");assert token
 slug="circleci/9X9WANbkrk3gmUcYKtWbxz/QEPaqUrg54w5kzMxW2xZCm"
-jobs={"004-027-040":[34,"ed6a9855-f045-4121-9aeb-bc61c78e8915"],"006-051-064":[33,"f9e4454b-7a2d-4180-b1be-7f45eb23c81c"]}
-seg=sys.argv[1];num,jid=jobs[seg]
+jobs={"005-041-050":[35,"669ce979-aecc-43b4-a9f0-4b21afd55ee5","db49bb43-326c-41c9-9471-8f1c1d227edb",13823,"9156dc880338469ade1074f1a62bc2851893a39bc94c4735b8844f1797d6a314"],"008-082-094":[38,"e3d3caed-0f04-4804-ae4a-18b8c97958f7","c7884608-1992-4af5-a4c9-63173b6482de",11899,"875f711ae00f5ac6ff5f8132224129dba377cd8a4a0692770e1f1dbb50a39a24"]}
+seg=sys.argv[1];num,jid,workflow,expected_frames,expected_pcm=jobs[seg]
 class NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*a,**k):return None
 opener=urllib.request.build_opener(NoRedirect())
@@ -14,7 +14,6 @@ def api(path):
   with opener.open(req,timeout=40) as x:return json.load(x)
  except urllib.error.HTTPError as e:raise SystemExit(f"CircleCI API HTTP {e.code}") from None
 assert api("/api/v2/me").get("login")=="msma8399@gmail.com"
-workflow="db49bb43-326c-41c9-9471-8f1c1d227edb"
 status=api("/api/v2/workflow/"+workflow+"/job")
 matches=[x for x in status.get("items",[]) if x.get("id")==jid and x.get("job_number")==num and x.get("name")=="render_reviewed_segment-"+seg]
 assert len(matches)==1 and matches[0].get("status")=="success","Job is not independently terminal successful"
@@ -45,7 +44,7 @@ def open_artifact(url):
    raise SystemExit(f"Artifact download HTTP {e.code}") from None
  raise SystemExit("Artifact redirects exhausted")
 with open_artifact(urls["artifact-manifest.json"]) as response:raw=response.read(250000)
-manifest=json.loads(raw);assert manifest["segment"]==seg and isinstance(manifest["frames"],int) and manifest["frames"]>0
+manifest=json.loads(raw);assert manifest["segment"]==seg and manifest["frames"]==expected_frames and manifest["source_pcm_sha256"]==expected_pcm
 files=manifest["files"];assert len(files)<=25 and len({x["name"] for x in files})==len(files)
 assert sum(x["size"] for x in files)<=650000000,"Bounded transfer exceeded"
 out=pathlib.Path("/tmp/athar-relay");out.mkdir(exist_ok=False)
