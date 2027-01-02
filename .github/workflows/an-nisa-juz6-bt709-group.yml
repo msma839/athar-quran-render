@@ -1,0 +1,63 @@
+name: An-Nisa Juz 6 targeted BT709 title correction
+on:
+  push:
+    branches: [test/an-nisa-render-matrix-20270102]
+    paths:
+      - ".github/workflows/an-nisa-juz6-bt709-group.yml"
+      - "tests/an-nisa-juz6-bt709-group/**"
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: athar-an-nisa-juz6-bt709-group
+  cancel-in-progress: false
+jobs:
+  assemble:
+    if: github.ref == 'refs/heads/test/an-nisa-render-matrix-20270102'
+    runs-on: ubuntu-latest
+    container:
+      image: python:3.12-trixie@sha256:389e902ef17f72e4f0675962b09a07e584f26fab3d15f927926cade9dfcfa6c4
+    timeout-minutes: 45
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Restore exact prepared source (no new download)
+        uses: actions/cache/restore@v4
+        with:
+          path: out/nisa-source
+          key: nisa-exact-source-pcm-8ca6601a52aaa5a5863f0a098dcf50cdcc543df6fb636ee456253d2d36a64b7b
+          fail-on-cache-miss: true
+      - name: Install exact-capable renderer dependencies
+        run: |
+          set -euo pipefail
+          apt-get update -qq
+          DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core ca-certificates curl
+          ffmpeg -hide_banner -h bsf=setts >/tmp/athar-setts-help.txt 2>&1
+          grep -q -- '-duration' /tmp/athar-setts-help.txt
+          python3 -m pip install --disable-pip-version-check pillow fonttools brotli numpy
+      - name: Restore original approved workflow artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 tests/an-nisa-juz6-bt709-group/retrieve-inputs.py --out out/nisa-group-inputs
+      - name: Exact source-clock group mux and complete QA
+        run: |
+          set -euo pipefail
+          python3 tests/an-nisa-juz6-bt709-group/assemble-juz6.py --execute --verify --input out/nisa-group-inputs --source-pcm out/nisa-source/source-f32le.pcm --title-bg out/nisa-group-inputs/title-bg.mp4 --out out/nisa-juz6-bt709-candidate
+      - name: Package candidate and exact proofs
+        run: |
+          set -euo pipefail
+          python3 tests/an-nisa-juz6-bt709-group/package-candidate.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: an-nisa-juz6-bt709-assembled-awaiting-independent-qa
+          path: out/nisa-juz6-bt709-package/
+          retention-days: 1
+          if-no-files-found: error
