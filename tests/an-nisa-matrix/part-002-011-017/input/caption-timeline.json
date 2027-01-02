@@ -1,0 +1,526 @@
+{
+  "bounds": [
+    0.0,
+    112.1,
+    242.23333333333332,
+    272.1,
+    293.0,
+    330.7,
+    354.6,
+    386.46666666666664
+  ],
+  "total": 386.46666666666664,
+  "ayah_start": 11,
+  "ayah_end": 17,
+  "surah": 4,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 11,
+      "page": 1,
+      "pages": 4,
+      "word_range": [
+        1,
+        8
+      ],
+      "expected_arabic": "يُوصِيكُمُ ٱللَّهُ فِىٓ أَوْلَٰدِكُمْ لِلذَّكَرِ مِثْلُ حَظِّ ٱلْأُنثَيَيْنِ",
+      "translation": "Allah chargeth you concerning (the provision for) your children: to the male the equivalent of the portion of two females,",
+      "source_onset": 340.14,
+      "source_end": 351.64,
+      "evidence": "Actual isolated opening يوصيكم الله في أولادكم through حظ الأنثيين. Tail detector token retained. Next real onset after 1.78s measured silence. Actual measured waveform 340.14–351.64s; raw isolated source diagnostic SHA256 fe8f1769e4e52c6218d05c0e983814e302aff7aaf5abf9b748b6d834c4756b8c. Automated lexical diagnostics with independent evidence review, not tajweed certification.",
+      "printed_fragments": [
+        [
+          78,
+          8
+        ],
+        [
+          78,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        10168,
+        10600
+      ],
+      "output_card_frames": [
+        0,
+        432
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 11,
+      "page": 2,
+      "pages": 4,
+      "word_range": [
+        9,
+        22
+      ],
+      "expected_arabic": "فَإِن كُنَّ نِسَآءًۭ فَوْقَ ٱثْنَتَيْنِ فَلَهُنَّ ثُلُثَا مَا تَرَكَ وَإِن كَانَتْ وَٰحِدَةًۭ فَلَهَا ٱلنِّصْفُ",
+      "translation": "and if there be women more than two, then theirs is two-thirds of the inheritance, and if there be one (only) then the half.",
+      "source_onset": 353.42,
+      "source_end": 374.62,
+      "evidence": "Actual isolated clause فإن كن نساء فوق اثنتين ... وإن كانت واحدة فلها النصف, correct lexical order with transcription spelling variants, full clause ending independently recognized. Actual measured waveform 353.42–374.62s; raw isolated source diagnostic SHA256 fe8f1769e4e52c6218d05c0e983814e302aff7aaf5abf9b748b6d834c4756b8c. Automated lexical diagnostics with independent evidence review, not tajweed certification.",
+      "printed_fragments": [
+        [
+          78,
+          9
+        ],
+        [
+          78,
+          10
+        ],
+        [
+          78,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        10600,
+        11297
+      ],
+      "output_card_frames": [
+        432,
+        1129
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 11,
+      "page": 3,
+      "pages": 4,
+      "word_range": [
+        23,
+        48
+      ],
+      "expected_arabic": "وَلِأَبَوَيْهِ لِكُلِّ وَٰحِدٍۢ مِّنْهُمَا ٱلسُّدُسُ مِمَّا تَرَكَ إِن كَانَ لَهُۥ وَلَدٌۭ فَإِن لَّمْ يَكُن لَّهُۥ وَلَدٌۭ وَوَرِثَهُۥٓ أَبَوَاهُ فَلِأُمِّهِ ٱلثُّلُثُ فَإِن كَانَ لَهُۥٓ إِخْوَةٌۭ فَلِأُمِّهِ ٱلسُّدُسُ",
+      "translation": "And to each of his parents a sixth of the inheritance, if he have a son; and if he have no son and his parents are his heirs, then to his mother appertaineth the third; and if he have brethren, then to his mother appertaineth the sixth,",
+      "source_onset": 376.68,
+      "source_end": 410.2,
+      "evidence": "Independent وَلِأَبَوَيْهِ لكل واحد منهما السدس ... فَلِأُمِّهِ السدس. Isolated model mangled الثلث but concentrated actual 395.0–410.8 confirms فَلِأُمِّهِ الثُّلُثُ فَإِنْ كَانَ لَهُ إِخْوَةٌ فَلِأُمِّهِ السُّدُسُ; secondary model corroborates final portion. Focused evidence 38f4b4e5c0875aa543352278db879c368a7edc08b0310322760c934cac84d2da. Full correctly ordered canonical words, genuine quiet 410.20–412.04. Actual measured waveform 376.68–410.20s; raw isolated source diagnostic SHA256 fe8f1769e4e52c6218d05c0e983814e302aff7aaf5abf9b748b6d834c4756b8c. Automated lexical diagnostics with independent evidence review, not tajweed certification.",
+      "printed_fragments": [
+        [
+          78,
+          11
+        ],
+        [
+          78,
+          12
+        ],
+        [
+          78,
+          13
+        ]
+      ],
+      "source_card_frames": [
+        11297,
+        12358
+      ],
+      "output_card_frames": [
+        1129,
+        2190
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 11,
+      "page": 4,
+      "pages": 4,
+      "word_range": [
+        49,
+        71
+      ],
+      "expected_arabic": "مِنۢ بَعْدِ وَصِيَّةٍۢ يُوصِى بِهَآ أَوْ دَيْنٍ ءَابَآؤُكُمْ وَأَبْنَآؤُكُمْ لَا تَدْرُونَ أَيُّهُمْ أَقْرَبُ لَكُمْ نَفْعًۭا فَرِيضَةًۭ مِّنَ ٱللَّهِ إِنَّ ٱللَّهَ كَانَ عَلِيمًا حَكِيمًۭا",
+      "translation": "after any legacy he may have bequeathed, or debt (hath been paid). Your parents and your children: Ye know not which of them is nearer unto you in usefulness. It is an injunction from Allah. Lo! Allah is Knower, Wise.",
+      "source_onset": 412.04,
+      "source_end": 448.9,
+      "evidence": "Independent مِن بعد وصية يوصي بها أو دين through إن الله كان عليما حكيما, actual phrase identity clear; tail/additional model artifacts retained. Actual measured waveform 412.04–448.90s; raw isolated source diagnostic SHA256 fe8f1769e4e52c6218d05c0e983814e302aff7aaf5abf9b748b6d834c4756b8c. Automated lexical diagnostics with independent evidence review, not tajweed certification.",
+      "printed_fragments": [
+        [
+          78,
+          13
+        ],
+        [
+          78,
+          14
+        ],
+        [
+          78,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        12358,
+        13531
+      ],
+      "output_card_frames": [
+        2190,
+        3363
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 12,
+      "page": 1,
+      "pages": 5,
+      "word_range": [
+        1,
+        18
+      ],
+      "expected_arabic": "وَلَكُمْ نِصْفُ مَا تَرَكَ أَزْوَٰجُكُمْ إِن لَّمْ يَكُن لَّهُنَّ وَلَدٌۭ فَإِن كَانَ لَهُنَّ وَلَدٌۭ فَلَكُمُ ٱلرُّبُعُ مِمَّا تَرَكْنَ",
+      "translation": "And unto you belongeth a half of that which your wives leave, if they have no child; but if they have a child then unto you the fourth of that which they leave,",
+      "source_onset": 451.12,
+      "source_end": 471.72,
+      "evidence": "Actual isolated ولكم نصف ما ترك أزواجكم ... فلكم الربع مما تركن. Final model ترك variant, full phrase and real silence471.72–474.38 before next مِن بعد. Actual measured waveform 451.12–471.72s; raw isolated source diagnostic SHA256 fe8f1769e4e52c6218d05c0e983814e302aff7aaf5abf9b748b6d834c4756b8c. Automated lexical diagnostics with independent evidence review, not tajweed certification.",
+      "printed_fragments": [
+        [
+          79,
+          1
+        ],
+        [
+          79,
+          2
+        ],
+        [
+          79,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        13531,
+        14228
+      ],
+      "output_card_frames": [
+        3363,
+        4060
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 12,
+      "page": 2,
+      "pages": 5,
+      "word_range": [
+        19,
+        42
+      ],
+      "expected_arabic": "مِنۢ بَعْدِ وَصِيَّةٍۢ يُوصِينَ بِهَآ أَوْ دَيْنٍۢ وَلَهُنَّ ٱلرُّبُعُ مِمَّا تَرَكْتُمْ إِن لَّمْ يَكُن لَّكُمْ وَلَدٌۭ فَإِن كَانَ لَكُمْ وَلَدٌۭ فَلَهُنَّ ٱلثُّمُنُ مِمَّا تَرَكْتُم",
+      "translation": "after any legacy they may have bequeathed, or debt (they may have contracted, hath been paid). And unto them belongeth the fourth of that which ye leave if ye have no child, but if ye have a child then the eighth of that which ye leave,",
+      "source_onset": 474.38,
+      "source_end": 506.58,
+      "evidence": "Independent مِن بعد وصية يوصين بها ... ولهن الربع ... and final مما تركتم. Broad whole-page ASR skipped/mangled فإن كان لكم ولد فلهن الثمن, so independent focused 492.60–506.90 confirmed فإن كان لكم ولد and فلهن [الثمن] مما تركتم; both principal and tiny recognized the clause, mistranscribed the eighth phonetically (نتمن/نثم). Exact printed canonical term retained, no speech edits, measured silence506.58–508.24; focused evidence 38f4b4e5c0875aa543352278db879c368a7edc08b0310322760c934cac84d2da. Actual measured waveform 474.38–506.58s; raw isolated source diagnostic SHA256 fe8f1769e4e52c6218d05c0e983814e302aff7aaf5abf9b748b6d834c4756b8c. Automated lexical diagnostics with independent evidence review, not tajweed certification.",
+      "printed_fragments": [
+        [
+          79,
+          3
+        ],
+        [
+          79,
+          4
+        ],
+        [
+          79,
+          5
+        ]
+      ],
+      "source_card_frames": [
+        14228,
+        15244
+      ],
+      "output_card_frames": [
+        4060,
+        5076
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 12,
+      "page": 3,
+      "pages": 5,
+      "word_range": [
+        43,
+        64
+      ],
+      "expected_arabic": "مِّنۢ بَعْدِ وَصِيَّةٍۢ تُوصُونَ بِهَآ أَوْ دَيْنٍۢ وَإِن كَانَ رَجُلٌۭ يُورَثُ كَلَٰلَةً أَوِ ٱمْرَأَةٌۭ وَلَهُۥٓ أَخٌ أَوْ أُخْتٌۭ فَلِكُلِّ وَٰحِدٍۢ مِّنْهُمَا ٱلسُّدُسُ",
+      "translation": "after any legacy ye may have bequeathed, or debt (ye may have contracted, hath been paid). And if a man or a woman have a distant heir (having left neither parent nor child), and he (or she) have a brother or a sister (only on the mother's side) then to each of them twain (the brother and the sister) the sixth,",
+      "source_onset": 508.24,
+      "source_end": 537.52,
+      "evidence": "Independent مِن بعد وصية توصون بها ... وإن كان رجل يورث كلالة ... فلكل واحد منهما السدس. Focused 531.0–538.2 confirms the whole ending phonetic واحد منهما السدس (ASR joined منه مسجدس; broad recognizes السدس), followed genuine 537.52–540.20 silence. Split AFTER actual السدس, not detector pause inside منهما. Focus proof 38f4b4e5c0875aa543352278db879c368a7edc08b0310322760c934cac84d2da. Actual measured waveform 508.24–537.52s; raw isolated source diagnostic SHA256 fe8f1769e4e52c6218d05c0e983814e302aff7aaf5abf9b748b6d834c4756b8c. Automated lexical diagnostics with independent evidence review, not tajweed certification.",
+      "printed_fragments": [
+        [
+          79,
+          6
+        ],
+        [
+          79,
+          7
+        ],
+        [
+          79,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        15244,
+        16203
+      ],
+      "output_card_frames": [
+        5076,
+        6035
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 12,
+      "page": 4,
+      "pages": 5,
+      "word_range": [
+        65,
+        73
+      ],
+      "expected_arabic": "فَإِن كَانُوٓا۟ أَكْثَرَ مِن ذَٰلِكَ فَهُمْ شُرَكَآءُ فِى ٱلثُّلُثِ",
+      "translation": "and if they be more than two, then they shall be sharers in the third,",
+      "source_onset": 540.2,
+      "source_end": 550.54,
+      "evidence": "Isolated full فإن كانوا أكثر من ذلك فهم شركاء في الثلث, normalized exact similarity1.0; real quiet before next من بعد. Actual measured waveform 540.20–550.54s; raw isolated source diagnostic SHA256 fe8f1769e4e52c6218d05c0e983814e302aff7aaf5abf9b748b6d834c4756b8c. Automated lexical diagnostics with independent evidence review, not tajweed certification.",
+      "printed_fragments": [
+        [
+          79,
+          8
+        ],
+        [
+          79,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        16203,
+        16579
+      ],
+      "output_card_frames": [
+        6035,
+        6411
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 12,
+      "page": 5,
+      "pages": 5,
+      "word_range": [
+        74,
+        88
+      ],
+      "expected_arabic": "مِنۢ بَعْدِ وَصِيَّةٍۢ يُوصَىٰ بِهَآ أَوْ دَيْنٍ غَيْرَ مُضَآرٍّۢ وَصِيَّةًۭ مِّنَ ٱللَّهِ وَٱللَّهُ عَلِيمٌ حَلِيمٌۭ",
+      "translation": "after any legacy that may have been bequeathed or debt (contracted) not injuring (the heirs by willing away more than a third of the heritage) hath been paid. A commandment from Allah. Allah is Knower, Indulgent.",
+      "source_onset": 552.74,
+      "source_end": 578.7,
+      "evidence": "Independent من بعد وصية يوصى بها أو دين غير مضار ... والله عليم حليم. Model spelling مضال retained; exact canonical printed source and full audio unchanged. Actual measured waveform 552.74–578.70s; raw isolated source diagnostic SHA256 fe8f1769e4e52c6218d05c0e983814e302aff7aaf5abf9b748b6d834c4756b8c. Automated lexical diagnostics with independent evidence review, not tajweed certification.",
+      "printed_fragments": [
+        [
+          79,
+          9
+        ],
+        [
+          79,
+          10
+        ],
+        [
+          79,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        16579,
+        17435
+      ],
+      "output_card_frames": [
+        6411,
+        7267
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 13,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        18
+      ],
+      "expected_arabic": "تِلْكَ حُدُودُ ٱللَّهِ وَمَن يُطِعِ ٱللَّهَ وَرَسُولَهُۥ يُدْخِلْهُ جَنَّٰتٍۢ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ خَٰلِدِينَ فِيهَا وَذَٰلِكَ ٱلْفَوْزُ ٱلْعَظِيمُ",
+      "translation": "These are the limits (imposed by) Allah. Whoso obeyeth Allah and His messenger, He will make him enter Gardens underneath which rivers flow, where such will dwell for ever. That will be the great success.",
+      "source_onset": 581.26,
+      "source_end": 609.06,
+      "evidence": "Independent تلك حدود الله ... وذلك الفوز العظيم; full canonical lexical context, tail model artifact retained. Actual measured waveform 581.26–609.06s; raw isolated source diagnostic SHA256 fe8f1769e4e52c6218d05c0e983814e302aff7aaf5abf9b748b6d834c4756b8c. Automated lexical diagnostics with independent evidence review, not tajweed certification.",
+      "printed_fragments": [
+        [
+          79,
+          11
+        ],
+        [
+          79,
+          12
+        ],
+        [
+          79,
+          13
+        ]
+      ],
+      "source_card_frames": [
+        17435,
+        18331
+      ],
+      "output_card_frames": [
+        7267,
+        8163
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 14,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "وَمَن يَعْصِ ٱللَّهَ وَرَسُولَهُۥ وَيَتَعَدَّ حُدُودَهُۥ يُدْخِلْهُ نَارًا خَٰلِدًۭا فِيهَا وَلَهُۥ عَذَابٌۭ مُّهِينٌۭ",
+      "translation": "And whoso disobeyeth Allah and His messenger and transgresseth His limits, He will make him enter Fire, where he will dwell for ever; his will be a shameful doom.",
+      "source_onset": 611.14,
+      "source_end": 629.54,
+      "evidence": "Independent ومن يعص الله ورسوله ... وله عذاب مهين; complete canonical phrase and tail artifact. Actual measured waveform 611.14–629.54s; raw isolated source diagnostic SHA256 fe8f1769e4e52c6218d05c0e983814e302aff7aaf5abf9b748b6d834c4756b8c. Automated lexical diagnostics with independent evidence review, not tajweed certification.",
+      "printed_fragments": [
+        [
+          79,
+          14
+        ],
+        [
+          79,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        18331,
+        18958
+      ],
+      "output_card_frames": [
+        8163,
+        8790
+      ]
+    },
+    {
+      "card_index": 11,
+      "global_ayah": 15,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        22
+      ],
+      "expected_arabic": "وَٱلَّٰتِى يَأْتِينَ ٱلْفَٰحِشَةَ مِن نِّسَآئِكُمْ فَٱسْتَشْهِدُوا۟ عَلَيْهِنَّ أَرْبَعَةًۭ مِّنكُمْ فَإِن شَهِدُوا۟ فَأَمْسِكُوهُنَّ فِى ٱلْبُيُوتِ حَتَّىٰ يَتَوَفَّىٰهُنَّ ٱلْمَوْتُ أَوْ يَجْعَلَ ٱللَّهُ لَهُنَّ سَبِيلًۭا",
+      "translation": "As for those of your women who are guilty of lewdness, call to witness four of you against them. And if they testify (to the truth of the allegation) then confine them to the houses until death take them or (until) Allah appoint for them a way (through new legislation).",
+      "source_onset": 632.02,
+      "source_end": 667.86,
+      "evidence": "Independent واللاتي يأتين الفاحشة ... أو يجعل الله لهن سبيلا. Model added stray token around الموت; broad source alignment0.971 and actual phrase context show complete original. No alteration. Actual measured waveform 632.02–667.86s; raw isolated source diagnostic SHA256 fe8f1769e4e52c6218d05c0e983814e302aff7aaf5abf9b748b6d834c4756b8c. Automated lexical diagnostics with independent evidence review, not tajweed certification.",
+      "printed_fragments": [
+        [
+          80,
+          1
+        ],
+        [
+          80,
+          2
+        ],
+        [
+          80,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        18958,
+        20089
+      ],
+      "output_card_frames": [
+        8790,
+        9921
+      ]
+    },
+    {
+      "card_index": 12,
+      "global_ayah": 16,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "وَٱلَّذَانِ يَأْتِيَٰنِهَا مِنكُمْ فَـَٔاذُوهُمَا فَإِن تَابَا وَأَصْلَحَا فَأَعْرِضُوا۟ عَنْهُمَآ إِنَّ ٱللَّهَ كَانَ تَوَّابًۭا رَّحِيمًا",
+      "translation": "And as for the two of you who are guilty thereof, punish them both. And if they repent and improve, then let them be. Lo! Allah is ever relenting, Merciful.",
+      "source_onset": 669.72,
+      "source_end": 692.08,
+      "evidence": "Independent واللذان يأتيانها منكم ... إن الله كان توابا رحيما; entire verse, tail artifact retained. Actual measured waveform 669.72–692.08s; raw isolated source diagnostic SHA256 fe8f1769e4e52c6218d05c0e983814e302aff7aaf5abf9b748b6d834c4756b8c. Automated lexical diagnostics with independent evidence review, not tajweed certification.",
+      "printed_fragments": [
+        [
+          80,
+          4
+        ],
+        [
+          80,
+          5
+        ]
+      ],
+      "source_card_frames": [
+        20089,
+        20806
+      ],
+      "output_card_frames": [
+        9921,
+        10638
+      ]
+    },
+    {
+      "card_index": 13,
+      "global_ayah": 17,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        20
+      ],
+      "expected_arabic": "إِنَّمَا ٱلتَّوْبَةُ عَلَى ٱللَّهِ لِلَّذِينَ يَعْمَلُونَ ٱلسُّوٓءَ بِجَهَٰلَةٍۢ ثُمَّ يَتُوبُونَ مِن قَرِيبٍۢ فَأُو۟لَٰٓئِكَ يَتُوبُ ٱللَّهُ عَلَيْهِمْ وَكَانَ ٱللَّهُ عَلِيمًا حَكِيمًۭا",
+      "translation": "Forgiveness is only incumbent on Allah toward those who do evil in ignorance (and) then turn quickly (in repentance) to Allah. These are they toward whom Allah relenteth. Allah is ever Knower, Wise.",
+      "source_onset": 693.62,
+      "source_end": 724.36,
+      "evidence": "Independent إنما التوبة على الله ... وكان الله عليما حكيما; measured end724.36 and next actual وليست التوبة start726.46 confirmed both concentrated models. Exact end725.40s frame21762 in real silence. Focus evidence 38f4b4e5c0875aa543352278db879c368a7edc08b0310322760c934cac84d2da. No dropped or duplicated samples. Actual measured waveform 693.62–724.36s; raw isolated source diagnostic SHA256 fe8f1769e4e52c6218d05c0e983814e302aff7aaf5abf9b748b6d834c4756b8c. Automated lexical diagnostics with independent evidence review, not tajweed certification.",
+      "printed_fragments": [
+        [
+          80,
+          6
+        ],
+        [
+          80,
+          7
+        ],
+        [
+          80,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        20806,
+        21762
+      ],
+      "output_card_frames": [
+        10638,
+        11594
+      ]
+    }
+  ],
+  "source_start_frame": 10168,
+  "source_end_frame": 21762,
+  "source_start_sample": 14946960,
+  "source_end_sample": 31990140,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "0ad697914c05a8664973fc21db910e69071bd9f8092d428ea8d363eb11d0dc63"
+}

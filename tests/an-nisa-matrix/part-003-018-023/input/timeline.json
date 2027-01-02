@@ -1,0 +1,455 @@
+{
+  "bounds": [
+    0.0,
+    34.13333333333333,
+    44.733333333333334,
+    58.733333333333334,
+    77.23333333333333,
+    102.86666666666666,
+    131.33333333333334,
+    148.63333333333333,
+    177.4,
+    211.06666666666666,
+    243.26666666666668,
+    270.76666666666665,
+    287.2
+  ],
+  "total": 287.2,
+  "ayah_start": 18,
+  "ayah_end": 23,
+  "surah": 4,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 18,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        19
+      ],
+      "expected_arabic": "وَلَيْسَتِ ٱلتَّوْبَةُ لِلَّذِينَ يَعْمَلُونَ ٱلسَّيِّـَٔاتِ حَتَّىٰٓ إِذَا حَضَرَ أَحَدَهُمُ ٱلْمَوْتُ قَالَ إِنِّى تُبْتُ ٱلْـَٰٔنَ وَلَا ٱلَّذِينَ يَمُوتُونَ وَهُمْ كُفَّارٌ",
+      "translation": "The forgiveness is not for those who do ill-deeds until, when death attendeth upon one of them, he saith: Lo! I repent now; nor yet for those who die while they are disbelievers.",
+      "source_onset": 726.46,
+      "source_end": 757.1,
+      "evidence": "Independent isolated source identifies وليست التوبة through وهم كفار in canonical word order. Detector tail artifact retained in raw report; real silence to next أولئك. Actual source interval 726.46–757.10s, isolated diagnostic SHA256 028a4ad5a562b724b21532995f5901bc268166d5c4323ab2c7b4e6de408bb0cd; lexical and timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          80,
+          8
+        ],
+        [
+          80,
+          9
+        ],
+        [
+          80,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        21762,
+        22786
+      ],
+      "output_card_frames": [
+        0,
+        1024
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 18,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        20,
+        24
+      ],
+      "expected_arabic": "أُو۟لَٰٓئِكَ أَعْتَدْنَا لَهُمْ عَذَابًا أَلِيمًۭا",
+      "translation": "For such We have prepared a painful doom.",
+      "source_onset": 759.62,
+      "source_end": 767.94,
+      "evidence": "Isolated أولئك أعتدنا لهم عذابا أليما complete; tail artifact retained. Actual source interval 759.62–767.94s, isolated diagnostic SHA256 028a4ad5a562b724b21532995f5901bc268166d5c4323ab2c7b4e6de408bb0cd; lexical and timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          80,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        22786,
+        23104
+      ],
+      "output_card_frames": [
+        1024,
+        1342
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 19,
+      "page": 1,
+      "pages": 3,
+      "word_range": [
+        1,
+        10
+      ],
+      "expected_arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا يَحِلُّ لَكُمْ أَن تَرِثُوا۟ ٱلنِّسَآءَ كَرْهًۭا",
+      "translation": "O ye who believe! It is not lawful for you forcibly to inherit the women (of your deceased kinsmen),",
+      "source_onset": 770.22,
+      "source_end": 782.86,
+      "evidence": "Independent يا أيها الذين آمنوا لا يحل لكم أن ترثوا النساء كرها, full lexical phrase and natural silence. Actual source interval 770.22–782.86s, isolated diagnostic SHA256 028a4ad5a562b724b21532995f5901bc268166d5c4323ab2c7b4e6de408bb0cd; lexical and timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          80,
+          11
+        ],
+        [
+          80,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        23104,
+        23524
+      ],
+      "output_card_frames": [
+        1342,
+        1762
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 19,
+      "page": 2,
+      "pages": 3,
+      "word_range": [
+        11,
+        21
+      ],
+      "expected_arabic": "وَلَا تَعْضُلُوهُنَّ لِتَذْهَبُوا۟ بِبَعْضِ مَآ ءَاتَيْتُمُوهُنَّ إِلَّآ أَن يَأْتِينَ بِفَٰحِشَةٍۢ مُّبَيِّنَةٍۢ",
+      "translation": "nor (that) ye should put constraint upon them that ye may take away a part of that which ye have given them, unless they be guilty of flagrant lewdness.",
+      "source_onset": 784.24,
+      "source_end": 801.3,
+      "evidence": "Isolated and separately concentrated source identify ولا [تعضلوهن] لتذهبوا ببعض ما آتيتموهن إلا أن يأتين بفاحشة مبينة; both models misrecognize consonants in تعضلوهن but clause context/order corroborated, original audio retained; canonical spelling is from Mushaf not ASR. Focus 83cc7af7bdd0a1ea1f471d783aec0fe33b4a7613a4f42256bfc5390fd05375ac. Actual source interval 784.24–801.30s, isolated diagnostic SHA256 028a4ad5a562b724b21532995f5901bc268166d5c4323ab2c7b4e6de408bb0cd; lexical and timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          80,
+          12
+        ],
+        [
+          80,
+          13
+        ],
+        [
+          80,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        23524,
+        24079
+      ],
+      "output_card_frames": [
+        1762,
+        2317
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 19,
+      "page": 3,
+      "pages": 3,
+      "word_range": [
+        22,
+        34
+      ],
+      "expected_arabic": "وَعَاشِرُوهُنَّ بِٱلْمَعْرُوفِ فَإِن كَرِهْتُمُوهُنَّ فَعَسَىٰٓ أَن تَكْرَهُوا۟ شَيْـًۭٔا وَيَجْعَلَ ٱللَّهُ فِيهِ خَيْرًۭا كَثِيرًۭا",
+      "translation": "But consort with them in kindness, for if ye hate them it may happen that ye hate a thing wherein Allah hath placed much good.",
+      "source_onset": 802.72,
+      "source_end": 825.86,
+      "evidence": "Actual وعاشروهن بالمعروف through ويجعل الله فيه خيرا كثيرا fully recognized and natural silence. Actual source interval 802.72–825.86s, isolated diagnostic SHA256 028a4ad5a562b724b21532995f5901bc268166d5c4323ab2c7b4e6de408bb0cd; lexical and timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          80,
+          14
+        ],
+        [
+          80,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        24079,
+        24848
+      ],
+      "output_card_frames": [
+        2317,
+        3086
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 20,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        17
+      ],
+      "expected_arabic": "وَإِنْ أَرَدتُّمُ ٱسْتِبْدَالَ زَوْجٍۢ مَّكَانَ زَوْجٍۢ وَءَاتَيْتُمْ إِحْدَىٰهُنَّ قِنطَارًۭا فَلَا تَأْخُذُوا۟ مِنْهُ شَيْـًٔا أَتَأْخُذُونَهُۥ بُهْتَٰنًۭا وَإِثْمًۭا مُّبِينًۭا",
+      "translation": "And if ye wish to exchange one wife for another and ye have given unto one of them a sum of money (however great), take nothing from it. Would ye take it by the way of calumny and open wrong?",
+      "source_onset": 828.36,
+      "source_end": 855.02,
+      "evidence": "Isolated and concentrated diagnostics independently recognize whole verse structure with وآتيتم إحداهن قنطارا rendered phonetically incorrectly by both ASR models (إحداه النقيم ضارا / إحدهم نكيه بارون); surrounding unique words and term rhythm support identity, no audio edit. Not a claim of verbatim ASR or tajweed verification; extra source diagnostic 83cc7af7bdd0a1ea1f471d783aec0fe33b4a7613a4f42256bfc5390fd05375ac. Actual source interval 828.36–855.02s, isolated diagnostic SHA256 028a4ad5a562b724b21532995f5901bc268166d5c4323ab2c7b4e6de408bb0cd; lexical and timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          81,
+          1
+        ],
+        [
+          81,
+          2
+        ],
+        [
+          81,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        24848,
+        25702
+      ],
+      "output_card_frames": [
+        3086,
+        3940
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 21,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        11
+      ],
+      "expected_arabic": "وَكَيْفَ تَأْخُذُونَهُۥ وَقَدْ أَفْضَىٰ بَعْضُكُمْ إِلَىٰ بَعْضٍۢ وَأَخَذْنَ مِنكُم مِّيثَٰقًا غَلِيظًۭا",
+      "translation": "How can ye take it (back) after one of you hath gone in unto the other, and they have taken a strong pledge from you?",
+      "source_onset": 856.84,
+      "source_end": 871.66,
+      "evidence": "Independent وكيف تأخذونه وقد أفضى بعضكم إلى بعض وأخذن منكم ميثاقا غليظا; complete clause and normal pause. Actual source interval 856.84–871.66s, isolated diagnostic SHA256 028a4ad5a562b724b21532995f5901bc268166d5c4323ab2c7b4e6de408bb0cd; lexical and timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          81,
+          3
+        ],
+        [
+          81,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        25702,
+        26221
+      ],
+      "output_card_frames": [
+        3940,
+        4459
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 22,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        17
+      ],
+      "expected_arabic": "وَلَا تَنكِحُوا۟ مَا نَكَحَ ءَابَآؤُكُم مِّنَ ٱلنِّسَآءِ إِلَّا مَا قَدْ سَلَفَ إِنَّهُۥ كَانَ فَٰحِشَةًۭ وَمَقْتًۭا وَسَآءَ سَبِيلًا",
+      "translation": "And marry not those women whom your fathers married, except what hath already happened (of that nature) in the past. Lo! it was ever lewdness and abomination, and an evil way.",
+      "source_onset": 874.12,
+      "source_end": 900.76,
+      "evidence": "Independent ولا تنكحوا ما نكح آباؤكم ... وساء سبيلا, full source verse. Actual source interval 874.12–900.76s, isolated diagnostic SHA256 028a4ad5a562b724b21532995f5901bc268166d5c4323ab2c7b4e6de408bb0cd; lexical and timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          81,
+          5
+        ],
+        [
+          81,
+          6
+        ],
+        [
+          81,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        26221,
+        27084
+      ],
+      "output_card_frames": [
+        4459,
+        5322
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 23,
+      "page": 1,
+      "pages": 4,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "حُرِّمَتْ عَلَيْكُمْ أُمَّهَٰتُكُمْ وَبَنَاتُكُمْ وَأَخَوَٰتُكُمْ وَعَمَّٰتُكُمْ وَخَٰلَٰتُكُمْ وَبَنَاتُ ٱلْأَخِ وَبَنَاتُ ٱلْأُخْتِ وَأُمَّهَٰتُكُمُ ٱلَّٰتِىٓ أَرْضَعْنَكُمْ",
+      "translation": "Forbidden unto you are your mothers, and your daughters, and your sisters, and your father's sisters, and your mother's sisters, and your brother's daughters and your sister's daughters, and your foster-mothers,",
+      "source_onset": 902.9,
+      "source_end": 936.46,
+      "evidence": "True phrase repetition of وبنات الأخ وبنات الأخت وأمهاتكم after pause, secondary concentrated source recognizes repeated sequence + اللاتي أرضعنكم; source remains exactly intact, same card throughout. Both independent focused models identify وأخواتكم boundary936.46. 83cc7af7bdd0a1ea1f471d783aec0fe33b4a7613a4f42256bfc5390fd05375ac 3bd337b36c8878c1fe3493ba1307c2df491193f6e1f8cb7c9e4d1544cd1237d2. Actual source interval 902.90–936.46s, isolated diagnostic SHA256 028a4ad5a562b724b21532995f5901bc268166d5c4323ab2c7b4e6de408bb0cd; lexical and timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          81,
+          7
+        ],
+        [
+          81,
+          8
+        ],
+        [
+          81,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        27084,
+        28094
+      ],
+      "output_card_frames": [
+        5322,
+        6332
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 23,
+      "page": 2,
+      "pages": 4,
+      "word_range": [
+        15,
+        28
+      ],
+      "expected_arabic": "وَأَخَوَٰتُكُم مِّنَ ٱلرَّضَٰعَةِ وَأُمَّهَٰتُ نِسَآئِكُمْ وَرَبَٰٓئِبُكُمُ ٱلَّٰتِى فِى حُجُورِكُم مِّن نِّسَآئِكُمُ ٱلَّٰتِى دَخَلْتُم بِهِنَّ",
+      "translation": "and your foster-sisters, and your mothers-in-law, and your step-daughters who are under your protection (born) of your women unto whom ye have gone in -",
+      "source_onset": 936.46,
+      "source_end": 968.68,
+      "evidence": "Independent وأخواتكم من الرضاعة ... اللاتي دخلتم, page model has phonetic corruption of final بهن; concentrated principal exactly recognizes دخلتم بهن ending at968.68, then فإن. 3bd337b36c8878c1fe3493ba1307c2df491193f6e1f8cb7c9e4d1544cd1237d2. Actual source interval 936.46–968.68s, isolated diagnostic SHA256 028a4ad5a562b724b21532995f5901bc268166d5c4323ab2c7b4e6de408bb0cd; lexical and timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          81,
+          10
+        ],
+        [
+          81,
+          11
+        ],
+        [
+          81,
+          12
+        ]
+      ],
+      "transition_at": 936.46,
+      "natural_repeat": "Actual source repeats وبنات الأخ وبنات الأخت وأمهاتكم after pause 923.94–925.66, then اللاتي أرضعنكم; preceding card remains through repetition and first canonical word وأخواتكم starts continuously at 936.46 (both independent focus models agree).",
+      "source_card_frames": [
+        28094,
+        29060
+      ],
+      "output_card_frames": [
+        6332,
+        7298
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 23,
+      "page": 3,
+      "pages": 4,
+      "word_range": [
+        29,
+        41
+      ],
+      "expected_arabic": "فَإِن لَّمْ تَكُونُوا۟ دَخَلْتُم بِهِنَّ فَلَا جُنَاحَ عَلَيْكُمْ وَحَلَٰٓئِلُ أَبْنَآئِكُمُ ٱلَّذِينَ مِنْ أَصْلَٰبِكُمْ",
+      "translation": "but if ye have not gone in unto them, then it is no sin for you (to marry their daughters) - and the wives of your sons who (spring) from your own loins.",
+      "source_onset": 968.68,
+      "source_end": 996.16,
+      "evidence": "Independent فإن لم تكونوا دخلتم بهن فلا جناح عليكم وحلائل أبنائكم الذين من أصلابكم. Actual repeated فإن لم تكونوا دخلتم بهن after pause retained; first entry968.68 recognized by principal, auxiliary lower accuracy and waveform retained. Next unique وأن source onset996.16 corroborated focused principal996.18, tiny996.12 together with waveform. 3bd337b36c8878c1fe3493ba1307c2df491193f6e1f8cb7c9e4d1544cd1237d2 14135b89d121a78c17390466385c57fbfa50e0d67616b378f767d7e8688960c6. Actual source interval 968.68–996.16s, isolated diagnostic SHA256 028a4ad5a562b724b21532995f5901bc268166d5c4323ab2c7b4e6de408bb0cd; lexical and timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          81,
+          12
+        ],
+        [
+          81,
+          13
+        ],
+        [
+          81,
+          14
+        ]
+      ],
+      "transition_at": 968.68,
+      "natural_repeat": "Actual reciter first utterance فإن لم تكونوا دخلتم بهن starts at focused 968.68, repeats after measured pause 975.32–977.14; next card from FIRST canonical فإن onset and remains through true repeat. Broad source estimate 968.66 and focused principal 968.68; 10ms source energy transition retained; lower-confidence tiny estimate 968.52 retained.",
+      "source_card_frames": [
+        29060,
+        29885
+      ],
+      "output_card_frames": [
+        7298,
+        8123
+      ]
+    },
+    {
+      "card_index": 11,
+      "global_ayah": 23,
+      "page": 4,
+      "pages": 4,
+      "word_range": [
+        42,
+        54
+      ],
+      "expected_arabic": "وَأَن تَجْمَعُوا۟ بَيْنَ ٱلْأُخْتَيْنِ إِلَّا مَا قَدْ سَلَفَ إِنَّ ٱللَّهَ كَانَ غَفُورًۭا رَّحِيمًۭا",
+      "translation": "And (it is forbidden unto you) that ye should have two sisters together, except what hath already happened (of that nature) in the past. Lo! Allah is ever Forgiving, Merciful.",
+      "source_onset": 996.16,
+      "source_end": 1011.58,
+      "evidence": "Independent وأن تجمعوا بين الأختين إلا ما قد سلف إن الله كان غفورا رحيما, complete canonical phrase; exact frame30378=1012.60s lies after end1011.58 and before next measured المحصنات onset. Focus report confirms next verse identity; source continuous. 3bd337b36c8878c1fe3493ba1307c2df491193f6e1f8cb7c9e4d1544cd1237d2. Actual source interval 996.16–1011.58s, isolated diagnostic SHA256 028a4ad5a562b724b21532995f5901bc268166d5c4323ab2c7b4e6de408bb0cd; lexical and timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          81,
+          14
+        ],
+        [
+          81,
+          15
+        ]
+      ],
+      "transition_at": 996.16,
+      "natural_repeat": "Actual next unique canonical word وأن begins continuously after أصلابكم, focused principal996.18 and auxiliary996.12 (within 60ms), acoustic energy rises at996.16–996.18; use exact source word boundary996.16. Prior page remains visible through preceding phrase.",
+      "source_card_frames": [
+        29885,
+        30378
+      ],
+      "output_card_frames": [
+        8123,
+        8616
+      ]
+    }
+  ],
+  "source_start_frame": 21762,
+  "source_end_frame": 30378,
+  "source_start_sample": 31990140,
+  "source_end_sample": 44655660,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "15c37187706d54b73d24d3f02a487d3421ffe11d13327eb10c3bc0886149e247"
+}

@@ -1,0 +1,39 @@
+{
+  "status": "verified",
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "timeline_sha256": "764b2df76810d7dbc4e04012c010d4612e63fa6b350130b4e28c1db7350ada4d",
+  "evidence_sha256": {
+    "focused-003-018-023-focused-cuts.json": "3bd337b36c8878c1fe3493ba1307c2df491193f6e1f8cb7c9e4d1544cd1237d2",
+    "focused-003-018-023-focused-waveform.json": "14135b89d121a78c17390466385c57fbfa50e0d67616b378f767d7e8688960c6",
+    "focused-003-018-023-focused-lexical.json": "83cc7af7bdd0a1ea1f471d783aec0fe33b4a7613a4f42256bfc5390fd05375ac"
+  },
+  "seams": [
+    {
+      "index": 9,
+      "natural_repeat": "Actual source repeats وبنات الأخ وبنات الأخت وأمهاتكم after pause 923.94–925.66, then اللاتي أرضعنكم; preceding card remains through repetition and first canonical word وأخواتكم starts continuously at 936.46 (both independent focus models agree).",
+      "canonical_first_word": "وَأَخَوَٰتُكُم",
+      "focused_first_word_source_onset": 936.46,
+      "focused_first_word_source_end": 939.12,
+      "review_evidence": "Both independent focused actual lexical source onsets 936.46; canonical incoming وأخواتكم. Auxiliary tiny ends938.76, principal939.12. Prior repeated phrase remains on previous card.",
+      "source_diagnostic_sha256": "3bd337b36c8878c1fe3493ba1307c2df491193f6e1f8cb7c9e4d1544cd1237d2"
+    },
+    {
+      "index": 10,
+      "natural_repeat": "Actual reciter first utterance فإن لم تكونوا دخلتم بهن starts at focused 968.68, repeats after measured pause 975.32–977.14; next card from FIRST canonical فإن onset and remains through true repeat. Broad source estimate 968.66 and focused principal 968.68; 10ms source energy transition retained; lower-confidence tiny estimate 968.52 retained.",
+      "canonical_first_word": "فَإِن",
+      "focused_first_word_source_onset": 968.68,
+      "focused_first_word_source_end": 969.5,
+      "review_evidence": "Principal independent actual فإن at968.68 and broad source968.66. Auxiliary less accurate 968.52; onset checked against measured adjacent waveform. Preserve true repetition after975.32–977.14 pause.",
+      "source_diagnostic_sha256": "3bd337b36c8878c1fe3493ba1307c2df491193f6e1f8cb7c9e4d1544cd1237d2"
+    },
+    {
+      "index": 11,
+      "natural_repeat": "Actual next unique canonical word وأن begins continuously after أصلابكم, focused principal996.18 and auxiliary996.12 (within 60ms), acoustic energy rises at996.16–996.18; use exact source word boundary996.16. Prior page remains visible through preceding phrase.",
+      "canonical_first_word": "وَأَن",
+      "focused_first_word_source_onset": 996.16,
+      "focused_first_word_source_end": 997.46,
+      "review_evidence": "Actual وأن from principal996.18 and auxiliary996.12; waveform rises at996.16–996.18. Last incoming page begins at exact reviewed transition.",
+      "source_diagnostic_sha256": "3bd337b36c8878c1fe3493ba1307c2df491193f6e1f8cb7c9e4d1544cd1237d2"
+    }
+  ]
+}
