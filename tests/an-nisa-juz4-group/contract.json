@@ -1,0 +1,251 @@
+{
+  "schema": "athar-nisa-juz4-remote-group-preparation/1",
+  "status": "staged-local-no-remote-approval",
+  "surah": 4,
+  "juz": 4,
+  "ayah_range": [
+    1,
+    23
+  ],
+  "source_frames": [
+    0,
+    30378
+  ],
+  "real_source_samples": [
+    0,
+    44655660
+  ],
+  "group_frames": 30468,
+  "title_frames": 90,
+  "source": {
+    "surah": 4,
+    "reciter": "Aaqib Azeez / عاقب عزيز",
+    "riwayah": "Hafs an Asim",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chapter_4,_An-Nisa_(Murattal)_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Chapter_4%2C_An-Nisa_%28Murattal%29_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "size": 222029361,
+    "sha1": "6c5b7ad80a5d29fe0e5b2e4651e8be54373d76d7",
+    "sha256": "648c6de25190fc3ee48542ea507cfeec76020111ec7a999d0f9763f38989a3e4",
+    "source_encoding": "MP3",
+    "sample_rate": 44100,
+    "channels": 2,
+    "sample_format": "decoded interleaved float32le",
+    "decoded_bytes": 1958278000,
+    "decoded_sha256": "8ca6601a52aaa5a5863f0a098dcf50cdcc543df6fb636ee456253d2d36a64b7b",
+    "source_sample_frames": 244784750,
+    "duration_seconds": 5550.674603174603,
+    "video_fps": 30,
+    "samples_per_video_frame": 1470,
+    "final_frame_count": 166521,
+    "max_final_padding_samples": 1120,
+    "first_100ms_rms": 0.0007541089435108006,
+    "last_100ms_rms": 0.00032606246531940997,
+    "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "portable_policy": "MP3 cannot be arbitrary HTTP byte-sliced: bit reservoir and encoder delay. Fetch full SHA-pinned source once and decode continuously; exact pinned PCM hash must match before emitting source-clock slices. If decoder differs, stop and use exact lossless PCM slices with separately verified receipts. No lossy recoding for timing; only final AAC once.",
+    "status": "verified-source-not-render-certified"
+  },
+  "source_cache_key": "nisa-exact-source-pcm-8ca6601a52aaa5a5863f0a098dcf50cdcc543df6fb636ee456253d2d36a64b7b",
+  "parts": [
+    {
+      "part": "001-001-010",
+      "run_id": 53299234819,
+      "artifact_id": 18465539064,
+      "zip_bytes": 36124325,
+      "zip_sha256": "175e6452b9b926c7b941234a8e32c7e7f9a99b9030343d9b8c2f8c39028b8ebf",
+      "manifest_sha256": "c48c3a9bcc5413e364c10067d4122dbbc84ac0d428a8b7abad6996113c196809",
+      "review_name": "athar-surah-004-001-010-1080p-review.mp4",
+      "review_sha256": "f82278a9064b212e3550fc668ee6f9d3fc839ba719399eaef5c682337f0a6cf8",
+      "review_bytes": 36424057,
+      "timing_name": "athar-surah-004-001-010-timings.json",
+      "timing_sha256": "e986cfd7abf09965ed329977fa6c2a99f0287b22f897c15f1b795d9422429e64",
+      "independent_proof_sha256": "561fa32103f4a6a8cf6a7de293813f51147fc5744ad488ab656e7b08e24ab44d",
+      "independent_audit_passed": true,
+      "independent_flagged_frames": 0,
+      "independent_clock": {
+        "passed": true,
+        "frames": 10168,
+        "time_base": "1/15360",
+        "tick_duration": 512,
+        "pts": [
+          0,
+          5205504
+        ],
+        "dts": [
+          -1024,
+          5204480
+        ],
+        "video_payload_sequence_sha256": "eedf42b56f9f1f1f3c0e206d5f08b3e5e9db9e4fef5f56c41469a9c5857ce79b",
+        "extradata_hash": "SHA256:91bce52dfe1088aa834ce9f2cdd3fb9feb2a58c9856521f4e0d0b8a3ddb69de6"
+      },
+      "source_frames": [
+        0,
+        10168
+      ],
+      "source_real_samples": [
+        0,
+        14946960
+      ],
+      "source_pcm_sha256": "c08649cde2819caee1da74c2935331a182c8322112d960f7093d1b0f0ed138d8",
+      "ayah_range": [
+        1,
+        10
+      ]
+    },
+    {
+      "part": "002-011-017",
+      "run_id": 53309711422,
+      "artifact_id": 18471360720,
+      "zip_bytes": 232992315,
+      "zip_sha256": "25775f01a4c1e8da6982220bbd17f0f37203b4f6a9f559a0f06fd99f88e383af",
+      "manifest_sha256": "96924da1c54b740c1c02e55608c1eb136bcfc06872224ff8deec7cf50ffbfe44",
+      "review_name": "athar-surah-004-011-017-1080p-review.mp4",
+      "review_sha256": "e639ec0177395f1143dfafc1bd31594593af4e4581e4b0d33fd7bd5612e03f39",
+      "review_bytes": 233151154,
+      "timing_name": "athar-surah-004-011-017-timings.json",
+      "timing_sha256": "5bbfb00328ba3f649d5b800541b9b8e145cc97b739eeeeeef05098a192c4cca5",
+      "independent_proof_sha256": "829bd6531a257c01056fdeaf85dc4c4d173a94b58eec5b79ecd09ecb109f363a",
+      "independent_audit_passed": true,
+      "independent_flagged_frames": 0,
+      "independent_clock": {
+        "passed": true,
+        "frames": 11594,
+        "time_base": "1/15360",
+        "tick_duration": 512,
+        "pts": [
+          0,
+          5935616
+        ],
+        "dts": [
+          -1024,
+          5934592
+        ],
+        "video_payload_sequence_sha256": "6940e9c2e54fca7fb0d288740b2e887f517a56a365cff4f5635ed81ec8d294db",
+        "extradata_hash": "SHA256:91bce52dfe1088aa834ce9f2cdd3fb9feb2a58c9856521f4e0d0b8a3ddb69de6"
+      },
+      "source_frames": [
+        10168,
+        21762
+      ],
+      "source_real_samples": [
+        14946960,
+        31990140
+      ],
+      "source_pcm_sha256": "063f9dc5b01e654b5d5d9ec22b8f0fecf4f38ec1754ad75e5991042c04eae8b7",
+      "ayah_range": [
+        11,
+        17
+      ]
+    },
+    {
+      "part": "003-018-023",
+      "run_id": 53309711422,
+      "artifact_id": 18471266684,
+      "zip_bytes": 38434080,
+      "zip_sha256": "f9337878df7262ea7931abd272174c6d90f5f4788dc9abad235f5686dd7ce8ae",
+      "manifest_sha256": "42f95b56d2171b9cd551a790892994ab1622081af34410bb68ffbbd82f85f02e",
+      "review_name": "athar-surah-004-018-023-1080p-review.mp4",
+      "review_sha256": "a7d672720dae562868ef8244f5407e8bed7a44ba0c2656847b5cd7fcf42c3bd1",
+      "review_bytes": 38636096,
+      "timing_name": "athar-surah-004-018-023-timings.json",
+      "timing_sha256": "41f045d215fe7e4608f907847a18403b4d536806efecec49fa88365cf35a89c7",
+      "independent_proof_sha256": "a1f9c6ecef48e3320b148462f81665e59d79e5a68362be93954284a93f5a88aa",
+      "independent_audit_passed": true,
+      "independent_flagged_frames": 0,
+      "independent_clock": {
+        "passed": true,
+        "frames": 8616,
+        "time_base": "1/15360",
+        "tick_duration": 512,
+        "pts": [
+          0,
+          4410880
+        ],
+        "dts": [
+          -1024,
+          4409856
+        ],
+        "video_payload_sequence_sha256": "51a631867a00bc591cf0d7aa4b6ad341540efbcc0223f07c176feeca64e2f4e8",
+        "extradata_hash": "SHA256:91bce52dfe1088aa834ce9f2cdd3fb9feb2a58c9856521f4e0d0b8a3ddb69de6"
+      },
+      "source_frames": [
+        21762,
+        30378
+      ],
+      "source_real_samples": [
+        31990140,
+        44655660
+      ],
+      "source_pcm_sha256": "0a36e1cbba6d8235fc0c9e761870adecd2ad3456aa4a3814d803893d64ab65c5",
+      "ayah_range": [
+        18,
+        23
+      ]
+    }
+  ],
+  "canonical_sha256": {
+    "quran-simple.json": "0f3c3558932fceb26f5c09f613cea0c811129681f2e33b1edb53efcf81ea4b1c",
+    "en.pickthall.json": "5f8fec96c20f5073c49aafbd8c8cc6c70b5be8decf5294e3dc90e79aede3fd31"
+  },
+  "backgrounds": [
+    {
+      "id": 4433,
+      "url": "https://assets.mixkit.co/videos/4433/4433-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/full-moon-with-a-soft-haze-4433/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "moon with haze; no visible people or inappropriate symbols in inspected contact sheet; stock audio discarded",
+      "sha256": "a47988cfa6eec9466996044a46b680fca274b2b5242333dd2994b6fddbd766e9"
+    },
+    {
+      "id": 4695,
+      "url": "https://assets.mixkit.co/videos/4695/4695-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/clouds-covering-the-mountains-4695/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "clouds above mountains; no visible people or inappropriate symbols in inspected contact sheet; stock audio discarded",
+      "sha256": "0bf6a6df1dcaf90d926f141781fab6905d3a44f2863c3605b19a30a4052634b4"
+    },
+    {
+      "id": 1704,
+      "url": "https://assets.mixkit.co/videos/1704/1704-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/night-sky-with-stars-at-a-calm-lake-time-lapse-1704/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "night sky reflected on a lake; no visible people or inappropriate symbols in inspected contact sheet; stock audio discarded",
+      "sha256": "7d2f66b0ffe245b75b176e6ac6a62d30fe7079bb20393f88c51a3303b8aa7174"
+    },
+    {
+      "id": 2185,
+      "url": "https://assets.mixkit.co/videos/2185/2185-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/a-rocky-waterfall-in-the-forest-2185/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "forest waterfall; no visible people or inappropriate symbols in inspected contact sheet; stock audio discarded",
+      "sha256": "fb94f3274b7a5c0cc86e22cdbcfd44db4e95462c32351a7cdb4609b650e53d03"
+    },
+    {
+      "id": 5002,
+      "url": "https://assets.mixkit.co/videos/5002/5002-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/landscape-of-a-lake-during-a-red-sunset-5002/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "sunset lake and mountains; no visible people or inappropriate symbols in inspected contact sheet; stock audio discarded",
+      "sha256": "63a497c06c5a81512a4683958971ce9dd82772f28bf95118b95f12e4dc8df5d7"
+    }
+  ],
+  "renderer_sha256": {
+    "bin/ident.py": "660d70243ea7a2d5b80617ec846da301f522b21cb0fc8950d77e55450d40e6fe",
+    "assets/logo-badge.png": "4869438d8f6ac5fbac5ac9bbf86672aa9efc1dd0325066acae3c9a3723cdb7d7"
+  },
+  "title_background": {
+    "id": 4433,
+    "url": "https://assets.mixkit.co/videos/4433/4433-1080.mp4",
+    "source": "https://mixkit.co/free-stock-video/full-moon-with-a-soft-haze-4433/",
+    "licence": "Mixkit Stock Video Free License",
+    "licence_url": "https://mixkit.co/license/modal/videoFree/",
+    "visual_review": "moon with haze; no visible people or inappropriate symbols in inspected contact sheet; stock audio discarded",
+    "sha256": "a47988cfa6eec9466996044a46b680fca274b2b5242333dd2994b6fddbd766e9"
+  }
+}
