@@ -456,9 +456,9 @@ def main():
                 break
             cuts_t.append(t)
         if not ok:
-            print('compose: ayah %d has no usable pauses inside its window — one card' % (i + 1))
-            entries.append((os.path.join(args.cards, 'card-%03d.png' % i), s, e))
-            continue
+            sys.exit('compose: ayah %d requires %d cards but has insufficient distinct '
+                     'pauses; provide reviewed segment timings rather than guessing or '
+                     'omitting Quran text' % (i + 1, len(sp['cards'])))
         bounds = [s] + cuts_t + [e]
         first = len(entries)
         for j, name in enumerate(sp['cards']):
