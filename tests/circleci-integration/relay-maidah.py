@@ -3,7 +3,7 @@
 import os,json,urllib.request,urllib.error,urllib.parse,hashlib,sys,pathlib
 token=os.environ.get("CIRCLECI_ATHAR_TOKEN");assert token
 slug="circleci/9X9WANbkrk3gmUcYKtWbxz/QEPaqUrg54w5kzMxW2xZCm"
-jobs={"001-001-005":[30,"f31e1b0b-c5a4-4d8e-942e-99324833609b"],"002-006-013":[31,"c3238fe1-fcd1-4db8-8a34-c8e2e5c8180e"],"003-014-026":[29,"d10815de-ecbd-4e62-8c2a-e611408dc816"]}
+jobs={"004-027-040":[34,"ed6a9855-f045-4121-9aeb-bc61c78e8915"],"006-051-064":[33,"f9e4454b-7a2d-4180-b1be-7f45eb23c81c"]}
 seg=sys.argv[1];num,jid=jobs[seg]
 class NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*a,**k):return None
@@ -14,7 +14,7 @@ def api(path):
   with opener.open(req,timeout=40) as x:return json.load(x)
  except urllib.error.HTTPError as e:raise SystemExit(f"CircleCI API HTTP {e.code}") from None
 assert api("/api/v2/me").get("login")=="msma8399@gmail.com"
-workflow="8abd3fa2-af60-4a8d-a2f6-c6dea6d7aad5"
+workflow="db49bb43-326c-41c9-9471-8f1c1d227edb"
 status=api("/api/v2/workflow/"+workflow+"/job")
 matches=[x for x in status.get("items",[]) if x.get("id")==jid and x.get("job_number")==num and x.get("name")=="render_reviewed_segment-"+seg]
 assert len(matches)==1 and matches[0].get("status")=="success","Job is not independently terminal successful"
