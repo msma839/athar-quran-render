@@ -264,13 +264,29 @@ def word_line_image(words, font, fill, gap, colour=False, kinds=None, body_font=
         items.append((w, font.getlength(w), bb))
     if not items:
         return None, 0
-    top = min(bb[1] for _, _, bb in items)
-    bot = max(bb[3] for _, _, bb in items)
-    left = min(bb[0] for _, _, bb in items)
-    total = sum(a for _, a, _ in items) + gap * (len(items) - 1)
-    img = Image.new('RGBA', (int(total + abs(left) + 40), int(bot - top + 40)), (0, 0, 0, 0))
+    # An ink box can have a very large negative bearing (e.g. the
+    # rahman glyph on page 1). Use each *positioned* box, not an
+    # unpositioned minimum bearing or just the sum of advances.
+    import math
+    positions = []
+    cursor = 0.0
+    for i in reversed(range(len(items))):
+        word, adv, bb = items[i]
+        pos = cursor
+        boxes = [bb]
+        if body_font is not None:
+            boxes.append(body_font.getbbox(word))
+        positions.extend((pos + b[0], b[1], pos + b[2], b[3]) for b in boxes)
+        cursor += adv + gap
+    left = math.floor(min(b[0] for b in positions))
+    right = math.ceil(max(b[2] for b in positions))
+    top = min(b[1] for b in positions)
+    bot = max(b[3] for b in positions)
+    pad = 20
+    img = Image.new('RGBA', (right - left + 2 * pad + 2,
+                             bot - top + 2 * pad + 2))
     d = ImageDraw.Draw(img)
-    x = 20.0 - left
+    x = float(pad - left)
     for i in reversed(range(len(items))):
         w, adv, _bb = items[i]
         # the ayah-end medallion keeps the flat ink colour: its own palette fill
@@ -305,7 +321,17 @@ def word_line_image(words, font, fill, gap, colour=False, kinds=None, body_font=
         else:
             d.text((x, 20 - top), w, font=font, fill=fill)
         x += adv + gap
-    return img, int(bot - top)
+    # Centre the visible glyphs, not the font advance or transparent
+    # padding. Retain margins for the outline and shadow.
+    bbox = img.getchannel('A').getbbox()
+    if bbox is None:
+        raise ValueError("mushaf line has no visible ink")
+    if bbox[0] < 2 or bbox[1] < 2 or bbox[2] > img.width - 2 or bbox[3] > img.height - 2:
+        raise ValueError("mushaf glyph exceeds its measured canvas")
+    cropped = img.crop(bbox)
+    result = Image.new('RGBA', (cropped.width + 2 * pad, cropped.height + 2 * pad))
+    result.alpha_composite(cropped, (pad, pad))
+    return result, cropped.height
 
 
 def draw_word_line(base, shadow, words, font, cx, top, fill, gap, blur, offset, colour=False,
@@ -316,7 +342,9 @@ def draw_word_line(base, shadow, words, font, cx, top, fill, gap, blur, offset, 
     if img is None:
         return 0
     x = int(round(cx - img.width / 2.0))
-    y = int(round(top))
+    y = int(round(top)) - 20
+    if x < 0 or x + img.width > base.width or y < 0 or y + img.height > base.height:
+        raise ValueError("mushaf line would exceed the visible card")
     black = Image.new('RGBA', img.size, (0, 0, 0, 0))
     black.putalpha(img.split()[-1])
     layer = Image.new('RGBA', base.size, (0, 0, 0, 0))
@@ -398,11 +426,13 @@ def render_basmala_card(basmala, args, size_key, out_path):
     mushaf_base = args.mushaf_size or cfg['mushaf_size']
     size = mushaf_base
     f = ImageFont.truetype(ttf, mushaf_base)
-    wd = probe.textlength(basmala['text'], font=f)
-    if wd > cfg['mushaf_max_w']:
-        size = int(mushaf_base * cfg['mushaf_max_w'] / wd)
-    f = ImageFont.truetype(ttf, size)
     wd, ht, _ = line_box(probe, basmala['text'], f)
+    while wd > cfg['mushaf_max_w']:
+        size = min(size - 1, int(size * cfg['mushaf_max_w'] / wd))
+        if size < 12:
+            raise ValueError("basmala cannot fit safely")
+        f = ImageFont.truetype(ttf, size)
+        wd, ht, _ = line_box(probe, basmala['text'], f)
 
     rec_font = None
     rec_h = 0
@@ -514,24 +544,28 @@ def render_card(entry, lines_by_id, args, size_key, fonts, out_path):
 
     def build(scale, show_tr=True):
         size = int(round(mushaf_base * scale))
-        for page, words, _kinds in frags:
+        def measure(page, words, kinds, size):
             f = ImageFont.truetype(fonts[page], size)
             gap = size * gap_ratio
-            wd = sum(f.getlength(t) for t in words) + gap * max(0, len(words) - 1)
-            if wd > cfg['mushaf_max_w']:
-                size = min(size, int(size * cfg['mushaf_max_w'] / wd))
-        blocks = []
-        for page, words, kinds in frags:
-            f = ImageFont.truetype(fonts[page], size)
-            gap = size * gap_ratio
-            wd = sum(f.getlength(t) for t in words) + gap * max(0, len(words) - 1)
             bf = None
             if args.tajweed:
                 _cdir = os.path.join(args.work or args.out, 'fonts')
                 bf = ImageFont.truetype(
                     page_font(args.plain_font_dir, page, _cdir, '-plain'), size)
-            _img, ht = word_line_image(words, f, MUSHAF_COLOR, gap, body_font=bf)
-            blocks.append((words, f, wd, ht, gap, kinds, bf))
+            img, ht = word_line_image(words, f, MUSHAF_COLOR, gap,
+                                      colour=args.tajweed, kinds=kinds, body_font=bf)
+            return (words, f, img.width - 40, ht, gap, kinds, bf)
+        # Measure real ink in the exact rendering mode. Scale every line
+        # consistently and remeasure after rounding (fonts aren't linear).
+        while True:
+            blocks = [measure(page, words, kinds, size) for page, words, kinds in frags]
+            widest = max((b[2] for b in blocks), default=0)
+            if widest <= cfg['mushaf_max_w']:
+                break
+            new_size = min(size - 1, int(size * cfg['mushaf_max_w'] / widest))
+            if new_size < 12:
+                raise ValueError("mushaf line cannot fit safely")
+            size = new_size
         tr_size = max(12, int(round(cfg['tr_size'] * scale)))
         tr_font = ImageFont.truetype(os.path.join(args.assets, 'fonts', 'DejaVuSerif.ttf'), tr_size)
         tr_lines = wrap(probe, entry['translation'], tr_font, cfg['tr_max_w']) if show_tr else []
@@ -584,6 +618,8 @@ def render_card(entry, lines_by_id, args, size_key, fonts, out_path):
         print('cards: ayah %s — mushaf line scaled to %.2f so it fits the frame'
               % (entry['ayah'], scale))
 
+    if total > limit:
+        raise ValueError("ayah %s cannot fit safely; split into smaller cards" % entry['ayah'])
     y = (h - total) / 2 + cfg['offset_y']
     cx = w / 2
 
@@ -736,6 +772,9 @@ def main():
                      ' '.join('%.2f' % v for v in shares),
                      ' '.join('%.2f' % v for v in en_shares), max(diffs), ALIGN_TOL))
             if max(diffs) > ALIGN_TOL:
+                if n > MAX_LINES:
+                    sys.exit('cards: ayah %d needs a reviewed translation cut; refusing to '
+                             'shrink more than %d mushaf lines into one frame' % (entry['ayah'], MAX_LINES))
                 # no cut keeps the translation on the Arabic's point: one card at
                 # the smaller scale is better than a card showing the wrong part
                 # of the translation, and a warning is better than a dead render
