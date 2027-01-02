@@ -1,0 +1,101 @@
+{
+  "segment": "016-144-151",
+  "ayah_range": [
+    144,
+    151
+  ],
+  "source": {
+    "reciter": "Aaqib Azeez / عاقب عزيز",
+    "riwayah": "Hafs an Asim",
+    "licence": "CC0",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chapter_3,_Al_Imran_(Murattal)_-_Recitation_of_the_Holy_Qur%27an.wav",
+    "url": "https://upload.wikimedia.org/wikipedia/commons/3/39/Chapter_3%2C_Al_Imran_%28Murattal%29_-_Recitation_of_the_Holy_Qur%27an.wav",
+    "sha1": "6d16eeb75e15edeb23fc08f2789f1720851019c0",
+    "size": 1791154100,
+    "verified": true,
+    "sha256": "93c6fcbb529592e147d2f90e68cf093714d8fbb9854ed1d35a4f144b32bbdb13",
+    "sample_rate": 44100,
+    "channels": 2,
+    "pcm_codec": "pcm_f32le",
+    "duration_seconds": 5076.966848,
+    "source_sample_frames": 223894238,
+    "source_data_offset": 88,
+    "source_data_bytes": 1791153904,
+    "source_sample_bytes": 8,
+    "range_supported": true,
+    "frame_clock": 30,
+    "samples_per_video_frame": 1470,
+    "final_frame": 152310,
+    "final_padding_samples": 1462
+  },
+  "renderer": {
+    "commit": "4b1b63cf6d5eaee3cd692976e171f18d591a9715",
+    "sha256": {
+      "bin/cards.py": "111e34a6dacbbe9765d0c52d05714508d36f65bbe3f9c6915a2301a314bd3b5e",
+      "bin/compose.py": "977f6d3e9c353ca30c98b81524563de3d2db2b37182c5d9870b7e7e9d7fce4bd"
+    },
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 30,
+    "pixel_format": "yuv420p",
+    "qpc_font": "@tlawat/mushaf-fonts-qpc-v4-tajweed 1.20260912.0"
+  },
+  "source_frames": [
+    105436,
+    111269
+  ],
+  "source_samples": [
+    154990920,
+    163565430
+  ],
+  "source_raw_sha256": "365732a27b50b18a9f688c70aaeb1e153dcfbe1308660f8aadc1604e88d7e5d8",
+  "source_pcm_sha256": "365732a27b50b18a9f688c70aaeb1e153dcfbe1308660f8aadc1604e88d7e5d8",
+  "source_real_samples": [
+    154990920,
+    163565430
+  ],
+  "final_silence_padding_samples": 0,
+  "backgrounds": [
+    {
+      "id": 4433,
+      "url": "https://assets.mixkit.co/videos/4433/4433-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/full-moon-with-a-soft-haze-4433/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "moon with haze; no visible people or inappropriate symbols in inspected contact sheet; stock audio discarded",
+      "sha256": "a47988cfa6eec9466996044a46b680fca274b2b5242333dd2994b6fddbd766e9"
+    },
+    {
+      "id": 4695,
+      "url": "https://assets.mixkit.co/videos/4695/4695-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/clouds-covering-the-mountains-4695/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "clouds above mountains; no visible people or inappropriate symbols in inspected contact sheet; stock audio discarded",
+      "sha256": "0bf6a6df1dcaf90d926f141781fab6905d3a44f2863c3605b19a30a4052634b4"
+    }
+  ],
+  "settings": {
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "crf": 22,
+    "preset": "veryfast",
+    "qpc_tajweed": true,
+    "reciter_label": "عاقب عزيز",
+    "logo": "assets/logo-badge-name.png",
+    "lut": "assets/luts/athar-soft.cube",
+    "audio_codec": "AAC 192kbps 48kHz, original float source single mux"
+  },
+  "input_sha256": {
+    "captions.json": "56646fef3cfab18d3ebc453dbb8e0c8ef00028daee0f10722b27092315cc4f44",
+    "caption-timeline.json": "a58adb03b4321a127c97ae685d472e5272c2d9f98745f6a11622bdc6d059e4e9",
+    "data.json": "fcad5f0e8b378395975f76b2bad1e4ca488e7e56dd2151ea9afe5abfca924a0f",
+    "isolated-page-asr.json": "3d303b7aa47c2ec0f235a0cf801ad93f7a612d51409a682cfa27cc167deb81d4",
+    "source-slice-audit.json": "616cdc97c926aeecfa629a8f84f3ccac55ff649ffaf83ddbf0dbeea317f18118",
+    "timeline.json": "3529545f90333464e260f7395d6c83db3736e5f1e5b318aaab5c66129412e22c",
+    "split-boundary-review.json": "8cbcf55e1c2851e2313270049ea6c00b77d6918453cee64a586f8e07636ff52e"
+  }
+}

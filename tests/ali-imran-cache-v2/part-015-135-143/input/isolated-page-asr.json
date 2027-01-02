@@ -1,0 +1,1294 @@
+{
+  "rows": [
+    {
+      "global_ayah": 135,
+      "page": 1,
+      "range": [
+        1,
+        11
+      ],
+      "lo": 3322.5,
+      "hi": 3343.3599999999997,
+      "expected": "وَٱلَّذِينَ إِذَا فَعَلُوا۟ فَٰحِشَةً أَوْ ظَلَمُوٓا۟ أَنفُسَهُمْ ذَكَرُوا۟ ٱللَّهَ فَٱسْتَغْفَرُوا۟ لِذُنُوبِهِمْ",
+      "asr": "وَالَّذِينَ إِذَا فَعَلُوا فَاحِشَةً أَوْ ظَلَمُوا أَنْفُسَهُمْ ذَكَرُوا اللَّهَ فَاسْتَغْفَرُوا لِذُنُوبِهِمْ وَالْمُسْلِمُ وَالْمُؤْمِنِينَ وَالْمُسْلِمُ",
+      "character_similarity": 0.8235294117647058,
+      "requires_review": false,
+      "source_diagnostic": {
+        "ayah": 135,
+        "page": 1,
+        "word_range": [
+          1,
+          11
+        ],
+        "window": [
+          3322.5,
+          3343.3599999999997
+        ],
+        "measured_speech": [
+          3322.7,
+          3343.16
+        ],
+        "expected": "وَٱلَّذِينَ إِذَا فَعَلُوا۟ فَٰحِشَةً أَوْ ظَلَمُوٓا۟ أَنفُسَهُمْ ذَكَرُوا۟ ٱللَّهَ فَٱسْتَغْفَرُوا۟ لِذُنُوبِهِمْ",
+        "actual": "وَالَّذِينَ إِذَا فَعَلُوا فَاحِشَةً أَوْ ظَلَمُوا أَنْفُسَهُمْ ذَكَرُوا اللَّهَ فَاسْتَغْفَرُوا لِذُنُوبِهِمْ وَالْمُسْلِمُ وَالْمُؤْمِنِينَ وَالْمُسْلِمُ",
+        "character_similarity": 0.8235294117647058,
+        "segments": [
+          {
+            "text": "وَالَّذِينَ إِذَا فَعَلُوا فَاحِشَةً أَوْ ظَلَمُوا أَنْفُسَهُمْ ذَكَرُوا اللَّهَ فَاسْتَغْفَرُوا لِذُنُوبِهِمْ",
+            "words": [
+              {
+                "word": "وَالَّذِينَ",
+                "start": 3322.5,
+                "end": 3324.18,
+                "probability": 0.9999975760777792
+              },
+              {
+                "word": " إِذَا",
+                "start": 3324.18,
+                "end": 3324.96,
+                "probability": 0.9999791622161865
+              },
+              {
+                "word": " فَعَلُوا",
+                "start": 3324.96,
+                "end": 3326.0,
+                "probability": 0.9999135221753802
+              },
+              {
+                "word": " فَاحِشَةً",
+                "start": 3326.0,
+                "end": 3327.52,
+                "probability": 0.9999950081110001
+              },
+              {
+                "word": " أَوْ",
+                "start": 3327.52,
+                "end": 3328.04,
+                "probability": 0.9999447017908096
+              },
+              {
+                "word": " ظَلَمُوا",
+                "start": 3328.04,
+                "end": 3329.02,
+                "probability": 0.9999053329229355
+              },
+              {
+                "word": " أَنْفُسَهُمْ",
+                "start": 3329.02,
+                "end": 3331.14,
+                "probability": 0.9999904831250509
+              },
+              {
+                "word": " ذَكَرُوا",
+                "start": 3331.14,
+                "end": 3331.8,
+                "probability": 0.9999876873833793
+              },
+              {
+                "word": " اللَّهَ",
+                "start": 3331.8,
+                "end": 3332.74,
+                "probability": 0.9999983072280884
+              },
+              {
+                "word": " فَاسْتَغْفَرُوا",
+                "start": 3332.74,
+                "end": 3341.28,
+                "probability": 0.9999965612704937
+              },
+              {
+                "word": " لِذُنُوبِهِمْ",
+                "start": 3341.28,
+                "end": 3343.2,
+                "probability": 0.9999893506368002
+              }
+            ]
+          },
+          {
+            "text": "وَالْمُسْلِمُ",
+            "words": [
+              {
+                "word": "وَالْمُسْلِمُ",
+                "start": 3343.2,
+                "end": 3343.26,
+                "probability": 0.7488649822771549
+              }
+            ]
+          },
+          {
+            "text": "وَالْمُؤْمِنِينَ",
+            "words": [
+              {
+                "word": "وَالْمُؤْمِنِينَ",
+                "start": 3343.26,
+                "end": 3343.32,
+                "probability": 0.8781795161111015
+              }
+            ]
+          },
+          {
+            "text": "وَالْمُسْلِمُ",
+            "words": [
+              {
+                "word": "وَالْمُسْلِمُ",
+                "start": 3343.32,
+                "end": 3343.34,
+                "probability": 0.7586354501545429
+              }
+            ]
+          }
+        ]
+      },
+      "independently_reviewed_resolution": "Actual opening والذين إذا فعلوا فاحشة and ending فاستغفروا لذنوبهم; actual phrase ذكروا الله فاستغفروا لذنوبهم repeats after1.72s quiet, preceding card held through repeated clause before unique ومن. Actual original source voice 3322.70–3343.16s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration."
+    },
+    {
+      "global_ayah": 135,
+      "page": 2,
+      "range": [
+        12,
+        23
+      ],
+      "lo": 3342.96,
+      "hi": 3355.64,
+      "expected": "وَمَن يَغْفِرُ ٱلذُّنُوبَ إِلَّا ٱللَّهُ وَلَمْ يُصِرُّوا۟ عَلَىٰ مَا فَعَلُوا۟ وَهُمْ يَعْلَمُونَ",
+      "asr": "وَمَنْ يَغْفِرُ الذُّنُوبَ إِلَّا اللَّهُ وَلَمْ يُصِرُّوا عَلَى مَا فَعَلُوا وَهُمْ يَعْلَمُونَ وَالْمُسْلِمُ",
+      "character_similarity": 0.9306930693069307,
+      "requires_review": false,
+      "source_diagnostic": {
+        "ayah": 135,
+        "page": 2,
+        "word_range": [
+          12,
+          23
+        ],
+        "window": [
+          3342.96,
+          3355.64
+        ],
+        "measured_speech": [
+          3343.16,
+          3355.44
+        ],
+        "expected": "وَمَن يَغْفِرُ ٱلذُّنُوبَ إِلَّا ٱللَّهُ وَلَمْ يُصِرُّوا۟ عَلَىٰ مَا فَعَلُوا۟ وَهُمْ يَعْلَمُونَ",
+        "actual": "وَمَنْ يَغْفِرُ الذُّنُوبَ إِلَّا اللَّهُ وَلَمْ يُصِرُّوا عَلَى مَا فَعَلُوا وَهُمْ يَعْلَمُونَ وَالْمُسْلِمُ",
+        "character_similarity": 0.9306930693069307,
+        "segments": [
+          {
+            "text": "وَمَنْ يَغْفِرُ الذُّنُوبَ إِلَّا اللَّهُ وَلَمْ يُصِرُّوا عَلَى مَا فَعَلُوا وَهُمْ يَعْلَمُونَ",
+            "words": [
+              {
+                "word": "وَمَنْ",
+                "start": 3342.96,
+                "end": 3344.42,
+                "probability": 0.9921988944212595
+              },
+              {
+                "word": " يَغْفِرُ",
+                "start": 3344.42,
+                "end": 3345.48,
+                "probability": 0.9999962449073792
+              },
+              {
+                "word": " الذُّنُوبَ",
+                "start": 3345.48,
+                "end": 3346.52,
+                "probability": 0.9999736717769078
+              },
+              {
+                "word": " إِلَّا",
+                "start": 3346.52,
+                "end": 3347.18,
+                "probability": 0.9999971588452657
+              },
+              {
+                "word": " اللَّهُ",
+                "start": 3347.18,
+                "end": 3348.22,
+                "probability": 0.9999436974525452
+              },
+              {
+                "word": " وَلَمْ",
+                "start": 3348.22,
+                "end": 3348.92,
+                "probability": 0.9999902645746866
+              },
+              {
+                "word": " يُصِرُّوا",
+                "start": 3348.92,
+                "end": 3350.1,
+                "probability": 0.9999895244836807
+              },
+              {
+                "word": " عَلَى",
+                "start": 3350.1,
+                "end": 3350.8,
+                "probability": 0.9999991655349731
+              },
+              {
+                "word": " مَا",
+                "start": 3350.8,
+                "end": 3351.28,
+                "probability": 0.9999974966049194
+              },
+              {
+                "word": " فَعَلُوا",
+                "start": 3351.28,
+                "end": 3352.26,
+                "probability": 0.9999958106449672
+              },
+              {
+                "word": " وَهُمْ",
+                "start": 3352.26,
+                "end": 3353.08,
+                "probability": 0.9999980727831522
+              },
+              {
+                "word": " يَعْلَمُونَ",
+                "start": 3353.08,
+                "end": 3355.44,
+                "probability": 0.999999725818634
+              }
+            ]
+          },
+          {
+            "text": "وَالْمُسْلِمُ",
+            "words": [
+              {
+                "word": "وَالْمُسْلِمُ",
+                "start": 3355.44,
+                "end": 3355.62,
+                "probability": 0.7451517346004645
+              }
+            ]
+          }
+        ]
+      },
+      "independently_reviewed_resolution": "Two independent focused actual micro windows recognize canonical new ومن onset3343.14/.18 and end3344.32/.26, exact full focus3343.16; actual full final phrase ومن يغفر الذنوب ... وهم يعلمون independently recognized. Exact hardcut first unique new word. Actual original source voice 3343.16–3355.44s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration."
+    },
+    {
+      "global_ayah": 136,
+      "page": 1,
+      "range": [
+        1,
+        15
+      ],
+      "lo": 3357.46,
+      "hi": 3383.3599999999997,
+      "expected": "أُو۟لَٰٓئِكَ جَزَآؤُهُم مَّغْفِرَةٌۭ مِّن رَّبِّهِمْ وَجَنَّٰتٌۭ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ خَٰلِدِينَ فِيهَا وَنِعْمَ أَجْرُ ٱلْعَٰمِلِينَ",
+      "asr": "أُولَئِكَ جَزَاؤُهُمْ مَغْفِرَةٌ مِنْ رَبِّهِمْ وَجَنَّاتٌ تَجْرِي مِنْ تَحْتِهَا الْأَنْهَارُ خَالِدِينَ فِيهَا وَنِعْمَ أَجْرُ الْعَامِلِينَ وَالْمُؤْمِنِينَ",
+      "character_similarity": 0.9103448275862069,
+      "requires_review": false,
+      "source_diagnostic": {
+        "ayah": 136,
+        "page": 1,
+        "word_range": [
+          1,
+          15
+        ],
+        "window": [
+          3357.46,
+          3383.3599999999997
+        ],
+        "measured_speech": [
+          3357.66,
+          3383.16
+        ],
+        "expected": "أُو۟لَٰٓئِكَ جَزَآؤُهُم مَّغْفِرَةٌۭ مِّن رَّبِّهِمْ وَجَنَّٰتٌۭ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ خَٰلِدِينَ فِيهَا وَنِعْمَ أَجْرُ ٱلْعَٰمِلِينَ",
+        "actual": "أُولَئِكَ جَزَاؤُهُمْ مَغْفِرَةٌ مِنْ رَبِّهِمْ وَجَنَّاتٌ تَجْرِي مِنْ تَحْتِهَا الْأَنْهَارُ خَالِدِينَ فِيهَا وَنِعْمَ أَجْرُ الْعَامِلِينَ وَالْمُؤْمِنِينَ",
+        "character_similarity": 0.9103448275862069,
+        "segments": [
+          {
+            "text": "أُولَئِكَ جَزَاؤُهُمْ مَغْفِرَةٌ مِنْ رَبِّهِمْ وَجَنَّاتٌ تَجْرِي مِنْ تَحْتِهَا الْأَنْهَارُ خَالِدِينَ فِيهَا وَنِعْمَ أَجْرُ الْعَامِلِينَ",
+            "words": [
+              {
+                "word": "أُولَئِكَ",
+                "start": 3361.12,
+                "end": 3362.52,
+                "probability": 0.9999941736459732
+              },
+              {
+                "word": " جَزَاؤُهُمْ",
+                "start": 3362.52,
+                "end": 3363.92,
+                "probability": 0.9999836683273315
+              },
+              {
+                "word": " مَغْفِرَةٌ",
+                "start": 3363.92,
+                "end": 3365.44,
+                "probability": 0.9999956369400025
+              },
+              {
+                "word": " مِنْ",
+                "start": 3365.44,
+                "end": 3366.4,
+                "probability": 0.9999994337558746
+              },
+              {
+                "word": " رَبِّهِمْ",
+                "start": 3366.4,
+                "end": 3367.68,
+                "probability": 0.9999995099173652
+              },
+              {
+                "word": " وَجَنَّاتٌ",
+                "start": 3367.68,
+                "end": 3370.36,
+                "probability": 0.9999972714318169
+              },
+              {
+                "word": " تَجْرِي",
+                "start": 3370.36,
+                "end": 3371.54,
+                "probability": 0.9998356699943542
+              },
+              {
+                "word": " مِنْ",
+                "start": 3371.54,
+                "end": 3372.66,
+                "probability": 0.9999997019767761
+              },
+              {
+                "word": " تَحْتِهَا",
+                "start": 3372.66,
+                "end": 3373.68,
+                "probability": 0.9999988873799642
+              },
+              {
+                "word": " الْأَنْهَارُ",
+                "start": 3373.68,
+                "end": 3375.1,
+                "probability": 0.9999972224235535
+              },
+              {
+                "word": " خَالِدِينَ",
+                "start": 3375.1,
+                "end": 3376.56,
+                "probability": 0.9999988079071045
+              },
+              {
+                "word": " فِيهَا",
+                "start": 3376.56,
+                "end": 3378.6,
+                "probability": 0.999998946984609
+              },
+              {
+                "word": " وَنِعْمَ",
+                "start": 3378.6,
+                "end": 3379.7,
+                "probability": 0.9999997019767761
+              },
+              {
+                "word": " أَجْرُ",
+                "start": 3379.7,
+                "end": 3380.48,
+                "probability": 0.9999977946281433
+              },
+              {
+                "word": " الْعَامِلِينَ",
+                "start": 3380.48,
+                "end": 3383.16,
+                "probability": 0.9999981760978699
+              }
+            ]
+          },
+          {
+            "text": "وَالْمُؤْمِنِينَ",
+            "words": [
+              {
+                "word": "وَالْمُؤْمِنِينَ",
+                "start": 3383.16,
+                "end": 3383.34,
+                "probability": 0.8459011742046901
+              }
+            ]
+          }
+        ]
+      },
+      "independently_reviewed_resolution": "Actual complete isolated verse أولئك جزاؤهم ... ونعم أجر العاملين, recognizer timestamp started late3361.12 despite measured actual voice starts3357.66 and independently broad first canonical أولئك at3357.60–3360.40. Entire authentic unsplit card displayed before measured voice; no source alteration or missed word. Raw detector timing discrepancy retained; further focused source if any rendered timing check needs. Actual original source voice 3357.66–3383.16s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration."
+    },
+    {
+      "global_ayah": 137,
+      "page": 1,
+      "range": [
+        1,
+        13
+      ],
+      "lo": 3384.88,
+      "hi": 3400.62,
+      "expected": "قَدْ خَلَتْ مِن قَبْلِكُمْ سُنَنٌۭ فَسِيرُوا۟ فِى ٱلْأَرْضِ فَٱنظُرُوا۟ كَيْفَ كَانَ عَٰقِبَةُ ٱلْمُكَذِّبِينَ",
+      "asr": "قَدْ خَلَتْ مِنْ قَبْلِكُمْ سُنَنٌ فَسِيرُوا فِي الْأَرْضِ فَانْظُرُوا كَيْفَ كَانَ عَاقِبَةُ الْمُكَذِّبِينَ وَالْمُؤْمِنِينَ",
+      "character_similarity": 0.9137931034482759,
+      "requires_review": false,
+      "source_diagnostic": {
+        "ayah": 137,
+        "page": 1,
+        "word_range": [
+          1,
+          13
+        ],
+        "window": [
+          3384.88,
+          3400.62
+        ],
+        "measured_speech": [
+          3385.08,
+          3400.42
+        ],
+        "expected": "قَدْ خَلَتْ مِن قَبْلِكُمْ سُنَنٌۭ فَسِيرُوا۟ فِى ٱلْأَرْضِ فَٱنظُرُوا۟ كَيْفَ كَانَ عَٰقِبَةُ ٱلْمُكَذِّبِينَ",
+        "actual": "قَدْ خَلَتْ مِنْ قَبْلِكُمْ سُنَنٌ فَسِيرُوا فِي الْأَرْضِ فَانْظُرُوا كَيْفَ كَانَ عَاقِبَةُ الْمُكَذِّبِينَ وَالْمُؤْمِنِينَ",
+        "character_similarity": 0.9137931034482759,
+        "segments": [
+          {
+            "text": "قَدْ خَلَتْ مِنْ قَبْلِكُمْ سُنَنٌ فَسِيرُوا فِي الْأَرْضِ فَانْظُرُوا كَيْفَ كَانَ عَاقِبَةُ الْمُكَذِّبِينَ",
+            "words": [
+              {
+                "word": "قَدْ",
+                "start": 3384.88,
+                "end": 3385.52,
+                "probability": 0.9999981224536896
+              },
+              {
+                "word": " خَلَتْ",
+                "start": 3385.52,
+                "end": 3386.3,
+                "probability": 0.999992847442627
+              },
+              {
+                "word": " مِنْ",
+                "start": 3386.3,
+                "end": 3387.42,
+                "probability": 0.9999987483024597
+              },
+              {
+                "word": " قَبْلِكُمْ",
+                "start": 3387.42,
+                "end": 3388.7,
+                "probability": 0.9999997019767761
+              },
+              {
+                "word": " سُنَنٌ",
+                "start": 3388.7,
+                "end": 3390.24,
+                "probability": 0.9998032947381338
+              },
+              {
+                "word": " فَسِيرُوا",
+                "start": 3390.24,
+                "end": 3391.68,
+                "probability": 0.9999908719744001
+              },
+              {
+                "word": " فِي",
+                "start": 3391.68,
+                "end": 3391.88,
+                "probability": 0.9999996026357015
+              },
+              {
+                "word": " الْأَرْضِ",
+                "start": 3391.88,
+                "end": 3392.9,
+                "probability": 0.9999993592500687
+              },
+              {
+                "word": " فَانْظُرُوا",
+                "start": 3392.9,
+                "end": 3394.78,
+                "probability": 0.9999787741237216
+              },
+              {
+                "word": " كَيْفَ",
+                "start": 3394.78,
+                "end": 3395.52,
+                "probability": 0.9999987284342448
+              },
+              {
+                "word": " كَانَ",
+                "start": 3395.52,
+                "end": 3396.24,
+                "probability": 0.9999994933605194
+              },
+              {
+                "word": " عَاقِبَةُ",
+                "start": 3396.24,
+                "end": 3397.58,
+                "probability": 0.9999946355819702
+              },
+              {
+                "word": " الْمُكَذِّبِينَ",
+                "start": 3397.58,
+                "end": 3400.46,
+                "probability": 0.9999984502792358
+              }
+            ]
+          },
+          {
+            "text": "وَالْمُؤْمِنِينَ",
+            "words": [
+              {
+                "word": "وَالْمُؤْمِنِينَ",
+                "start": 3400.46,
+                "end": 3400.6,
+                "probability": 0.8529423347541264
+              }
+            ]
+          }
+        ]
+      },
+      "independently_reviewed_resolution": "Opening قد خلت من قبلكم سنن and ending عاقبة المكذبين; actual full first phrase. Actual original source voice 3385.08–3400.42s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration."
+    },
+    {
+      "global_ayah": 138,
+      "page": 1,
+      "range": [
+        1,
+        6
+      ],
+      "lo": 3402.5800000000004,
+      "hi": 3413.2999999999997,
+      "expected": "هَٰذَا بَيَانٌۭ لِّلنَّاسِ وَهُدًۭى وَمَوْعِظَةٌۭ لِّلْمُتَّقِينَ",
+      "asr": "هَذَا بَيَانٌ لِلنَّاسِ وَهُدًى وَمَوْعِظَةٌ لِلْمُتَّقِينَ وَالْمُسْلِمُ",
+      "character_similarity": 0.8923076923076924,
+      "requires_review": false,
+      "source_diagnostic": {
+        "ayah": 138,
+        "page": 1,
+        "word_range": [
+          1,
+          6
+        ],
+        "window": [
+          3402.5800000000004,
+          3413.2999999999997
+        ],
+        "measured_speech": [
+          3402.78,
+          3413.1
+        ],
+        "expected": "هَٰذَا بَيَانٌۭ لِّلنَّاسِ وَهُدًۭى وَمَوْعِظَةٌۭ لِّلْمُتَّقِينَ",
+        "actual": "هَذَا بَيَانٌ لِلنَّاسِ وَهُدًى وَمَوْعِظَةٌ لِلْمُتَّقِينَ وَالْمُسْلِمُ",
+        "character_similarity": 0.8923076923076924,
+        "segments": [
+          {
+            "text": "هَذَا بَيَانٌ لِلنَّاسِ وَهُدًى وَمَوْعِظَةٌ لِلْمُتَّقِينَ",
+            "words": [
+              {
+                "word": "هَذَا",
+                "start": 3402.58,
+                "end": 3403.8,
+                "probability": 0.9999990940093995
+              },
+              {
+                "word": " بَيَانٌ",
+                "start": 3403.8,
+                "end": 3404.98,
+                "probability": 0.9999955097834269
+              },
+              {
+                "word": " لِلنَّاسِ",
+                "start": 3404.98,
+                "end": 3406.9,
+                "probability": 0.9999965131282806
+              },
+              {
+                "word": " وَهُدًى",
+                "start": 3406.9,
+                "end": 3408.04,
+                "probability": 0.9999891689845494
+              },
+              {
+                "word": " وَمَوْعِظَةٌ",
+                "start": 3408.04,
+                "end": 3410.16,
+                "probability": 0.9999957581361135
+              },
+              {
+                "word": " لِلْمُتَّقِينَ",
+                "start": 3410.16,
+                "end": 3413.0,
+                "probability": 0.9999984502792358
+              }
+            ]
+          },
+          {
+            "text": "وَالْمُسْلِمُ",
+            "words": [
+              {
+                "word": "وَالْمُسْلِمُ",
+                "start": 3413.0,
+                "end": 3413.28,
+                "probability": 0.7273189686238766
+              }
+            ]
+          }
+        ]
+      },
+      "independently_reviewed_resolution": "Opening هذا بيان للناس ending وموعظة للمتقين; actual first phrase. Actual original source voice 3402.78–3413.10s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration."
+    },
+    {
+      "global_ayah": 139,
+      "page": 1,
+      "range": [
+        1,
+        9
+      ],
+      "lo": 3414.42,
+      "hi": 3427.5,
+      "expected": "وَلَا تَهِنُوا۟ وَلَا تَحْزَنُوا۟ وَأَنتُمُ ٱلْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ",
+      "asr": "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ مَا يَحْضَى",
+      "character_similarity": 0.9318181818181818,
+      "requires_review": false,
+      "source_diagnostic": {
+        "ayah": 139,
+        "page": 1,
+        "word_range": [
+          1,
+          9
+        ],
+        "window": [
+          3414.42,
+          3427.5
+        ],
+        "measured_speech": [
+          3414.62,
+          3427.3
+        ],
+        "expected": "وَلَا تَهِنُوا۟ وَلَا تَحْزَنُوا۟ وَأَنتُمُ ٱلْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ",
+        "actual": "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ مَا يَحْضَى",
+        "character_similarity": 0.9318181818181818,
+        "segments": [
+          {
+            "text": "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ",
+            "words": [
+              {
+                "word": "وَلَا",
+                "start": 3414.42,
+                "end": 3415.5,
+                "probability": 0.9999999523162841
+              },
+              {
+                "word": " تَهِنُوا",
+                "start": 3415.5,
+                "end": 3416.4,
+                "probability": 0.999995333807809
+              },
+              {
+                "word": " وَلَا",
+                "start": 3416.4,
+                "end": 3417.22,
+                "probability": 0.9999994754791259
+              },
+              {
+                "word": " تَحْزَنُوا",
+                "start": 3417.22,
+                "end": 3418.46,
+                "probability": 0.9999970330132378
+              },
+              {
+                "word": " وَأَنْتُمُ",
+                "start": 3418.46,
+                "end": 3420.26,
+                "probability": 0.9999988317489624
+              },
+              {
+                "word": " الْأَعْلَوْنَ",
+                "start": 3420.26,
+                "end": 3421.68,
+                "probability": 0.9999973376592001
+              },
+              {
+                "word": " إِنْ",
+                "start": 3421.68,
+                "end": 3422.62,
+                "probability": 0.9999955892562866
+              },
+              {
+                "word": " كُنْتُمْ",
+                "start": 3422.62,
+                "end": 3424.64,
+                "probability": 0.9999925643205643
+              },
+              {
+                "word": " مُؤْمِنِينَ",
+                "start": 3424.64,
+                "end": 3427.14,
+                "probability": 0.9999982953071594
+              }
+            ]
+          },
+          {
+            "text": "مَا يَحْضَى",
+            "words": [
+              {
+                "word": "مَا",
+                "start": 3427.14,
+                "end": 3427.16,
+                "probability": 0.6443051894505819
+              },
+              {
+                "word": " يَحْضَى",
+                "start": 3427.16,
+                "end": 3427.48,
+                "probability": 0.6712095801319394
+              }
+            ]
+          }
+        ]
+      },
+      "independently_reviewed_resolution": "Opening ولا تهنوا ولا تحزنوا ending إن كنتم مؤمنين; actual whole first phrase, later artifact retained. Actual original source voice 3414.62–3427.30s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration."
+    },
+    {
+      "global_ayah": 140,
+      "page": 1,
+      "range": [
+        1,
+        24
+      ],
+      "lo": 3428.86,
+      "hi": 3464.46,
+      "expected": "إِن يَمْسَسْكُمْ قَرْحٌۭ فَقَدْ مَسَّ ٱلْقَوْمَ قَرْحٌۭ مِّثْلُهُۥ وَتِلْكَ ٱلْأَيَّامُ نُدَاوِلُهَا بَيْنَ ٱلنَّاسِ وَلِيَعْلَمَ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ وَيَتَّخِذَ مِنكُمْ شُهَدَآءَ وَٱللَّهُ لَا يُحِبُّ ٱلظَّٰلِمِينَ",
+      "asr": "إِنْ يَمْسَسْكُمْ قَرْحٌ فَقَدْ مَسَّ الْقَوْمَ قَرْحٌ مِثْلُهُ وَتِلْكَ الْأَيَّامُ نُدَاوِلُهَا بَيْنَ النَّاسِ وَلِيَعْلَمَ اللَّهُ الَّذِينَ آمَنُوا وَيَتَّخِذَ مِنْكُمْ شُهَدَاءَ وَبِئِذٍ اللَّهُ لَا يُحِبُّ الظَّالِمِينَ وَالْمُؤْمِنِينَ",
+      "character_similarity": 0.9369369369369369,
+      "requires_review": false,
+      "source_diagnostic": {
+        "ayah": 140,
+        "page": 1,
+        "word_range": [
+          1,
+          24
+        ],
+        "window": [
+          3428.86,
+          3464.46
+        ],
+        "measured_speech": [
+          3429.06,
+          3464.26
+        ],
+        "expected": "إِن يَمْسَسْكُمْ قَرْحٌۭ فَقَدْ مَسَّ ٱلْقَوْمَ قَرْحٌۭ مِّثْلُهُۥ وَتِلْكَ ٱلْأَيَّامُ نُدَاوِلُهَا بَيْنَ ٱلنَّاسِ وَلِيَعْلَمَ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ وَيَتَّخِذَ مِنكُمْ شُهَدَآءَ وَٱللَّهُ لَا يُحِبُّ ٱلظَّٰلِمِينَ",
+        "actual": "إِنْ يَمْسَسْكُمْ قَرْحٌ فَقَدْ مَسَّ الْقَوْمَ قَرْحٌ مِثْلُهُ وَتِلْكَ الْأَيَّامُ نُدَاوِلُهَا بَيْنَ النَّاسِ وَلِيَعْلَمَ اللَّهُ الَّذِينَ آمَنُوا وَيَتَّخِذَ مِنْكُمْ شُهَدَاءَ وَبِئِذٍ اللَّهُ لَا يُحِبُّ الظَّالِمِينَ وَالْمُؤْمِنِينَ",
+        "character_similarity": 0.9369369369369369,
+        "segments": [
+          {
+            "text": "إِنْ يَمْسَسْكُمْ قَرْحٌ فَقَدْ مَسَّ الْقَوْمَ قَرْحٌ مِثْلُهُ وَتِلْكَ الْأَيَّامُ نُدَاوِلُهَا بَيْنَ النَّاسِ وَلِيَعْلَمَ اللَّهُ الَّذِينَ آمَنُوا وَيَتَّخِذَ مِنْكُمْ شُهَدَاءَ وَبِئِذٍ",
+            "words": [
+              {
+                "word": "إِنْ",
+                "start": 3428.86,
+                "end": 3429.86,
+                "probability": 0.9999236315488815
+              },
+              {
+                "word": " يَمْسَسْكُمْ",
+                "start": 3429.86,
+                "end": 3431.42,
+                "probability": 0.9999972780545553
+              },
+              {
+                "word": " قَرْحٌ",
+                "start": 3431.42,
+                "end": 3432.48,
+                "probability": 0.9997552335262299
+              },
+              {
+                "word": " فَقَدْ",
+                "start": 3432.48,
+                "end": 3433.82,
+                "probability": 0.999997099240621
+              },
+              {
+                "word": " مَسَّ",
+                "start": 3433.82,
+                "end": 3434.54,
+                "probability": 0.9999966382980346
+              },
+              {
+                "word": " الْقَوْمَ",
+                "start": 3434.54,
+                "end": 3435.58,
+                "probability": 0.9999990463256836
+              },
+              {
+                "word": " قَرْحٌ",
+                "start": 3435.58,
+                "end": 3436.6,
+                "probability": 0.9999958872795105
+              },
+              {
+                "word": " مِثْلُهُ",
+                "start": 3436.6,
+                "end": 3439.42,
+                "probability": 0.9999937117099762
+              },
+              {
+                "word": " وَتِلْكَ",
+                "start": 3439.42,
+                "end": 3440.64,
+                "probability": 0.9999977499246597
+              },
+              {
+                "word": " الْأَيَّامُ",
+                "start": 3440.64,
+                "end": 3442.18,
+                "probability": 0.9999979734420776
+              },
+              {
+                "word": " نُدَاوِلُهَا",
+                "start": 3442.18,
+                "end": 3443.82,
+                "probability": 0.9998804380496343
+              },
+              {
+                "word": " بَيْنَ",
+                "start": 3443.82,
+                "end": 3445.48,
+                "probability": 0.9999961256980896
+              },
+              {
+                "word": " النَّاسِ",
+                "start": 3445.48,
+                "end": 3446.16,
+                "probability": 0.9999988079071045
+              },
+              {
+                "word": " وَلِيَعْلَمَ",
+                "start": 3446.16,
+                "end": 3447.66,
+                "probability": 0.9999984602133433
+              },
+              {
+                "word": " اللَّهُ",
+                "start": 3447.66,
+                "end": 3448.74,
+                "probability": 0.9999983549118042
+              },
+              {
+                "word": " الَّذِينَ",
+                "start": 3448.74,
+                "end": 3450.08,
+                "probability": 0.9999996764319283
+              },
+              {
+                "word": " آمَنُوا",
+                "start": 3450.08,
+                "end": 3451.2,
+                "probability": 0.9999997218449911
+              },
+              {
+                "word": " وَيَتَّخِذَ",
+                "start": 3451.2,
+                "end": 3452.8,
+                "probability": 0.9999877973036333
+              },
+              {
+                "word": " مِنْكُمْ",
+                "start": 3452.8,
+                "end": 3454.42,
+                "probability": 0.9999992400407791
+              },
+              {
+                "word": " شُهَدَاءَ",
+                "start": 3454.42,
+                "end": 3458.5,
+                "probability": 0.9994108378887177
+              },
+              {
+                "word": " وَبِئِذٍ",
+                "start": 3458.5,
+                "end": 3458.84,
+                "probability": 0.686661671847105
+              }
+            ]
+          },
+          {
+            "text": "اللَّهُ لَا يُحِبُّ الظَّالِمِينَ",
+            "words": [
+              {
+                "word": "اللَّهُ",
+                "start": 3458.84,
+                "end": 3460.02,
+                "probability": 0.9999383687973022
+              },
+              {
+                "word": " لَا",
+                "start": 3460.02,
+                "end": 3460.52,
+                "probability": 0.9999997615814209
+              },
+              {
+                "word": " يُحِبُّ",
+                "start": 3460.52,
+                "end": 3461.7,
+                "probability": 0.9999884366989136
+              },
+              {
+                "word": " الظَّالِمِينَ",
+                "start": 3461.7,
+                "end": 3464.28,
+                "probability": 0.9999955773353577
+              }
+            ]
+          },
+          {
+            "text": "وَالْمُؤْمِنِينَ",
+            "words": [
+              {
+                "word": "وَالْمُؤْمِنِينَ",
+                "start": 3464.28,
+                "end": 3464.44,
+                "probability": 0.8548939377069473
+              }
+            ]
+          }
+        ]
+      },
+      "independently_reviewed_resolution": "Opening إن يمسسكم قرح and independently recognized final والله لا يحب الظالمين across model decode seam; broad match0.990, model erroneous بئذ at end prior segment; entire authentic verse displayed continuously. Actual original source voice 3429.06–3464.26s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration."
+    },
+    {
+      "global_ayah": 141,
+      "page": 1,
+      "range": [
+        1,
+        6
+      ],
+      "lo": 3466.34,
+      "hi": 3475.9199999999996,
+      "expected": "وَلِيُمَحِّصَ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ وَيَمْحَقَ ٱلْكَٰفِرِينَ",
+      "asr": "وَلِيُمَحِّصَ اللَّهُ الَّذِينَ آمَنُوا وَيَمْحَقَ الْكَافِرِينَ وَالْمُسْلِمُ",
+      "character_similarity": 0.8767123287671232,
+      "requires_review": false,
+      "source_diagnostic": {
+        "ayah": 141,
+        "page": 1,
+        "word_range": [
+          1,
+          6
+        ],
+        "window": [
+          3466.34,
+          3475.9199999999996
+        ],
+        "measured_speech": [
+          3466.54,
+          3475.72
+        ],
+        "expected": "وَلِيُمَحِّصَ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ وَيَمْحَقَ ٱلْكَٰفِرِينَ",
+        "actual": "وَلِيُمَحِّصَ اللَّهُ الَّذِينَ آمَنُوا وَيَمْحَقَ الْكَافِرِينَ وَالْمُسْلِمُ",
+        "character_similarity": 0.8767123287671232,
+        "segments": [
+          {
+            "text": "وَلِيُمَحِّصَ اللَّهُ الَّذِينَ آمَنُوا وَيَمْحَقَ الْكَافِرِينَ",
+            "words": [
+              {
+                "word": "وَلِيُمَحِّصَ",
+                "start": 3466.34,
+                "end": 3468.44,
+                "probability": 0.9986729713586661
+              },
+              {
+                "word": " اللَّهُ",
+                "start": 3468.44,
+                "end": 3469.52,
+                "probability": 0.9999994516372681
+              },
+              {
+                "word": " الَّذِينَ",
+                "start": 3469.52,
+                "end": 3470.58,
+                "probability": 0.9999923365456718
+              },
+              {
+                "word": " آمَنُوا",
+                "start": 3470.58,
+                "end": 3471.72,
+                "probability": 0.9999992450078329
+              },
+              {
+                "word": " وَيَمْحَقَ",
+                "start": 3471.72,
+                "end": 3473.12,
+                "probability": 0.9999918937683105
+              },
+              {
+                "word": " الْكَافِرِينَ",
+                "start": 3473.12,
+                "end": 3475.7,
+                "probability": 0.9999983429908752
+              }
+            ]
+          },
+          {
+            "text": "وَالْمُسْلِمُ",
+            "words": [
+              {
+                "word": "وَالْمُسْلِمُ",
+                "start": 3475.7,
+                "end": 3475.9,
+                "probability": 0.7238082140684128
+              }
+            ]
+          }
+        ]
+      },
+      "independently_reviewed_resolution": "Opening وليمحص الله ending ويمحق الكافرين; actual full first phrase. Actual original source voice 3466.54–3475.72s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration."
+    },
+    {
+      "global_ayah": 142,
+      "page": 1,
+      "range": [
+        1,
+        13
+      ],
+      "lo": 3477.1400000000003,
+      "hi": 3494.52,
+      "expected": "أَمْ حَسِبْتُمْ أَن تَدْخُلُوا۟ ٱلْجَنَّةَ وَلَمَّا يَعْلَمِ ٱللَّهُ ٱلَّذِينَ جَٰهَدُوا۟ مِنكُمْ وَيَعْلَمَ ٱلصَّٰبِرِينَ",
+      "asr": "أَمْ حَسِبْتُمْ أَنْ تَدْخُلُوا الْجَنَّةَ وَلَمَّا يَعْلَمِ اللَّهُ الَّذِينَ جَاهَدُوا مِنْكُمْ وَيَعْلَمَ الصَّابِرِينَ وَالْمُسْلِمُ",
+      "character_similarity": 0.928,
+      "requires_review": false,
+      "source_diagnostic": {
+        "ayah": 142,
+        "page": 1,
+        "word_range": [
+          1,
+          13
+        ],
+        "window": [
+          3477.1400000000003,
+          3494.52
+        ],
+        "measured_speech": [
+          3477.34,
+          3494.32
+        ],
+        "expected": "أَمْ حَسِبْتُمْ أَن تَدْخُلُوا۟ ٱلْجَنَّةَ وَلَمَّا يَعْلَمِ ٱللَّهُ ٱلَّذِينَ جَٰهَدُوا۟ مِنكُمْ وَيَعْلَمَ ٱلصَّٰبِرِينَ",
+        "actual": "أَمْ حَسِبْتُمْ أَنْ تَدْخُلُوا الْجَنَّةَ وَلَمَّا يَعْلَمِ اللَّهُ الَّذِينَ جَاهَدُوا مِنْكُمْ وَيَعْلَمَ الصَّابِرِينَ وَالْمُسْلِمُ",
+        "character_similarity": 0.928,
+        "segments": [
+          {
+            "text": "أَمْ حَسِبْتُمْ أَنْ تَدْخُلُوا الْجَنَّةَ وَلَمَّا يَعْلَمِ اللَّهُ الَّذِينَ جَاهَدُوا مِنْكُمْ وَيَعْلَمَ الصَّابِرِينَ",
+            "words": [
+              {
+                "word": "أَمْ",
+                "start": 3477.14,
+                "end": 3477.78,
+                "probability": 0.9999974370002747
+              },
+              {
+                "word": " حَسِبْتُمْ",
+                "start": 3477.78,
+                "end": 3479.04,
+                "probability": 0.9999921321868896
+              },
+              {
+                "word": " أَنْ",
+                "start": 3479.04,
+                "end": 3480.08,
+                "probability": 0.9999995231628418
+              },
+              {
+                "word": " تَدْخُلُوا",
+                "start": 3480.08,
+                "end": 3481.06,
+                "probability": 0.9999604490068223
+              },
+              {
+                "word": " الْجَنَّةَ",
+                "start": 3481.06,
+                "end": 3482.74,
+                "probability": 0.9999995364083184
+              },
+              {
+                "word": " وَلَمَّا",
+                "start": 3482.74,
+                "end": 3484.44,
+                "probability": 0.9999929219484329
+              },
+              {
+                "word": " يَعْلَمِ",
+                "start": 3484.44,
+                "end": 3485.4,
+                "probability": 0.9999962449073792
+              },
+              {
+                "word": " اللَّهُ",
+                "start": 3485.4,
+                "end": 3486.52,
+                "probability": 0.9999984979629517
+              },
+              {
+                "word": " الَّذِينَ",
+                "start": 3486.52,
+                "end": 3487.66,
+                "probability": 0.9999975306647164
+              },
+              {
+                "word": " جَاهَدُوا",
+                "start": 3487.66,
+                "end": 3488.82,
+                "probability": 0.999990565436227
+              },
+              {
+                "word": " مِنْكُمْ",
+                "start": 3488.82,
+                "end": 3490.4,
+                "probability": 0.9999994486570358
+              },
+              {
+                "word": " وَيَعْلَمَ",
+                "start": 3490.4,
+                "end": 3491.64,
+                "probability": 0.9999991178512573
+              },
+              {
+                "word": " الصَّابِرِينَ",
+                "start": 3491.64,
+                "end": 3494.3,
+                "probability": 0.9999456803003947
+              }
+            ]
+          },
+          {
+            "text": "وَالْمُسْلِمُ",
+            "words": [
+              {
+                "word": "وَالْمُسْلِمُ",
+                "start": 3494.3,
+                "end": 3494.5,
+                "probability": 0.7335182776053747
+              }
+            ]
+          }
+        ]
+      },
+      "independently_reviewed_resolution": "Opening أم حسبتم أن تدخلوا الجنة and ending ويعلم الصابرين; independent actual full first phrase. Actual original source voice 3477.34–3494.32s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration."
+    },
+    {
+      "global_ayah": 143,
+      "page": 1,
+      "range": [
+        1,
+        12
+      ],
+      "lo": 3496.52,
+      "hi": 3513.64,
+      "expected": "وَلَقَدْ كُنتُمْ تَمَنَّوْنَ ٱلْمَوْتَ مِن قَبْلِ أَن تَلْقَوْهُ فَقَدْ رَأَيْتُمُوهُ وَأَنتُمْ تَنظُرُونَ",
+      "asr": "وَلَقَدْ كُنْتُمْ تَمَنَّوْنَ الْمَوْتَ مِنْ قَبْلِ أَنْ تَلْقَوْهُ فَقَدْ رَأَيْتُمُوهُ وَأَنْتُمْ تَنْظُرُونَ وَالْمُسْلِمُ",
+      "character_similarity": 0.9357798165137615,
+      "requires_review": false,
+      "source_diagnostic": {
+        "ayah": 143,
+        "page": 1,
+        "word_range": [
+          1,
+          12
+        ],
+        "window": [
+          3496.52,
+          3513.64
+        ],
+        "measured_speech": [
+          3496.72,
+          3513.44
+        ],
+        "expected": "وَلَقَدْ كُنتُمْ تَمَنَّوْنَ ٱلْمَوْتَ مِن قَبْلِ أَن تَلْقَوْهُ فَقَدْ رَأَيْتُمُوهُ وَأَنتُمْ تَنظُرُونَ",
+        "actual": "وَلَقَدْ كُنْتُمْ تَمَنَّوْنَ الْمَوْتَ مِنْ قَبْلِ أَنْ تَلْقَوْهُ فَقَدْ رَأَيْتُمُوهُ وَأَنْتُمْ تَنْظُرُونَ وَالْمُسْلِمُ",
+        "character_similarity": 0.9357798165137615,
+        "segments": [
+          {
+            "text": "وَلَقَدْ كُنْتُمْ تَمَنَّوْنَ الْمَوْتَ مِنْ قَبْلِ أَنْ تَلْقَوْهُ فَقَدْ رَأَيْتُمُوهُ وَأَنْتُمْ تَنْظُرُونَ",
+            "words": [
+              {
+                "word": "وَلَقَدْ",
+                "start": 3496.52,
+                "end": 3497.64,
+                "probability": 0.9999990612268448
+              },
+              {
+                "word": " كُنْتُمْ",
+                "start": 3497.64,
+                "end": 3499.36,
+                "probability": 0.9999988079071045
+              },
+              {
+                "word": " تَمَنَّوْنَ",
+                "start": 3499.36,
+                "end": 3501.38,
+                "probability": 0.9999904307452115
+              },
+              {
+                "word": " الْمَوْتَ",
+                "start": 3501.38,
+                "end": 3502.44,
+                "probability": 0.9999960362911224
+              },
+              {
+                "word": " مِنْ",
+                "start": 3502.44,
+                "end": 3503.42,
+                "probability": 0.9999926090240479
+              },
+              {
+                "word": " قَبْلِ",
+                "start": 3503.42,
+                "end": 3504.18,
+                "probability": 0.9999998013178507
+              },
+              {
+                "word": " أَنْ",
+                "start": 3504.18,
+                "end": 3505.22,
+                "probability": 0.9999990165233612
+              },
+              {
+                "word": " تَلْقَوْهُ",
+                "start": 3505.22,
+                "end": 3506.38,
+                "probability": 0.9999990701675415
+              },
+              {
+                "word": " فَقَدْ",
+                "start": 3506.38,
+                "end": 3507.14,
+                "probability": 0.9999972383181254
+              },
+              {
+                "word": " رَأَيْتُمُوهُ",
+                "start": 3507.14,
+                "end": 3508.88,
+                "probability": 0.9999934068092933
+              },
+              {
+                "word": " وَأَنْتُمْ",
+                "start": 3508.88,
+                "end": 3510.94,
+                "probability": 0.9999918460845947
+              },
+              {
+                "word": " تَنْظُرُونَ",
+                "start": 3510.94,
+                "end": 3513.46,
+                "probability": 0.9999990463256836
+              }
+            ]
+          },
+          {
+            "text": "وَالْمُسْلِمُ",
+            "words": [
+              {
+                "word": "وَالْمُسْلِمُ",
+                "start": 3513.46,
+                "end": 3513.6,
+                "probability": 0.7509182331462702
+              }
+            ]
+          }
+        ]
+      },
+      "independently_reviewed_resolution": "Opening ولقد كنتم تمنون الموت and ending وأنتم تنظرون; actual whole first phrase. Actual original source voice 3496.72–3513.44s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration."
+    }
+  ],
+  "complete": true,
+  "diagnostic_pass": true,
+  "raw_diagnostic_sha256": "8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e",
+  "review_spec_sha256": "b6b6416746b37e6e89bb7e53a9539de32d55520e5c55010f244f9436e1ee8444",
+  "note": "Actual source isolated diagnostics and manually reviewed source word boundaries retained; no tajweed certification."
+}

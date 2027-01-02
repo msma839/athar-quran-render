@@ -1,0 +1,24 @@
+{
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "status": "verified",
+  "timeline_sha256": "4d5cd699df213b0b47ed6f44c93d6db366d09f6459d2033bdbd1a4181fb5d5e5",
+  "evidence_sha256": {
+    "focused-017-full-speech.json": "7c0de3499c036125fcba1629182019f299843515adea753a23e5c2e3a1d188eb",
+    "focused-017-clean-first-word.json": "0729a8d161775779c21a9fe0785f6ce53558725ba4277b7577d392e26212db45",
+    "focused-017-waveform.json": "69342947fb5c96bdfb7799163ba4837a342e0260eb88cbce3b7b0da8ba9b61ac",
+    "focused-013-015-017-018-word-cuts.json": "17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea",
+    "focused-017-154-first-full-raw.json": "99f25f4aec9a3d959cb52c64267c7be5ac403fd30437da92e4dd75a4d2c75f53",
+    "focused-017-corrected-154-pages34.json": "a6bdb4e5d8bb0a000efadff1284820d382ee09ac3bcf1b8466ce3e26b8d06d1c"
+  },
+  "seams": [
+    {
+      "index": 4,
+      "focused_first_word_source_onset": 3775.76,
+      "focused_first_word_source_end": 3777.62,
+      "canonical_first_word": "فَأَثَٰبَكُمْ",
+      "natural_repeat": "Original first occurrence فأثابكم begins3775.76 from clean focused phrase (full first speech3775.72); actual waveform trough at3775.74 then abrupt renewed vocal attack3775.76, noisy cropped model hallucination late estimates retained. Reader repeats same word after genuine pause; switch first occurrence and hold next page through repetition.",
+      "review_evidence": "Clean actual focused source snippet في أخراكم فأثابكم recognizes first word3775.76–3777.62, full independently isolated first speech3775.72–3777.48. Noisy alternate clips have invented leading words, later onset estimates3775.90/.92 retained as evidence rather than silently overridden. Actual measured waveform 20ms trough3775.74 then renewed vocal attack3775.76–3775.78 independently supports clean onset; next actual speech repeats word after genuine pause. Exact nearest frame first occurrence.",
+      "source_diagnostic_sha256": "0729a8d161775779c21a9fe0785f6ce53558725ba4277b7577d392e26212db45"
+    }
+  ]
+}

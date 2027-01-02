@@ -1,0 +1,400 @@
+{
+  "bounds": [
+    0.0,
+    39.0,
+    71.2,
+    101.2,
+    127.33333333333333,
+    144.63333333333333,
+    162.76666666666668,
+    171.53333333333333,
+    194.43333333333334
+  ],
+  "total": 194.43333333333334,
+  "ayah_start": 144,
+  "ayah_end": 151,
+  "surah": 3,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 144,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        16
+      ],
+      "expected_arabic": "وَمَا مُحَمَّدٌ إِلَّا رَسُولٌۭ قَدْ خَلَتْ مِن قَبْلِهِ ٱلرُّسُلُ أَفَإِي۟ن مَّاتَ أَوْ قُتِلَ ٱنقَلَبْتُمْ عَلَىٰٓ أَعْقَٰبِكُمْ",
+      "translation": "Muhammad is but a messenger, messengers (the like of whom) have passed away before him. Will it be that, when he dieth or is slain, ye will turn back on your heels?",
+      "source_onset": 3515.62,
+      "source_end": 3534.76,
+      "evidence": "Opening وما محمد إلا رسول, ending انقلبتم على أعقابكم; actual first canonical clause and true0.96s measured silence before next. Original measured voice 3515.62–3534.76s; independent raw diagnostic SHA256 47ed6812d09445b91fede225976256b1d7d14de58a5fa69e9011b8376237c7bc; all original canonical text/translation order preserved, raw model artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          68,
+          4
+        ],
+        [
+          68,
+          5
+        ],
+        [
+          68,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        105436,
+        106069
+      ],
+      "output_card_frames": [
+        0,
+        633
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 144,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        17,
+        27
+      ],
+      "expected_arabic": "وَمَن يَنقَلِبْ عَلَىٰ عَقِبَيْهِ فَلَن يَضُرَّ ٱللَّهَ شَيْـًۭٔا وَسَيَجْزِى ٱللَّهُ ٱلشَّٰكِرِينَ",
+      "translation": "He who turneth back on his heels doth no hurt to Allah, and Allah will reward the thankful.",
+      "source_onset": 3535.72,
+      "source_end": 3551.42,
+      "evidence": "Independent actual new clause ومن ينقلب على عقبيه and ending الشاكرين; true after pause, English begins He who turneth back. Original measured voice 3535.72–3551.42s; independent raw diagnostic SHA256 47ed6812d09445b91fede225976256b1d7d14de58a5fa69e9011b8376237c7bc; all original canonical text/translation order preserved, raw model artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          68,
+          6
+        ],
+        [
+          68,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        106069,
+        106606
+      ],
+      "output_card_frames": [
+        633,
+        1170
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 145,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        22
+      ],
+      "expected_arabic": "وَمَا كَانَ لِنَفْسٍ أَن تَمُوتَ إِلَّا بِإِذْنِ ٱللَّهِ كِتَٰبًۭا مُّؤَجَّلًۭا وَمَن يُرِدْ ثَوَابَ ٱلدُّنْيَا نُؤْتِهِۦ مِنْهَا وَمَن يُرِدْ ثَوَابَ ٱلْءَاخِرَةِ نُؤْتِهِۦ مِنْهَا",
+      "translation": "No soul can ever die except by Allah's leave and at a term appointed. Whoso desireth the reward of the world, We bestow on him thereof; and whoso desireth the reward of the Hereafter, We bestow on him thereof.",
+      "source_onset": 3553.64,
+      "source_end": 3579.24,
+      "evidence": "Opening وما كان لنفس أن تموت and ending نؤته منها; all first canonical words preserved, actual long speech ends3579.06 (measured3579.24) before true pause1.04s. Original measured voice 3553.64–3579.24s; independent raw diagnostic SHA256 47ed6812d09445b91fede225976256b1d7d14de58a5fa69e9011b8376237c7bc; all original canonical text/translation order preserved, raw model artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          68,
+          7
+        ],
+        [
+          68,
+          8
+        ],
+        [
+          68,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        106606,
+        107405
+      ],
+      "output_card_frames": [
+        1170,
+        1969
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 145,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        23,
+        24
+      ],
+      "expected_arabic": "وَسَنَجْزِى ٱلشَّٰكِرِينَ",
+      "translation": "We shall reward the thankful.",
+      "source_onset": 3580.28,
+      "source_end": 3584.1,
+      "evidence": "Actual final clause وسنجزي الشاكرين independently recognized (minor model phonetic misrecognition وزنَجزي), measured start3580.28 and end3584.10. Complete final original English reward clause. Original measured voice 3580.28–3584.10s; independent raw diagnostic SHA256 47ed6812d09445b91fede225976256b1d7d14de58a5fa69e9011b8376237c7bc; all original canonical text/translation order preserved, raw model artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          68,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        107405,
+        107572
+      ],
+      "output_card_frames": [
+        1969,
+        2136
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 146,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        21
+      ],
+      "expected_arabic": "وَكَأَيِّن مِّن نَّبِىٍّۢ قَٰتَلَ مَعَهُۥ رِبِّيُّونَ كَثِيرٌۭ فَمَا وَهَنُوا۟ لِمَآ أَصَابَهُمْ فِى سَبِيلِ ٱللَّهِ وَمَا ضَعُفُوا۟ وَمَا ٱسْتَكَانُوا۟ وَٱللَّهُ يُحِبُّ ٱلصَّٰبِرِينَ",
+      "translation": "And with how many a prophet have there been a number of devoted men who fought (beside him). They quailed not for aught that befell them in the way of Allah, nor did they weaken, nor were they brought low. Allah loveth the steadfast.",
+      "source_onset": 3585.82,
+      "source_end": 3613.66,
+      "evidence": "Opening وكأين من نبي and ending والله يحب الصابرين; whole independent actual phrase. Original measured voice 3585.82–3613.66s; independent raw diagnostic SHA256 47ed6812d09445b91fede225976256b1d7d14de58a5fa69e9011b8376237c7bc; all original canonical text/translation order preserved, raw model artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          68,
+          10
+        ],
+        [
+          68,
+          11
+        ],
+        [
+          68,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        107572,
+        108472
+      ],
+      "output_card_frames": [
+        2136,
+        3036
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 147,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        19
+      ],
+      "expected_arabic": "وَمَا كَانَ قَوْلَهُمْ إِلَّآ أَن قَالُوا۟ رَبَّنَا ٱغْفِرْ لَنَا ذُنُوبَنَا وَإِسْرَافَنَا فِىٓ أَمْرِنَا وَثَبِّتْ أَقْدَامَنَا وَٱنصُرْنَا عَلَى ٱلْقَوْمِ ٱلْكَٰفِرِينَ",
+      "translation": "Their cry was only that they said: Our Lord! forgive us for our sins and wasted efforts, make our foothold sure, and give us victory over the disbelieving folk.",
+      "source_onset": 3615.82,
+      "source_end": 3639.68,
+      "evidence": "Opening وما كان قولهم إلا أن قالوا and ending على القوم الكافرين; actual full phrase. Original measured voice 3615.82–3639.68s; independent raw diagnostic SHA256 47ed6812d09445b91fede225976256b1d7d14de58a5fa69e9011b8376237c7bc; all original canonical text/translation order preserved, raw model artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          68,
+          12
+        ],
+        [
+          68,
+          13
+        ],
+        [
+          68,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        108472,
+        109256
+      ],
+      "output_card_frames": [
+        3036,
+        3820
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 148,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        10
+      ],
+      "expected_arabic": "فَـَٔاتَىٰهُمُ ٱللَّهُ ثَوَابَ ٱلدُّنْيَا وَحُسْنَ ثَوَابِ ٱلْءَاخِرَةِ وَٱللَّهُ يُحِبُّ ٱلْمُحْسِنِينَ",
+      "translation": "So Allah gave them the reward of the world and the good reward of the Hereafter. Allah loveth those whose deeds are good.",
+      "source_onset": 3641.98,
+      "source_end": 3657.06,
+      "evidence": "Opening فآتاهم الله ثواب الدنيا and exact ending والله يحب المحسنين; actual independent last word ends3657.22 confirming measured3657.06, reject earlier3654.98 alternative because internal0.38s quiet within verse. Original measured voice 3641.98–3657.06s; independent raw diagnostic SHA256 47ed6812d09445b91fede225976256b1d7d14de58a5fa69e9011b8376237c7bc; all original canonical text/translation order preserved, raw model artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          68,
+          14
+        ],
+        [
+          68,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        109256,
+        109775
+      ],
+      "output_card_frames": [
+        3820,
+        4339
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 149,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        12
+      ],
+      "expected_arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِن تُطِيعُوا۟ ٱلَّذِينَ كَفَرُوا۟ يَرُدُّوكُمْ عَلَىٰٓ أَعْقَٰبِكُمْ فَتَنقَلِبُوا۟ خَٰسِرِينَ",
+      "translation": "O ye who believe! if ye obey those who disbelieve, they will make you turn back on your heels, and ye turn back as losers.",
+      "source_onset": 3659.28,
+      "source_end": 3675.14,
+      "evidence": "Opening يا أيها الذين آمنوا إن تطيعوا and ending فتنقلبوا خاسرين; independent actual opening3659.08 matches measured3659.28 after genuine2.22s silence from148. Original measured voice 3659.28–3675.14s; independent raw diagnostic SHA256 47ed6812d09445b91fede225976256b1d7d14de58a5fa69e9011b8376237c7bc; all original canonical text/translation order preserved, raw model artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          69,
+          1
+        ],
+        [
+          69,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        109775,
+        110319
+      ],
+      "output_card_frames": [
+        4339,
+        4883
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 150,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        6
+      ],
+      "expected_arabic": "بَلِ ٱللَّهُ مَوْلَىٰكُمْ وَهُوَ خَيْرُ ٱلنَّٰصِرِينَ",
+      "translation": "But Allah is your Protector, and He is the Best of Helpers.",
+      "source_onset": 3677.4,
+      "source_end": 3684.4,
+      "evidence": "Opening بل الله مولاكم and ending خير الناصرين; actual full phrase. Original measured voice 3677.40–3684.40s; independent raw diagnostic SHA256 47ed6812d09445b91fede225976256b1d7d14de58a5fa69e9011b8376237c7bc; all original canonical text/translation order preserved, raw model artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          69,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        110319,
+        110582
+      ],
+      "output_card_frames": [
+        4883,
+        5146
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 151,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "سَنُلْقِى فِى قُلُوبِ ٱلَّذِينَ كَفَرُوا۟ ٱلرُّعْبَ بِمَآ أَشْرَكُوا۟ بِٱللَّهِ مَا لَمْ يُنَزِّلْ بِهِۦ سُلْطَٰنًۭا",
+      "translation": "We shall cast terror into the hearts of those who disbelieve because they ascribe unto Allah partners, for which no warrant hath been revealed.",
+      "source_onset": 3686.18,
+      "source_end": 3699.28,
+      "evidence": "Opening سنلقي في قلوب الذين كفروا and ending ما لم ينزل به سلطانا; first real phrase recognized and measured0.88s true quiet before next. Original measured voice 3686.18–3699.28s; independent raw diagnostic SHA256 47ed6812d09445b91fede225976256b1d7d14de58a5fa69e9011b8376237c7bc; all original canonical text/translation order preserved, raw model artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          69,
+          3
+        ],
+        [
+          69,
+          4
+        ],
+        [
+          69,
+          5
+        ]
+      ],
+      "source_card_frames": [
+        110582,
+        111002
+      ],
+      "output_card_frames": [
+        5146,
+        5566
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 151,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        15,
+        19
+      ],
+      "expected_arabic": "وَمَأْوَىٰهُمُ ٱلنَّارُ وَبِئْسَ مَثْوَى ٱلظَّٰلِمِينَ",
+      "translation": "Their habitation is the Fire, and hapless the abode of the wrong-doers.",
+      "source_onset": 3700.16,
+      "source_end": 3708.22,
+      "evidence": "Independent actual opening ومأواهم النار and ending وبئس مثوى الظالمين; English starts Their habitation and full verse translation preserved. Original measured voice 3700.16–3708.22s; independent raw diagnostic SHA256 47ed6812d09445b91fede225976256b1d7d14de58a5fa69e9011b8376237c7bc; all original canonical text/translation order preserved, raw model artifacts retained, no source alteration.",
+      "printed_fragments": [
+        [
+          69,
+          5
+        ],
+        [
+          69,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        111002,
+        111269
+      ],
+      "output_card_frames": [
+        5566,
+        5833
+      ]
+    }
+  ],
+  "source_start_frame": 105436,
+  "source_end_frame": 111269,
+  "source_start_sample": 154990920,
+  "source_end_sample": 163565430,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "993b12eee084352ca84d2a6204c94b25cb24c9bf65ddef6b0947f15168c3f776"
+}

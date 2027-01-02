@@ -1,0 +1,20 @@
+{
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "status": "verified",
+  "timeline_sha256": "0395c52932c29cd0f6feb21a5a8dffc1421492c25d65797bc191b00fc2d29fb0",
+  "evidence_sha256": {
+    "focused-013-full-speech.json": "f28328f6ce6c53ab094c366685bfba78ce44c11faac9a5f40c981a1db93029c6",
+    "focused-013-015-017-018-word-cuts.json": "17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea"
+  },
+  "seams": [
+    {
+      "index": 6,
+      "focused_first_word_source_onset": 2953.52,
+      "focused_first_word_source_end": 2954.08,
+      "canonical_first_word": "قَدْ",
+      "natural_repeat": "First actual speech ends ودوا ما عنتم; reader repeats same canonical phrase after actual 1.84s quiet. Hold preceding card until unique continuous word قد at2953.52/2953.54.",
+      "review_evidence": "Two overlapping actual source micro windows recognize قد onset2953.54/2953.52 and end2954.08/.04, complete repeat of ودوا ما عنتم in independently isolated second speech span, exact hardcut at new source word.",
+      "source_diagnostic_sha256": "17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "status": "supporting source waveform exact sample windows; no standalone linguistic inference",
+  "source_rate": 16000,
+  "sample_width_bits": 16,
+  "window_seconds": 0.02,
+  "rows": [
+    {
+      "source_start": 3775.44,
+      "rms": 0.049731860489158626,
+      "energy_above_3khz_ratio": 0.02700531974323551
+    },
+    {
+      "source_start": 3775.46,
+      "rms": 0.07589252999670604,
+      "energy_above_3khz_ratio": 0.02300871308709234
+    },
+    {
+      "source_start": 3775.48,
+      "rms": 0.0722547190844383,
+      "energy_above_3khz_ratio": 0.014452803278879796
+    },
+    {
+      "source_start": 3775.5,
+      "rms": 0.07445898847048611,
+      "energy_above_3khz_ratio": 0.02162495582423021
+    },
+    {
+      "source_start": 3775.52,
+      "rms": 0.07159060695021213,
+      "energy_above_3khz_ratio": 0.041795066367759856
+    },
+    {
+      "source_start": 3775.54,
+      "rms": 0.07324594376786542,
+      "energy_above_3khz_ratio": 0.03157654483555321
+    },
+    {
+      "source_start": 3775.56,
+      "rms": 0.06624881473188231,
+      "energy_above_3khz_ratio": 0.062012276045555995
+    },
+    {
+      "source_start": 3775.58,
+      "rms": 0.08250579217026507,
+      "energy_above_3khz_ratio": 0.046984867811343346
+    },
+    {
+      "source_start": 3775.6,
+      "rms": 0.0749066145652593,
+      "energy_above_3khz_ratio": 0.02923833413888389
+    },
+    {
+      "source_start": 3775.62,
+      "rms": 0.08288995664665973,
+      "energy_above_3khz_ratio": 0.007201128385829606
+    },
+    {
+      "source_start": 3775.64,
+      "rms": 0.052910832710208536,
+      "energy_above_3khz_ratio": 0.003680349989019508
+    },
+    {
+      "source_start": 3775.66,
+      "rms": 0.037164463270611924,
+      "energy_above_3khz_ratio": 0.005030401492947988
+    },
+    {
+      "source_start": 3775.68,
+      "rms": 0.03054772047142034,
+      "energy_above_3khz_ratio": 0.002925712540025828
+    },
+    {
+      "source_start": 3775.7,
+      "rms": 0.025359494756190645,
+      "energy_above_3khz_ratio": 0.004969254851095118
+    },
+    {
+      "source_start": 3775.72,
+      "rms": 0.02667227184183958,
+      "energy_above_3khz_ratio": 0.0045534311692720635
+    },
+    {
+      "source_start": 3775.74,
+      "rms": 0.02366181365785553,
+      "energy_above_3khz_ratio": 0.015284793358582602
+    },
+    {
+      "source_start": 3775.76,
+      "rms": 0.10040880282600048,
+      "energy_above_3khz_ratio": 0.005916243655840426
+    },
+    {
+      "source_start": 3775.78,
+      "rms": 0.2115224067801788,
+      "energy_above_3khz_ratio": 0.0017890911586682654
+    },
+    {
+      "source_start": 3775.8,
+      "rms": 0.26632529154752893,
+      "energy_above_3khz_ratio": 0.0023376559387086374
+    },
+    {
+      "source_start": 3775.82,
+      "rms": 0.2423496561739938,
+      "energy_above_3khz_ratio": 0.0035428378486204847
+    },
+    {
+      "source_start": 3775.84,
+      "rms": 0.21122712530942536,
+      "energy_above_3khz_ratio": 0.00528443433722699
+    },
+    {
+      "source_start": 3775.86,
+      "rms": 0.2621831462313327,
+      "energy_above_3khz_ratio": 0.0042155125127291615
+    },
+    {
+      "source_start": 3775.88,
+      "rms": 0.3068863792754458,
+      "energy_above_3khz_ratio": 0.01449163096924617
+    },
+    {
+      "source_start": 3775.9,
+      "rms": 0.24046986960708097,
+      "energy_above_3khz_ratio": 0.004875409574451684
+    },
+    {
+      "source_start": 3775.92,
+      "rms": 0.0901527481295393,
+      "energy_above_3khz_ratio": 0.008974841613012704
+    },
+    {
+      "source_start": 3775.94,
+      "rms": 0.041725983213089186,
+      "energy_above_3khz_ratio": 0.007417793013254263
+    },
+    {
+      "source_start": 3775.96,
+      "rms": 0.03463266957254011,
+      "energy_above_3khz_ratio": 0.049185077810906516
+    },
+    {
+      "source_start": 3775.98,
+      "rms": 0.09026067051178957,
+      "energy_above_3khz_ratio": 0.03203505693456435
+    },
+    {
+      "source_start": 3776.0,
+      "rms": 0.1310660641515931,
+      "energy_above_3khz_ratio": 0.11590402213802327
+    },
+    {
+      "source_start": 3776.02,
+      "rms": 0.20383152829405557,
+      "energy_above_3khz_ratio": 0.054145715655830325
+    },
+    {
+      "source_start": 3776.04,
+      "rms": 0.21075371655969088,
+      "energy_above_3khz_ratio": 0.0881822280865488
+    },
+    {
+      "source_start": 3776.06,
+      "rms": 0.22664097873695643,
+      "energy_above_3khz_ratio": 0.04651096764274547
+    }
+  ],
+  "resolution": "Clean focused snippet \u0641\u064a \u0623\u062e\u0631\u0627\u0643\u0645 \u0641\u0623\u062b\u0627\u0628\u0643\u0645 gives actual onset3775.76 (full independent first run3775.72). Noisy model snippets with preceding invented tokens place late onset3775.90/.92. Actual source RMS trough3775.74=.0237 followed renewed vocal attack3775.76=.1004 then3775.78=.2115, independently supports earlier clean phrase direct timing. Choose first onset3775.76; preserve repeat after true pause."
+}

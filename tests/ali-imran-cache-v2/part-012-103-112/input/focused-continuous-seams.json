@@ -1,0 +1,20 @@
+{
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "status": "verified",
+  "timeline_sha256": "3595f266c419b6a336c6df3f5dc9fa8e17d8561affb77b917948ce0eae4440a6",
+  "evidence_sha256": {
+    "focused-012-full-speech.json": "cb8b0f9c649f00c1a565bc630e6e6bda25ab4d0a09893d8587c10a073ef356e3",
+    "focused-009-012-word-cuts.json": "2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78"
+  },
+  "seams": [
+    {
+      "index": 2,
+      "focused_first_word_source_onset": 2528.64,
+      "focused_first_word_source_end": 2530.7,
+      "canonical_first_word": "وَكُنتُمْ",
+      "natural_repeat": "The reader repeats فأصبحتم بنعمته إخوانا after actual 1.30s pause; preceding page stays during repeated clause; first unique new word وكنتم precisely recognized at2528.64 and2528.68 in overlapping focused windows; hard cut at nearest frame.",
+      "review_evidence": "Two overlapping actual focused source windows identify new word وكنتم at2528.64 and2528.68, first word ends2530.70/2530.68. Full separate source speech demonstrates preceding actual repeated phrase فأصبحتم بنعمته إخوانا. Nearest frame hardcut exactly at first new word; original voice retained.",
+      "source_diagnostic_sha256": "2cac6102a4d62adc992c5d5dab7854487a42f83470b09b1957828476d8d9cc78"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "diagnostic_sha256": "1b8708c549beeef3b9036dd0c19ed4c8b70fe7af8122e38ebfdeadd339e5cbe9",
+  "timeline_sha256": "330401050edfbc8ba3dd5424c565de983a3f0cfe2561eadbcbb1b25b71a485d7",
+  "review_spec_sha256": "7052b37ef63ce7e4f69408c7d2351448197a279fce7fffc0ffe1e8c91b6f7c46",
+  "reviewed_cards": 15,
+  "method": "Each actual independent isolated phrase and split opening/ending checked against canonical words and waveform; evidence preserved in per-page reviewed spec; no audio edit."
+}

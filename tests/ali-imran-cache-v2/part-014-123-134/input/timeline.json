@@ -1,0 +1,433 @@
+{
+  "bounds": [
+    0.0,
+    17.4,
+    39.766666666666666,
+    66.3,
+    89.7,
+    106.2,
+    121.0,
+    144.43333333333334,
+    163.56666666666666,
+    173.43333333333334,
+    183.96666666666667,
+    200.93333333333334,
+    226.63333333333333
+  ],
+  "total": 226.63333333333333,
+  "ayah_start": 123,
+  "ayah_end": 134,
+  "surah": 3,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 123,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        10
+      ],
+      "expected_arabic": "وَلَقَدْ نَصَرَكُمُ ٱللَّهُ بِبَدْرٍۢ وَأَنتُمْ أَذِلَّةٌۭ فَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تَشْكُرُونَ",
+      "translation": "Allah had already given you the victory at Badr, when ye were contemptible. So observe your duty to Allah in order that ye may be thankful.",
+      "source_onset": 3095.2,
+      "source_end": 3109.94,
+      "evidence": "Opening ولقد نصركم الله ببدر and ending لعلكم تشكرون; actual full phrase. Original measured voice 3095.20–3109.94s; independently recorded raw diagnostic SHA256 728154768c0d462af6c7335f73bb1dbb2f063cd61e739fda2bb4bc79d038e6b1. Entire authentic unsplit Quran verse shown continuously, all source and translation unaltered; recognition artifacts retained.",
+      "printed_fragments": [
+        [
+          66,
+          2
+        ],
+        [
+          66,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        92831,
+        93353
+      ],
+      "output_card_frames": [
+        0,
+        522
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 124,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "إِذْ تَقُولُ لِلْمُؤْمِنِينَ أَلَن يَكْفِيَكُمْ أَن يُمِدَّكُمْ رَبُّكُم بِثَلَٰثَةِ ءَالَٰفٍۢ مِّنَ ٱلْمَلَٰٓئِكَةِ مُنزَلِينَ",
+      "translation": "When thou didst say unto the believers: Is it not sufficient for you that your Lord should support you with three thousand angels sent down (to your help)?",
+      "source_onset": 3111.88,
+      "source_end": 3132.34,
+      "evidence": "Opening إذ تقول للمؤمنين and exact ending من الملائكة منزلين at actual3132.38; measured end3132.34 and genuine 1.90s quiet before 125; alternative later internal onset rejected. Original measured voice 3111.88–3132.34s; independently recorded raw diagnostic SHA256 728154768c0d462af6c7335f73bb1dbb2f063cd61e739fda2bb4bc79d038e6b1. Entire authentic unsplit Quran verse shown continuously, all source and translation unaltered; recognition artifacts retained.",
+      "printed_fragments": [
+        [
+          66,
+          3
+        ],
+        [
+          66,
+          4
+        ],
+        [
+          66,
+          5
+        ]
+      ],
+      "source_card_frames": [
+        93353,
+        94024
+      ],
+      "output_card_frames": [
+        522,
+        1193
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 125,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        15
+      ],
+      "expected_arabic": "بَلَىٰٓ إِن تَصْبِرُوا۟ وَتَتَّقُوا۟ وَيَأْتُوكُم مِّن فَوْرِهِمْ هَٰذَا يُمْدِدْكُمْ رَبُّكُم بِخَمْسَةِ ءَالَٰفٍۢ مِّنَ ٱلْمَلَٰٓئِكَةِ مُسَوِّمِينَ",
+      "translation": "Nay, but if ye persevere, and keep from evil, and (the enemy) attack you suddenly, your Lord will help you with five thousand angels sweeping on.",
+      "source_onset": 3134.24,
+      "source_end": 3158.62,
+      "evidence": "Opening بلى إن تصبروا correctly recognized at independent audio start3134.04, actual measured onset3134.24 and internal 0.46s pause after initial بلى; later candidate3135.54 would omit first word. Ending من الملائكة مسومين recognized. Original measured voice 3134.24–3158.62s; independently recorded raw diagnostic SHA256 728154768c0d462af6c7335f73bb1dbb2f063cd61e739fda2bb4bc79d038e6b1. Entire authentic unsplit Quran verse shown continuously, all source and translation unaltered; recognition artifacts retained.",
+      "printed_fragments": [
+        [
+          66,
+          5
+        ],
+        [
+          66,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        94024,
+        94820
+      ],
+      "output_card_frames": [
+        1193,
+        1989
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 126,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        17
+      ],
+      "expected_arabic": "وَمَا جَعَلَهُ ٱللَّهُ إِلَّا بُشْرَىٰ لَكُمْ وَلِتَطْمَئِنَّ قُلُوبُكُم بِهِۦ وَمَا ٱلنَّصْرُ إِلَّا مِنْ عِندِ ٱللَّهِ ٱلْعَزِيزِ ٱلْحَكِيمِ",
+      "translation": "Allah ordained this only as a message of good cheer for you, and that thereby your hearts might be at rest - Victory cometh only from Allah, the Mighty, the Wise -",
+      "source_onset": 3160.76,
+      "source_end": 3182.28,
+      "evidence": "Opening وما جعله الله إلا بشرى and ending العزيز الحكيم; actual full first speech. Original measured voice 3160.76–3182.28s; independently recorded raw diagnostic SHA256 728154768c0d462af6c7335f73bb1dbb2f063cd61e739fda2bb4bc79d038e6b1. Entire authentic unsplit Quran verse shown continuously, all source and translation unaltered; recognition artifacts retained.",
+      "printed_fragments": [
+        [
+          66,
+          7
+        ],
+        [
+          66,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        94820,
+        95522
+      ],
+      "output_card_frames": [
+        1989,
+        2691
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 127,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        9
+      ],
+      "expected_arabic": "لِيَقْطَعَ طَرَفًۭا مِّنَ ٱلَّذِينَ كَفَرُوٓا۟ أَوْ يَكْبِتَهُمْ فَيَنقَلِبُوا۟ خَآئِبِينَ",
+      "translation": "That He may cut off a part of those who disbelieve, or overwhelm them so that they retire, frustrated.",
+      "source_onset": 3184.18,
+      "source_end": 3198.58,
+      "evidence": "Opening ليقطع طرفا and actual ending فينقلبوا خائبين at3198.56; measured end3198.58 followed by2.08s quiet before128. Original measured voice 3184.18–3198.58s; independently recorded raw diagnostic SHA256 728154768c0d462af6c7335f73bb1dbb2f063cd61e739fda2bb4bc79d038e6b1. Entire authentic unsplit Quran verse shown continuously, all source and translation unaltered; recognition artifacts retained.",
+      "printed_fragments": [
+        [
+          66,
+          8
+        ],
+        [
+          66,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        95522,
+        96017
+      ],
+      "output_card_frames": [
+        2691,
+        3186
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 128,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        12
+      ],
+      "expected_arabic": "لَيْسَ لَكَ مِنَ ٱلْأَمْرِ شَىْءٌ أَوْ يَتُوبَ عَلَيْهِمْ أَوْ يُعَذِّبَهُمْ فَإِنَّهُمْ ظَٰلِمُونَ",
+      "translation": "It is no concern at all of thee (Muhammad) whether He relent toward them or punish them; for they are evil-doers.",
+      "source_onset": 3200.66,
+      "source_end": 3213.82,
+      "evidence": "Opening ليس لك من الأمر شيء and ending فإنهم ظالمون; actual first phrase. Original measured voice 3200.66–3213.82s; independently recorded raw diagnostic SHA256 728154768c0d462af6c7335f73bb1dbb2f063cd61e739fda2bb4bc79d038e6b1. Entire authentic unsplit Quran verse shown continuously, all source and translation unaltered; recognition artifacts retained.",
+      "printed_fragments": [
+        [
+          66,
+          10
+        ],
+        [
+          66,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        96017,
+        96461
+      ],
+      "output_card_frames": [
+        3186,
+        3630
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 129,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        16
+      ],
+      "expected_arabic": "وَلِلَّهِ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ يَغْفِرُ لِمَن يَشَآءُ وَيُعَذِّبُ مَن يَشَآءُ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ",
+      "translation": "Unto Allah belongeth whatsoever is in the heavens and whatsoever is in the earth. He forgiveth whom He will, and punisheth whom He will. Allah is Forgiving, Merciful.",
+      "source_onset": 3215.48,
+      "source_end": 3236.96,
+      "evidence": "Opening ولله ما في السماوات and ending والله غفور رحيم; whole actual first phrase. Original measured voice 3215.48–3236.96s; independently recorded raw diagnostic SHA256 728154768c0d462af6c7335f73bb1dbb2f063cd61e739fda2bb4bc79d038e6b1. Entire authentic unsplit Quran verse shown continuously, all source and translation unaltered; recognition artifacts retained.",
+      "printed_fragments": [
+        [
+          66,
+          11
+        ],
+        [
+          66,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        96461,
+        97164
+      ],
+      "output_card_frames": [
+        3630,
+        4333
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 130,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        12
+      ],
+      "expected_arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَأْكُلُوا۟ ٱلرِّبَوٰٓا۟ أَضْعَٰفًۭا مُّضَٰعَفَةًۭ وَٱتَّقُوا۟ ٱللَّهَ لَعَلَّكُمْ تُفْلِحُونَ",
+      "translation": "O ye who believe! Devour not usury, doubling and quadrupling (the sum lent). Observe your duty to Allah, that ye may be successful.",
+      "source_onset": 3238.9,
+      "source_end": 3256.08,
+      "evidence": "Opening يا أيها الذين آمنوا لا تأكلوا and ending لعلكم تفلحون; independent actual first speech. Original measured voice 3238.90–3256.08s; independently recorded raw diagnostic SHA256 728154768c0d462af6c7335f73bb1dbb2f063cd61e739fda2bb4bc79d038e6b1. Entire authentic unsplit Quran verse shown continuously, all source and translation unaltered; recognition artifacts retained.",
+      "printed_fragments": [
+        [
+          66,
+          12
+        ],
+        [
+          66,
+          13
+        ],
+        [
+          66,
+          14
+        ]
+      ],
+      "source_card_frames": [
+        97164,
+        97738
+      ],
+      "output_card_frames": [
+        4333,
+        4907
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 131,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        5
+      ],
+      "expected_arabic": "وَٱتَّقُوا۟ ٱلنَّارَ ٱلَّتِىٓ أُعِدَّتْ لِلْكَٰفِرِينَ",
+      "translation": "And ward off (from yourselves) the Fire prepared for disbelievers.",
+      "source_onset": 3258.04,
+      "source_end": 3265.78,
+      "evidence": "Opening واتقوا النار and ending أعدت للكافرين; actual full phrase. Original measured voice 3258.04–3265.78s; independently recorded raw diagnostic SHA256 728154768c0d462af6c7335f73bb1dbb2f063cd61e739fda2bb4bc79d038e6b1. Entire authentic unsplit Quran verse shown continuously, all source and translation unaltered; recognition artifacts retained.",
+      "printed_fragments": [
+        [
+          66,
+          14
+        ],
+        [
+          66,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        97738,
+        98034
+      ],
+      "output_card_frames": [
+        4907,
+        5203
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 132,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        5
+      ],
+      "expected_arabic": "وَأَطِيعُوا۟ ٱللَّهَ وَٱلرَّسُولَ لَعَلَّكُمْ تُرْحَمُونَ",
+      "translation": "And obey Allah and the messenger, that ye may find mercy.",
+      "source_onset": 3267.9,
+      "source_end": 3276.02,
+      "evidence": "Opening وأطيعوا الله والرسول and ending لعلكم ترحمون; actual full phrase. Original measured voice 3267.90–3276.02s; independently recorded raw diagnostic SHA256 728154768c0d462af6c7335f73bb1dbb2f063cd61e739fda2bb4bc79d038e6b1. Entire authentic unsplit Quran verse shown continuously, all source and translation unaltered; recognition artifacts retained.",
+      "printed_fragments": [
+        [
+          66,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        98034,
+        98350
+      ],
+      "output_card_frames": [
+        5203,
+        5519
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 133,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        11
+      ],
+      "expected_arabic": "وَسَارِعُوٓا۟ إِلَىٰ مَغْفِرَةٍۢ مِّن رَّبِّكُمْ وَجَنَّةٍ عَرْضُهَا ٱلسَّمَٰوَٰتُ وَٱلْأَرْضُ أُعِدَّتْ لِلْمُتَّقِينَ",
+      "translation": "And vie one with another for forgiveness from your Lord, and for a paradise as wide as are the heavens and the earth, prepared for those who ward off (evil);",
+      "source_onset": 3278.42,
+      "source_end": 3293.9,
+      "evidence": "Broad model low confidence0.679, but independent actual isolated full canonical speech precisely recognizes وسارعوا إلى مغفرة من ربكم وجنة عرضها السماوات والأرض أعدت للمتقين; measured end3293.90. Actual evidence resolves broad ambiguity. Original measured voice 3278.42–3293.90s; independently recorded raw diagnostic SHA256 728154768c0d462af6c7335f73bb1dbb2f063cd61e739fda2bb4bc79d038e6b1. Entire authentic unsplit Quran verse shown continuously, all source and translation unaltered; recognition artifacts retained.",
+      "printed_fragments": [
+        [
+          67,
+          1
+        ],
+        [
+          67,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        98350,
+        98859
+      ],
+      "output_card_frames": [
+        5519,
+        6028
+      ]
+    },
+    {
+      "card_index": 11,
+      "global_ayah": 134,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "ٱلَّذِينَ يُنفِقُونَ فِى ٱلسَّرَّآءِ وَٱلضَّرَّآءِ وَٱلْكَٰظِمِينَ ٱلْغَيْظَ وَٱلْعَافِينَ عَنِ ٱلنَّاسِ وَٱللَّهُ يُحِبُّ ٱلْمُحْسِنِينَ",
+      "translation": "Those who spend (of that which Allah hath given them) in ease and in adversity, those who control their wrath and are forgiving toward mankind; Allah loveth the good;",
+      "source_onset": 3295.4,
+      "source_end": 3319.28,
+      "evidence": "Independent actual full first speech recognizes الذين ينفقون في السراء والضراء ... والله يحب المحسنين; measured ending3319.28 after genuine internal pause; next verse135 after3.42s quiet. Original measured voice 3295.40–3319.28s; independently recorded raw diagnostic SHA256 728154768c0d462af6c7335f73bb1dbb2f063cd61e739fda2bb4bc79d038e6b1. Entire authentic unsplit Quran verse shown continuously, all source and translation unaltered; recognition artifacts retained.",
+      "printed_fragments": [
+        [
+          67,
+          2
+        ],
+        [
+          67,
+          3
+        ],
+        [
+          67,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        98859,
+        99630
+      ],
+      "output_card_frames": [
+        6028,
+        6799
+      ]
+    }
+  ],
+  "source_start_frame": 92831,
+  "source_end_frame": 99630,
+  "source_start_sample": 136461570,
+  "source_end_sample": 146456100,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "bbe238f2665f463d14cc9f91e121754f860599ae138f5266ecf29689e788b1ef"
+}

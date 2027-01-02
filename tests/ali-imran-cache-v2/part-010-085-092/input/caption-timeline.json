@@ -1,0 +1,334 @@
+{
+  "bounds": [
+    0.0,
+    17.266666666666666,
+    45.766666666666666,
+    65.03333333333333,
+    77.23333333333333,
+    91.83333333333333,
+    114.8,
+    146.86666666666667,
+    169.5
+  ],
+  "total": 169.5,
+  "ayah_start": 85,
+  "ayah_end": 92,
+  "surah": 3,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 85,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "وَمَن يَبْتَغِ غَيْرَ ٱلْإِسْلَٰمِ دِينًۭا فَلَن يُقْبَلَ مِنْهُ وَهُوَ فِى ٱلْءَاخِرَةِ مِنَ ٱلْخَٰسِرِينَ",
+      "translation": "And whoso seeketh as religion other than the Surrender (to Allah) it will not be accepted from him, and he will be a loser in the Hereafter.",
+      "source_onset": 2099.34,
+      "source_end": 2114.5,
+      "evidence": "Opening ومن يبتغ غير الإسلام and ending في الآخرة من الخاسرين; isolated full phrase recognized. Actual source voice 2099.34–2114.50s; independent raw diagnostic SHA256 b2159925a806d14a7f0d5e25d183a8ef2b6629e288bd22a3fbbcdf2d9aa86fd8. Original complete canonical QPC wording and translation preserved, model artifacts retained, no altered voice.",
+      "printed_fragments": [
+        [
+          61,
+          4
+        ],
+        [
+          61,
+          5
+        ]
+      ],
+      "source_card_frames": [
+        62959,
+        63477
+      ],
+      "output_card_frames": [
+        0,
+        518
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 86,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "كَيْفَ يَهْدِى ٱللَّهُ قَوْمًۭا كَفَرُوا۟ بَعْدَ إِيمَٰنِهِمْ وَشَهِدُوٓا۟ أَنَّ ٱلرَّسُولَ حَقٌّۭ وَجَآءَهُمُ ٱلْبَيِّنَٰتُ",
+      "translation": "How shall Allah guide a people who disbelieved after their belief and (after) they bore witness that the messenger is true and after clear proofs (of Allah's Sovereignty) had come unto them.",
+      "source_onset": 2116,
+      "source_end": 2134.8,
+      "evidence": "Opening كيف يهدي الله قوما and ending وجاءهم البينات; independent actual phrase matches, genuine 1.66s measured pause before original next clause. Actual source voice 2116.00–2134.80s; independent raw diagnostic SHA256 b2159925a806d14a7f0d5e25d183a8ef2b6629e288bd22a3fbbcdf2d9aa86fd8. Original complete canonical QPC wording and translation preserved, model artifacts retained, no altered voice.",
+      "printed_fragments": [
+        [
+          61,
+          5
+        ],
+        [
+          61,
+          6
+        ],
+        [
+          61,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        63477,
+        64091
+      ],
+      "output_card_frames": [
+        518,
+        1132
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 86,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        14,
+        18
+      ],
+      "expected_arabic": "وَٱللَّهُ لَا يَهْدِى ٱلْقَوْمَ ٱلظَّٰلِمِينَ",
+      "translation": "And Allah guideth not wrongdoing folk.",
+      "source_onset": 2136.46,
+      "source_end": 2142.74,
+      "evidence": "Exact first word والله and ending القوم الظالمين; actual voice resumes2136.46 after true quiet; English begins And Allah guideth. Actual source voice 2136.46–2142.74s; independent raw diagnostic SHA256 b2159925a806d14a7f0d5e25d183a8ef2b6629e288bd22a3fbbcdf2d9aa86fd8. Original complete canonical QPC wording and translation preserved, model artifacts retained, no altered voice.",
+      "printed_fragments": [
+        [
+          61,
+          7
+        ],
+        [
+          61,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        64091,
+        64332
+      ],
+      "output_card_frames": [
+        1132,
+        1373
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 87,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        9
+      ],
+      "expected_arabic": "أُو۟لَٰٓئِكَ جَزَآؤُهُمْ أَنَّ عَلَيْهِمْ لَعْنَةَ ٱللَّهِ وَٱلْمَلَٰٓئِكَةِ وَٱلنَّاسِ أَجْمَعِينَ",
+      "translation": "As for such, their guerdon is that on them rests the curse of Allah and of angels and of men combined.",
+      "source_onset": 2144.5,
+      "source_end": 2162.02,
+      "evidence": "Opening أولئك جزاؤهم and ending والناس أجمعين; independent full speech recognized. Actual source voice 2144.50–2162.02s; independent raw diagnostic SHA256 b2159925a806d14a7f0d5e25d183a8ef2b6629e288bd22a3fbbcdf2d9aa86fd8. Original complete canonical QPC wording and translation preserved, model artifacts retained, no altered voice.",
+      "printed_fragments": [
+        [
+          61,
+          8
+        ],
+        [
+          61,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        64332,
+        64910
+      ],
+      "output_card_frames": [
+        1373,
+        1951
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 88,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        9
+      ],
+      "expected_arabic": "خَٰلِدِينَ فِيهَا لَا يُخَفَّفُ عَنْهُمُ ٱلْعَذَابُ وَلَا هُمْ يُنظَرُونَ",
+      "translation": "They will abide therein. Their doom will not be lightened, neither will they be reprieved;",
+      "source_onset": 2163.78,
+      "source_end": 2174.52,
+      "evidence": "Opening خالدين فيها and ending ولا هم ينظرون; actual first phrase matches. Actual source voice 2163.78–2174.52s; independent raw diagnostic SHA256 b2159925a806d14a7f0d5e25d183a8ef2b6629e288bd22a3fbbcdf2d9aa86fd8. Original complete canonical QPC wording and translation preserved, model artifacts retained, no altered voice.",
+      "printed_fragments": [
+        [
+          61,
+          9
+        ],
+        [
+          61,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        64910,
+        65276
+      ],
+      "output_card_frames": [
+        1951,
+        2317
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 89,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        11
+      ],
+      "expected_arabic": "إِلَّا ٱلَّذِينَ تَابُوا۟ مِنۢ بَعْدِ ذَٰلِكَ وَأَصْلَحُوا۟ فَإِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌ",
+      "translation": "Save those who afterward repent and do right. Lo! Allah is Forgiving, Merciful.",
+      "source_onset": 2175.96,
+      "source_end": 2188.74,
+      "evidence": "Opening إلا الذين تابوا and ending فإن الله غفور رحيم; independent full first phrase. Actual source voice 2175.96–2188.74s; independent raw diagnostic SHA256 b2159925a806d14a7f0d5e25d183a8ef2b6629e288bd22a3fbbcdf2d9aa86fd8. Original complete canonical QPC wording and translation preserved, model artifacts retained, no altered voice.",
+      "printed_fragments": [
+        [
+          61,
+          10
+        ],
+        [
+          61,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        65276,
+        65714
+      ],
+      "output_card_frames": [
+        2317,
+        2755
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 90,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "إِنَّ ٱلَّذِينَ كَفَرُوا۟ بَعْدَ إِيمَٰنِهِمْ ثُمَّ ٱزْدَادُوا۟ كُفْرًۭا لَّن تُقْبَلَ تَوْبَتُهُمْ وَأُو۟لَٰٓئِكَ هُمُ ٱلضَّآلُّونَ",
+      "translation": "Lo! those who disbelieve after their (profession of) belief, and afterward grow violent in disbelief: their repentance will not be accepted. And such are those who are astray.",
+      "source_onset": 2190.56,
+      "source_end": 2211.6,
+      "evidence": "Opening إن الذين كفروا بعد إيمانهم and ending هم الضالون; actual first phrase recognized. Actual source voice 2190.56–2211.60s; independent raw diagnostic SHA256 b2159925a806d14a7f0d5e25d183a8ef2b6629e288bd22a3fbbcdf2d9aa86fd8. Original complete canonical QPC wording and translation preserved, model artifacts retained, no altered voice.",
+      "printed_fragments": [
+        [
+          61,
+          11
+        ],
+        [
+          61,
+          12
+        ],
+        [
+          61,
+          13
+        ]
+      ],
+      "source_card_frames": [
+        65714,
+        66403
+      ],
+      "output_card_frames": [
+        2755,
+        3444
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 91,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        24
+      ],
+      "expected_arabic": "إِنَّ ٱلَّذِينَ كَفَرُوا۟ وَمَاتُوا۟ وَهُمْ كُفَّارٌۭ فَلَن يُقْبَلَ مِنْ أَحَدِهِم مِّلْءُ ٱلْأَرْضِ ذَهَبًۭا وَلَوِ ٱفْتَدَىٰ بِهِۦٓ أُو۟لَٰٓئِكَ لَهُمْ عَذَابٌ أَلِيمٌۭ وَمَا لَهُم مِّن نَّٰصِرِينَ",
+      "translation": "Lo! those who disbelieve, and die in disbelief, the (whole) earth full of gold would not be accepted from such an one if it were offered as a ransom (for his soul). Theirs will be a painful doom and they will have no helpers.",
+      "source_onset": 2213.54,
+      "source_end": 2243.72,
+      "evidence": "Opening إن الذين كفروا وماتوا and ending وما لهم من ناصرين; first actual phrase recognized, trailing model artifact retained. Actual source voice 2213.54–2243.72s; independent raw diagnostic SHA256 b2159925a806d14a7f0d5e25d183a8ef2b6629e288bd22a3fbbcdf2d9aa86fd8. Original complete canonical QPC wording and translation preserved, model artifacts retained, no altered voice.",
+      "printed_fragments": [
+        [
+          61,
+          13
+        ],
+        [
+          61,
+          14
+        ],
+        [
+          61,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        66403,
+        67365
+      ],
+      "output_card_frames": [
+        3444,
+        4406
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 92,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        15
+      ],
+      "expected_arabic": "لَن تَنَالُوا۟ ٱلْبِرَّ حَتَّىٰ تُنفِقُوا۟ مِمَّا تُحِبُّونَ وَمَا تُنفِقُوا۟ مِن شَىْءٍۢ فَإِنَّ ٱللَّهَ بِهِۦ عَلِيمٌۭ",
+      "translation": "Ye will not attain unto piety until ye spend of that which ye love. And whatsoever ye spend, Allah is Aware thereof.",
+      "source_onset": 2245.6,
+      "source_end": 2267.32,
+      "evidence": "Opening لن تنالوا البر and ending فإن الله به عليم; entire authentic last verse of Juz3. Direct next ayah93 measured start2268.92, previous end2267.32, exact source frame boundary between correct juz sections. Actual source voice 2245.60–2267.32s; independent raw diagnostic SHA256 b2159925a806d14a7f0d5e25d183a8ef2b6629e288bd22a3fbbcdf2d9aa86fd8. Original complete canonical QPC wording and translation preserved, model artifacts retained, no altered voice.",
+      "printed_fragments": [
+        [
+          62,
+          1
+        ],
+        [
+          62,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        67365,
+        68044
+      ],
+      "output_card_frames": [
+        4406,
+        5085
+      ]
+    }
+  ],
+  "source_start_frame": 62959,
+  "source_end_frame": 68044,
+  "source_start_sample": 92549730,
+  "source_end_sample": 100024680,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "bcf5c6feaa967d17117ae268a661d40aa47c86db4caf82073fbe4de1aeedb474"
+}

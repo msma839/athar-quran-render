@@ -1,0 +1,362 @@
+{
+  "bounds": [
+    0.0,
+    36.56666666666667,
+    63.96666666666667,
+    81.66666666666667,
+    93.53333333333333,
+    107.96666666666667,
+    145.43333333333334,
+    156.23333333333332,
+    175.63333333333333,
+    193.53333333333333
+  ],
+  "total": 193.53333333333333,
+  "ayah_start": 135,
+  "ayah_end": 143,
+  "surah": 3,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 135,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        11
+      ],
+      "expected_arabic": "وَٱلَّذِينَ إِذَا فَعَلُوا۟ فَٰحِشَةً أَوْ ظَلَمُوٓا۟ أَنفُسَهُمْ ذَكَرُوا۟ ٱللَّهَ فَٱسْتَغْفَرُوا۟ لِذُنُوبِهِمْ",
+      "translation": "And those who, when they do an evil thing or wrong themselves, remember Allah and implore forgiveness for their sins -",
+      "source_onset": 3322.7,
+      "source_end": 3343.16,
+      "evidence": "Actual opening والذين إذا فعلوا فاحشة and ending فاستغفروا لذنوبهم; actual phrase ذكروا الله فاستغفروا لذنوبهم repeats after1.72s quiet, preceding card held through repeated clause before unique ومن. Actual original source voice 3322.70–3343.16s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          67,
+          4
+        ],
+        [
+          67,
+          5
+        ],
+        [
+          67,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        99630,
+        100295
+      ],
+      "output_card_frames": [
+        0,
+        665
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 135,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        12,
+        23
+      ],
+      "expected_arabic": "وَمَن يَغْفِرُ ٱلذُّنُوبَ إِلَّا ٱللَّهُ وَلَمْ يُصِرُّوا۟ عَلَىٰ مَا فَعَلُوا۟ وَهُمْ يَعْلَمُونَ",
+      "translation": "Who forgiveth sins save Allah only? - and will not knowingly repeat (the wrong) they did.",
+      "source_onset": 3343.16,
+      "source_end": 3355.44,
+      "evidence": "Two independent focused actual micro windows recognize canonical new ومن onset3343.14/.18 and end3344.32/.26, exact full focus3343.16; actual full final phrase ومن يغفر الذنوب ... وهم يعلمون independently recognized. Exact hardcut first unique new word. Actual original source voice 3343.16–3355.44s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          67,
+          6
+        ],
+        [
+          67,
+          7
+        ]
+      ],
+      "transition_at": 3343.16,
+      "natural_repeat": "Reader repeats ذكروا الله فاستغفروا لذنوبهم after1.72s quiet; preceding card held through repeated clause; new continuous ومن at3343.14–3343.18, chosen3343.16 from full focused speech.",
+      "source_card_frames": [
+        100295,
+        100727
+      ],
+      "output_card_frames": [
+        665,
+        1097
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 136,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        15
+      ],
+      "expected_arabic": "أُو۟لَٰٓئِكَ جَزَآؤُهُم مَّغْفِرَةٌۭ مِّن رَّبِّهِمْ وَجَنَّٰتٌۭ تَجْرِى مِن تَحْتِهَا ٱلْأَنْهَٰرُ خَٰلِدِينَ فِيهَا وَنِعْمَ أَجْرُ ٱلْعَٰمِلِينَ",
+      "translation": "The reward of such will be forgiveness from their Lord, and Gardens underneath which rivers flow, wherein they will abide for ever - a bountiful reward for workers!",
+      "source_onset": 3357.66,
+      "source_end": 3383.16,
+      "evidence": "Actual complete isolated verse أولئك جزاؤهم ... ونعم أجر العاملين, recognizer timestamp started late3361.12 despite measured actual voice starts3357.66 and independently broad first canonical أولئك at3357.60–3360.40. Entire authentic unsplit card displayed before measured voice; no source alteration or missed word. Raw detector timing discrepancy retained; further focused source if any rendered timing check needs. Actual original source voice 3357.66–3383.16s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          67,
+          7
+        ],
+        [
+          67,
+          8
+        ],
+        [
+          67,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        100727,
+        101549
+      ],
+      "output_card_frames": [
+        1097,
+        1919
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 137,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "قَدْ خَلَتْ مِن قَبْلِكُمْ سُنَنٌۭ فَسِيرُوا۟ فِى ٱلْأَرْضِ فَٱنظُرُوا۟ كَيْفَ كَانَ عَٰقِبَةُ ٱلْمُكَذِّبِينَ",
+      "translation": "Systems have passed away before you. Do but travel in the land and see the nature of the consequence for those who did deny (the messengers).",
+      "source_onset": 3385.08,
+      "source_end": 3400.42,
+      "evidence": "Opening قد خلت من قبلكم سنن and ending عاقبة المكذبين; actual full first phrase. Actual original source voice 3385.08–3400.42s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          67,
+          9
+        ],
+        [
+          67,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        101549,
+        102080
+      ],
+      "output_card_frames": [
+        1919,
+        2450
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 138,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        6
+      ],
+      "expected_arabic": "هَٰذَا بَيَانٌۭ لِّلنَّاسِ وَهُدًۭى وَمَوْعِظَةٌۭ لِّلْمُتَّقِينَ",
+      "translation": "This is a declaration for mankind, a guidance and an admonition unto those who ward off (evil)",
+      "source_onset": 3402.78,
+      "source_end": 3413.1,
+      "evidence": "Opening هذا بيان للناس ending وموعظة للمتقين; actual first phrase. Actual original source voice 3402.78–3413.10s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          67,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        102080,
+        102436
+      ],
+      "output_card_frames": [
+        2450,
+        2806
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 139,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        9
+      ],
+      "expected_arabic": "وَلَا تَهِنُوا۟ وَلَا تَحْزَنُوا۟ وَأَنتُمُ ٱلْأَعْلَوْنَ إِن كُنتُم مُّؤْمِنِينَ",
+      "translation": "Faint not nor grieve, for ye will overcome them if ye are (indeed) believers.",
+      "source_onset": 3414.62,
+      "source_end": 3427.3,
+      "evidence": "Opening ولا تهنوا ولا تحزنوا ending إن كنتم مؤمنين; actual whole first phrase, later artifact retained. Actual original source voice 3414.62–3427.30s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          67,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        102436,
+        102869
+      ],
+      "output_card_frames": [
+        2806,
+        3239
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 140,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        24
+      ],
+      "expected_arabic": "إِن يَمْسَسْكُمْ قَرْحٌۭ فَقَدْ مَسَّ ٱلْقَوْمَ قَرْحٌۭ مِّثْلُهُۥ وَتِلْكَ ٱلْأَيَّامُ نُدَاوِلُهَا بَيْنَ ٱلنَّاسِ وَلِيَعْلَمَ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ وَيَتَّخِذَ مِنكُمْ شُهَدَآءَ وَٱللَّهُ لَا يُحِبُّ ٱلظَّٰلِمِينَ",
+      "translation": "If ye have received a blow, the (disbelieving) people have received a blow the like thereof. These are (only) the vicissitudes which We cause to follow one another for mankind, to the end that Allah may know those who believe and may choose witnesses from among you; and Allah loveth not wrong-doers.",
+      "source_onset": 3429.06,
+      "source_end": 3464.26,
+      "evidence": "Opening إن يمسسكم قرح and independently recognized final والله لا يحب الظالمين across model decode seam; broad match0.990, model erroneous بئذ at end prior segment; entire authentic verse displayed continuously. Actual original source voice 3429.06–3464.26s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          67,
+          13
+        ],
+        [
+          67,
+          14
+        ],
+        [
+          67,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        102869,
+        103993
+      ],
+      "output_card_frames": [
+        3239,
+        4363
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 141,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        6
+      ],
+      "expected_arabic": "وَلِيُمَحِّصَ ٱللَّهُ ٱلَّذِينَ ءَامَنُوا۟ وَيَمْحَقَ ٱلْكَٰفِرِينَ",
+      "translation": "And that Allah may prove those who believe, and may blight the disbelievers.",
+      "source_onset": 3466.54,
+      "source_end": 3475.72,
+      "evidence": "Opening وليمحص الله ending ويمحق الكافرين; actual full first phrase. Actual original source voice 3466.54–3475.72s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          68,
+          1
+        ]
+      ],
+      "source_card_frames": [
+        103993,
+        104317
+      ],
+      "output_card_frames": [
+        4363,
+        4687
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 142,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "أَمْ حَسِبْتُمْ أَن تَدْخُلُوا۟ ٱلْجَنَّةَ وَلَمَّا يَعْلَمِ ٱللَّهُ ٱلَّذِينَ جَٰهَدُوا۟ مِنكُمْ وَيَعْلَمَ ٱلصَّٰبِرِينَ",
+      "translation": "Or deemed ye that ye would enter paradise while yet Allah knoweth not those of you who really strive, nor knoweth those (of you) who are steadfast?",
+      "source_onset": 3477.34,
+      "source_end": 3494.32,
+      "evidence": "Opening أم حسبتم أن تدخلوا الجنة and ending ويعلم الصابرين; independent actual full first phrase. Actual original source voice 3477.34–3494.32s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          68,
+          1
+        ],
+        [
+          68,
+          2
+        ],
+        [
+          68,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        104317,
+        104899
+      ],
+      "output_card_frames": [
+        4687,
+        5269
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 143,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        12
+      ],
+      "expected_arabic": "وَلَقَدْ كُنتُمْ تَمَنَّوْنَ ٱلْمَوْتَ مِن قَبْلِ أَن تَلْقَوْهُ فَقَدْ رَأَيْتُمُوهُ وَأَنتُمْ تَنظُرُونَ",
+      "translation": "And verily ye used to wish for death before ye met it (in the field). Now ye have seen it with your eyes!",
+      "source_onset": 3496.72,
+      "source_end": 3513.44,
+      "evidence": "Opening ولقد كنتم تمنون الموت and ending وأنتم تنظرون; actual whole first phrase. Actual original source voice 3496.72–3513.44s, independent page diagnostic SHA256 8e0d84144bb8e12b8ab817f64a71dba4c88b68145c35335b22fb0d34bdce8e1e; complete focused speech SHA caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d, overlapping actual word cuts SHA 17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea. Original canonical words/translation preserved; raw model artifacts retained; no source alteration.",
+      "printed_fragments": [
+        [
+          68,
+          3
+        ],
+        [
+          68,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        104899,
+        105436
+      ],
+      "output_card_frames": [
+        5269,
+        5806
+      ]
+    }
+  ],
+  "source_start_frame": 99630,
+  "source_end_frame": 105436,
+  "source_start_sample": 146456100,
+  "source_end_sample": 154990920,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "b6b6416746b37e6e89bb7e53a9539de32d55520e5c55010f244f9436e1ee8444"
+}

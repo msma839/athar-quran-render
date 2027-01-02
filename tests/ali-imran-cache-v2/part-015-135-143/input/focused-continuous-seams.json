@@ -1,0 +1,20 @@
+{
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "status": "verified",
+  "timeline_sha256": "90a8b816a70f345d0b929629ca537698ddf31701ca5a9f416f4da3fe0fcb8c82",
+  "evidence_sha256": {
+    "focused-015-full-speech.json": "caff51448820797f11eb164e493d9d5bab208bf9255658caadaf109151c7560d",
+    "focused-013-015-017-018-word-cuts.json": "17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea"
+  },
+  "seams": [
+    {
+      "index": 1,
+      "focused_first_word_source_onset": 3343.16,
+      "focused_first_word_source_end": 3344.32,
+      "canonical_first_word": "وَمَن",
+      "natural_repeat": "Reader repeats ذكروا الله فاستغفروا لذنوبهم after1.72s quiet; preceding card held through repeated clause; new continuous ومن at3343.14–3343.18, chosen3343.16 from full focused speech.",
+      "review_evidence": "Two actual overlapping micro windows recognize ومن onset3343.14/3343.18 and end3344.32/3344.26, full independent source span starts this canonical word3343.16 after repeated ذكروا الله فاستغفروا لذنوبهم. Exact nearest-frame hardcut.",
+      "source_diagnostic_sha256": "17849483e841914dc1f859b3963629f2bfb8fb1fc48397b0a656d65aef4834ea"
+    }
+  ]
+}
