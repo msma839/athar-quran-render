@@ -1,43 +1,40 @@
 #!/usr/bin/env python3
 import os,json,urllib.request,urllib.error,urllib.parse,re
-token=os.environ.get("CIRCLECI_ATHAR_TOKEN"); assert token
+token=os.environ.get("CIRCLECI_ATHAR_TOKEN");assert token
 class NoRedirect(urllib.request.HTTPRedirectHandler):
- def redirect_request(self,*a,**k):return None
+ def redirect_request(self,*a,**k): return None
 opener=urllib.request.build_opener(NoRedirect())
-def get(path):
- req=urllib.request.Request("https://circleci.com"+path,headers={"Authorization":"Bearer "+token,"Circle-Token":token,"Accept":"application/json","User-Agent":"Athar project CI diagnostics"})
+def fetch(path):
+ req=urllib.request.Request("https://circleci.com"+path,headers={"Authorization":"Bearer "+token,"Accept":"application/json","User-Agent":"Athar project diagnostics"})
  try:
-  with opener.open(req,timeout=25) as x:return x.status,json.load(x)
- except urllib.error.HTTPError as e:return e.code,{}
- except (OSError,ValueError):return 0,{}
-status,me=get("/api/v2/me");assert status==200 and me.get("login")=="msma8399@gmail.com"
-p="085e017b-b869-4a64-a74b-743f845d2fd1"
-slug="circleci/9X9WANbkrk3gmUcYKtWbxz/QEPaqUrg54w5kzMxW2xZCm"
-status,d=get("/api/v2/pipeline/"+p);assert status==200 and d.get("id")==p
-status,jobs=get("/api/v2/workflow/8fbc24a2-0576-4543-9b00-e2ff2f67aa29/job")
-print("STATUS",json.dumps([{k:x.get(k) for k in ("id","job_number","name","status","started_at","stopped_at")} for x in jobs.get("items",[])]))
-status,detail=get("/api/v2/project/"+slug+"/job/1")
-print("DETAIL_HTTP",status,"DETAIL",json.dumps({k:detail.get(k) for k in ("status","duration","queued_at","started_at","stopped_at","messages","executor")},ensure_ascii=False).replace(token,"[REDACTED]"))
-for path in ["/api/v1.1/project/"+slug+"/1","/api/v1.1/project/github/msma839/athar-quran-render/1"]:
- status,detail=get(path)
- print("STEP_API_HTTP",status)
- if status!=200: continue
- for step in detail.get("steps",[]):
-  for a in step.get("actions",[]):
-   row={k:a.get(k) for k in ("name","status","exit_code","failed","run_time_millis")}
-   print("STEP",json.dumps(row,ensure_ascii=False))
-   if a.get("status") not in ("failed","timedout","infrastructure_fail") and not a.get("failed"):continue
-   url=a.get("output_url","");u=urllib.parse.urlsplit(url)
-   if u.scheme!="https" or not (u.hostname or "").endswith((".amazonaws.com",".circleci.com",".circle-artifacts.com")):continue
-   # Presigned URL used without token; never print it.
-   try:
-    with opener.open(urllib.request.Request(url),timeout=30) as response:raw=response.read(2000000)
-    try:
-     data=json.loads(raw); log="\n".join(str(x.get("message","")) for x in data if isinstance(x,dict)) if isinstance(data,list) else str(data)
-    except Exception: log=raw.decode("utf-8","replace")
-    log=log.replace(token,"[REDACTED]")
-    log=re.sub(r"https?://[^\s]+\?[^\s]+","[URL REDACTED]",log)
-    log=re.sub(r"(?i)(authorization|circle-token|token|password|secret)\s*[:=]\s*\S+","\\1=[REDACTED]",log)
-    print("FAILURE_TAIL",log[-5000:])
-   except Exception:print("Failure output unavailable through allowed presigned endpoint")
- break
+  with opener.open(req,timeout=25) as x:return x.status,x.read(3000000)
+ except urllib.error.HTTPError as e:return e.code,b""
+ except OSError:return 0,b""
+status,b=fetch("/api/v2/me");assert status==200 and json.loads(b).get("login")=="msma8399@gmail.com"
+job="b5d49166-81cf-4100-85c8-ef8b001c75d2"
+status,b=fetch("/api/v3/jobs/"+job);assert status==200
+d=json.loads(b).get("data",{});assert d.get("id")==job
+steps=[]
+def find(v):
+ if isinstance(v,dict):
+  if "name" in v and ("exit_code" in v or "step_num" in v or "step_number" in v):
+   s={k:v.get(k) for k in ("name","status","exit_code","step_num","step_number","number","index","step") if k in v}
+   steps.append(s)
+  for x in v.values():find(x)
+ elif isinstance(v,list):
+  for x in v:find(x)
+find(d.get("attributes",{}))
+print("V3_STEPS",json.dumps(steps,ensure_ascii=False))
+for s in steps:
+ if "Render and verify only one reviewed source segment" not in str(s.get("name")):continue
+ n=next((s[k] for k in ("step_num","step_number","number","index","step") if isinstance(s.get(k),int)),None)
+ if n is None:continue
+ for kind in ("stdout","stderr"):
+  path="/api/v3/jobs/"+job+"/"+kind+"?"+urllib.parse.urlencode({"filter[execution]":0,"filter[step_num]":n})
+  status,b=fetch(path)
+  print("OUTPUT_STATUS",kind,n,status)
+  if status==200:
+   log=b.decode("utf-8","replace").replace(token,"[REDACTED]")
+   log=re.sub(r"https?://[^\s\"]+\?[^\s\"]+","[URL REDACTED]",log)
+   log=re.sub(r"(?i)(authorization|circle-token|token|password|secret)\s*[:=]\s*\S+","\\1=[REDACTED]",log)
+   print("OUTPUT_TAIL",log[-11000:])
