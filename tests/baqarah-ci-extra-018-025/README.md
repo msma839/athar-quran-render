@@ -1,0 +1,3 @@
+# Targeted centering regression and additional reviewed fixture
+
+018: 2:196 page 2 measured center x963px, corrected by 3px left with pinned reversible RGBA shifts and no words clipped. Audited source timing unchanged. 025: verses 275–281, 5616 exact frames, all card geometry preflight passed. One targeted retry and one previously unrendered segment. CC0 recitation and licensed natural backgrounds. No publication.
