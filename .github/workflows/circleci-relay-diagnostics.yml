@@ -1,0 +1,32 @@
+name: Retrieve failed Aal-Imran diagnostic evidence
+on:
+  push:
+    branches: [test/athar-circleci-token-check-20270102]
+    paths:
+      - '.github/workflows/circleci-relay-diagnostics.yml'
+      - 'tests/circleci-integration/relay-diagnostics.py'
+permissions:
+  contents: read
+jobs:
+  relay:
+    if: github.ref == 'refs/heads/test/athar-circleci-token-check-20270102'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        segment: ["007-052-063","009-075-084"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Preserve exact failure-only diagnostic files
+        env:
+          CIRCLECI_ATHAR_TOKEN: ${{ secrets.CIRCLECI_ATHAR_TOKEN }}
+        run: python3 tests/circleci-integration/relay-diagnostics.py '${{ matrix.segment }}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aal-imran-diagnostic-${{ matrix.segment }}
+          path: /tmp/athar-relay/
+          retention-days: 1
+          if-no-files-found: error
