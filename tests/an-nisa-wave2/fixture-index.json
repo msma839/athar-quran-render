@@ -1,0 +1,207 @@
+{
+  "surah": 4,
+  "segments": [
+    {
+      "segment": "004-024-033",
+      "ayah_range": [
+        24,
+        33
+      ],
+      "source_frames": [
+        30378,
+        41426
+      ],
+      "source_samples": [
+        44655660,
+        60896220
+      ],
+      "source_raw_sha256": "989894bdeee1d7ae3966e46bf77ae5ecb781bd0df6949b2880895f6c115a9ac0",
+      "source_pcm_sha256": "989894bdeee1d7ae3966e46bf77ae5ecb781bd0df6949b2880895f6c115a9ac0",
+      "fixture_sha256": "6dac78dbab2d36600e30c1f8f82b3559b37b1d01f25e66e401ba8f21a5a884b4",
+      "geometry_sha256": "4e6441836e25b4c634c5beaaacedac4a3e853dbd4183fcb7a79c5fc34dcf73be",
+      "files": {
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "center-preflight.py": "f92e58d5c053ef3a550c2a7b4bd717266a10c7508d4f9374c2f7c6bf6f115f84",
+        "fetch-source-slice.py": "f44f99ea4447efd3845fbd54bfa51cb579ec32fae1214c84a55a810f93d08b06",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "input/caption-timeline.json": "4fab3c117468c0a9d4ae5653a056c3fc98ab848ce1a7bfa66ff9d3028a62110d",
+        "input/captions.json": "fee880a90ceacdc1bb20e34aa3fa57fd29522c3dc004bbe43e4810e569e0e988",
+        "input/data.json": "6ccb5469dd75e81e4c5e03a91007a16cca8cc4078af98c0360a96eb3f6ca489f",
+        "input/fixture.json": "6dac78dbab2d36600e30c1f8f82b3559b37b1d01f25e66e401ba8f21a5a884b4",
+        "input/isolated-page-asr.json": "bc0dbf30f54bc993a85a8216218289a460b70078b7423e5958f81829c27c22d7",
+        "input/source-slice-audit.json": "60493ce738e08bbf1c17a6a41fb8f371f49835f3a2fead477b4be1a53ab44e3d",
+        "input/split-boundary-review.json": "50295fb7946dd99afbb3a89dc62221faa0ee0542e219647a18e3ea7577fc24bb",
+        "input/timeline.json": "144d7543d6de0f08ebe37bf72c8e2ac2e3894211608abb5a6b01f687641bf9e1",
+        "run-fixture.py": "80f66c155cd9f5dc465cb00a272a57c75fc0fc826884d84574dfcd2c450f3bc9",
+        "safe-opening-basmala.py": "8203c87acb99fecaec2431a726cba0de44514672e64eaac30fdd96ae6eae077e",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48"
+      },
+      "status": "reviewed-ready",
+      "frames": 11048,
+      "source_real_samples": [
+        44655660,
+        60896220
+      ],
+      "final_silence_padding_samples": 0,
+      "source_receipt_filename": "source-range.json",
+      "static_centers_passed": true,
+      "static_card_split_files_absent": true,
+      "static_centering_sha256": "4e6441836e25b4c634c5beaaacedac4a3e853dbd4183fcb7a79c5fc34dcf73be",
+      "file_sha256": {
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "center-preflight.py": "f92e58d5c053ef3a550c2a7b4bd717266a10c7508d4f9374c2f7c6bf6f115f84",
+        "fetch-source-slice.py": "f44f99ea4447efd3845fbd54bfa51cb579ec32fae1214c84a55a810f93d08b06",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "input/caption-timeline.json": "4fab3c117468c0a9d4ae5653a056c3fc98ab848ce1a7bfa66ff9d3028a62110d",
+        "input/captions.json": "fee880a90ceacdc1bb20e34aa3fa57fd29522c3dc004bbe43e4810e569e0e988",
+        "input/data.json": "6ccb5469dd75e81e4c5e03a91007a16cca8cc4078af98c0360a96eb3f6ca489f",
+        "input/fixture.json": "6dac78dbab2d36600e30c1f8f82b3559b37b1d01f25e66e401ba8f21a5a884b4",
+        "input/isolated-page-asr.json": "bc0dbf30f54bc993a85a8216218289a460b70078b7423e5958f81829c27c22d7",
+        "input/source-slice-audit.json": "60493ce738e08bbf1c17a6a41fb8f371f49835f3a2fead477b4be1a53ab44e3d",
+        "input/split-boundary-review.json": "50295fb7946dd99afbb3a89dc62221faa0ee0542e219647a18e3ea7577fc24bb",
+        "input/timeline.json": "144d7543d6de0f08ebe37bf72c8e2ac2e3894211608abb5a6b01f687641bf9e1",
+        "run-fixture.py": "80f66c155cd9f5dc465cb00a272a57c75fc0fc826884d84574dfcd2c450f3bc9",
+        "safe-opening-basmala.py": "8203c87acb99fecaec2431a726cba0de44514672e64eaac30fdd96ae6eae077e",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48"
+      }
+    },
+    {
+      "segment": "005-034-045",
+      "ayah_range": [
+        34,
+        45
+      ],
+      "source_frames": [
+        41426,
+        53558
+      ],
+      "source_samples": [
+        60896220,
+        78730260
+      ],
+      "source_raw_sha256": "83b8d920c6b673182bd5afb1c92adebf817ef43a3b446540c5d6d33361af7f17",
+      "source_pcm_sha256": "83b8d920c6b673182bd5afb1c92adebf817ef43a3b446540c5d6d33361af7f17",
+      "fixture_sha256": "d8d1d844b1d0c786a8c446b35760f8da0cd90c3cde31c2da4b1df40bbaf203de",
+      "geometry_sha256": "5611e1b7441fc31bbe1f3674125e9b6c2867721336c16d87700ee683158e0a7a",
+      "files": {
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "fetch-source-slice.py": "f44f99ea4447efd3845fbd54bfa51cb579ec32fae1214c84a55a810f93d08b06",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "input/caption-timeline.json": "6bcabb3fbf225ac46030307ebc34ef22e719ebdf83b130313ebadf7a502bfe18",
+        "input/captions.json": "b9be03c0caaeb3c98c4a39c51c033f4547d95df429f27d82fc603dbcbfd5ca18",
+        "input/data.json": "f2041f9b1d4c0ff250ac1ba44f80b36ba42c2f158cea3b556a5cb07ebf1178b9",
+        "input/fixture.json": "d8d1d844b1d0c786a8c446b35760f8da0cd90c3cde31c2da4b1df40bbaf203de",
+        "input/isolated-page-asr.json": "95109a7e885407afe97501daacaa349eecb88cc7cadb76077573d478f9e36df8",
+        "input/source-slice-audit.json": "b6ac115a874a0f455536ec59564a6517bcc25a28bc868131ce7a19db50889999",
+        "input/split-boundary-review.json": "312832fdb3fe410b8330c34ae8d84b98ddc676697aa62fe8f4c431b2137dca88",
+        "input/timeline.json": "2b8ee3b62d8a5b2866eeaf6e705c608a4f8298f43c2d04d9f60630061107834f",
+        "run-fixture.py": "80f66c155cd9f5dc465cb00a272a57c75fc0fc826884d84574dfcd2c450f3bc9",
+        "safe-opening-basmala.py": "8203c87acb99fecaec2431a726cba0de44514672e64eaac30fdd96ae6eae077e",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48"
+      },
+      "status": "reviewed-ready",
+      "frames": 12132,
+      "source_real_samples": [
+        60896220,
+        78730260
+      ],
+      "final_silence_padding_samples": 0,
+      "source_receipt_filename": "source-range.json",
+      "static_centers_passed": true,
+      "static_card_split_files_absent": true,
+      "static_centering_sha256": "5611e1b7441fc31bbe1f3674125e9b6c2867721336c16d87700ee683158e0a7a",
+      "file_sha256": {
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "fetch-source-slice.py": "f44f99ea4447efd3845fbd54bfa51cb579ec32fae1214c84a55a810f93d08b06",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "input/caption-timeline.json": "6bcabb3fbf225ac46030307ebc34ef22e719ebdf83b130313ebadf7a502bfe18",
+        "input/captions.json": "b9be03c0caaeb3c98c4a39c51c033f4547d95df429f27d82fc603dbcbfd5ca18",
+        "input/data.json": "f2041f9b1d4c0ff250ac1ba44f80b36ba42c2f158cea3b556a5cb07ebf1178b9",
+        "input/fixture.json": "d8d1d844b1d0c786a8c446b35760f8da0cd90c3cde31c2da4b1df40bbaf203de",
+        "input/isolated-page-asr.json": "95109a7e885407afe97501daacaa349eecb88cc7cadb76077573d478f9e36df8",
+        "input/source-slice-audit.json": "b6ac115a874a0f455536ec59564a6517bcc25a28bc868131ce7a19db50889999",
+        "input/split-boundary-review.json": "312832fdb3fe410b8330c34ae8d84b98ddc676697aa62fe8f4c431b2137dca88",
+        "input/timeline.json": "2b8ee3b62d8a5b2866eeaf6e705c608a4f8298f43c2d04d9f60630061107834f",
+        "run-fixture.py": "80f66c155cd9f5dc465cb00a272a57c75fc0fc826884d84574dfcd2c450f3bc9",
+        "safe-opening-basmala.py": "8203c87acb99fecaec2431a726cba0de44514672e64eaac30fdd96ae6eae077e",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48"
+      }
+    },
+    {
+      "segment": "006-046-059",
+      "ayah_range": [
+        46,
+        59
+      ],
+      "source_frames": [
+        53558,
+        65529
+      ],
+      "source_samples": [
+        78730260,
+        96327630
+      ],
+      "source_raw_sha256": "7ffc909be75e7bc4a10faeb9eb4978435d4b24044c2bd2f26388bda55cfe498c",
+      "source_pcm_sha256": "7ffc909be75e7bc4a10faeb9eb4978435d4b24044c2bd2f26388bda55cfe498c",
+      "fixture_sha256": "a60e1e96417a4fc7d2a100aaa16d94e0a0f42937b95877fa2f9afc98747773e3",
+      "geometry_sha256": "2875d61c7f6fc9d7ab34480949a4cd800523e0ad28490b14e767165577900068",
+      "files": {
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "fetch-source-slice.py": "f44f99ea4447efd3845fbd54bfa51cb579ec32fae1214c84a55a810f93d08b06",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "input/caption-timeline.json": "77e6818fd6cfc64eb9eea369bfa2055e513732166c670c11edb856838fdff3f1",
+        "input/captions.json": "d345a0a9eb25817b11fd88c367d286694f7f4d5d6a3870108e11c43d675efa1a",
+        "input/data.json": "1c9e0708c623706b415b9f9a5569a083af63ca1ca75ba0635f8c74724a95c607",
+        "input/fixture.json": "a60e1e96417a4fc7d2a100aaa16d94e0a0f42937b95877fa2f9afc98747773e3",
+        "input/isolated-page-asr.json": "b4d68dcded6e400d69340c1634e4442dcb7b1e90cbce8ba6e6b7d1de7edde1cf",
+        "input/source-slice-audit.json": "e64206570c0e13596172ecbcf7b4401f3ce219817cadcb433d2dc7a419d6cbab",
+        "input/split-boundary-review.json": "11e697e4ee76a7b72445db141266c7d6916720d85908e9f30c9e993236f5308c",
+        "input/timeline.json": "1aaa2bd719d2fb29f98e8bf0a83e160263c8736cf5313def1a823b0eb4c53885",
+        "run-fixture.py": "80f66c155cd9f5dc465cb00a272a57c75fc0fc826884d84574dfcd2c450f3bc9",
+        "safe-opening-basmala.py": "8203c87acb99fecaec2431a726cba0de44514672e64eaac30fdd96ae6eae077e",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48"
+      },
+      "status": "reviewed-ready",
+      "frames": 11971,
+      "source_real_samples": [
+        78730260,
+        96327630
+      ],
+      "final_silence_padding_samples": 0,
+      "source_receipt_filename": "source-range.json",
+      "static_centers_passed": true,
+      "static_card_split_files_absent": true,
+      "static_centering_sha256": "2875d61c7f6fc9d7ab34480949a4cd800523e0ad28490b14e767165577900068",
+      "file_sha256": {
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "fetch-source-slice.py": "f44f99ea4447efd3845fbd54bfa51cb579ec32fae1214c84a55a810f93d08b06",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "input/caption-timeline.json": "77e6818fd6cfc64eb9eea369bfa2055e513732166c670c11edb856838fdff3f1",
+        "input/captions.json": "d345a0a9eb25817b11fd88c367d286694f7f4d5d6a3870108e11c43d675efa1a",
+        "input/data.json": "1c9e0708c623706b415b9f9a5569a083af63ca1ca75ba0635f8c74724a95c607",
+        "input/fixture.json": "a60e1e96417a4fc7d2a100aaa16d94e0a0f42937b95877fa2f9afc98747773e3",
+        "input/isolated-page-asr.json": "b4d68dcded6e400d69340c1634e4442dcb7b1e90cbce8ba6e6b7d1de7edde1cf",
+        "input/source-slice-audit.json": "e64206570c0e13596172ecbcf7b4401f3ce219817cadcb433d2dc7a419d6cbab",
+        "input/split-boundary-review.json": "11e697e4ee76a7b72445db141266c7d6916720d85908e9f30c9e993236f5308c",
+        "input/timeline.json": "1aaa2bd719d2fb29f98e8bf0a83e160263c8736cf5313def1a823b0eb4c53885",
+        "run-fixture.py": "80f66c155cd9f5dc465cb00a272a57c75fc0fc826884d84574dfcd2c450f3bc9",
+        "safe-opening-basmala.py": "8203c87acb99fecaec2431a726cba0de44514672e64eaac30fdd96ae6eae077e",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48"
+      }
+    }
+  ],
+  "renderer_sha256": {
+    "bin/compose.py": "977f6d3e9c353ca30c98b81524563de3d2db2b37182c5d9870b7e7e9d7fce4bd",
+    "bin/cards.py": "111e34a6dacbbe9765d0c52d05714508d36f65bbe3f9c6915a2301a314bd3b5e"
+  }
+}

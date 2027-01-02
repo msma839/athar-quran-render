@@ -1,0 +1,624 @@
+{
+  "bounds": [
+    0.0,
+    68.63333333333334,
+    167.93333333333334,
+    189.53333333333333,
+    207.96666666666667,
+    220.8,
+    256.6666666666667,
+    274.73333333333335,
+    295.93333333333334,
+    336.46666666666664,
+    368.26666666666665
+  ],
+  "total": 368.26666666666665,
+  "ayah_start": 24,
+  "ayah_end": 33,
+  "surah": 4,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 24,
+      "page": 1,
+      "pages": 3,
+      "word_range": [
+        1,
+        10
+      ],
+      "expected_arabic": "وَٱلْمُحْصَنَٰتُ مِنَ ٱلنِّسَآءِ إِلَّا مَا مَلَكَتْ أَيْمَٰنُكُمْ كِتَٰبَ ٱللَّهِ عَلَيْكُمْ",
+      "translation": "And all married women (are forbidden unto you) save those (captives) whom your right hands possess. It is a decree of Allah for you.",
+      "source_onset": 1013.62,
+      "source_end": 1027.68,
+      "evidence": "Independent source opening والمحصنات من النساء through كتاب الله عليكم. Additional focused principal confirms entire opening and measured onset1013.62 after prior Juz4 gap. debfecfe7a3298f90f776cf62e059de865c8025d5e6ae703a1e5ebbedaa7702c Actual measured speech 1013.62–1027.68s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 62aca2ead62689771654bf2aed169e90bf7a6c427c4fd1a37a3229f0c93300f5. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          82,
+          1
+        ],
+        [
+          82,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        30378,
+        30873
+      ],
+      "output_card_frames": [
+        0,
+        495
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 24,
+      "page": 2,
+      "pages": 3,
+      "word_range": [
+        11,
+        28
+      ],
+      "expected_arabic": "وَأُحِلَّ لَكُم مَّا وَرَآءَ ذَٰلِكُمْ أَن تَبْتَغُوا۟ بِأَمْوَٰلِكُم مُّحْصِنِينَ غَيْرَ مُسَٰفِحِينَ فَمَا ٱسْتَمْتَعْتُم بِهِۦ مِنْهُنَّ فَـَٔاتُوهُنَّ أُجُورَهُنَّ فَرِيضَةًۭ",
+      "translation": "Lawful unto you are all beyond those mentioned, so that ye seek them with your wealth in honest wedlock, not debauchery. And those of whom ye seek content (by marrying them), give unto them their portions as a duty.",
+      "source_onset": 1029.2,
+      "source_end": 1060.16,
+      "evidence": "Independent وأحل لكم ما وراء ذلكم through فآتوهن أجورهن; page detector mistranscribes final فريضة. Concentrated principal actual phrase فآتوهن أجورهن فريضة confirms exact canonical ending, real pause1060.16–1062.12. debfecfe7a3298f90f776cf62e059de865c8025d5e6ae703a1e5ebbedaa7702c Actual measured speech 1029.20–1060.16s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 62aca2ead62689771654bf2aed169e90bf7a6c427c4fd1a37a3229f0c93300f5. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          82,
+          2
+        ],
+        [
+          82,
+          3
+        ],
+        [
+          82,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        30873,
+        31861
+      ],
+      "output_card_frames": [
+        495,
+        1483
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 24,
+      "page": 3,
+      "pages": 3,
+      "word_range": [
+        29,
+        42
+      ],
+      "expected_arabic": "وَلَا جُنَاحَ عَلَيْكُمْ فِيمَا تَرَٰضَيْتُم بِهِۦ مِنۢ بَعْدِ ٱلْفَرِيضَةِ إِنَّ ٱللَّهَ كَانَ عَلِيمًا حَكِيمًۭا",
+      "translation": "And there is no sin for you in what ye do by mutual agreement after the duty (hath been done). Lo! Allah is ever Knower, Wise.",
+      "source_onset": 1062.12,
+      "source_end": 1079.46,
+      "evidence": "Independent ولا جناح عليكم فيما تراضيتم به من بعد الفريضة إن الله كان عليما حكيما. Full phrase. Actual measured speech 1062.12–1079.46s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 62aca2ead62689771654bf2aed169e90bf7a6c427c4fd1a37a3229f0c93300f5. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          82,
+          4
+        ],
+        [
+          82,
+          5
+        ],
+        [
+          82,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        31861,
+        32437
+      ],
+      "output_card_frames": [
+        1483,
+        2059
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 25,
+      "page": 1,
+      "pages": 4,
+      "word_range": [
+        1,
+        19
+      ],
+      "expected_arabic": "وَمَن لَّمْ يَسْتَطِعْ مِنكُمْ طَوْلًا أَن يَنكِحَ ٱلْمُحْصَنَٰتِ ٱلْمُؤْمِنَٰتِ فَمِن مَّا مَلَكَتْ أَيْمَٰنُكُم مِّن فَتَيَٰتِكُمُ ٱلْمُؤْمِنَٰتِ وَٱللَّهُ أَعْلَمُ بِإِيمَٰنِكُم",
+      "translation": "And whoso is not able to afford to marry free, believing women, let them marry from the believing maids whom your right hands possess. Allah knoweth best (concerning) your faith.",
+      "source_onset": 1081.34,
+      "source_end": 1110.58,
+      "evidence": "Actual ومن لم يستطع منكم طولا through والله أعلم بإيمانكم. Entire independent diagnostic and short quiet before complete بعضكم phrase. Actual measured speech 1081.34–1110.58s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 62aca2ead62689771654bf2aed169e90bf7a6c427c4fd1a37a3229f0c93300f5. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          82,
+          6
+        ],
+        [
+          82,
+          7
+        ],
+        [
+          82,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        32437,
+        33338
+      ],
+      "output_card_frames": [
+        2059,
+        2960
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 25,
+      "page": 2,
+      "pages": 4,
+      "word_range": [
+        20,
+        22
+      ],
+      "expected_arabic": "بَعْضُكُم مِّنۢ بَعْضٍۢ",
+      "translation": "Ye (proceed) one from another;",
+      "source_onset": 1111.36,
+      "source_end": 1114.9,
+      "evidence": "Isolated actual بعضكم من بعض, exact normalized lexical identity 1.0. Full short canonical clause and measured quiet before فانكحوهن. Actual measured speech 1111.36–1114.90s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 62aca2ead62689771654bf2aed169e90bf7a6c427c4fd1a37a3229f0c93300f5. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          82,
+          8
+        ],
+        [
+          82,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        33338,
+        33488
+      ],
+      "output_card_frames": [
+        2960,
+        3110
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 25,
+      "page": 3,
+      "pages": 4,
+      "word_range": [
+        23,
+        34
+      ],
+      "expected_arabic": "فَٱنكِحُوهُنَّ بِإِذْنِ أَهْلِهِنَّ وَءَاتُوهُنَّ أُجُورَهُنَّ بِٱلْمَعْرُوفِ مُحْصَنَٰتٍ غَيْرَ مُسَٰفِحَٰتٍۢ وَلَا مُتَّخِذَٰتِ أَخْدَانٍۢ",
+      "translation": "so wed them by permission of their folk, and give unto them their portions in kindness, they being honest, not debauched nor of loose conduct.",
+      "source_onset": 1116.38,
+      "source_end": 1140.26,
+      "evidence": "Isolated فانكحوهن بإذن أهلهن through ولا متخذات أخدان, full source phrase and measured quiet. Actual measured speech 1116.38–1140.26s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 62aca2ead62689771654bf2aed169e90bf7a6c427c4fd1a37a3229f0c93300f5. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          82,
+          9
+        ],
+        [
+          82,
+          10
+        ],
+        [
+          82,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        33488,
+        34271
+      ],
+      "output_card_frames": [
+        3110,
+        3893
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 25,
+      "page": 4,
+      "pages": 4,
+      "word_range": [
+        35,
+        58
+      ],
+      "expected_arabic": "فَإِذَآ أُحْصِنَّ فَإِنْ أَتَيْنَ بِفَٰحِشَةٍۢ فَعَلَيْهِنَّ نِصْفُ مَا عَلَى ٱلْمُحْصَنَٰتِ مِنَ ٱلْعَذَابِ ذَٰلِكَ لِمَنْ خَشِىَ ٱلْعَنَتَ مِنكُمْ وَأَن تَصْبِرُوا۟ خَيْرٌۭ لَّكُمْ وَٱللَّهُ غَفُورٌۭ رَّحِيمٌۭ",
+      "translation": "And if when they are honourably married they commit lewdness they shall incur the half of the punishment (prescribed) for free women (in that case). This is for him among you who feareth to commit sin. But to have patience would be better for you. Allah is Forgiving, Merciful.",
+      "source_onset": 1142.48,
+      "source_end": 1177.74,
+      "evidence": "Isolated فإذا أحصن فإن أتين بفاحشة through والله غفور رحيم, detector spell variant أتهين retained; complete clause identity. Actual measured speech 1142.48–1177.74s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 62aca2ead62689771654bf2aed169e90bf7a6c427c4fd1a37a3229f0c93300f5. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          82,
+          11
+        ],
+        [
+          82,
+          12
+        ],
+        [
+          82,
+          13
+        ]
+      ],
+      "source_card_frames": [
+        34271,
+        35416
+      ],
+      "output_card_frames": [
+        3893,
+        5038
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 26,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "يُرِيدُ ٱللَّهُ لِيُبَيِّنَ لَكُمْ وَيَهْدِيَكُمْ سُنَنَ ٱلَّذِينَ مِن قَبْلِكُمْ وَيَتُوبَ عَلَيْكُمْ وَٱللَّهُ عَلِيمٌ حَكِيمٌۭ",
+      "translation": "Allah would explain to you and guide you by the examples of those who were before you, and would turn to you in mercy. Allah is Knower, Wise.",
+      "source_onset": 1180.64,
+      "source_end": 1199.48,
+      "evidence": "Independent يريد الله ليبين لكم through والله عليم حكيم. Full verse. Actual measured speech 1180.64–1199.48s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 62aca2ead62689771654bf2aed169e90bf7a6c427c4fd1a37a3229f0c93300f5. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          82,
+          14
+        ],
+        [
+          82,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        35416,
+        36064
+      ],
+      "output_card_frames": [
+        5038,
+        5686
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 27,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "وَٱللَّهُ يُرِيدُ أَن يَتُوبَ عَلَيْكُمْ وَيُرِيدُ ٱلَّذِينَ يَتَّبِعُونَ ٱلشَّهَوَٰتِ أَن تَمِيلُوا۟ مَيْلًا عَظِيمًۭا",
+      "translation": "And Allah would turn to you in mercy; but those who follow vain desires would have you go tremendously astray.",
+      "source_onset": 1202.22,
+      "source_end": 1218.64,
+      "evidence": "Independent والله يريد أن يتوب عليكم through أن تميلوا ميلا عظيما. Full verse. Actual measured speech 1202.22–1218.64s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 62aca2ead62689771654bf2aed169e90bf7a6c427c4fd1a37a3229f0c93300f5. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          83,
+          1
+        ],
+        [
+          83,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        36064,
+        36617
+      ],
+      "output_card_frames": [
+        5686,
+        6239
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 28,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        8
+      ],
+      "expected_arabic": "يُرِيدُ ٱللَّهُ أَن يُخَفِّفَ عَنكُمْ وَخُلِقَ ٱلْإِنسَٰنُ ضَعِيفًۭا",
+      "translation": "Allah would make the burden light for you, for man was created weak.",
+      "source_onset": 1220.68,
+      "source_end": 1231.14,
+      "evidence": "Independent يريد الله أن يخفف عنكم وخلق الإنسان ضعيفا. Full verse. Actual measured speech 1220.68–1231.14s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 62aca2ead62689771654bf2aed169e90bf7a6c427c4fd1a37a3229f0c93300f5. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          83,
+          2
+        ],
+        [
+          83,
+          3
+        ]
+      ],
+      "source_card_frames": [
+        36617,
+        37002
+      ],
+      "output_card_frames": [
+        6239,
+        6624
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 29,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        18
+      ],
+      "expected_arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لَا تَأْكُلُوٓا۟ أَمْوَٰلَكُم بَيْنَكُم بِٱلْبَٰطِلِ إِلَّآ أَن تَكُونَ تِجَٰرَةً عَن تَرَاضٍۢ مِّنكُمْ وَلَا تَقْتُلُوٓا۟ أَنفُسَكُمْ",
+      "translation": "O ye who believe! Squander not your wealth among yourselves in vanity, except it be a trade by mutual consent, and kill not one another.",
+      "source_onset": 1233.5,
+      "source_end": 1261.56,
+      "evidence": "Independent يا أيها الذين آمنوا لا تأكلوا أموالكم ... ولا تقتلوا أنفسكم. Actual phrase ending, quiet1261.56–1262.56. Actual measured speech 1233.50–1261.56s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 62aca2ead62689771654bf2aed169e90bf7a6c427c4fd1a37a3229f0c93300f5. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          83,
+          3
+        ],
+        [
+          83,
+          4
+        ],
+        [
+          83,
+          5
+        ]
+      ],
+      "source_card_frames": [
+        37002,
+        37874
+      ],
+      "output_card_frames": [
+        6624,
+        7496
+      ]
+    },
+    {
+      "card_index": 11,
+      "global_ayah": 29,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        19,
+        23
+      ],
+      "expected_arabic": "إِنَّ ٱللَّهَ كَانَ بِكُمْ رَحِيمًۭا",
+      "translation": "Lo! Allah is ever Merciful unto you.",
+      "source_onset": 1262.56,
+      "source_end": 1267.84,
+      "evidence": "Independent إن الله كان بكم رحيما. Full short end clause. Actual measured speech 1262.56–1267.84s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 62aca2ead62689771654bf2aed169e90bf7a6c427c4fd1a37a3229f0c93300f5. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          83,
+          5
+        ],
+        [
+          83,
+          6
+        ]
+      ],
+      "source_card_frames": [
+        37874,
+        38078
+      ],
+      "output_card_frames": [
+        7496,
+        7700
+      ]
+    },
+    {
+      "card_index": 12,
+      "global_ayah": 30,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "وَمَن يَفْعَلْ ذَٰلِكَ عُدْوَٰنًۭا وَظُلْمًۭا فَسَوْفَ نُصْلِيهِ نَارًۭا وَكَانَ ذَٰلِكَ عَلَى ٱللَّهِ يَسِيرًا",
+      "translation": "Whoso doeth that through aggression and injustice, we shall cast him into Fire, and that is ever easy for Allah.",
+      "source_onset": 1269.38,
+      "source_end": 1285.34,
+      "evidence": "Independent ومن يفعل ذلك عدوانا وظلما through وكان ذلك على الله يسيرا. Full verse. Actual measured speech 1269.38–1285.34s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 62aca2ead62689771654bf2aed169e90bf7a6c427c4fd1a37a3229f0c93300f5. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          83,
+          6
+        ],
+        [
+          83,
+          7
+        ],
+        [
+          83,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        38078,
+        38620
+      ],
+      "output_card_frames": [
+        7700,
+        8242
+      ]
+    },
+    {
+      "card_index": 13,
+      "global_ayah": 31,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        12
+      ],
+      "expected_arabic": "إِن تَجْتَنِبُوا۟ كَبَآئِرَ مَا تُنْهَوْنَ عَنْهُ نُكَفِّرْ عَنكُمْ سَيِّـَٔاتِكُمْ وَنُدْخِلْكُم مُّدْخَلًۭا كَرِيمًۭا",
+      "translation": "If ye avoid the great (things) which ye are forbidden, We will remit from you your evil deeds and make you enter at a noble gate.",
+      "source_onset": 1287.42,
+      "source_end": 1306.5,
+      "evidence": "Independent إن تجتنبوا كبائر ما تنهون عنه through وندخلكم مدخلا كريما. Full verse. Actual measured speech 1287.42–1306.50s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 62aca2ead62689771654bf2aed169e90bf7a6c427c4fd1a37a3229f0c93300f5. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          83,
+          8
+        ],
+        [
+          83,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        38620,
+        39256
+      ],
+      "output_card_frames": [
+        8242,
+        8878
+      ]
+    },
+    {
+      "card_index": 14,
+      "global_ayah": 32,
+      "page": 1,
+      "pages": 2,
+      "word_range": [
+        1,
+        21
+      ],
+      "expected_arabic": "وَلَا تَتَمَنَّوْا۟ مَا فَضَّلَ ٱللَّهُ بِهِۦ بَعْضَكُمْ عَلَىٰ بَعْضٍۢ لِّلرِّجَالِ نَصِيبٌۭ مِّمَّا ٱكْتَسَبُوا۟ وَلِلنِّسَآءِ نَصِيبٌۭ مِّمَّا ٱكْتَسَبْنَ وَسْـَٔلُوا۟ ٱللَّهَ مِن فَضْلِهِۦٓ",
+      "translation": "And covet not the thing in which Allah hath made some of you excel others. Unto men a fortune from that which they have earned, and unto women a fortune from that which they have earned. (Envy not one another) but ask Allah of His bounty.",
+      "source_onset": 1308.62,
+      "source_end": 1339.1,
+      "evidence": "Independent ولا تتمنوا ما فضل الله به بعضكم على بعض through واسألوا الله من فضله; isolated final ASR adds phonetic variant فبيل ومضله but broad actual word estimate recognized فضلِه exactly; measured pause1339.10–1340.12. Broad evidence 7d8a407def8ee7a1fb4642cbdd9738e588d5968951ef99b46306d1df4714ce44 Actual measured speech 1308.62–1339.10s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 62aca2ead62689771654bf2aed169e90bf7a6c427c4fd1a37a3229f0c93300f5. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          83,
+          10
+        ],
+        [
+          83,
+          11
+        ],
+        [
+          83,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        39256,
+        40201
+      ],
+      "output_card_frames": [
+        8878,
+        9823
+      ]
+    },
+    {
+      "card_index": 15,
+      "global_ayah": 32,
+      "page": 2,
+      "pages": 2,
+      "word_range": [
+        22,
+        27
+      ],
+      "expected_arabic": "إِنَّ ٱللَّهَ كَانَ بِكُلِّ شَىْءٍ عَلِيمًۭا",
+      "translation": "Lo! Allah is ever Knower of all things.",
+      "source_onset": 1340.12,
+      "source_end": 1346.62,
+      "evidence": "Independent إن الله كان بكل شيء عليما. Measured full short end clause. Actual measured speech 1340.12–1346.62s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 62aca2ead62689771654bf2aed169e90bf7a6c427c4fd1a37a3229f0c93300f5. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          83,
+          12
+        ],
+        [
+          83,
+          13
+        ]
+      ],
+      "source_card_frames": [
+        40201,
+        40472
+      ],
+      "output_card_frames": [
+        9823,
+        10094
+      ]
+    },
+    {
+      "card_index": 16,
+      "global_ayah": 33,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        19
+      ],
+      "expected_arabic": "وَلِكُلٍّۢ جَعَلْنَا مَوَٰلِىَ مِمَّا تَرَكَ ٱلْوَٰلِدَانِ وَٱلْأَقْرَبُونَ وَٱلَّذِينَ عَقَدَتْ أَيْمَٰنُكُمْ فَـَٔاتُوهُمْ نَصِيبَهُمْ إِنَّ ٱللَّهَ كَانَ عَلَىٰ كُلِّ شَىْءٍۢ شَهِيدًا",
+      "translation": "And unto each We have appointed heirs of that which parents and near kindred leave; and as for those with whom your right hands have made a covenant, give them their due. Lo! Allah is ever Witness over all things.",
+      "source_onset": 1349.18,
+      "source_end": 1379.76,
+      "evidence": "Independent ولكل جعلنا موالي مما ترك الوالدان والأقربون through إن الله كان على كل شيء شهيدا, tail model artifact retained. Focus actual next الرجَالُ begins after quiet1379.76–1381.98, both models identify next verse. Exact cut41426=1380.8667s. debfecfe7a3298f90f776cf62e059de865c8025d5e6ae703a1e5ebbedaa7702c Actual measured speech 1349.18–1379.76s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 62aca2ead62689771654bf2aed169e90bf7a6c427c4fd1a37a3229f0c93300f5. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          83,
+          13
+        ],
+        [
+          83,
+          14
+        ],
+        [
+          83,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        40472,
+        41426
+      ],
+      "output_card_frames": [
+        10094,
+        11048
+      ]
+    }
+  ],
+  "source_start_frame": 30378,
+  "source_end_frame": 41426,
+  "source_start_sample": 44655660,
+  "source_end_sample": 60896220,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "5699d715d92556fca7eb1c1aa34d09a2416beb089f1881ba80291d067fef0110"
+}

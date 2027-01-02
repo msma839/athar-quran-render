@@ -1,0 +1,98 @@
+{
+  "segment": "006-046-059",
+  "ayah_range": [
+    46,
+    59
+  ],
+  "source": {
+    "surah": 4,
+    "reciter": "Aaqib Azeez / عاقب عزيز",
+    "riwayah": "Hafs an Asim",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chapter_4,_An-Nisa_(Murattal)_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Chapter_4%2C_An-Nisa_%28Murattal%29_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "size": 222029361,
+    "sha1": "6c5b7ad80a5d29fe0e5b2e4651e8be54373d76d7",
+    "sha256": "648c6de25190fc3ee48542ea507cfeec76020111ec7a999d0f9763f38989a3e4",
+    "source_encoding": "MP3",
+    "sample_rate": 44100,
+    "channels": 2,
+    "sample_format": "decoded interleaved float32le",
+    "decoded_bytes": 1958278000,
+    "decoded_sha256": "8ca6601a52aaa5a5863f0a098dcf50cdcc543df6fb636ee456253d2d36a64b7b",
+    "source_sample_frames": 244784750,
+    "duration_seconds": 5550.674603174603,
+    "video_fps": 30,
+    "samples_per_video_frame": 1470,
+    "final_frame_count": 166521,
+    "max_final_padding_samples": 1120,
+    "first_100ms_rms": 0.0007541089435108006,
+    "last_100ms_rms": 0.00032606246531940997,
+    "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "portable_policy": "MP3 cannot be arbitrary HTTP byte-sliced: bit reservoir and encoder delay. Fetch full SHA-pinned source once and decode continuously; exact pinned PCM hash must match before emitting source-clock slices. If decoder differs, stop and use exact lossless PCM slices with separately verified receipts. No lossy recoding for timing; only final AAC once.",
+    "status": "verified-source-not-render-certified"
+  },
+  "renderer": {
+    "sha256": {
+      "bin/compose.py": "977f6d3e9c353ca30c98b81524563de3d2db2b37182c5d9870b7e7e9d7fce4bd",
+      "bin/cards.py": "111e34a6dacbbe9765d0c52d05714508d36f65bbe3f9c6915a2301a314bd3b5e"
+    }
+  },
+  "source_frames": [
+    53558,
+    65529
+  ],
+  "source_samples": [
+    78730260,
+    96327630
+  ],
+  "source_raw_sha256": "7ffc909be75e7bc4a10faeb9eb4978435d4b24044c2bd2f26388bda55cfe498c",
+  "source_pcm_sha256": "7ffc909be75e7bc4a10faeb9eb4978435d4b24044c2bd2f26388bda55cfe498c",
+  "source_real_samples": [
+    78730260,
+    96327630
+  ],
+  "final_silence_padding_samples": 0,
+  "backgrounds": [
+    {
+      "id": 4433,
+      "url": "https://assets.mixkit.co/videos/4433/4433-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/full-moon-with-a-soft-haze-4433/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "moon with haze; no visible people or inappropriate symbols in inspected contact sheet; stock audio discarded",
+      "sha256": "a47988cfa6eec9466996044a46b680fca274b2b5242333dd2994b6fddbd766e9"
+    },
+    {
+      "id": 4695,
+      "url": "https://assets.mixkit.co/videos/4695/4695-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/clouds-covering-the-mountains-4695/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "clouds above mountains; no visible people or inappropriate symbols in inspected contact sheet; stock audio discarded",
+      "sha256": "0bf6a6df1dcaf90d926f141781fab6905d3a44f2863c3605b19a30a4052634b4"
+    }
+  ],
+  "settings": {
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "crf": 22,
+    "preset": "veryfast",
+    "qpc_tajweed": true,
+    "reciter_label": "عاقب عزيز",
+    "logo": "assets/logo-badge-name.png",
+    "lut": "assets/luts/athar-soft.cube",
+    "audio_codec": "AAC 192kbps 48kHz, original float source single mux"
+  },
+  "input_sha256": {
+    "captions.json": "d345a0a9eb25817b11fd88c367d286694f7f4d5d6a3870108e11c43d675efa1a",
+    "caption-timeline.json": "77e6818fd6cfc64eb9eea369bfa2055e513732166c670c11edb856838fdff3f1",
+    "data.json": "1c9e0708c623706b415b9f9a5569a083af63ca1ca75ba0635f8c74724a95c607",
+    "isolated-page-asr.json": "b4d68dcded6e400d69340c1634e4442dcb7b1e90cbce8ba6e6b7d1de7edde1cf",
+    "source-slice-audit.json": "e64206570c0e13596172ecbcf7b4401f3ce219817cadcb433d2dc7a419d6cbab",
+    "timeline.json": "1aaa2bd719d2fb29f98e8bf0a83e160263c8736cf5313def1a823b0eb4c53885",
+    "split-boundary-review.json": "11e697e4ee76a7b72445db141266c7d6916720d85908e9f30c9e993236f5308c"
+  }
+}
