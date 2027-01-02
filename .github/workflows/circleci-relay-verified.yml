@@ -1,0 +1,33 @@
+name: Relay verified Aal-Imran CI proof artifacts
+on:
+  push:
+    branches: [test/athar-circleci-token-check-20270102]
+    paths:
+      - '.github/workflows/circleci-relay-verified.yml'
+      - 'tests/circleci-integration/relay-verified.py'
+permissions:
+  contents: read
+jobs:
+  relay:
+    if: github.ref == 'refs/heads/test/athar-circleci-token-check-20270102'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        segment: ["002-007-012","003-013-020","004-021-031","005-032-041","006-042-051","008-064-074","011-093-102"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Transfer exact manifest-verified files only
+        env:
+          CIRCLECI_ATHAR_TOKEN: ${{ secrets.CIRCLECI_ATHAR_TOKEN }}
+        run: python3 tests/circleci-integration/relay-verified.py '${{ matrix.segment }}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aal-imran-circleci-${{ matrix.segment }}
+          path: /tmp/athar-relay/
+          retention-days: 1
+          if-no-files-found: error
