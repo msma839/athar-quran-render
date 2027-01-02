@@ -1,0 +1,456 @@
+{
+  "rows": [
+    {
+      "name": "84-tail",
+      "model": "principal",
+      "model_sha256": "b47c0fc7cd202c24ad4c7816e29d06c7d37c3761c1dcc91690796227df01dfa0",
+      "window": [
+        2039.8,
+        2049.9
+      ],
+      "analysis_sample_range": [
+        32636800,
+        32798400
+      ],
+      "analysis_sha256": "a82accf76ea8a6fe7309a3dbab324190d7011596d883faf60e31208a97bf3695",
+      "segments": [
+        {
+          "text": "وَهَارُونَ وَكَذَلِكَ نَجْزِي الْمُحْسِنِينَ",
+          "words": [
+            {
+              "word": "وَهَارُونَ",
+              "start": 2042.12,
+              "end": 2043.52,
+              "probability": 0.852809626609087
+            },
+            {
+              "word": " وَكَذَلِكَ",
+              "start": 2043.52,
+              "end": 2044.92,
+              "probability": 0.9999945044517518
+            },
+            {
+              "word": " نَجْزِي",
+              "start": 2044.92,
+              "end": 2045.56,
+              "probability": 0.9999975306647164
+            },
+            {
+              "word": " الْمُحْسِنِينَ",
+              "start": 2045.56,
+              "end": 2049.52,
+              "probability": 0.9999786764383316
+            }
+          ]
+        },
+        {
+          "text": "وَالْمُؤْمِنِينَ",
+          "words": [
+            {
+              "word": "وَالْمُؤْمِنِينَ",
+              "start": 2049.52,
+              "end": 2049.88,
+              "probability": 0.8956753611564636
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "91-middle-tail",
+      "model": "principal",
+      "model_sha256": "b47c0fc7cd202c24ad4c7816e29d06c7d37c3761c1dcc91690796227df01dfa0",
+      "window": [
+        2205.0,
+        2217.0
+      ],
+      "analysis_sample_range": [
+        35280000,
+        35472000
+      ],
+      "analysis_sha256": "11b42439b9adff2fb6e363b65196a2261a87868d92e3925e861aa37f92a7541f",
+      "segments": [
+        {
+          "text": "وَعُلِّمْتُمْ مَا لَمْ تَعْلَمُوا أَنْتُمْ وَلَا آبَاؤُكُمْ قُلِ",
+          "words": [
+            {
+              "word": "وَعُلِّمْتُمْ",
+              "start": 2205.0,
+              "end": 2207.78,
+              "probability": 0.999949927513416
+            },
+            {
+              "word": " مَا",
+              "start": 2207.78,
+              "end": 2208.3,
+              "probability": 0.9999852975209554
+            },
+            {
+              "word": " لَمْ",
+              "start": 2208.3,
+              "end": 2208.8,
+              "probability": 0.9999991059303284
+            },
+            {
+              "word": " تَعْلَمُوا",
+              "start": 2208.8,
+              "end": 2210.1,
+              "probability": 0.9999994171990289
+            },
+            {
+              "word": " أَنْتُمْ",
+              "start": 2210.1,
+              "end": 2211.64,
+              "probability": 0.9999968111515045
+            },
+            {
+              "word": " وَلَا",
+              "start": 2211.64,
+              "end": 2212.42,
+              "probability": 0.9999979972839356
+            },
+            {
+              "word": " آبَاؤُكُمْ",
+              "start": 2212.42,
+              "end": 2216.48,
+              "probability": 0.999961131811142
+            },
+            {
+              "word": " قُلِ",
+              "start": 2216.48,
+              "end": 2216.94,
+              "probability": 0.9999952614307404
+            }
+          ]
+        },
+        {
+          "text": "وَالْمُسْلِمُ",
+          "words": [
+            {
+              "word": "وَالْمُسْلِمُ",
+              "start": 2216.94,
+              "end": 2216.96,
+              "probability": 0.754501648247242
+            }
+          ]
+        },
+        {
+          "text": "وَالْمُسْلِمُ",
+          "words": [
+            {
+              "word": "وَالْمُسْلِمُ",
+              "start": 2216.96,
+              "end": 2216.98,
+              "probability": 0.7416453585028648
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "94-opening",
+      "model": "principal",
+      "model_sha256": "b47c0fc7cd202c24ad4c7816e29d06c7d37c3761c1dcc91690796227df01dfa0",
+      "window": [
+        2323.8,
+        2334.4
+      ],
+      "analysis_sample_range": [
+        37180800,
+        37350400
+      ],
+      "analysis_sha256": "7066787524b2a6ac323b3dd7dbdcf282fe184405e8c074cbee3b16fcaaf4c334",
+      "segments": [
+        {
+          "text": "وَلَقَدْ جِئْتُمُونَا فُرَعَدَا كَمَا خَلَقْنَاكُمْ أَوَّلَ مَرَّةٍ وَتَرَكَ",
+          "words": [
+            {
+              "word": "وَلَقَدْ",
+              "start": 2323.8,
+              "end": 2325.12,
+              "probability": 0.9999997764825821
+            },
+            {
+              "word": " جِئْتُمُونَا",
+              "start": 2325.12,
+              "end": 2326.82,
+              "probability": 0.9999344457279552
+            },
+            {
+              "word": " فُرَعَدَا",
+              "start": 2326.82,
+              "end": 2328.18,
+              "probability": 0.9740674363242255
+            },
+            {
+              "word": " كَمَا",
+              "start": 2328.18,
+              "end": 2328.84,
+              "probability": 0.9924926519393921
+            },
+            {
+              "word": " خَلَقْنَاكُمْ",
+              "start": 2328.84,
+              "end": 2330.62,
+              "probability": 0.9999971206371601
+            },
+            {
+              "word": " أَوَّلَ",
+              "start": 2330.62,
+              "end": 2331.6,
+              "probability": 0.9999993188040597
+            },
+            {
+              "word": " مَرَّةٍ",
+              "start": 2331.6,
+              "end": 2332.96,
+              "probability": 0.9999958106449672
+            },
+            {
+              "word": " وَتَرَكَ",
+              "start": 2332.96,
+              "end": 2334.32,
+              "probability": 0.9730931594967842
+            }
+          ]
+        },
+        {
+          "text": "وَالْمُسْلِمُ",
+          "words": [
+            {
+              "word": "وَالْمُسْلِمُ",
+              "start": 2334.32,
+              "end": 2334.36,
+              "probability": 0.7484942600131035
+            }
+          ]
+        },
+        {
+          "text": "وَالْمُؤْمِنِينَ",
+          "words": [
+            {
+              "word": "وَالْمُؤْمِنِينَ",
+              "start": 2334.36,
+              "end": 2334.38,
+              "probability": 0.8646750918456486
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "84-tail",
+      "model": "tiny",
+      "model_sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+      "window": [
+        2039.8,
+        2049.9
+      ],
+      "analysis_sample_range": [
+        32636800,
+        32798400
+      ],
+      "analysis_sha256": "a82accf76ea8a6fe7309a3dbab324190d7011596d883faf60e31208a97bf3695",
+      "segments": [
+        {
+          "text": " وحرود وكذلك نجز المحسنين",
+          "words": [
+            {
+              "word": " وحرود",
+              "start": 2041.9,
+              "end": 2043.3,
+              "probability": 0.47978700324893
+            },
+            {
+              "word": " وكذلك",
+              "start": 2043.3,
+              "end": 2044.7,
+              "probability": 0.7063890546560287
+            },
+            {
+              "word": " نجز",
+              "start": 2044.7,
+              "end": 2045.68,
+              "probability": 0.8742949565251669
+            },
+            {
+              "word": " المحسنين",
+              "start": 2045.68,
+              "end": 2048.6,
+              "probability": 0.8639917969703674
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "91-middle-tail",
+      "model": "tiny",
+      "model_sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+      "window": [
+        2205.0,
+        2217.0
+      ],
+      "analysis_sample_range": [
+        35280000,
+        35472000
+      ],
+      "analysis_sha256": "11b42439b9adff2fb6e363b65196a2261a87868d92e3925e861aa37f92a7541f",
+      "segments": [
+        {
+          "text": " 10. وعلم تنملم تعلم أيتم ولا أعباء you",
+          "words": [
+            {
+              "word": " 10.",
+              "start": 2205.0,
+              "end": 2205.28,
+              "probability": 0.04061228036880493
+            },
+            {
+              "word": " وعلم",
+              "start": 2205.28,
+              "end": 2206.4,
+              "probability": 0.5048045814037323
+            },
+            {
+              "word": " تنملم",
+              "start": 2206.4,
+              "end": 2208.76,
+              "probability": 0.34452980011701584
+            },
+            {
+              "word": " تعلم",
+              "start": 2208.76,
+              "end": 2209.84,
+              "probability": 0.6003474319974581
+            },
+            {
+              "word": " أيتم",
+              "start": 2209.84,
+              "end": 2211.7,
+              "probability": 0.4807468553384145
+            },
+            {
+              "word": " ولا",
+              "start": 2211.7,
+              "end": 2212.18,
+              "probability": 0.3116711378097534
+            },
+            {
+              "word": " أعباء",
+              "start": 2212.18,
+              "end": 2215.12,
+              "probability": 0.542003694921732
+            },
+            {
+              "word": " you",
+              "start": 2215.12,
+              "end": 2215.64,
+              "probability": 0.212357759475708
+            }
+          ]
+        },
+        {
+          "text": " 10. وليل",
+          "words": [
+            {
+              "word": " 10.",
+              "start": 2215.64,
+              "end": 2216.52,
+              "probability": 1.4733494936081115e-05
+            },
+            {
+              "word": " وليل",
+              "start": 2216.52,
+              "end": 2216.98,
+              "probability": 0.5092803835868835
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "94-opening",
+      "model": "tiny",
+      "model_sha256": "dcb76c6586fc06cbdac6dd21f14cfd129cc4cdd9dce19bf4ffa62e59cbe6e6d1",
+      "window": [
+        2323.8,
+        2334.4
+      ],
+      "analysis_sample_range": [
+        37180800,
+        37350400
+      ],
+      "analysis_sha256": "7066787524b2a6ac323b3dd7dbdcf282fe184405e8c074cbee3b16fcaaf4c334",
+      "segments": [
+        {
+          "text": " 21. ولقد جيتمونا فراد كما خلقنا كما أول مغوة وترك",
+          "words": [
+            {
+              "word": " 21.",
+              "start": 2323.8,
+              "end": 2324.16,
+              "probability": 0.07508870214223862
+            },
+            {
+              "word": " ولقد",
+              "start": 2324.16,
+              "end": 2324.92,
+              "probability": 0.29933591932058334
+            },
+            {
+              "word": " جيتمونا",
+              "start": 2324.92,
+              "end": 2326.64,
+              "probability": 0.5323250323534012
+            },
+            {
+              "word": " فراد",
+              "start": 2326.64,
+              "end": 2327.78,
+              "probability": 0.6473579506079356
+            },
+            {
+              "word": " كما",
+              "start": 2327.78,
+              "end": 2328.72,
+              "probability": 0.7985737919807434
+            },
+            {
+              "word": " خلقنا",
+              "start": 2328.72,
+              "end": 2330.14,
+              "probability": 0.7445177361369133
+            },
+            {
+              "word": " كما",
+              "start": 2330.14,
+              "end": 2330.76,
+              "probability": 0.49819862842559814
+            },
+            {
+              "word": " أول",
+              "start": 2330.76,
+              "end": 2331.4,
+              "probability": 0.4108995050191879
+            },
+            {
+              "word": " مغوة",
+              "start": 2331.4,
+              "end": 2332.76,
+              "probability": 0.3751836381852627
+            },
+            {
+              "word": " وترك",
+              "start": 2332.76,
+              "end": 2334.24,
+              "probability": 0.336883748571078
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "complete": true,
+  "status": "actual focused source diagnostic only"
+}

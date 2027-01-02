@@ -1,0 +1,691 @@
+{
+  "segment": "006-084-096",
+  "ayah_range": [
+    84,
+    96
+  ],
+  "source": {
+    "surah": 6,
+    "reciter": "Aaqib Azeez / عاقب عزيز",
+    "riwayah": "Hafs an Asim",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chapter_6,_Al-An%27am_(Murattal)_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/da/Chapter_6%2C_Al-An%27am_%28Murattal%29_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "size": 180099696,
+    "sha1": "474cf90829ad08d45f5b6e810e7f675a410f9e54",
+    "sha256": "b7e692e9828ce6606685d814c2235266010ebe1a1ff022839acc928804b5c1f2",
+    "source_encoding": "MP3",
+    "sample_rate": 44100,
+    "channels": 2,
+    "sample_format": "decoded interleaved float32le",
+    "decoded_bytes": 1588453496,
+    "decoded_sha256": "6daf9368a3d8f3ab2d054c34cf8350e6bb44f160c8f3e8f4bf271dfcfba42343",
+    "source_sample_frames": 198556687,
+    "duration_seconds": 4502.419206349206,
+    "video_fps": 30,
+    "samples_per_video_frame": 1470,
+    "final_frame_count": 135073,
+    "max_final_padding_samples": 623,
+    "first_100ms_rms": 0.00025127828121185303,
+    "last_100ms_rms": 0.0003192383737768978,
+    "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "portable_policy": "MP3 cannot be arbitrary HTTP byte-sliced: bit reservoir and encoder delay. Fetch full SHA-pinned source once and decode continuously; exact pinned PCM hash must match before emitting source-clock slices. If decoder differs, stop and use exact lossless PCM slices with separately verified receipts. No lossy recoding for timing; only final AAC once.",
+    "status": "verified-source-not-render-certified"
+  },
+  "renderer": {
+    "sha256": {
+      "bin/compose.py": "977f6d3e9c353ca30c98b81524563de3d2db2b37182c5d9870b7e7e9d7fce4bd",
+      "bin/cards.py": "111e34a6dacbbe9765d0c52d05714508d36f65bbe3f9c6915a2301a314bd3b5e"
+    }
+  },
+  "source_frames": [
+    60441,
+    72455
+  ],
+  "source_samples": [
+    88848270,
+    106508850
+  ],
+  "source_raw_sha256": "2d48ede6aeb5358e2d69dd543e7515f2c5876a3894b226a7bcfc3f5b543b323c",
+  "source_pcm_sha256": "2d48ede6aeb5358e2d69dd543e7515f2c5876a3894b226a7bcfc3f5b543b323c",
+  "source_real_samples": [
+    88848270,
+    106508850
+  ],
+  "final_silence_padding_samples": 0,
+  "backgrounds": [
+    {
+      "id": 572,
+      "url": "https://assets.mixkit.co/videos/572/572-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/waterfall-landscape-572/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "lush stone waterfall, close tilt descent; no visible people or inappropriate symbols in 10/50/90% actual samples; source contains no audio stream, stock audio discarded by renderer anyway",
+      "sha256": "80bd17c9686fa25f1ed43b50d74aa45e2585f777b960a103f60a7afd6c1c10cc",
+      "bytes": 116461880,
+      "duration": 35.035,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "73778cff44edbb74545cb745763e7731c398a2ecc56c915ca95fcb683918f150"
+    },
+    {
+      "id": 51775,
+      "url": "https://assets.mixkit.co/videos/51775/51775-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/arid-and-sandy-mountain-range-in-an-aerial-view-51775/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "arid red-rock canyon with blue lake; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "cd1da823f23b1bad49394fb1a392bffc14b069283c7ebcf7b55104bf8c0a3174",
+      "bytes": 29940957,
+      "duration": 10.01,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "e96900798461c7ca3683a0d5fd5f00ef61cb97dd8f4fb738e8cc2f47608982be"
+    },
+    {
+      "id": 22729,
+      "url": "https://assets.mixkit.co/videos/22729/22729-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/gloomy-forest-full-of-trees-during-a-rainy-afternoon-22729/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "dark foggy pine forest with trees; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "c993b3b37985eca992b7b7cea6ffb69e73c71a880254f1dbf014298c9c9e5595",
+      "bytes": 34984099,
+      "duration": 11.291667,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "b3cc97031c117f7fb30923d35c55e1fe88fe64d722cbb5d472edd72d1560d252"
+    },
+    {
+      "id": 120,
+      "url": "https://assets.mixkit.co/videos/120/120-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/forest-landscape-120/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "green wooded hillside, aerial forest paths, no visible people or inappropriate symbols in 10/50/90% actual samples; source contains no audio stream, stock audio discarded by renderer anyway",
+      "sha256": "13f3df9726212ff961f035bc3f5507cb2162b0c829982bd2503545360f538d35",
+      "bytes": 86809552,
+      "duration": 29.195833,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "73778cff44edbb74545cb745763e7731c398a2ecc56c915ca95fcb683918f150"
+    },
+    {
+      "id": 2093,
+      "url": "https://assets.mixkit.co/videos/2093/2093-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/desert-sands-from-above-2093/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "aerial arid low shrubs and pale rocky ground; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "185f757c6b54a30abc7289bd6bcb2a5cef78abd9db6053c1e2c8e689e049e187",
+      "bytes": 37175215,
+      "duration": 12.137125,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "91273ecb6729943936a6938c790733af016b0cf75ad2436da0c4746af199cac9"
+    },
+    {
+      "id": 18311,
+      "url": "https://assets.mixkit.co/videos/18311/18311-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/green-leaf-of-a-tree-wet-from-the-rain-18311/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "green leaf raindrops and blurred natural foliage; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "78c9e3be016cdda0691a71e617f6ab30f17001b860586fc51e45d05b2ea3fec5",
+      "bytes": 47998975,
+      "duration": 13.013,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "d1ff1eaeb8173748204d1c037ccee8848acc34ac4c1a50e565243897f5d6fc72"
+    },
+    {
+      "id": 41383,
+      "url": "https://assets.mixkit.co/videos/41383/41383-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/aerial-landscape-of-a-canyon-covered-with-vegetation-41383/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "aerial forested mountain valley and clouds; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "020c8166b4453b89ff3d6a7d7d22d5476ca91b5f7587e868f2d9cb6af8086e48",
+      "bytes": 65737754,
+      "duration": 18.852167,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "4907b89c6dba250ccc4befb71b15608f7f0a2eb3f064a9833fbfff3b2bf771ba"
+    },
+    {
+      "id": 2208,
+      "url": "https://assets.mixkit.co/videos/2208/2208-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/drops-of-water-falling-in-a-puddle-2208/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "rainwater rings across natural twigs and puddle; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "9aa00d653c1286359a1d46f5af5104ad4c93cf3a8ce0559fe07e0329aeaca1a2",
+      "bytes": 67040673,
+      "duration": 20.145125,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "a318e0bd6d0dd5efe6e14f65b9155e1745bbf8a2645e7392074550da13502f26"
+    },
+    {
+      "id": 3143,
+      "url": "https://assets.mixkit.co/videos/3143/3143-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/landscape-with-mountains-at-sunset-3143/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "mountain panorama gradual warm sunset and passing clouds, no visible people or inappropriate symbols in 10/50/90% actual samples; source contains no audio stream, stock audio discarded by renderer anyway",
+      "sha256": "fee12e2127427d4c8e0ab45435c6e25b3c838e11f864aedbc204d1219ef12fa6",
+      "bytes": 39144614,
+      "duration": 11.0,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "73778cff44edbb74545cb745763e7731c398a2ecc56c915ca95fcb683918f150"
+    },
+    {
+      "id": 4048,
+      "url": "https://assets.mixkit.co/videos/4048/4048-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/desert-time-lapse-4048/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "desert cactus scrub and passing clouds; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "848fac4d8f374a0d47dc15142ea872dfacc8b14ebe9b1219f425e2b37c263217",
+      "bytes": 61026488,
+      "duration": 16.433333,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "67329d96668cb3651c537a278d75e3e959e534ce1552d73be6f9c7acc2b52fc8"
+    },
+    {
+      "id": 1878,
+      "url": "https://assets.mixkit.co/videos/1878/1878-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/purple-flowers-moving-with-the-wind-1878/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "purple flowering plant close-up; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "936b6eac64ac8d07e599f3b8b57309cb8b5e72203d938f4c91a8add0de3f38ef",
+      "bytes": 39836558,
+      "duration": 11.166667,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "adc6822f32263a191beec6ea799567a072a4a53e29f0536f86cb5d5d25a615aa"
+    },
+    {
+      "id": 44636,
+      "url": "https://assets.mixkit.co/videos/44636/44636-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/river-in-nature-seen-from-high-in-the-air-44636/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "aerial forest and pale rocky riverbed, no obvious figures; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "3db8831d097c3e4bf2a1acb7e27e86142529655683219c2f5c9d79e4cdaeeac4",
+      "bytes": 110886791,
+      "duration": 36.202833,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "e4388ec19a80194945b0cd3bfe1dcfa999219eb6a2a2c04750e3792c1dd9a7c3"
+    },
+    {
+      "id": 118,
+      "url": "https://assets.mixkit.co/videos/118/118-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/cloudy-sky-118/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "time-lapse storm clouds; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "8c75db688cf868c6af6aab6262a6f80c8d82094e6f9d48da4e41403bbfbeac67",
+      "bytes": 60575302,
+      "duration": 16.349667,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "3e5e744e8f0496aa6496632a3804830a74621fa44c19edcdac6976e7f002b740"
+    },
+    {
+      "id": 2128,
+      "url": "https://assets.mixkit.co/videos/2128/2128-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/fields-on-a-cloudy-day-2128/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "aerial green crop fields, trees, distant hills; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "76585f240021465501b8993d39eb738e87cdd4db1069c75ba893a92fcd6d0f63",
+      "bytes": 52602979,
+      "duration": 18.018,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "27a6a303f6fa834bb862671dc4cdb265873be6ec12fbd3eb5c1e5b4f2466ec51"
+    },
+    {
+      "id": 117,
+      "url": "https://assets.mixkit.co/videos/117/117-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/tall-and-dry-grass-117/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "grass seed heads and dry hillside in wind; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "7ee94491456ea1d0c99637c0b83e81d0abacea9def20291aa8ba187b0bf3f94d",
+      "bytes": 40149697,
+      "duration": 12.966667,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "8355f1e51076e0d94148a5a2a62db107b2fa7cc80e603cb6f662b23ef7fffa66"
+    },
+    {
+      "id": 3144,
+      "url": "https://assets.mixkit.co/videos/3144/3144-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/rocky-mountains-and-clear-sky-3144/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "shadowed canyon and distant mountain silhouette; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "f6d63b97011d116e79a1d070cf46f7961d219e82b6429dc5b08581042182f07b",
+      "bytes": 62074530,
+      "duration": 18.166667,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "b70466454cc5b71f76bafd12b814779f4e23ee041452405906666b91500d4097"
+    },
+    {
+      "id": 18309,
+      "url": "https://assets.mixkit.co/videos/18309/18309-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/rain-wetting-the-leaves-of-a-tree-in-the-garden-18309/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "rain-wet glossy forest leaves and yellow flora; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "ae098d5248939adb554c216b7cca8e712dd843301b3343223782bc62ced0c72a",
+      "bytes": 50232693,
+      "duration": 15.015,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "4e7a194ab5cb440ad74fe89a6b3a3c910c9b448960366bfccd8fb6d93059619f"
+    },
+    {
+      "id": 284,
+      "url": "https://assets.mixkit.co/videos/284/284-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/time-lapse-video-of-a-cloudy-sky-284/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "pale lenticular cloud band and natural sky; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "2de3607a0f54a286c1571109b9d813b6b2117356c5e52743eb8b820bdcd4a94d",
+      "bytes": 51515837,
+      "duration": 15.140125,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "8dc79d46ee78fcacada685782a6e98ccabe13135a52040bca4e1d58ea49d6a38"
+    },
+    {
+      "id": 2092,
+      "url": "https://assets.mixkit.co/videos/2092/2092-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/sunny-desert-plateau-2092/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "rugged desert canyon and sandy plateau; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "8ca053480a2a7b87931121282d7dda89d98ec00dc5079d626567b750dd27d0c2",
+      "bytes": 37090301,
+      "duration": 13.054708,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "d89a13af1c8121765718fc01b56a71fbc5faa4e7e03e239cb4058dce89c48ec1"
+    },
+    {
+      "id": 2854,
+      "url": "https://assets.mixkit.co/videos/2854/2854-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/flowers-in-nature-2854/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "wildflower meadow with yellow flowers; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "b38376275a4b061fdf3ad7b697d08e6a5afda113eac1a1601e865410d283ceb9",
+      "bytes": 25133073,
+      "duration": 8.041367,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "c57483a87562db36c651a7b85ab141f2131b0ece5c0528d687e22961ca1a9878"
+    },
+    {
+      "id": 2130,
+      "url": "https://assets.mixkit.co/videos/2130/2130-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/mountains-and-fields-2130/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "aerial green hills and rural cultivated fields; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "3b22da4daa1c0bcd583f28e4d003c2a3de2f39dcfb8375e4ad0310d029f4e621",
+      "bytes": 60835902,
+      "duration": 20.02,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "5982393c2f56a02a9b4f07a88cac15c1f871242eddc31207c3015a964baacc94"
+    },
+    {
+      "id": 1766,
+      "url": "https://assets.mixkit.co/videos/1766/1766-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/hyperlapse-of-a-cloudy-sky-1766/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "moving natural cumulus clouds over distant hills; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "c462a199bbfc079ca0b3c1649ec7e9fda849c47e0c98f169e2ddf4e7ca2bcab0",
+      "bytes": 44778279,
+      "duration": 13.638625,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "4bbc4989c948e1670b97cf1475347b9054c4082fccde7ee5b8e35e8435b8098b"
+    },
+    {
+      "id": 4028,
+      "url": "https://assets.mixkit.co/videos/4028/4028-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/valley-time-lapse-4028/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "sunny trees and dry mountain hillside; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "888df7e7a00c1b05451edee723a8c3e272c2f51d1d089856f70f4d194f46506f",
+      "bytes": 54779960,
+      "duration": 16.566667,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "861b2f1ca84890ef4b19990a5a7ee9beaa36800d2000bd4e88e535e6b2107c5a"
+    },
+    {
+      "id": 3141,
+      "url": "https://assets.mixkit.co/videos/3141/3141-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/white-clouds-moving-over-the-mountains-3141/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "blue high clouds over distant mountains; actual sampled 10/50/90% reviewed, no visible inappropriate figures/symbols, stock silent",
+      "sha256": "5c46176694153ff79ffe126a6d40298a4571fc416784335aa85b95ab65b40693",
+      "bytes": 36839588,
+      "duration": 11.92,
+      "width": 1920,
+      "height": 1080,
+      "audio_streams": 0,
+      "contact_sheet_sha256": "3de402c2594f74206ca16d55e4230cd2420c3b0200bb01467ad906697c5f5d57"
+    }
+  ],
+  "settings": {
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "crf": 22,
+    "preset": "veryfast",
+    "qpc_tajweed": true,
+    "reciter_label": "عاقب عزيز",
+    "logo": "assets/logo-badge-name.png",
+    "lut": "assets/luts/athar-soft.cube",
+    "audio_codec": "AAC 192kbps 48kHz, original float source single mux"
+  },
+  "input_sha256": {
+    "captions.json": "ad635d19b4213fd4abfddacc4ce46e90c11683daa0ddf0c310368b42bfcdca04",
+    "caption-timeline.json": "bcf6b9a35cac448996ded78993f9c5dea7b92f5ec585122ef97ad511dfd829bb",
+    "focused-006-084-096-focused-extra.json": "64585f693c6b0cab0479905e967e00bd3a68684f3ada583f4cbee00c67d646be",
+    "focused-006-084-096-focused-cuts.json": "38acf696387f194b8780ef7590d760b888cc1dc0f71579265044d5692fe85008",
+    "data.json": "135277b1ade9345d20d4428991bb1065f12d3d14d4180b38682e9017f38c0bbc",
+    "isolated-page-asr.json": "66650a0679dd7b0aa71c68cc118962d09a8f7ad60453ef4665a455547e4e3eff",
+    "focused-shared-083-084-boundary-proof.json": "872951239e94d5376b6faa1d4c1a61cc1b23f3a32c9e4a71410333a39f8be840",
+    "source-slice-audit.json": "8c8f72022d5be6213888cabc7a48b4006af70159a577a23fe215fd561bd7c6e5",
+    "timeline.json": "b0117ab0356268e394df5f559342641c203221376dcab3838ec5dce5d12af92b",
+    "split-boundary-review.json": "ea76049dba9602a74d5f65905c951e1ab28061d8841fc9f14a949ae9a686c30c",
+    "fresh-background-allocation.json": "b73b4a330c499af1f568ea6d447eafb15b93d1af4e5da7287180ae49aed45157"
+  },
+  "background_sequence": {
+    "policy": "native-fresh-stock-one-pass-no-loop",
+    "fps": 30,
+    "output_frames": 12014,
+    "clips": [
+      {
+        "id": 572,
+        "source_first_frame": 0,
+        "frames": 1049,
+        "output_frames": [
+          0,
+          1049
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 51775,
+        "source_first_frame": 0,
+        "frames": 298,
+        "output_frames": [
+          1049,
+          1347
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 22729,
+        "source_first_frame": 0,
+        "frames": 336,
+        "output_frames": [
+          1347,
+          1683
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 120,
+        "source_first_frame": 0,
+        "frames": 873,
+        "output_frames": [
+          1683,
+          2556
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 2093,
+        "source_first_frame": 0,
+        "frames": 362,
+        "output_frames": [
+          2556,
+          2918
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 18311,
+        "source_first_frame": 0,
+        "frames": 388,
+        "output_frames": [
+          2918,
+          3306
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 41383,
+        "source_first_frame": 0,
+        "frames": 563,
+        "output_frames": [
+          3306,
+          3869
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 2208,
+        "source_first_frame": 0,
+        "frames": 602,
+        "output_frames": [
+          3869,
+          4471
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 3143,
+        "source_first_frame": 0,
+        "frames": 328,
+        "output_frames": [
+          4471,
+          4799
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 4048,
+        "source_first_frame": 0,
+        "frames": 490,
+        "output_frames": [
+          4799,
+          5289
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 1878,
+        "source_first_frame": 0,
+        "frames": 333,
+        "output_frames": [
+          5289,
+          5622
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 44636,
+        "source_first_frame": 0,
+        "frames": 1084,
+        "output_frames": [
+          5622,
+          6706
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 118,
+        "source_first_frame": 0,
+        "frames": 488,
+        "output_frames": [
+          6706,
+          7194
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 2128,
+        "source_first_frame": 0,
+        "frames": 538,
+        "output_frames": [
+          7194,
+          7732
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 117,
+        "source_first_frame": 0,
+        "frames": 387,
+        "output_frames": [
+          7732,
+          8119
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 3144,
+        "source_first_frame": 0,
+        "frames": 543,
+        "output_frames": [
+          8119,
+          8662
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 18309,
+        "source_first_frame": 0,
+        "frames": 448,
+        "output_frames": [
+          8662,
+          9110
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 284,
+        "source_first_frame": 0,
+        "frames": 452,
+        "output_frames": [
+          9110,
+          9562
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 2092,
+        "source_first_frame": 0,
+        "frames": 389,
+        "output_frames": [
+          9562,
+          9951
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 2854,
+        "source_first_frame": 0,
+        "frames": 239,
+        "output_frames": [
+          9951,
+          10190
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 2130,
+        "source_first_frame": 0,
+        "frames": 598,
+        "output_frames": [
+          10190,
+          10788
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 1766,
+        "source_first_frame": 0,
+        "frames": 407,
+        "output_frames": [
+          10788,
+          11195
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 4028,
+        "source_first_frame": 0,
+        "frames": 495,
+        "output_frames": [
+          11195,
+          11690
+        ],
+        "speed": 1.0
+      },
+      {
+        "id": 3141,
+        "source_first_frame": 0,
+        "frames": 324,
+        "output_frames": [
+          11690,
+          12014
+        ],
+        "speed": 1.0
+      }
+    ]
+  }
+}

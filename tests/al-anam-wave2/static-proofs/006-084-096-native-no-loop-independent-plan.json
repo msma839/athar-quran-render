@@ -1,0 +1,553 @@
+{
+  "status": "PASS proposed native once-only exact plan, conditional provider source SHA/capacity guard and actual final frame/source QA; no rendered result yet",
+  "passed": true,
+  "scope": "Independent schedule/provenance/scene check; prior independently source-verified media3, remaining21 curator exact transient receipts checked against contact SHA and official item license documentation. Personally visually reviewed all63 new source sampled images and prior three sources. Diverse natural scenes: waterfalls, river desert, fog forest, scrub, leaf, canyon, water ripples, clouds, flowers, fields, grasses. 3143/3144 are similar canyon vistas but different shot/lighting and exact distinct SHA, separated in schedule; no exact repeat detected in sample review. Not full source pixel equivalence. 25fps\u219230fps cadence not clip replay. Remote must exact SHA+actual frame capacity verify all. No overlap with 001 exact ID+SHA or known reserved assets.",
+  "plan_sha256": "29dc96344d7e384d2e2a5e812c862f808c1e06a246346c4f4862bbb79f1f8aaf",
+  "prior_anam001_plan_proof_sha256": "139b6f361f8479a1bc07293d545c9472f5b5d19f3b20cdb508319cd2a182998d",
+  "target_frames": 12014,
+  "native_capacity_frames": 12045,
+  "spare_frames": 31,
+  "source_fixture_frames": [
+    60441,
+    72455
+  ],
+  "asset_count": 24,
+  "independent_direct_media_or_prior_proof_count": 3,
+  "curator_transient_receipt_only_count": 21,
+  "reserved_ids_excluded": [
+    281,
+    522,
+    1085,
+    1609,
+    1942,
+    1953,
+    2053,
+    2206,
+    2578,
+    2717,
+    2791,
+    2794,
+    4075,
+    4149,
+    4164,
+    39768,
+    41401,
+    41562,
+    50854,
+    12995004,
+    35680193
+  ],
+  "historical_plus_001_asset_ids_excluded": [
+    281,
+    522,
+    1704,
+    1942,
+    1953,
+    2053,
+    2185,
+    2206,
+    2578,
+    2717,
+    2791,
+    4075,
+    4164,
+    4433,
+    4695,
+    5002,
+    39768,
+    41401,
+    41562,
+    12995004,
+    35680193
+  ],
+  "cross_001_duplicate_id_or_sha": false,
+  "schedule": [
+    {
+      "id": 572,
+      "sha256": "80bd17c9686fa25f1ed43b50d74aa45e2585f777b960a103f60a7afd6c1c10cc",
+      "source": "https://mixkit.co/free-stock-video/waterfall-landscape-572/",
+      "url": "https://assets.mixkit.co/videos/572/572-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        0,
+        1049
+      ],
+      "source_frames": [
+        0,
+        1049
+      ],
+      "source_available_frames": 1049,
+      "duration_s": 35.035,
+      "evidence": "previous exact independent media SHA/metadata/sampled visual and item licence",
+      "independent_direct_source_bytes_or_prior_proof": true
+    },
+    {
+      "id": 51775,
+      "sha256": "cd1da823f23b1bad49394fb1a392bffc14b069283c7ebcf7b55104bf8c0a3174",
+      "source": "https://mixkit.co/free-stock-video/arid-and-sandy-mountain-range-in-an-aerial-view-51775/",
+      "url": "https://assets.mixkit.co/videos/51775/51775-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        1049,
+        1347
+      ],
+      "source_frames": [
+        0,
+        298
+      ],
+      "source_available_frames": 298,
+      "duration_s": 10.01,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 22729,
+      "sha256": "c993b3b37985eca992b7b7cea6ffb69e73c71a880254f1dbf014298c9c9e5595",
+      "source": "https://mixkit.co/free-stock-video/gloomy-forest-full-of-trees-during-a-rainy-afternoon-22729/",
+      "url": "https://assets.mixkit.co/videos/22729/22729-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        1347,
+        1683
+      ],
+      "source_frames": [
+        0,
+        336
+      ],
+      "source_available_frames": 336,
+      "duration_s": 11.291667,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 120,
+      "sha256": "13f3df9726212ff961f035bc3f5507cb2162b0c829982bd2503545360f538d35",
+      "source": "https://mixkit.co/free-stock-video/forest-landscape-120/",
+      "url": "https://assets.mixkit.co/videos/120/120-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        1683,
+        2556
+      ],
+      "source_frames": [
+        0,
+        873
+      ],
+      "source_available_frames": 873,
+      "duration_s": 29.195833,
+      "evidence": "previous exact independent media SHA/metadata/sampled visual and item licence",
+      "independent_direct_source_bytes_or_prior_proof": true
+    },
+    {
+      "id": 2093,
+      "sha256": "185f757c6b54a30abc7289bd6bcb2a5cef78abd9db6053c1e2c8e689e049e187",
+      "source": "https://mixkit.co/free-stock-video/desert-sands-from-above-2093/",
+      "url": "https://assets.mixkit.co/videos/2093/2093-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        2556,
+        2918
+      ],
+      "source_frames": [
+        0,
+        362
+      ],
+      "source_available_frames": 362,
+      "duration_s": 12.137125,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 18311,
+      "sha256": "78c9e3be016cdda0691a71e617f6ab30f17001b860586fc51e45d05b2ea3fec5",
+      "source": "https://mixkit.co/free-stock-video/green-leaf-of-a-tree-wet-from-the-rain-18311/",
+      "url": "https://assets.mixkit.co/videos/18311/18311-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        2918,
+        3306
+      ],
+      "source_frames": [
+        0,
+        388
+      ],
+      "source_available_frames": 388,
+      "duration_s": 13.013,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 41383,
+      "sha256": "020c8166b4453b89ff3d6a7d7d22d5476ca91b5f7587e868f2d9cb6af8086e48",
+      "source": "https://mixkit.co/free-stock-video/aerial-landscape-of-a-canyon-covered-with-vegetation-41383/",
+      "url": "https://assets.mixkit.co/videos/41383/41383-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        3306,
+        3869
+      ],
+      "source_frames": [
+        0,
+        563
+      ],
+      "source_available_frames": 563,
+      "duration_s": 18.852167,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 2208,
+      "sha256": "9aa00d653c1286359a1d46f5af5104ad4c93cf3a8ce0559fe07e0329aeaca1a2",
+      "source": "https://mixkit.co/free-stock-video/drops-of-water-falling-in-a-puddle-2208/",
+      "url": "https://assets.mixkit.co/videos/2208/2208-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        3869,
+        4471
+      ],
+      "source_frames": [
+        0,
+        602
+      ],
+      "source_available_frames": 602,
+      "duration_s": 20.145125,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 3143,
+      "sha256": "fee12e2127427d4c8e0ab45435c6e25b3c838e11f864aedbc204d1219ef12fa6",
+      "source": "https://mixkit.co/free-stock-video/landscape-with-mountains-at-sunset-3143/",
+      "url": "https://assets.mixkit.co/videos/3143/3143-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        4471,
+        4799
+      ],
+      "source_frames": [
+        0,
+        328
+      ],
+      "source_available_frames": 328,
+      "duration_s": 11.0,
+      "evidence": "previous exact independent media SHA/metadata/sampled visual and item licence",
+      "independent_direct_source_bytes_or_prior_proof": true
+    },
+    {
+      "id": 4048,
+      "sha256": "848fac4d8f374a0d47dc15142ea872dfacc8b14ebe9b1219f425e2b37c263217",
+      "source": "https://mixkit.co/free-stock-video/desert-time-lapse-4048/",
+      "url": "https://assets.mixkit.co/videos/4048/4048-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        4799,
+        5289
+      ],
+      "source_frames": [
+        0,
+        490
+      ],
+      "source_available_frames": 490,
+      "duration_s": 16.433333,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 1878,
+      "sha256": "936b6eac64ac8d07e599f3b8b57309cb8b5e72203d938f4c91a8add0de3f38ef",
+      "source": "https://mixkit.co/free-stock-video/purple-flowers-moving-with-the-wind-1878/",
+      "url": "https://assets.mixkit.co/videos/1878/1878-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        5289,
+        5622
+      ],
+      "source_frames": [
+        0,
+        333
+      ],
+      "source_available_frames": 333,
+      "duration_s": 11.166667,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 44636,
+      "sha256": "3db8831d097c3e4bf2a1acb7e27e86142529655683219c2f5c9d79e4cdaeeac4",
+      "source": "https://mixkit.co/free-stock-video/river-in-nature-seen-from-high-in-the-air-44636/",
+      "url": "https://assets.mixkit.co/videos/44636/44636-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        5622,
+        6706
+      ],
+      "source_frames": [
+        0,
+        1084
+      ],
+      "source_available_frames": 1084,
+      "duration_s": 36.202833,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 118,
+      "sha256": "8c75db688cf868c6af6aab6262a6f80c8d82094e6f9d48da4e41403bbfbeac67",
+      "source": "https://mixkit.co/free-stock-video/cloudy-sky-118/",
+      "url": "https://assets.mixkit.co/videos/118/118-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        6706,
+        7194
+      ],
+      "source_frames": [
+        0,
+        488
+      ],
+      "source_available_frames": 488,
+      "duration_s": 16.349667,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 2128,
+      "sha256": "76585f240021465501b8993d39eb738e87cdd4db1069c75ba893a92fcd6d0f63",
+      "source": "https://mixkit.co/free-stock-video/fields-on-a-cloudy-day-2128/",
+      "url": "https://assets.mixkit.co/videos/2128/2128-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        7194,
+        7732
+      ],
+      "source_frames": [
+        0,
+        538
+      ],
+      "source_available_frames": 538,
+      "duration_s": 18.018,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 117,
+      "sha256": "7ee94491456ea1d0c99637c0b83e81d0abacea9def20291aa8ba187b0bf3f94d",
+      "source": "https://mixkit.co/free-stock-video/tall-and-dry-grass-117/",
+      "url": "https://assets.mixkit.co/videos/117/117-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        7732,
+        8119
+      ],
+      "source_frames": [
+        0,
+        387
+      ],
+      "source_available_frames": 387,
+      "duration_s": 12.966667,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 3144,
+      "sha256": "f6d63b97011d116e79a1d070cf46f7961d219e82b6429dc5b08581042182f07b",
+      "source": "https://mixkit.co/free-stock-video/rocky-mountains-and-clear-sky-3144/",
+      "url": "https://assets.mixkit.co/videos/3144/3144-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        8119,
+        8662
+      ],
+      "source_frames": [
+        0,
+        543
+      ],
+      "source_available_frames": 543,
+      "duration_s": 18.166667,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 18309,
+      "sha256": "ae098d5248939adb554c216b7cca8e712dd843301b3343223782bc62ced0c72a",
+      "source": "https://mixkit.co/free-stock-video/rain-wetting-the-leaves-of-a-tree-in-the-garden-18309/",
+      "url": "https://assets.mixkit.co/videos/18309/18309-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        8662,
+        9110
+      ],
+      "source_frames": [
+        0,
+        448
+      ],
+      "source_available_frames": 448,
+      "duration_s": 15.015,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 284,
+      "sha256": "2de3607a0f54a286c1571109b9d813b6b2117356c5e52743eb8b820bdcd4a94d",
+      "source": "https://mixkit.co/free-stock-video/time-lapse-video-of-a-cloudy-sky-284/",
+      "url": "https://assets.mixkit.co/videos/284/284-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        9110,
+        9562
+      ],
+      "source_frames": [
+        0,
+        452
+      ],
+      "source_available_frames": 452,
+      "duration_s": 15.140125,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 2092,
+      "sha256": "8ca053480a2a7b87931121282d7dda89d98ec00dc5079d626567b750dd27d0c2",
+      "source": "https://mixkit.co/free-stock-video/sunny-desert-plateau-2092/",
+      "url": "https://assets.mixkit.co/videos/2092/2092-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        9562,
+        9951
+      ],
+      "source_frames": [
+        0,
+        389
+      ],
+      "source_available_frames": 389,
+      "duration_s": 13.054708,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 2854,
+      "sha256": "b38376275a4b061fdf3ad7b697d08e6a5afda113eac1a1601e865410d283ceb9",
+      "source": "https://mixkit.co/free-stock-video/flowers-in-nature-2854/",
+      "url": "https://assets.mixkit.co/videos/2854/2854-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        9951,
+        10190
+      ],
+      "source_frames": [
+        0,
+        239
+      ],
+      "source_available_frames": 239,
+      "duration_s": 8.041367,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 2130,
+      "sha256": "3b22da4daa1c0bcd583f28e4d003c2a3de2f39dcfb8375e4ad0310d029f4e621",
+      "source": "https://mixkit.co/free-stock-video/mountains-and-fields-2130/",
+      "url": "https://assets.mixkit.co/videos/2130/2130-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        10190,
+        10788
+      ],
+      "source_frames": [
+        0,
+        598
+      ],
+      "source_available_frames": 598,
+      "duration_s": 20.02,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 1766,
+      "sha256": "c462a199bbfc079ca0b3c1649ec7e9fda849c47e0c98f169e2ddf4e7ca2bcab0",
+      "source": "https://mixkit.co/free-stock-video/hyperlapse-of-a-cloudy-sky-1766/",
+      "url": "https://assets.mixkit.co/videos/1766/1766-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        10788,
+        11195
+      ],
+      "source_frames": [
+        0,
+        407
+      ],
+      "source_available_frames": 407,
+      "duration_s": 13.638625,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 4028,
+      "sha256": "888df7e7a00c1b05451edee723a8c3e272c2f51d1d089856f70f4d194f46506f",
+      "source": "https://mixkit.co/free-stock-video/valley-time-lapse-4028/",
+      "url": "https://assets.mixkit.co/videos/4028/4028-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        11195,
+        11690
+      ],
+      "source_frames": [
+        0,
+        495
+      ],
+      "source_available_frames": 495,
+      "duration_s": 16.566667,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    },
+    {
+      "id": 3141,
+      "sha256": "5c46176694153ff79ffe126a6d40298a4571fc416784335aa85b95ab65b40693",
+      "source": "https://mixkit.co/free-stock-video/white-clouds-moving-over-the-mountains-3141/",
+      "url": "https://assets.mixkit.co/videos/3141/3141-1080.mp4",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "output_frames": [
+        11690,
+        12014
+      ],
+      "source_frames": [
+        0,
+        324
+      ],
+      "source_available_frames": 355,
+      "duration_s": 11.92,
+      "evidence": "curator exact verified source receipt; transient original not retained locally; independently matched exact contact SHA and official item licence evidence, personally visually reviewed 3 source samples; mandatory remote exact source byte/capacity recheck",
+      "independent_direct_source_bytes_or_prior_proof": false
+    }
+  ],
+  "required_remote_guards": [
+    "exact SHA and byte size every downloaded source before use",
+    "native playback frame capacity >= scheduled segment length, no wrap/pingpong/stream_loop/modulo/repeat/speed",
+    "contiguous exact output frames 12014, source_start=0 each distinct asset, final clip trim only",
+    "no source audio, exact Quran original PCM & approved cards",
+    "final independent actual rendered QA incl background schedule and captions"
+  ]
+}

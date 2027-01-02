@@ -1,0 +1,17 @@
+{
+  "status": "verified",
+  "boundary": "6:83/6:84",
+  "source_frame": 60441,
+  "source_sample": 88848270,
+  "source_seconds": 2014.7,
+  "measured_quiet_gap": {
+    "start": 2013.92,
+    "end": 2015.48,
+    "midpoint": 2014.7
+  },
+  "source_center_100ms_rms": 0.002314798068255186,
+  "source_center_100ms_peak": 0.007819876074790955,
+  "source_center_100ms_sha256": "f8f14bcd04b390c38bda0fc3e5c86c6c246543580ac572d5b0bcf804d8fd764c",
+  "focus_source_diagnostic_sha256": "2fa6e2701356f08eefe476a167565b10046f69d076b39cda966203ebdf40ac0e",
+  "review": "Exact independently focused principal identifies prior canonical ending ربك حكيم عليم and new ووهبنا له إسحاق ويعقوب. Tiny phonetic corroboration; both isolated tail/incoming windows separate phrases, measured gap 2013.92–2015.48. Frame60441=2014.700s is midpoint, source audio unchanged. Shared boundary owner exact, no other times approved."
+}
