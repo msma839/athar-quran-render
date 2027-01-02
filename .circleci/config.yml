@@ -116,4 +116,4 @@ workflows:
             - prepare_inputs
           matrix:
             parameters:
-              segment: ["001-001-005", "002-006-013"]
+              segment: ["001-001-005", "002-006-013", "003-014-026"]

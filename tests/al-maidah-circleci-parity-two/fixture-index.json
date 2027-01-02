@@ -177,6 +177,86 @@
           "reason": "cache-only route fail-closed; exact source/text/clock and renderer hashes unchanged"
         }
       }
+    },
+    {
+      "segment": "003-014-026",
+      "ayah_range": [
+        14,
+        26
+      ],
+      "source_frames": [
+        20862,
+        33537
+      ],
+      "source_samples": [
+        30667140,
+        49299390
+      ],
+      "source_raw_sha256": "2c00f3877ad761b8a9d9edfe4c10ace271055cb3a272ac366fa6bfc80e552a23",
+      "source_pcm_sha256": "2c00f3877ad761b8a9d9edfe4c10ace271055cb3a272ac366fa6bfc80e552a23",
+      "fixture_sha256": "8ff089c1773fcca17cb6b546f752838017bde7c4fdcad1de347776325760a821",
+      "geometry_sha256": "7854a034be5adc4707d2814f86640ed1ff167c5ee3fa599307889e14b390b7c5",
+      "files": {
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "fetch-source-slice.py": "c8122f0d0836adf951fac24022fcc57220ba56409f6820f7c275931f0b3a3e39",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "input/caption-timeline.json": "5932998fa0ebf1eb8cc66bb0d4155c247fa2955af7fe8e39349de3de17722874",
+        "input/captions.json": "e63524b3be2ba9b8f55040b879f63886abb5261f53af254d0151980bfe76d510",
+        "input/data.json": "cc683cf69345735a1d6794e1f5edd56463f8c5dcd1cc6299270c229692835fce",
+        "input/fixture.json": "8ff089c1773fcca17cb6b546f752838017bde7c4fdcad1de347776325760a821",
+        "input/isolated-page-asr.json": "0d103f2a30bbc5a9bf0178ff72ca4d3992d57a15f2be1aef6bac523787742733",
+        "input/source-slice-audit.json": "9c916b6c6e9c6ff48b75f28f3bf498feccedcf0992a93875d5445c38973f65ca",
+        "input/split-boundary-review.json": "a6257aedf6a8544e8fd06444b5c8075639aac9e982d70bdf40cf6e3d971929c4",
+        "input/timeline.json": "e7c16b3d58fcaeaf3084ad25ebdeb944577f6d8950555ecf9623c65c86d9c93c",
+        "run-fixture.py": "1b327f993f6f1556c5dcde5b6ce129ec3d2ca82c9cbdd4f68f24ac1aa0c31848",
+        "safe-opening-basmala.py": "8d5ec67a01c6364eed02be94d36f38abb63038f3e55ff96c08cd4125ab02f26b",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48"
+      },
+      "status": "reviewed-ready",
+      "frames": 12675,
+      "source_real_samples": [
+        30667140,
+        49299390
+      ],
+      "final_silence_padding_samples": 0,
+      "file_sha256": {
+        "run-fixture.py": "b2715c5e3ddf575d3b119992d8bf80027dc040f9f0fecd36608897f84c8874f7",
+        "verify-rendered-pages.py": "b2543e6015ec393e9df01995e917449734f939f8dc0411a50d4444ecd99f8e48",
+        "center-preflight.py": "80b083c84fe0898d5a609e2cee7500f8c93c3bd33fb9107fa32e82d86960bb16",
+        "audio-check.py": "2fb89a6fd131c2a45bec25d4bf00f8ee21876c9f989bdddb4a008f8a800de03d",
+        "safe-opening-basmala.py": "8d5ec67a01c6364eed02be94d36f38abb63038f3e55ff96c08cd4125ab02f26b",
+        "hardcut-seam-check.py": "523ef599cf4187efdbdbd5293362b7e53753d54b36bd989a7a26de6f554dd7e1",
+        "fetch-source-slice.py": "a474e1bb9f2fc8a946e3ec1a29760750196998249e9a0f3cfee0a492b3b6650c",
+        "verify-clock.py": "1e058844a58f33488fced9faf95430e4ed333a653c1a1e499a57c78d78f8d90a",
+        "input/captions.json": "e63524b3be2ba9b8f55040b879f63886abb5261f53af254d0151980bfe76d510",
+        "input/caption-timeline.json": "5932998fa0ebf1eb8cc66bb0d4155c247fa2955af7fe8e39349de3de17722874",
+        "input/data.json": "cc683cf69345735a1d6794e1f5edd56463f8c5dcd1cc6299270c229692835fce",
+        "input/isolated-page-asr.json": "0d103f2a30bbc5a9bf0178ff72ca4d3992d57a15f2be1aef6bac523787742733",
+        "input/fixture.json": "8ff089c1773fcca17cb6b546f752838017bde7c4fdcad1de347776325760a821",
+        "input/source-slice-audit.json": "9c916b6c6e9c6ff48b75f28f3bf498feccedcf0992a93875d5445c38973f65ca",
+        "input/timeline.json": "e7c16b3d58fcaeaf3084ad25ebdeb944577f6d8950555ecf9623c65c86d9c93c",
+        "input/split-boundary-review.json": "a6257aedf6a8544e8fd06444b5c8075639aac9e982d70bdf40cf6e3d971929c4"
+      },
+      "source_receipt_filename": "source-range.json",
+      "static_centers_passed": true,
+      "static_card_split_files_absent": true,
+      "static_centering_sha256": "7854a034be5adc4707d2814f86640ed1ff167c5ee3fa599307889e14b390b7c5",
+      "continuous_seams": 0,
+      "requires_basmala": false,
+      "staging_changes": {
+        "fetch-source-slice.py": {
+          "original_sha256": "c8122f0d0836adf951fac24022fcc57220ba56409f6820f7c275931f0b3a3e39",
+          "staged_sha256": "a474e1bb9f2fc8a946e3ec1a29760750196998249e9a0f3cfee0a492b3b6650c",
+          "reason": "cache-only route fail-closed; exact source/text/clock and renderer hashes unchanged"
+        },
+        "run-fixture.py": {
+          "original_sha256": "1b327f993f6f1556c5dcde5b6ce129ec3d2ca82c9cbdd4f68f24ac1aa0c31848",
+          "staged_sha256": "b2715c5e3ddf575d3b119992d8bf80027dc040f9f0fecd36608897f84c8874f7",
+          "reason": "cache-only route fail-closed; exact source/text/clock and renderer hashes unchanged"
+        }
+      }
     }
   ],
   "renderer_sha256": {

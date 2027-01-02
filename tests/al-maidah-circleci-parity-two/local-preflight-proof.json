@@ -1,5 +1,5 @@
 {
-  "status": "local two-segment source/cache/geometry preflight passed; no video render, remote CI or push",
+  "status": "local three-segment source/cache/geometry preflight passed; no video render, remote CI or push",
   "shared_preparation_receipt": {
     "verified": true,
     "source_sha1": "b4433a63f504c55d5818187baa24e9bbc2c04c75",
@@ -21,6 +21,11 @@
         "sha256": "1ebc7713e2e4726c79c8826dfcdd5888a02bb46a4081bac28859a62e6f3c0083"
       },
       {
+        "name": "audio/003-014-026.wav",
+        "size": 149058092,
+        "sha256": "e11c3808dccd7f864050310802e005fc4c253067b7564af6883725ef1041c04e"
+      },
+      {
         "name": "backgrounds/1704.mp4",
         "size": 35748335,
         "sha256": "7d2f66b0ffe245b75b176e6ac6a62d30fe7079bb20393f88c51a3303b8aa7174"
@@ -39,11 +44,17 @@
         "name": "backgrounds/4695.mp4",
         "size": 77422969,
         "sha256": "0bf6a6df1dcaf90d926f141781fab6905d3a44f2863c3605b19a30a4052634b4"
+      },
+      {
+        "name": "backgrounds/5002.mp4",
+        "size": 59015309,
+        "sha256": "63a497c06c5a81512a4683958971ce9dd82772f28bf95118b95f12e4dc8df5d7"
       }
     ],
     "segment_pcm_hashes": {
       "001-001-005": "dd1899de8d83c201bc38ac06c7613c96286809abe7e799139cbf61355e643365",
-      "002-006-013": "038d07140c9f4a464993278ec1e109bf739531bf936f6593277dd17db8e28d2c"
+      "002-006-013": "038d07140c9f4a464993278ec1e109bf739531bf936f6593277dd17db8e28d2c",
+      "003-014-026": "2c00f3877ad761b8a9d9edfe4c10ace271055cb3a272ac366fa6bfc80e552a23"
     }
   },
   "segments": {
@@ -129,16 +140,36 @@
           "expected_frame": 9183
         }
       ]
+    },
+    "003-014-026": {
+      "source_frames": [
+        20862,
+        33537
+      ],
+      "source_samples": [
+        30667140,
+        49299390
+      ],
+      "source_pcm_sha256": "2c00f3877ad761b8a9d9edfe4c10ace271055cb3a272ac366fa6bfc80e552a23",
+      "cached_slice_wav_sha256": "e11c3808dccd7f864050310802e005fc4c253067b7564af6883725ef1041c04e",
+      "render_cache_probe_sha256": "e11c3808dccd7f864050310802e005fc4c253067b7564af6883725ef1041c04e",
+      "wav_copies_identical": true,
+      "fixture_sha256": "8ff089c1773fcca17cb6b546f752838017bde7c4fdcad1de347776325760a821",
+      "static_centering_sha256": "7854a034be5adc4707d2814f86640ed1ff167c5ee3fa599307889e14b390b7c5",
+      "actual_RGBA_cards_and_bbox_verified": 19,
+      "reversible_fixture_only_shifts": [],
+      "hardcuts": []
     }
   },
-  "shared_workspace_total_bytes": 571623392,
+  "shared_workspace_total_bytes": 779696793,
+  "prior_two_part_local_preflight_sha256": "eb3cb39f92f8c2352a766573bb67e5ec37dc7b9cf5e562c03d613b9977f6e60e",
   "single_original_decode_remote_contract": true,
-  "both_contiguous_source_ranges_and_ayah_ranges": true,
-  "wrong_slice_negative_test_rejected_without_output": true,
-  "static_rgba_geometry_all_31_cards": true,
+  "all_three_contiguous_source_ranges_and_ayah_ranges": true,
+  "wrong_new_slice_negative_test_rejected_without_output": true,
+  "static_rgba_geometry_all_50_cards": true,
   "standalone_basmala_required_for_opening_only": true,
-  "YAML_AST_and_manual_false_default_exact_branch_two_segment_matrix_verified": true,
-  "original_single_staging_manifest_sha256": "356e47fc951bf486f03061b3134abf68f2e3677b106fbbe098e401077cf83b1f",
-  "original_single_staging_unchanged": true,
-  "local_validation_mode": "already-existing pinned original and lossless decoded PCM; no network"
+  "YAML_AST_and_manual_false_default_same_branch_three_segment_matrix_verified": true,
+  "original_two_staging_manifest_sha256": "4395589eba6be91cc12a3c89d3c2ba5e90f6e548676a986e0ecc613c9d7e1680",
+  "original_two_staging_unchanged": true,
+  "local_validation_mode": "already-existing pinned original, lossless decoded PCM, and background cache; no network"
 }

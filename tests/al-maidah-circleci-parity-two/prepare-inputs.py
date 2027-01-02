@@ -12,7 +12,7 @@ a=argparse.ArgumentParser();a.add_argument('out',type=Path);a.add_argument('--lo
 assert bool(a.local_source)==bool(a.local_pcm)==bool(a.local_backgrounds),'local mode requires all source paths'
 rows=json.loads((root/'fixture-index.json').read_text())['segments']
 for r in rows:mod.load_segment(r['segment'])
-assert len(rows)==2 and [r['segment'] for r in rows]==['001-001-005','002-006-013']
+assert len(rows)==3 and [r['segment'] for r in rows]==['001-001-005','002-006-013','003-014-026']
 for x,y in zip(rows,rows[1:]):
  assert x['source_frames'][1]==y['source_frames'][0] and x['source_samples'][1]==y['source_samples'][0] and x['ayah_range'][1]+1==y['ayah_range'][0]
 
