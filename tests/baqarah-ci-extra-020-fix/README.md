@@ -1,0 +1,3 @@
+# Targeted 020 parity correction
+
+2:227 card centering: exact reversible 5px shift with pinned RGBA hashes. 2:233 p3 stock verifier sampled the final fade instead of the actual spoken interval; locally reproduced using same input, clock and background. Preserve original stock report; only allow the exact historical false failure with validated waveform window and actual ≧95% ink visibility at true speech midpoint, require all other checks. No timing, source audio, or renderer/fade change. No publication.
