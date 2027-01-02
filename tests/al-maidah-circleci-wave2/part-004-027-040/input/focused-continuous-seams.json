@@ -1,0 +1,31 @@
+{
+  "status": "verified",
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "timeline_sha256": "8b6a9daed04634b539a7a1e7a2376917a8fe4aabd9dadf1c1e5e5ca87d11a5de",
+  "evidence_sha256": {
+    "focused-004-027-040-focused-extra.json": "5b645f33be3fbdf05a1b411339a6d07ae65dd2a148a74b7e85744a1f2922a998",
+    "focused-004-027-040-focused-cuts.json": "6d73c622a9ee91b6ae0c2b34da56c88f782abd7f46afdbe63bd144a0eb0393c4",
+    "focused-004-027-040-focused-tail.json": "b45aa97e2ce3b3670809c288a62901f7c32715131f80420663f8f32b20112f00",
+    "focused-waveform.json": "de0f06d7cdcecc0b986cb3474c31267cfbdba986f899c1196075a93017dd781f"
+  },
+  "seams": [
+    {
+      "index": 6,
+      "natural_repeat": "Actual continuous new فكأنما first onset from two concentrated principal windows1258.76/1258.78, waveform minimum1258.74, new energy1258.80; auxiliary coarse1258.60/1258.62. Subsequent true repeat of فكأنما قتل الناس جميعا after quiet1264.28–1265.60 remains on this incoming page. Whole source intact.",
+      "canonical_first_word": "فَكَأَنَّمَا",
+      "focused_first_word_source_onset": 1258.77,
+      "focused_first_word_source_end": 1260.88,
+      "review_evidence": "Two principal focused windows1258.76/1258.78, waveform quiet trough1258.74–1258.79 and rise1258.80, tiny coarse1258.60/1258.62; actual first فكأنما, subsequent repeat retained same card.",
+      "source_diagnostic_sha256": "5b645f33be3fbdf05a1b411339a6d07ae65dd2a148a74b7e85744a1f2922a998"
+    },
+    {
+      "index": 9,
+      "natural_repeat": "Actual continuous next أن after فسادا, independently focused principal twice agrees1313.68, broad1313.67. Lower confidence tiny coarse1313.50/word-merge. Exact unchanged original source.",
+      "canonical_first_word": "أَن",
+      "focused_first_word_source_onset": 1313.68,
+      "focused_first_word_source_end": 1314.94,
+      "review_evidence": "Two principal focused windows exactly1313.68, broad1313.67, tiny coarse1313.50; exact lexical first أن after فسادا.",
+      "source_diagnostic_sha256": "5b645f33be3fbdf05a1b411339a6d07ae65dd2a148a74b7e85744a1f2922a998"
+    }
+  ]
+}

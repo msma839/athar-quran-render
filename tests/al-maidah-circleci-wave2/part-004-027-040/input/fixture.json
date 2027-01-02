@@ -1,0 +1,129 @@
+{
+  "segment": "004-027-040",
+  "ayah_range": [
+    27,
+    40
+  ],
+  "source": {
+    "surah": 5,
+    "reciter": "Aaqib Azeez / عاقب عزيز",
+    "riwayah": "Hafs an Asim",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chapter_5,_Al-Ma%27idah_(Murattal)_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Chapter_5%2C_Al-Ma%27idah_%28Murattal%29_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "size": 170035239,
+    "sha1": "b4433a63f504c55d5818187baa24e9bbc2c04c75",
+    "sha256": "77368bda9e83e83454f94ee345824658deb401ee9a09a628c44f1c62317d3d3f",
+    "source_encoding": "MP3",
+    "sample_rate": 44100,
+    "channels": 2,
+    "sample_format": "decoded interleaved float32le",
+    "decoded_bytes": 1499691712,
+    "decoded_sha256": "79d640511ea15a6ddd791fe6598673e7db6f2f219c26fe40c0fb9a046f4c36ea",
+    "source_sample_frames": 187461464,
+    "duration_seconds": 4250.826848072562,
+    "video_fps": 30,
+    "samples_per_video_frame": 1470,
+    "final_frame_count": 127525,
+    "max_final_padding_samples": 286,
+    "first_100ms_rms": 0.0004318520659580827,
+    "last_100ms_rms": 0.0005804729298688471,
+    "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "portable_policy": "MP3 cannot be arbitrary HTTP byte-sliced: bit reservoir and encoder delay. Fetch full SHA-pinned source once and decode continuously; exact pinned PCM hash must match before emitting source-clock slices. If decoder differs, stop and use exact lossless PCM slices with separately verified receipts. No lossy recoding for timing; only final AAC once.",
+    "status": "verified-source-not-render-certified"
+  },
+  "renderer": {
+    "sha256": {
+      "bin/compose.py": "977f6d3e9c353ca30c98b81524563de3d2db2b37182c5d9870b7e7e9d7fce4bd",
+      "bin/cards.py": "111e34a6dacbbe9765d0c52d05714508d36f65bbe3f9c6915a2301a314bd3b5e"
+    }
+  },
+  "source_frames": [
+    33537,
+    44613
+  ],
+  "source_samples": [
+    49299390,
+    65581110
+  ],
+  "source_raw_sha256": "86b40b83e83b4d7628ff8ca8792334608b17f7437461e9427435db1179bccb9c",
+  "source_pcm_sha256": "86b40b83e83b4d7628ff8ca8792334608b17f7437461e9427435db1179bccb9c",
+  "source_real_samples": [
+    49299390,
+    65581110
+  ],
+  "final_silence_padding_samples": 0,
+  "backgrounds": [
+    {
+      "id": 1704,
+      "url": "https://assets.mixkit.co/videos/1704/1704-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/night-sky-with-stars-at-a-calm-lake-time-lapse-1704/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "night sky reflected on a lake; no visible people or inappropriate symbols in inspected contact sheet; stock audio discarded",
+      "sha256": "7d2f66b0ffe245b75b176e6ac6a62d30fe7079bb20393f88c51a3303b8aa7174"
+    },
+    {
+      "id": 5002,
+      "url": "https://assets.mixkit.co/videos/5002/5002-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/landscape-of-a-lake-during-a-red-sunset-5002/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "sunset lake and mountains; no visible people or inappropriate symbols in inspected contact sheet; stock audio discarded",
+      "sha256": "63a497c06c5a81512a4683958971ce9dd82772f28bf95118b95f12e4dc8df5d7"
+    }
+  ],
+  "settings": {
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "crf": 22,
+    "preset": "veryfast",
+    "qpc_tajweed": true,
+    "reciter_label": "عاقب عزيز",
+    "logo": "assets/logo-badge-name.png",
+    "lut": "assets/luts/athar-soft.cube",
+    "audio_codec": "AAC 192kbps 48kHz, original float source single mux"
+  },
+  "input_sha256": {
+    "captions.json": "1d52aed6fa96bca39d4674f8f7e51c0d62dd265f7904cc3d8c34e9359c6dd6a8",
+    "caption-timeline.json": "a96c58e117036e8496331530a7e8afb2c45fa673b6555ed3b07405fc32518ddd",
+    "focused-004-027-040-focused-extra.json": "5b645f33be3fbdf05a1b411339a6d07ae65dd2a148a74b7e85744a1f2922a998",
+    "data.json": "f677e112ade05073bf36b36112febaabf2b364fc3d76dab3d4c9f4baaca521a1",
+    "focused-004-027-040-focused-cuts.json": "6d73c622a9ee91b6ae0c2b34da56c88f782abd7f46afdbe63bd144a0eb0393c4",
+    "focused-continuous-seams.json": "33631f920db598e7be2c738c0e3acefa0bd99b292a510a479a9499854b4a9aa6",
+    "isolated-page-asr.json": "6adae1b69a12f9dd38253b2b76d5e852a66498ba9660e39be1cad155d55d73c3",
+    "focused-004-027-040-focused-tail.json": "b45aa97e2ce3b3670809c288a62901f7c32715131f80420663f8f32b20112f00",
+    "source-slice-audit.json": "fc5c2fe94029562da52d14b8eeef7dbc42effc7ee5a7b4399b2c39f0569f5a32",
+    "timeline.json": "8b6a9daed04634b539a7a1e7a2376917a8fe4aabd9dadf1c1e5e5ca87d11a5de",
+    "split-boundary-review.json": "6e7ccfecd985223818acf8f7a20cc33cba29287e176837df634f0f97d9ec51c4",
+    "focused-waveform.json": "de0f06d7cdcecc0b986cb3474c31267cfbdba986f899c1196075a93017dd781f"
+  },
+  "continuous_voice_boundaries": [
+    {
+      "index": 6,
+      "natural_repeat": "Actual continuous new فكأنما first onset from two concentrated principal windows1258.76/1258.78, waveform minimum1258.74, new energy1258.80; auxiliary coarse1258.60/1258.62. Subsequent true repeat of فكأنما قتل الناس جميعا after quiet1264.28–1265.60 remains on this incoming page. Whole source intact.",
+      "canonical_first_word": "فَكَأَنَّمَا",
+      "focused_first_word_source_onset": 1258.77,
+      "focused_first_word_source_end": 1260.88,
+      "review_evidence": "Two principal focused windows1258.76/1258.78, waveform quiet trough1258.74–1258.79 and rise1258.80, tiny coarse1258.60/1258.62; actual first فكأنما, subsequent repeat retained same card.",
+      "source_diagnostic_sha256": "5b645f33be3fbdf05a1b411339a6d07ae65dd2a148a74b7e85744a1f2922a998",
+      "global_ayah": 32,
+      "page": 2,
+      "expected_frame": 4226
+    },
+    {
+      "index": 9,
+      "natural_repeat": "Actual continuous next أن after فسادا, independently focused principal twice agrees1313.68, broad1313.67. Lower confidence tiny coarse1313.50/word-merge. Exact unchanged original source.",
+      "canonical_first_word": "أَن",
+      "focused_first_word_source_onset": 1313.68,
+      "focused_first_word_source_end": 1314.94,
+      "review_evidence": "Two principal focused windows exactly1313.68, broad1313.67, tiny coarse1313.50; exact lexical first أن after فسادا.",
+      "source_diagnostic_sha256": "5b645f33be3fbdf05a1b411339a6d07ae65dd2a148a74b7e85744a1f2922a998",
+      "global_ayah": 33,
+      "page": 2,
+      "expected_frame": 5873
+    }
+  ]
+}

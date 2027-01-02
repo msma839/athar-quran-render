@@ -1,0 +1,21 @@
+{
+  "status": "verified",
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "timeline_sha256": "4e79eaba63ec6393184567557544ea07d488ebbd2ea6554fc455e932827e1045",
+  "evidence_sha256": {
+    "focused-006-051-064-focused-cuts.json": "b5100bd38aca19dbd0bf465fc52373966396963acc9e212e3fb57ca4e4043c84",
+    "focused-006-051-064-focused-extra.json": "ca45c29cd62e2315fb315f0a2ecb56280cdbfbb4f2cc6e1043dd11ba4b3bd595",
+    "focused-waveform.json": "b288986eabb745afb78bcf82da6af523e057144032f1840a7cafd8fd609f8c48"
+  },
+  "seams": [
+    {
+      "index": 4,
+      "natural_repeat": "Actual reciter repeats فسوف يأتي الله بقوم يحبهم ويحبونه after prior يحبهم ويحبونه and before أذلة على المؤمنين; whole repeated clause remains on outgoing first card. Incoming unique يجاهدون after أعزة على الكافرين: principal focused2085.70/.72, auxiliary2085.62/.70, broad2085.69, bounded near midpoint2085.68; original audio unedited, continuous hardcut.",
+      "canonical_first_word": "يُجَٰهِدُونَ",
+      "focused_first_word_source_onset": 2085.68,
+      "focused_first_word_source_end": 2087.36,
+      "review_evidence": "Two independent principal focused windows show يجاهدون at2085.70/.72 with end2087.36; auxiliary tiny2085.62/.70, broad2085.69. Exact bounded near midpoint2085.68; previous الكافرين clearly ends and yields to يجاهدون, prior true repeat فسوف يأتي الله بقوم يحبهم ويحبونه remains outgoing. Incoming isolated clipped artifact لا from preceding tail, both focused windows confirm unique first word يجاهدون. No fade over continuous recitation; exact original audio unchanged.",
+      "source_diagnostic_sha256": "b5100bd38aca19dbd0bf465fc52373966396963acc9e212e3fb57ca4e4043c84"
+    }
+  ]
+}

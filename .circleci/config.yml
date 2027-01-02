@@ -3,16 +3,27 @@ parameters:
   render:
     type: boolean
     default: false
+  source_cache:
+    type: boolean
+    default: false
 jobs:
   prepare_inputs:
     docker:
       - image: python:3.12-trixie@sha256:389e902ef17f72e4f0675962b09a07e584f26fab3d15f927926cade9dfcfa6c4
     resource_class: medium
+    retention:
+      caches: 1d
     environment:
       OPENBLAS_NUM_THREADS: '1'
       OMP_NUM_THREADS: '1'
     steps:
       - checkout
+      - when:
+          condition: << pipeline.parameters.source_cache >>
+          steps:
+            - restore_cache:
+                keys:
+                  - athar-maidah-original-mp3-v1-77368bda9e83e83454f94ee345824658deb401ee9a09a628c44f1c62317d3d3f-79d640511ea15a6ddd791fe6598673e7db6f2f219c26fe40c0fb9a046f4c36ea
       - run:
           name: Single verified original MP3 and continuous PCM decode
           no_output_timeout: 12m
@@ -22,7 +33,17 @@ jobs:
             DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg curl ca-certificates
             grep -q 'VERSION_ID="13"' /etc/os-release
             ffmpeg -version | sed -n '1p'
-            python3 tests/al-maidah-circleci-parity-two/prepare-inputs.py out/ci-input
+            if [ '<< pipeline.parameters.source_cache >>' = true ]; then
+              export ATHAR_MAIDAH_PERSISTENT_MP3_CACHE="$PWD/.athar-cache/maidah-source"
+            fi
+            python3 tests/al-maidah-circleci-wave2/prepare-inputs.py out/ci-input
+      - when:
+          condition: << pipeline.parameters.source_cache >>
+          steps:
+            - save_cache:
+                key: athar-maidah-original-mp3-v1-77368bda9e83e83454f94ee345824658deb401ee9a09a628c44f1c62317d3d3f-79d640511ea15a6ddd791fe6598673e7db6f2f219c26fe40c0fb9a046f4c36ea
+                paths:
+                  - .athar-cache/maidah-source
       - persist_to_workspace:
           root: out/ci-input
           paths:
@@ -49,8 +70,8 @@ jobs:
           name: Check approved source fixture and prepared cache
           command: |
             set -euo pipefail
-            python3 tests/al-maidah-circleci-parity-two/validate-fixtures.py '<< parameters.segment >>'
-            python3 tests/al-maidah-circleci-parity-two/validate-cache.py '<< parameters.segment >>' /tmp/athar-ci-input
+            python3 tests/al-maidah-circleci-wave2/validate-fixtures.py '<< parameters.segment >>'
+            python3 tests/al-maidah-circleci-wave2/validate-cache.py '<< parameters.segment >>' /tmp/athar-ci-input
       - run:
           name: Install reviewed Debian 13 dependencies and prove packet clock
           command: |
@@ -67,7 +88,7 @@ jobs:
             mkdir -p /tmp/athar-clock-probe
             ffmpeg -v error -y -f lavfi -i 'color=c=black:s=1920x1080:r=30:d=1' -c:v libx264 -preset ultrafast -threads 2 -pix_fmt yuv420p -video_track_timescale 15360 /tmp/athar-clock-probe/raw.mp4
             ffmpeg -v error -y -i /tmp/athar-clock-probe/raw.mp4 -map 0:v -an -c:v copy -bsf:v 'setts=pts=round(PTS/512)*512:dts=round(DTS/512)*512:duration=512' -video_track_timescale 15360 /tmp/athar-clock-probe/remux.mp4
-            python3 tests/al-maidah-circleci-parity-two/part-<< parameters.segment >>/verify-clock.py --video /tmp/athar-clock-probe/remux.mp4 --frames 30 --compare /tmp/athar-clock-probe/raw.mp4 --out /tmp/athar-clock-probe/proof.json
+            python3 tests/al-maidah-circleci-wave2/part-<< parameters.segment >>/verify-clock.py --video /tmp/athar-clock-probe/remux.mp4 --frames 30 --compare /tmp/athar-clock-probe/raw.mp4 --out /tmp/athar-clock-probe/proof.json
       - run:
           name: Render one reviewed Al-Maidah segment only (exact indexed frames)
           no_output_timeout: 20m
@@ -76,12 +97,12 @@ jobs:
             test -f "$ATHAR_MAIDAH_PREP_CACHE/<< parameters.segment >>.wav"
             mkdir -p 'out/ci-<< parameters.segment >>'
             cp /tmp/athar-ci-input/source-manifest.json 'out/ci-<< parameters.segment >>/prepared-source-manifest.json'
-            python3 'tests/al-maidah-circleci-parity-two/part-<< parameters.segment >>/run-fixture.py' --jobs 2 --threads 2 --out 'out/ci-<< parameters.segment >>'
+            python3 'tests/al-maidah-circleci-wave2/part-<< parameters.segment >>/run-fixture.py' --jobs 2 --threads 2 --out 'out/ci-<< parameters.segment >>'
       - run:
           name: Collect verified deliverables only
           command: |
             set -euo pipefail
-            python3 tests/al-maidah-circleci-parity-two/collect-verified.py '<< parameters.segment >>' 'out/ci-<< parameters.segment >>' /tmp/athar-reviewed
+            python3 tests/al-maidah-circleci-wave2/collect-verified.py '<< parameters.segment >>' 'out/ci-<< parameters.segment >>' /tmp/athar-reviewed
       - store_artifacts:
           path: /tmp/athar-reviewed
           destination: verified-al-maidah
@@ -104,11 +125,11 @@ jobs:
           path: /tmp/athar-diagnostic
           destination: diagnostic-only
 workflows:
-  reviewed_al_maidah_manual_parity_two:
+  reviewed_al_maidah_manual_wave2:
     when:
       and:
         - << pipeline.parameters.render >>
-        - equal: ['test/al-maidah-circleci-parity-two-20270102', << pipeline.git.branch >>]
+        - equal: ['test/al-maidah-circleci-wave2-20270102', << pipeline.git.branch >>]
     jobs:
       - prepare_inputs
       - render_reviewed_segment:
@@ -116,4 +137,4 @@ workflows:
             - prepare_inputs
           matrix:
             parameters:
-              segment: ["001-001-005", "002-006-013", "003-014-026"]
+              segment: ["004-027-040", "005-041-050", "006-051-064"]

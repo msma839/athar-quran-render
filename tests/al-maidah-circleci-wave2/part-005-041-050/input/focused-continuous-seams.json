@@ -1,0 +1,21 @@
+{
+  "status": "verified",
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "timeline_sha256": "6fc0941b485705072375b098fce5044a2afd221798b02ab5047a2ce007cf3b8c",
+  "evidence_sha256": {
+    "focused-005-041-050-focused-cuts.json": "e7e0f4864261b4d4db4c066d434fe0eb9dc8e88d7f22a9aaf5b73da5792091cb",
+    "focused-005-041-050-focused-extra.json": "eab0c709d24e1826a2706b7226a6480e581e7a709db279e58be47a8f48e0715b",
+    "focused-waveform.json": "af3532622157cf85cfeeb6c4ec06191671cf22b8af036a5bcec08af6c77ccd4a"
+  },
+  "seams": [
+    {
+      "index": 11,
+      "natural_repeat": "Continuous unique والجروح after بالسّن (no reciter pause or repetition at boundary). Two independent principal focused windows show word onset1714.52, two lower-confidence tiny windows show phonetic والجروحة onset1714.42, broad1714.42. Source midpoint1714.47; waveform energy rise at1714.48; hardcut only, do not fade over continuous source. Complete original recitation unchanged.",
+      "canonical_first_word": "وَٱلْجُرُوحَ",
+      "focused_first_word_source_onset": 1714.47,
+      "focused_first_word_source_end": 1716.08,
+      "review_evidence": "Two principal focused independent windows identify والجروح 1714.52–1716.08; two tiny phonetic windows identify والجروحة 1714.42–1716.34/38 and broad1714.42. Exact midpoint1714.47 corresponds to source energy rise around1714.48; isolated incoming page explicitly starts والجروح قصاص. No fade over continuous speech; original complete audio unchanged.",
+      "source_diagnostic_sha256": "e7e0f4864261b4d4db4c066d434fe0eb9dc8e88d7f22a9aaf5b73da5792091cb"
+    }
+  ]
+}

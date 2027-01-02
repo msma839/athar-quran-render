@@ -1,0 +1,665 @@
+{
+  "bounds": [
+    0.0,
+    33.6,
+    55.03333333333333,
+    77.56666666666666,
+    89.9,
+    122.66666666666667,
+    182.3,
+    224.23333333333332,
+    240.56666666666666,
+    257.93333333333334,
+    283.96666666666664,
+    299.3333333333333,
+    321.1333333333333,
+    344.2,
+    369.2
+  ],
+  "total": 369.2,
+  "ayah_start": 27,
+  "ayah_end": 40,
+  "surah": 5,
+  "global_card_map": [
+    {
+      "card_index": 0,
+      "global_ayah": 27,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        24
+      ],
+      "expected_arabic": "وَٱتْلُ عَلَيْهِمْ نَبَأَ ٱبْنَىْ ءَادَمَ بِٱلْحَقِّ إِذْ قَرَّبَا قُرْبَانًۭا فَتُقُبِّلَ مِنْ أَحَدِهِمَا وَلَمْ يُتَقَبَّلْ مِنَ ٱلْءَاخَرِ قَالَ لَأَقْتُلَنَّكَ قَالَ إِنَّمَا يَتَقَبَّلُ ٱللَّهُ مِنَ ٱلْمُتَّقِينَ",
+      "translation": "But recite unto them with truth the tale of the two sons of Adam, how they offered each a sacrifice, and it was accepted from the one of them and it was not accepted from the other. (The one) said: I will surely kill thee. (The other) answered: Allah accepteth only from those who ward off (evil).",
+      "source_onset": 1119.2,
+      "source_end": 1149.82,
+      "evidence": "Independent واتل عليهم نبأ ابني آدم بالحق إذ قربا قربانا ... قال إنما يتقبل الله من المتقين, full verse. Actual measured speech 1119.20–1149.82s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 1f4131e5c56b2ba02c629bf54106616db731955e2dfc35e11da83b4cbf93fb0c. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          112,
+          6
+        ],
+        [
+          112,
+          7
+        ],
+        [
+          112,
+          8
+        ]
+      ],
+      "source_card_frames": [
+        33537,
+        34545
+      ],
+      "output_card_frames": [
+        0,
+        1008
+      ]
+    },
+    {
+      "card_index": 1,
+      "global_ayah": 28,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        16
+      ],
+      "expected_arabic": "لَئِنۢ بَسَطتَ إِلَىَّ يَدَكَ لِتَقْتُلَنِى مَآ أَنَا۠ بِبَاسِطٍۢ يَدِىَ إِلَيْكَ لِأَقْتُلَكَ إِنِّىٓ أَخَافُ ٱللَّهَ رَبَّ ٱلْعَٰلَمِينَ",
+      "translation": "Even if thou stretch out thy hand against me to kill me, I shall not stretch out my hand against thee to kill thee, lo! I fear Allah, the Lord of the Worlds.",
+      "source_onset": 1151.6,
+      "source_end": 1171.34,
+      "evidence": "Independent لئن بسطت إلي يدك لتقتلني ما أنا بباسط يدي إليك لأقتلك إني أخاف الله رب العالمين; isolated يلي phonetic spelling variant, full lexical context. Actual measured speech 1151.60–1171.34s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 1f4131e5c56b2ba02c629bf54106616db731955e2dfc35e11da83b4cbf93fb0c. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          112,
+          8
+        ],
+        [
+          112,
+          9
+        ],
+        [
+          112,
+          10
+        ]
+      ],
+      "source_card_frames": [
+        34545,
+        35188
+      ],
+      "output_card_frames": [
+        1008,
+        1651
+      ]
+    },
+    {
+      "card_index": 2,
+      "global_ayah": 29,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "إِنِّىٓ أُرِيدُ أَن تَبُوٓأَ بِإِثْمِى وَإِثْمِكَ فَتَكُونَ مِنْ أَصْحَٰبِ ٱلنَّارِ وَذَٰلِكَ جَزَٰٓؤُا۟ ٱلظَّٰلِمِينَ",
+      "translation": "Lo! I would rather thou shouldst bear the punishment of the sin against me and thine own sin and become one of the owners of the fire. That is the reward of evil-doers.",
+      "source_onset": 1173.02,
+      "source_end": 1194.02,
+      "evidence": "Independent إني أريد أن تبوء بإثمي وإثمك ... وذلك جزاء الظالمين, full verse. Actual measured speech 1173.02–1194.02s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 1f4131e5c56b2ba02c629bf54106616db731955e2dfc35e11da83b4cbf93fb0c. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          112,
+          10
+        ],
+        [
+          112,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        35188,
+        35864
+      ],
+      "output_card_frames": [
+        1651,
+        2327
+      ]
+    },
+    {
+      "card_index": 3,
+      "global_ayah": 30,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        9
+      ],
+      "expected_arabic": "فَطَوَّعَتْ لَهُۥ نَفْسُهُۥ قَتْلَ أَخِيهِ فَقَتَلَهُۥ فَأَصْبَحَ مِنَ ٱلْخَٰسِرِينَ",
+      "translation": "But (the other's) mind imposed on him the killing of his brother, so he slew him and became one of the losers.",
+      "source_onset": 1195.58,
+      "source_end": 1206.6,
+      "evidence": "Independent فطوعت له نفسه قتل أخيه فقتله فأصبح من الخاسرين, full verse. Actual measured speech 1195.58–1206.60s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 1f4131e5c56b2ba02c629bf54106616db731955e2dfc35e11da83b4cbf93fb0c. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          112,
+          11
+        ],
+        [
+          112,
+          12
+        ]
+      ],
+      "source_card_frames": [
+        35864,
+        36234
+      ],
+      "output_card_frames": [
+        2327,
+        2697
+      ]
+    },
+    {
+      "card_index": 4,
+      "global_ayah": 31,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        25
+      ],
+      "expected_arabic": "فَبَعَثَ ٱللَّهُ غُرَابًۭا يَبْحَثُ فِى ٱلْأَرْضِ لِيُرِيَهُۥ كَيْفَ يُوَٰرِى سَوْءَةَ أَخِيهِ قَالَ يَٰوَيْلَتَىٰٓ أَعَجَزْتُ أَنْ أَكُونَ مِثْلَ هَٰذَا ٱلْغُرَابِ فَأُوَٰرِىَ سَوْءَةَ أَخِى فَأَصْبَحَ مِنَ ٱلنَّٰدِمِينَ",
+      "translation": "Then Allah sent a raven scratching up the ground, to show him how to hide his brother's naked corpse. He said: Woe unto me! Am I not able to be as this raven and so hide my brother's naked corpse? And he became repentant.",
+      "source_onset": 1207.9,
+      "source_end": 1238.72,
+      "evidence": "Independent فبعث الله غرابا يبحث في الأرض ... فأصبح من النادمين, full verse. Actual measured speech 1207.90–1238.72s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 1f4131e5c56b2ba02c629bf54106616db731955e2dfc35e11da83b4cbf93fb0c. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          112,
+          13
+        ],
+        [
+          112,
+          14
+        ],
+        [
+          112,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        36234,
+        37217
+      ],
+      "output_card_frames": [
+        2697,
+        3680
+      ]
+    },
+    {
+      "card_index": 5,
+      "global_ayah": 32,
+      "page": 1,
+      "pages": 3,
+      "word_range": [
+        1,
+        17
+      ],
+      "expected_arabic": "مِنْ أَجْلِ ذَٰلِكَ كَتَبْنَا عَلَىٰ بَنِىٓ إِسْرَٰٓءِيلَ أَنَّهُۥ مَن قَتَلَ نَفْسًۢا بِغَيْرِ نَفْسٍ أَوْ فَسَادٍۢ فِى ٱلْأَرْضِ",
+      "translation": "For that cause We decreed for the Children of Israel that whosoever killeth a human being for other than manslaughter or corruption in the earth,",
+      "source_onset": 1240.66,
+      "source_end": 1258.77,
+      "evidence": "Independent من أجل ذلك كتبنا على بني إسرائيل ... أو فساد في الأرض. Actual continuous next فكأنما first onset principal focused1258.76/1258.78, waveform quiet trough1258.74–1258.79 and energy increases1258.80; tiny coarse1258.60/1258.62. Selected precise1258.77; all original audio unchanged. 5b645f33be3fbdf05a1b411339a6d07ae65dd2a148a74b7e85744a1f2922a998 Actual measured speech 1240.66–1258.77s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 1f4131e5c56b2ba02c629bf54106616db731955e2dfc35e11da83b4cbf93fb0c. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          113,
+          1
+        ],
+        [
+          113,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        37217,
+        37763
+      ],
+      "output_card_frames": [
+        3680,
+        4226
+      ]
+    },
+    {
+      "card_index": 6,
+      "global_ayah": 32,
+      "page": 2,
+      "pages": 3,
+      "word_range": [
+        18,
+        27
+      ],
+      "expected_arabic": "فَكَأَنَّمَا قَتَلَ ٱلنَّاسَ جَمِيعًۭا وَمَنْ أَحْيَاهَا فَكَأَنَّمَآ أَحْيَا ٱلنَّاسَ جَمِيعًۭا",
+      "translation": "it shall be as if he had killed all mankind, and whoso saveth the life of one, it shall be as if he had saved the life of all mankind.",
+      "source_onset": 1258.77,
+      "source_end": 1279.5,
+      "evidence": "Independent فكأنما قتل الناس جميعا ومن أحياها فكأنما أحيا الناس جميعا; actual repeat فكأنما قتل الناس جميعا after quiet1264.28–1265.60 recognized principal and broad; same page throughout. Isolated garbles second life-saving phrase, focused principal exactly recognizes ومن أحياها فكأنما أحيا الناس جميعا, auxiliary phonetic variant, no audio edits. 6d73c622a9ee91b6ae0c2b34da56c88f782abd7f46afdbe63bd144a0eb0393c4 b45aa97e2ce3b3670809c288a62901f7c32715131f80420663f8f32b20112f00 Actual measured speech 1258.77–1279.50s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 1f4131e5c56b2ba02c629bf54106616db731955e2dfc35e11da83b4cbf93fb0c. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          113,
+          2
+        ],
+        [
+          113,
+          3
+        ],
+        [
+          113,
+          4
+        ]
+      ],
+      "transition_at": 1258.77,
+      "natural_repeat": "Actual continuous new فكأنما first onset from two concentrated principal windows1258.76/1258.78, waveform minimum1258.74, new energy1258.80; auxiliary coarse1258.60/1258.62. Subsequent true repeat of فكأنما قتل الناس جميعا after quiet1264.28–1265.60 remains on this incoming page. Whole source intact.",
+      "source_card_frames": [
+        37763,
+        38423
+      ],
+      "output_card_frames": [
+        4226,
+        4886
+      ]
+    },
+    {
+      "card_index": 7,
+      "global_ayah": 32,
+      "page": 3,
+      "pages": 3,
+      "word_range": [
+        28,
+        40
+      ],
+      "expected_arabic": "وَلَقَدْ جَآءَتْهُمْ رُسُلُنَا بِٱلْبَيِّنَٰتِ ثُمَّ إِنَّ كَثِيرًۭا مِّنْهُم بَعْدَ ذَٰلِكَ فِى ٱلْأَرْضِ لَمُسْرِفُونَ",
+      "translation": "Our messengers came unto them of old with clear proofs (of Allah's Sovereignty), but afterwards lo! many of them became prodigals in the earth.",
+      "source_onset": 1280.88,
+      "source_end": 1298.6,
+      "evidence": "Independent ولقد جاءتهم رسلنا بالبينات ثم إن كثيرا منهم بعد ذلك في الأرض لمسرفون, full closing. Actual measured speech 1280.88–1298.60s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 1f4131e5c56b2ba02c629bf54106616db731955e2dfc35e11da83b4cbf93fb0c. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          113,
+          4
+        ],
+        [
+          113,
+          5
+        ]
+      ],
+      "source_card_frames": [
+        38423,
+        39006
+      ],
+      "output_card_frames": [
+        4886,
+        5469
+      ]
+    },
+    {
+      "card_index": 8,
+      "global_ayah": 33,
+      "page": 1,
+      "pages": 3,
+      "word_range": [
+        1,
+        10
+      ],
+      "expected_arabic": "إِنَّمَا جَزَٰٓؤُا۟ ٱلَّذِينَ يُحَارِبُونَ ٱللَّهَ وَرَسُولَهُۥ وَيَسْعَوْنَ فِى ٱلْأَرْضِ فَسَادًا",
+      "translation": "The only reward of those who make war upon Allah and His messenger and strive after corruption in the land",
+      "source_onset": 1300.3,
+      "source_end": 1313.68,
+      "evidence": "Independent إنما جزاء الذين يحاربون الله ورسوله ويسعون في الأرض فسادا. Entire first clause. Next actual أن principal independently 1313.68 twice and broad1313.67; auxiliary coarse timing/merge retained. 6d73c622a9ee91b6ae0c2b34da56c88f782abd7f46afdbe63bd144a0eb0393c4 5b645f33be3fbdf05a1b411339a6d07ae65dd2a148a74b7e85744a1f2922a998 Actual measured speech 1300.30–1313.68s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 1f4131e5c56b2ba02c629bf54106616db731955e2dfc35e11da83b4cbf93fb0c. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          113,
+          5
+        ],
+        [
+          113,
+          6
+        ],
+        [
+          113,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        39006,
+        39410
+      ],
+      "output_card_frames": [
+        5469,
+        5873
+      ]
+    },
+    {
+      "card_index": 9,
+      "global_ayah": 33,
+      "page": 2,
+      "pages": 3,
+      "word_range": [
+        11,
+        24
+      ],
+      "expected_arabic": "أَن يُقَتَّلُوٓا۟ أَوْ يُصَلَّبُوٓا۟ أَوْ تُقَطَّعَ أَيْدِيهِمْ وَأَرْجُلُهُم مِّنْ خِلَٰفٍ أَوْ يُنفَوْا۟ مِنَ ٱلْأَرْضِ",
+      "translation": "will be that they will be killed or crucified, or have their hands and feet on alternate sides cut off, or will be expelled out of the land.",
+      "source_onset": 1313.68,
+      "source_end": 1328.34,
+      "evidence": "Independent أن يقتلوا أو يصلبوا أو تقطع أيديهم وأرجلهم من خلاف أو ينفوا من الأرض. Isolated initial detector says من but both principal focused windows exactly أن يقتلوا. Precise source seam1313.68. 6d73c622a9ee91b6ae0c2b34da56c88f782abd7f46afdbe63bd144a0eb0393c4 5b645f33be3fbdf05a1b411339a6d07ae65dd2a148a74b7e85744a1f2922a998 Actual measured speech 1313.68–1328.34s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 1f4131e5c56b2ba02c629bf54106616db731955e2dfc35e11da83b4cbf93fb0c. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          113,
+          7
+        ],
+        [
+          113,
+          8
+        ]
+      ],
+      "transition_at": 1313.68,
+      "natural_repeat": "Actual continuous next أن after فسادا, independently focused principal twice agrees1313.68, broad1313.67. Lower confidence tiny coarse1313.50/word-merge. Exact unchanged original source.",
+      "source_card_frames": [
+        39410,
+        39890
+      ],
+      "output_card_frames": [
+        5873,
+        6353
+      ]
+    },
+    {
+      "card_index": 10,
+      "global_ayah": 33,
+      "page": 3,
+      "pages": 3,
+      "word_range": [
+        25,
+        34
+      ],
+      "expected_arabic": "ذَٰلِكَ لَهُمْ خِزْىٌۭ فِى ٱلدُّنْيَا وَلَهُمْ فِى ٱلْءَاخِرَةِ عَذَابٌ عَظِيمٌ",
+      "translation": "Such will be their degradation in the world, and in the Hereafter theirs will be an awful doom;",
+      "source_onset": 1329.76,
+      "source_end": 1340.58,
+      "evidence": "Independent ذلك لهم خزي في الدنيا ولهم في الآخرة عذاب عظيم, complete verse end. Actual measured speech 1329.76–1340.58s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 1f4131e5c56b2ba02c629bf54106616db731955e2dfc35e11da83b4cbf93fb0c. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          113,
+          8
+        ],
+        [
+          113,
+          9
+        ]
+      ],
+      "source_card_frames": [
+        39890,
+        40264
+      ],
+      "output_card_frames": [
+        6353,
+        6727
+      ]
+    },
+    {
+      "card_index": 11,
+      "global_ayah": 34,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "إِلَّا ٱلَّذِينَ تَابُوا۟ مِن قَبْلِ أَن تَقْدِرُوا۟ عَلَيْهِمْ فَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌۭ",
+      "translation": "Save those who repent before ye overpower them. For know that Allah is Forgiving, Merciful.",
+      "source_onset": 1342.22,
+      "source_end": 1356.58,
+      "evidence": "Independent إلا الذين تابوا من قبل أن تقدروا عليهم فاعلموا أن الله غفور رحيم, full verse. Actual measured speech 1342.22–1356.58s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 1f4131e5c56b2ba02c629bf54106616db731955e2dfc35e11da83b4cbf93fb0c. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          113,
+          10
+        ],
+        [
+          113,
+          11
+        ]
+      ],
+      "source_card_frames": [
+        40264,
+        40754
+      ],
+      "output_card_frames": [
+        6727,
+        7217
+      ]
+    },
+    {
+      "card_index": 12,
+      "global_ayah": 35,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَٱبْتَغُوٓا۟ إِلَيْهِ ٱلْوَسِيلَةَ وَجَٰهِدُوا۟ فِى سَبِيلِهِۦ لَعَلَّكُمْ تُفْلِحُونَ",
+      "translation": "O ye who believe! Be mindful of your duty to Allah, and seek the way of approach unto Him, and strive in His way in order that ye may succeed.",
+      "source_onset": 1358.56,
+      "source_end": 1374.38,
+      "evidence": "Independent يا أيها الذين آمنوا اتقوا الله وابتغوا إليه الوسيلة وجاهدوا في سبيله لعلكم تفلحون, full verse. Actual measured speech 1358.56–1374.38s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 1f4131e5c56b2ba02c629bf54106616db731955e2dfc35e11da83b4cbf93fb0c. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          113,
+          11
+        ],
+        [
+          113,
+          12
+        ],
+        [
+          113,
+          13
+        ]
+      ],
+      "source_card_frames": [
+        40754,
+        41275
+      ],
+      "output_card_frames": [
+        7217,
+        7738
+      ]
+    },
+    {
+      "card_index": 13,
+      "global_ayah": 36,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        24
+      ],
+      "expected_arabic": "إِنَّ ٱلَّذِينَ كَفَرُوا۟ لَوْ أَنَّ لَهُم مَّا فِى ٱلْأَرْضِ جَمِيعًۭا وَمِثْلَهُۥ مَعَهُۥ لِيَفْتَدُوا۟ بِهِۦ مِنْ عَذَابِ يَوْمِ ٱلْقِيَٰمَةِ مَا تُقُبِّلَ مِنْهُمْ وَلَهُمْ عَذَابٌ أَلِيمٌۭ",
+      "translation": "As for those who disbelieve, lo! if all that is in the earth were theirs, and as much again therewith, to ransom them from the doom on the Day of Resurrection, it would not be accepted from them. Theirs will be a painful doom.",
+      "source_onset": 1375.94,
+      "source_end": 1400.28,
+      "evidence": "Independent إن الذين كفروا لو أن لهم ما في الأرض جميعا ومثله معه ... ولهم عذاب أليم. Both isolated and concentrated ASR phonetic أمين/أميم for canonical أليم, complete unique phrase context and order recognized. Exact canonical printed word retained, no claim verbatim ASR/tajweed. b45aa97e2ce3b3670809c288a62901f7c32715131f80420663f8f32b20112f00 Actual measured speech 1375.94–1400.28s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 1f4131e5c56b2ba02c629bf54106616db731955e2dfc35e11da83b4cbf93fb0c. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          113,
+          13
+        ],
+        [
+          113,
+          14
+        ],
+        [
+          113,
+          15
+        ]
+      ],
+      "source_card_frames": [
+        41275,
+        42056
+      ],
+      "output_card_frames": [
+        7738,
+        8519
+      ]
+    },
+    {
+      "card_index": 14,
+      "global_ayah": 37,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        12
+      ],
+      "expected_arabic": "يُرِيدُونَ أَن يَخْرُجُوا۟ مِنَ ٱلنَّارِ وَمَا هُم بِخَٰرِجِينَ مِنْهَا وَلَهُمْ عَذَابٌۭ مُّقِيمٌۭ",
+      "translation": "They will wish to come forth from the Fire, but they will not come forth from it. Theirs will be a lasting doom.",
+      "source_onset": 1401.96,
+      "source_end": 1415.64,
+      "evidence": "Independent يريدون أن يخرجوا من النار وما هم بخارجين منها ولهم عذاب مقيم, full verse. Actual measured speech 1401.96–1415.64s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 1f4131e5c56b2ba02c629bf54106616db731955e2dfc35e11da83b4cbf93fb0c. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          114,
+          1
+        ],
+        [
+          114,
+          2
+        ]
+      ],
+      "source_card_frames": [
+        42056,
+        42517
+      ],
+      "output_card_frames": [
+        8519,
+        8980
+      ]
+    },
+    {
+      "card_index": 15,
+      "global_ayah": 38,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        13
+      ],
+      "expected_arabic": "وَٱلسَّارِقُ وَٱلسَّارِقَةُ فَٱقْطَعُوٓا۟ أَيْدِيَهُمَا جَزَآءًۢ بِمَا كَسَبَا نَكَٰلًۭا مِّنَ ٱللَّهِ وَٱللَّهُ عَزِيزٌ حَكِيمٌۭ",
+      "translation": "As for the thief, both male and female, cut off their hands. It is the reward of their own deeds, an exemplary punishment from Allah. Allah is Mighty, Wise.",
+      "source_onset": 1417.34,
+      "source_end": 1437.18,
+      "evidence": "Independent والسارق والسارقة ... والله عزيز حكيم, full verse. Actual measured speech 1417.34–1437.18s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 1f4131e5c56b2ba02c629bf54106616db731955e2dfc35e11da83b4cbf93fb0c. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          114,
+          2
+        ],
+        [
+          114,
+          3
+        ],
+        [
+          114,
+          4
+        ]
+      ],
+      "source_card_frames": [
+        42517,
+        43171
+      ],
+      "output_card_frames": [
+        8980,
+        9634
+      ]
+    },
+    {
+      "card_index": 16,
+      "global_ayah": 39,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        14
+      ],
+      "expected_arabic": "فَمَن تَابَ مِنۢ بَعْدِ ظُلْمِهِۦ وَأَصْلَحَ فَإِنَّ ٱللَّهَ يَتُوبُ عَلَيْهِ إِنَّ ٱللَّهَ غَفُورٌۭ رَّحِيمٌ",
+      "translation": "But whoso repenteth after his wrongdoing and amendeth, lo! Allah will relent toward him. Lo! Allah is Forgiving, Merciful.",
+      "source_onset": 1439.12,
+      "source_end": 1459.5,
+      "evidence": "Independent فمن تاب من بعد ظلمه وأصلح فإن الله يتوب عليه إن الله غفور رحيم, full verse. Actual measured speech 1439.12–1459.50s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 1f4131e5c56b2ba02c629bf54106616db731955e2dfc35e11da83b4cbf93fb0c. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          114,
+          4
+        ],
+        [
+          114,
+          5
+        ]
+      ],
+      "source_card_frames": [
+        43171,
+        43863
+      ],
+      "output_card_frames": [
+        9634,
+        10326
+      ]
+    },
+    {
+      "card_index": 17,
+      "global_ayah": 40,
+      "page": 1,
+      "pages": 1,
+      "word_range": [
+        1,
+        19
+      ],
+      "expected_arabic": "أَلَمْ تَعْلَمْ أَنَّ ٱللَّهَ لَهُۥ مُلْكُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضِ يُعَذِّبُ مَن يَشَآءُ وَيَغْفِرُ لِمَن يَشَآءُ وَٱللَّهُ عَلَىٰ كُلِّ شَىْءٍۢ قَدِيرٌۭ",
+      "translation": "Knowest thou not that unto Allah belongeth the Sovereignty of the heavens and the earth? He punisheth whom He will, and forgiveth whom He will. Allah is Able to do all things.",
+      "source_onset": 1462.2,
+      "source_end": 1486.22,
+      "evidence": "Independent ألم تعلم أن الله له ملك السماوات والأرض يعذب من يشاء ويغفر لمن يشاء والله على كل شيء قدير. Focus actual next يا أيها الرسول لا يحزنك recognized after real quiet1486.22–1487.96, midpoint frame selected. 6d73c622a9ee91b6ae0c2b34da56c88f782abd7f46afdbe63bd144a0eb0393c4 Actual measured speech 1462.20–1486.22s. Original uninterrupted audio retained; raw independent source diagnostic SHA256 1f4131e5c56b2ba02c629bf54106616db731955e2dfc35e11da83b4cbf93fb0c. Lexical timing evidence, not tajweed certification.",
+      "printed_fragments": [
+        [
+          114,
+          5
+        ],
+        [
+          114,
+          6
+        ],
+        [
+          114,
+          7
+        ]
+      ],
+      "source_card_frames": [
+        43863,
+        44613
+      ],
+      "output_card_frames": [
+        10326,
+        11076
+      ]
+    }
+  ],
+  "source_start_frame": 33537,
+  "source_end_frame": 44613,
+  "source_start_sample": 49299390,
+  "source_end_sample": 65581110,
+  "source_sample_rate": 44100,
+  "review_spec_sha256": "0474564ef23e0a89b26d614fd51cd233c16ceff97f3daa8cd9a3ba3809af44d8"
+}
