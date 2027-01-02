@@ -3,8 +3,8 @@
 import os,json,urllib.request,urllib.error,urllib.parse,hashlib,sys,pathlib
 token=os.environ.get("CIRCLECI_ATHAR_TOKEN");assert token
 slug="circleci/9X9WANbkrk3gmUcYKtWbxz/QEPaqUrg54w5kzMxW2xZCm"
-jobs={"005-041-050":[35,"669ce979-aecc-43b4-a9f0-4b21afd55ee5","db49bb43-326c-41c9-9471-8f1c1d227edb",13823,"9156dc880338469ade1074f1a62bc2851893a39bc94c4735b8844f1797d6a314"],"008-082-094":[38,"e3d3caed-0f04-4804-ae4a-18b8c97958f7","c7884608-1992-4af5-a4c9-63173b6482de",11899,"875f711ae00f5ac6ff5f8132224129dba377cd8a4a0692770e1f1dbb50a39a24"]}
-seg=sys.argv[1];num,jid,workflow,expected_frames,expected_pcm=jobs[seg]
+jobs={"007-065-081":[37,"0f5866aa-ee4a-49a6-aca2-0703b79066d2","c7884608-1992-4af5-a4c9-63173b6482de",15194,"9fd805fcfadccaa50453e4d784eded8e7405964f144b774290b6eb5befd11792"],"009-095-107-diagnostic":[40,"93953d41-b72d-4c2e-9641-0eb625fd51a2","e544ab9d-1f19-4719-98fc-79349c44a046",14289,"e56f5dc8280c8d1ca536ced9584946e603f81bb44a617f2e1f6eb363dea797a7"]}
+key=sys.argv[1];num,jid,workflow,expected_frames,expected_pcm=jobs[key];diagnostic=key.endswith("-diagnostic");seg=key.removesuffix("-diagnostic")
 class NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*a,**k):return None
 opener=urllib.request.build_opener(NoRedirect())
@@ -16,17 +16,17 @@ def api(path):
 assert api("/api/v2/me").get("login")=="msma8399@gmail.com"
 status=api("/api/v2/workflow/"+workflow+"/job")
 matches=[x for x in status.get("items",[]) if x.get("id")==jid and x.get("job_number")==num and x.get("name")=="render_reviewed_segment-"+seg]
-assert len(matches)==1 and matches[0].get("status")=="success","Job is not independently terminal successful"
+assert len(matches)==1 and matches[0].get("status")==("failed" if diagnostic else "success"),"Unexpected terminal status"
 items=api("/api/v2/project/"+slug+"/"+str(num)+"/artifacts")
 assert not items.get("next_page_token"),"Uncertain paginated artifact list"
 urls={}
 for x in items.get("items",[]):
  path=x.get("path","")
- if not path.startswith("verified-al-maidah/"):continue
+ if not path.startswith("diagnostic-only/" if diagnostic else "verified-al-maidah/"):continue
  name=path.split("/")[-1]
  assert name and name not in urls and "/" not in name and "\\" not in name and name not in (".","..")
  urls[name]=x["url"]
-assert "artifact-manifest.json" in urls,"Verified artifact manifest missing"
+assert ("NOT-APPROVED.txt" if diagnostic else "artifact-manifest.json") in urls,"Scoped artifact marker missing"
 def circle_host(h):return h=="circleci.com" or h.endswith(".circleci.com") or h.endswith(".circle-artifacts.com") or h=="circle-artifacts.com"
 def external_signed(h):return h.endswith(".amazonaws.com") or h=="storage.googleapis.com"
 def open_artifact(url):
@@ -43,6 +43,26 @@ def open_artifact(url):
     url=urllib.parse.urljoin(url,e.headers["Location"]);continue
    raise SystemExit(f"Artifact download HTTP {e.code}") from None
  raise SystemExit("Artifact redirects exhausted")
+if diagnostic:
+ assert 1<=len(urls)<=80
+ assert sum(n.endswith(".mp4") for n in urls)<=1
+ assert all(n.endswith((".json",".srt",".vtt",".mp4")) or n=="NOT-APPROVED.txt" for n in urls),"Unexpected diagnostic file"
+ out=pathlib.Path("/tmp/athar-relay");out.mkdir(exist_ok=False)
+ files=[];total=0
+ for name,url in sorted(urls.items()):
+  n=0;h=hashlib.sha256()
+  with open_artifact(url) as response,(out/(name+".part")).open("xb") as dest:
+   for b in iter(lambda:response.read(1<<20),b""):
+    n+=len(b);total+=len(b)
+    assert n<=(650000000 if name.endswith(".mp4") else 10000000) and total<=660000000
+    h.update(b);dest.write(b)
+  assert n>0
+  (out/(name+".part")).rename(out/name)
+  files.append({"name":name,"size":n,"sha256":h.hexdigest()})
+ assert "Diagnostic only; no final approval" in (out/"NOT-APPROVED.txt").read_text()
+ (out/"diagnostic-relay-manifest.json").write_text(json.dumps({"status":"NOT APPROVED diagnostic transport only","segment":seg,"exact_circle_job_id":jid,"exact_workflow_id":workflow,"expected_frames":expected_frames,"expected_pcm_sha256":expected_pcm,"files":files},indent=2))
+ print(json.dumps({"segment":seg,"diagnostic_only":True,"files":len(files),"total_bytes":total,"safe_names":[x["name"] for x in files]}))
+ sys.exit(0)
 with open_artifact(urls["artifact-manifest.json"]) as response:raw=response.read(250000)
 manifest=json.loads(raw);assert manifest["segment"]==seg and manifest["frames"]==expected_frames and manifest["source_pcm_sha256"]==expected_pcm
 files=manifest["files"];assert len(files)<=25 and len({x["name"] for x in files})==len(files)
