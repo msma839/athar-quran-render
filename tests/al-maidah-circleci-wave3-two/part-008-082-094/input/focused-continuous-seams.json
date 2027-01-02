@@ -1,0 +1,21 @@
+{
+  "status": "verified",
+  "schema": "athar-reviewed-continuous-source-word/1",
+  "timeline_sha256": "eeb8552feacf16a620c2ef5029ec9247ac300aab72735ff0941607071c9f65ac",
+  "evidence_sha256": {
+    "focused-008-082-094-focused-cuts.json": "23eb82cd443a36caa44415eb3e5966e2393d05ae57c3a67e803257b04e43c6c2",
+    "focused-008-082-094-focused-extra.json": "6d6ec445ec77071b1e96192d344f039359e1b5a8d107cbc6f75e278b79cc3c05",
+    "focused-waveform.json": "a9c734d07a5fb23f687fd25a87ac24ec86a07250c1f9ae24f76cf85377d4da62"
+  },
+  "seams": [
+    {
+      "index": 16,
+      "natural_repeat": "Actual reciter reprises ثم اتقوا وآمنوا after measured quiet3265.14–3267.06; keep entire repeated canonical clause on outgoing card, no duplicated printed glyphs. Incoming unique ثم اتقوا وأحسنوا begins at verified lexical continuous onset 3271.04 (principal focused 3271.02,3271.06; original PCM unchanged).",
+      "canonical_first_word": "ثُمَّ",
+      "focused_first_word_source_onset": 3271.04,
+      "focused_first_word_source_end": 3272.28,
+      "review_evidence": "Two independent principal tight/offset windows identify the second ثم (unique followed by اتقوا وأحسنوا) at3271.02/.06; first focused3271.02; isolated corrected first page confirms repeated ثم اتقوا وآمنوا in full and second page only canonical continuation. Auxiliary tiny full also confirms repeat. Measured waveform nadir3271.04/.06. Preserve whole repeated clause on outgoing card; no fade at continuous seam, exact PCM unchanged.",
+      "source_diagnostic_sha256": "6d6ec445ec77071b1e96192d344f039359e1b5a8d107cbc6f75e278b79cc3c05"
+    }
+  ]
+}

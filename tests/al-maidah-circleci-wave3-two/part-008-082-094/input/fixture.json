@@ -1,0 +1,116 @@
+{
+  "segment": "008-082-094",
+  "ayah_range": [
+    82,
+    94
+  ],
+  "source": {
+    "surah": 5,
+    "reciter": "Aaqib Azeez / عاقب عزيز",
+    "riwayah": "Hafs an Asim",
+    "license": "CC0",
+    "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "source_page": "https://commons.wikimedia.org/wiki/File:Chapter_5,_Al-Ma%27idah_(Murattal)_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Chapter_5%2C_Al-Ma%27idah_%28Murattal%29_v2_-_Recitation_of_the_Holy_Qur%27an.mp3",
+    "size": 170035239,
+    "sha1": "b4433a63f504c55d5818187baa24e9bbc2c04c75",
+    "sha256": "77368bda9e83e83454f94ee345824658deb401ee9a09a628c44f1c62317d3d3f",
+    "source_encoding": "MP3",
+    "sample_rate": 44100,
+    "channels": 2,
+    "sample_format": "decoded interleaved float32le",
+    "decoded_bytes": 1499691712,
+    "decoded_sha256": "79d640511ea15a6ddd791fe6598673e7db6f2f219c26fe40c0fb9a046f4c36ea",
+    "source_sample_frames": 187461464,
+    "duration_seconds": 4250.826848072562,
+    "video_fps": 30,
+    "samples_per_video_frame": 1470,
+    "final_frame_count": 127525,
+    "max_final_padding_samples": 286,
+    "first_100ms_rms": 0.0004318520659580827,
+    "last_100ms_rms": 0.0005804729298688471,
+    "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "portable_policy": "MP3 cannot be arbitrary HTTP byte-sliced: bit reservoir and encoder delay. Fetch full SHA-pinned source once and decode continuously; exact pinned PCM hash must match before emitting source-clock slices. If decoder differs, stop and use exact lossless PCM slices with separately verified receipts. No lossy recoding for timing; only final AAC once.",
+    "status": "verified-source-not-render-certified"
+  },
+  "renderer": {
+    "sha256": {
+      "bin/compose.py": "977f6d3e9c353ca30c98b81524563de3d2db2b37182c5d9870b7e7e9d7fce4bd",
+      "bin/cards.py": "111e34a6dacbbe9765d0c52d05714508d36f65bbe3f9c6915a2301a314bd3b5e"
+    }
+  },
+  "source_frames": [
+    87651,
+    99550
+  ],
+  "source_samples": [
+    128846970,
+    146338500
+  ],
+  "source_raw_sha256": "875f711ae00f5ac6ff5f8132224129dba377cd8a4a0692770e1f1dbb50a39a24",
+  "source_pcm_sha256": "875f711ae00f5ac6ff5f8132224129dba377cd8a4a0692770e1f1dbb50a39a24",
+  "source_real_samples": [
+    128846970,
+    146338500
+  ],
+  "final_silence_padding_samples": 0,
+  "backgrounds": [
+    {
+      "id": 5002,
+      "url": "https://assets.mixkit.co/videos/5002/5002-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/landscape-of-a-lake-during-a-red-sunset-5002/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "sunset lake and mountains; no visible people or inappropriate symbols in inspected contact sheet; stock audio discarded",
+      "sha256": "63a497c06c5a81512a4683958971ce9dd82772f28bf95118b95f12e4dc8df5d7"
+    },
+    {
+      "id": 4695,
+      "url": "https://assets.mixkit.co/videos/4695/4695-1080.mp4",
+      "source": "https://mixkit.co/free-stock-video/clouds-covering-the-mountains-4695/",
+      "licence": "Mixkit Stock Video Free License",
+      "licence_url": "https://mixkit.co/license/modal/videoFree/",
+      "visual_review": "clouds above mountains; no visible people or inappropriate symbols in inspected contact sheet; stock audio discarded",
+      "sha256": "0bf6a6df1dcaf90d926f141781fab6905d3a44f2863c3605b19a30a4052634b4"
+    }
+  ],
+  "settings": {
+    "fps": 30,
+    "width": 1920,
+    "height": 1080,
+    "crf": 22,
+    "preset": "veryfast",
+    "qpc_tajweed": true,
+    "reciter_label": "عاقب عزيز",
+    "logo": "assets/logo-badge-name.png",
+    "lut": "assets/luts/athar-soft.cube",
+    "audio_codec": "AAC 192kbps 48kHz, original float source single mux"
+  },
+  "input_sha256": {
+    "captions.json": "c3155129bf9b88924b03f8d61ffba08f2034fd1d4bfba2379069daf74fd01eea",
+    "caption-timeline.json": "38f92fee2cabba599bf0a9132edcd728cf71c51638cb894e39000f1c03946ead",
+    "focused-008-082-094-focused-cuts.json": "23eb82cd443a36caa44415eb3e5966e2393d05ae57c3a67e803257b04e43c6c2",
+    "data.json": "638326e8dc2a303536e34ca8f7d0777dae74eb1828a0edbb7c13c4b7193168a6",
+    "focused-continuous-seams.json": "64ec294cfd0e3f552b443c5b017709a2123668857c6177a893736bedc3589507",
+    "isolated-page-asr.json": "e8851c88dc8e39be43c7ef6c78c328b42cd90129c6671fafbe24964c8448db79",
+    "source-slice-audit.json": "6cbbbedb0657ded9e5d0d7575da268a05f7574922ad7a47ae2b60d83b94ca116",
+    "timeline.json": "eeb8552feacf16a620c2ef5029ec9247ac300aab72735ff0941607071c9f65ac",
+    "split-boundary-review.json": "1c61254ebdb82933a27640b093e5a245ebff37b4ff1efe466f59a1e509778599",
+    "focused-008-082-094-focused-extra.json": "6d6ec445ec77071b1e96192d344f039359e1b5a8d107cbc6f75e278b79cc3c05",
+    "focused-waveform.json": "a9c734d07a5fb23f687fd25a87ac24ec86a07250c1f9ae24f76cf85377d4da62"
+  },
+  "continuous_voice_boundaries": [
+    {
+      "index": 16,
+      "natural_repeat": "Actual reciter reprises ثم اتقوا وآمنوا after measured quiet3265.14–3267.06; keep entire repeated canonical clause on outgoing card, no duplicated printed glyphs. Incoming unique ثم اتقوا وأحسنوا begins at verified lexical continuous onset 3271.04 (principal focused 3271.02,3271.06; original PCM unchanged).",
+      "canonical_first_word": "ثُمَّ",
+      "focused_first_word_source_onset": 3271.04,
+      "focused_first_word_source_end": 3272.28,
+      "review_evidence": "Two independent principal tight/offset windows identify the second ثم (unique followed by اتقوا وأحسنوا) at3271.02/.06; first focused3271.02; isolated corrected first page confirms repeated ثم اتقوا وآمنوا in full and second page only canonical continuation. Auxiliary tiny full also confirms repeat. Measured waveform nadir3271.04/.06. Preserve whole repeated clause on outgoing card; no fade at continuous seam, exact PCM unchanged.",
+      "source_diagnostic_sha256": "6d6ec445ec77071b1e96192d344f039359e1b5a8d107cbc6f75e278b79cc3c05",
+      "global_ayah": 93,
+      "page": 2,
+      "expected_frame": 10480
+    }
+  ]
+}

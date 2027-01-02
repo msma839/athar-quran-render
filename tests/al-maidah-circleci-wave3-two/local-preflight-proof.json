@@ -1,0 +1,93 @@
+{
+  "status": "local exact distinct wave3 pair source/static fixture preflight passed; no CI launch",
+  "shared_preparation_receipt": {
+    "verified": true,
+    "source_sha1": "b4433a63f504c55d5818187baa24e9bbc2c04c75",
+    "source_sha256": "77368bda9e83e83454f94ee345824658deb401ee9a09a628c44f1c62317d3d3f",
+    "source_original_bytes": 170035239,
+    "decoded_source_sha256": "79d640511ea15a6ddd791fe6598673e7db6f2f219c26fe40c0fb9a046f4c36ea",
+    "decoded_source_bytes": 1499691712,
+    "ffmpeg": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+    "mode": "local-pinned-preflight",
+    "persistent_original_cache": {
+      "enabled": false,
+      "restored_exact": false,
+      "retention_days": 1,
+      "content": "original MP3 only; PCM continuously decoded and independently hash-verified every preparation"
+    },
+    "files": [
+      {
+        "name": "audio/007-065-081.wav",
+        "size": 178681532,
+        "sha256": "280b63638375edcc6db1b8dc96dc00f7827c0196a30ba401a7c146b4110da627"
+      },
+      {
+        "name": "audio/008-082-094.wav",
+        "size": 139932332,
+        "sha256": "73fae277edf045e9f5734e4aa778afa0b47d5663b2161a1214f783c27a569e8f"
+      },
+      {
+        "name": "backgrounds/1704.mp4",
+        "size": 35748335,
+        "sha256": "7d2f66b0ffe245b75b176e6ac6a62d30fe7079bb20393f88c51a3303b8aa7174"
+      },
+      {
+        "name": "backgrounds/2185.mp4",
+        "size": 47981299,
+        "sha256": "fb94f3274b7a5c0cc86e22cdbcfd44db4e95462c32351a7cdb4609b650e53d03"
+      },
+      {
+        "name": "backgrounds/4695.mp4",
+        "size": 77422969,
+        "sha256": "0bf6a6df1dcaf90d926f141781fab6905d3a44f2863c3605b19a30a4052634b4"
+      },
+      {
+        "name": "backgrounds/5002.mp4",
+        "size": 59015309,
+        "sha256": "63a497c06c5a81512a4683958971ce9dd82772f28bf95118b95f12e4dc8df5d7"
+      }
+    ],
+    "segment_pcm_hashes": {
+      "007-065-081": "9fd805fcfadccaa50453e4d784eded8e7405964f144b774290b6eb5befd11792",
+      "008-082-094": "875f711ae00f5ac6ff5f8132224129dba377cd8a4a0692770e1f1dbb50a39a24"
+    }
+  },
+  "segments": {
+    "007-065-081": {
+      "frames": 15194,
+      "source_frames": [
+        72457,
+        87651
+      ],
+      "source_samples": [
+        106511790,
+        128846970
+      ],
+      "source_pcm_sha256": "9fd805fcfadccaa50453e4d784eded8e7405964f144b774290b6eb5befd11792",
+      "fixture_sha256": "125507a1c2a691ba76321c945f3d6fb321c112f2701b59cb4edec87ebca7e2cf",
+      "geometry_sha256": "d6dec471445c5ddf1c2138aeee5b3cfd108679a469bb816a5ccea131136b9ca3",
+      "static_card_count": 22,
+      "hardcut_count": 0,
+      "slice_wav_sha256": "280b63638375edcc6db1b8dc96dc00f7827c0196a30ba401a7c146b4110da627"
+    },
+    "008-082-094": {
+      "frames": 11899,
+      "source_frames": [
+        87651,
+        99550
+      ],
+      "source_samples": [
+        128846970,
+        146338500
+      ],
+      "source_pcm_sha256": "875f711ae00f5ac6ff5f8132224129dba377cd8a4a0692770e1f1dbb50a39a24",
+      "fixture_sha256": "cba8f02d41e14077e4690d3696279993d69a6d370f6cc779095baee95c8a6b3c",
+      "geometry_sha256": "3a8a7b1d4c95605cccbcb7d2fd84d45fa04e099cf6260a34862a2b94131b7890",
+      "static_card_count": 18,
+      "hardcut_count": 1,
+      "slice_wav_sha256": "73fae277edf045e9f5734e4aa778afa0b47d5663b2161a1214f783c27a569e8f"
+    }
+  },
+  "identical_immutable_original_cache_key": "athar-maidah-original-mp3-v1-77368bda9e83e83454f94ee345824658deb401ee9a09a628c44f1c62317d3d3f-79d640511ea15a6ddd791fe6598673e7db6f2f219c26fe40c0fb9a046f4c36ea",
+  "cache_algorithm_prior_proof_sha256": "7728318d10794876765a96525d8c26a71f1909d82d34af50459ebcf30a737010"
+}
