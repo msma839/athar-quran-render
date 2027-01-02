@@ -1,0 +1,23 @@
+name: Validate CircleCI Athar connection
+on:
+  push:
+    branches: [test/athar-circleci-token-check-20270102]
+    paths:
+      - '.github/workflows/circleci-token-check.yml'
+      - 'tests/circleci-integration/check-circleci.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check-circleci:
+    if: github.ref == 'refs/heads/test/athar-circleci-token-check-20270102'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify authorized CircleCI token and exact Athar project (read only)
+        env:
+          CIRCLECI_ATHAR_TOKEN: ${{ secrets.CIRCLECI_ATHAR_TOKEN }}
+        run: python3 tests/circleci-integration/check-circleci.py
